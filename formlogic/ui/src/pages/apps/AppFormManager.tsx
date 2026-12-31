@@ -653,7 +653,7 @@ export function AppFormManager() {
           A second app — e.g. an admin console — over these same forms and data. Members and roles stay separate; pick what to bring across below.
         </p>
         <div className="flex flex-wrap gap-x-4 gap-y-1.5 mb-2">
-          <label className="flex items-center gap-2 text-xs text-gray-600 dark:text-slate-300 cursor-pointer">
+          <label className="flex min-h-6 items-center gap-2 text-xs text-gray-600 dark:text-slate-300 cursor-pointer">
             <input
               type="checkbox"
               checked={companionCopyDashboard}
@@ -663,7 +663,7 @@ export function AppFormManager() {
             />
             Copy dashboard
           </label>
-          <label className="flex items-center gap-2 text-xs text-gray-600 dark:text-slate-300 cursor-pointer">
+          <label className="flex min-h-6 items-center gap-2 text-xs text-gray-600 dark:text-slate-300 cursor-pointer">
             <input
               type="checkbox"
               checked={companionCopyReports}
@@ -673,7 +673,7 @@ export function AppFormManager() {
             />
             Copy saved reports
           </label>
-          <label className="flex items-center gap-2 text-xs text-gray-600 dark:text-slate-300 cursor-pointer">
+          <label className="flex min-h-6 items-center gap-2 text-xs text-gray-600 dark:text-slate-300 cursor-pointer">
             <input
               type="checkbox"
               checked={companionCopyLogic}

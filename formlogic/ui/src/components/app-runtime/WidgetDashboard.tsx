@@ -663,6 +663,8 @@ export function WidgetView(p: WidgetViewProps) {
     </div>
   ) : null;
 
+  // Rows that open nothing cannot be tabbed to, so the list itself has to be, to be scrolled.
+  const scrollable = (opens: boolean) => (opens ? {} : { tabIndex: 0, role: 'region', 'aria-label': w.title || 'Records' });
   let body: ReactNode = null;
 
   if (w.kind === 'report') {
@@ -693,7 +695,7 @@ export function WidgetView(p: WidgetViewProps) {
       else if (cfg.linkToRecords === true) p.onOpenRecords?.(cfg.formId);
     };
     body = (
-      <div className="flex-1 min-h-0 overflow-auto px-2 pb-2">
+      <div {...scrollable(clickable)} className="flex-1 min-h-0 overflow-auto px-2 pb-2">
         {p.listLoading && p.listRows === undefined ? (
           <ListSkeleton withMeta={!!cfg?.metaField} />
         ) : rows.length === 0 && p.listError ? (
@@ -772,7 +774,7 @@ export function WidgetView(p: WidgetViewProps) {
     );
   } else if (w.kind === 'activity') {
     body = (
-      <div className="flex-1 min-h-0 overflow-auto px-2 pb-2">
+      <div {...scrollable(!!p.onOpenRecord)} className="flex-1 min-h-0 overflow-auto px-2 pb-2">
         {p.activity.length === 0 && p.activityError ? (
           <WidgetError canEdit={p.canEdit} detail={p.activityError} />
         ) : p.activity.length === 0 ? (

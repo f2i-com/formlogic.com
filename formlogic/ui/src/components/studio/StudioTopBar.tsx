@@ -15,8 +15,8 @@ import type { App } from '../../types/app';
 function publishAction(app: App, changes: UnpublishedChanges) {
   const published = app.status === 'published';
   if (!published) return { icon: Rocket, label: 'Publish', srLabel: 'Publish app', variant: 'primary' as const, waiting: true };
-  if (changes.count > 0) return { icon: Rocket, label: 'Review changes', srLabel: 'Review pending changes', variant: 'primary' as const, waiting: true };
-  return { icon: Check, label: 'Up to date', srLabel: 'Review & publish', variant: 'outline' as const, waiting: false };
+  if (changes.count > 0) return { icon: Rocket, label: 'Review changes', srLabel: 'Review changes and publish', variant: 'primary' as const, waiting: true };
+  return { icon: Check, label: 'Up to date', srLabel: 'Up to date. Review & publish', variant: 'outline' as const, waiting: false };
 }
 
 /**

@@ -437,7 +437,7 @@ export function Docs() {
     <div className="lv2 fl-docs min-h-screen selection:bg-primary-500/20">
       <a href="#docs-content" onClick={() => setMobileNav(false)} className="fl-skip">Skip to documentation</a>
       <LandingNav onMenuOpen={() => setMobileNav(false)} />
-      <div className="fl-docs__toolbar lg:hidden">
+      <div role="region" aria-label="Documentation tools" className="fl-docs__toolbar lg:hidden">
         <a href="#docs-content" onClick={() => setMobileNav(false)} aria-label="Back to documentation start" className="flex min-h-11 min-w-0 items-center gap-2 rounded-lg text-sm font-semibold focus-visible:outline-2 focus-visible:outline-primary-500">
           <BookOpen className="size-4 shrink-0 text-primary-600 dark:text-primary-300" aria-hidden="true" />
           <span className="truncate">{currentTitle}</span>

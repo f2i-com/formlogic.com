@@ -40,7 +40,7 @@ export function AppWelcomeMark({ welcome, ink, size = 'md' }: { welcome: AppWelc
 /** The site's own line: whose account this is. */
 function SiteAccount({ ink }: { ink: 'light' | 'dark' }) {
   return (
-    <p className={cn('flex items-center gap-2 text-sm', ink === 'light' ? 'text-white/75' : 'text-slate-700')}>
+    <p className={cn('flex items-center gap-2 text-sm', ink === 'light' ? 'text-white/95' : 'text-slate-700')}>
       <LogoMark size={18} />
       <span>You sign in with your FormLogic account.</span>
     </p>
@@ -64,7 +64,7 @@ export function AppWelcomePanel({ welcome, mode, className, compact = false }: {
       </div>
       <div className="relative z-10">
         <p className={cn('font-bold tracking-tight', compact ? 'mb-2 text-xl' : 'mb-4 text-4xl')}>{welcome.text.title ?? defaultTitle(welcome, mode)}</p>
-        {welcome.text.message && <p className={cn('whitespace-pre-line leading-relaxed', compact ? 'text-sm' : 'text-lg', ink === 'light' ? 'text-white/85' : 'text-slate-800')}>{welcome.text.message}</p>}
+        {welcome.text.message && <p className={cn('whitespace-pre-line leading-relaxed', compact ? 'text-sm' : 'text-lg', ink === 'light' ? 'text-white/95' : 'text-slate-800')}>{welcome.text.message}</p>}
       </div>
       <div className="relative z-10"><SiteAccount ink={ink} /></div>
     </div>
@@ -85,10 +85,10 @@ export function AppWelcomeBanner({ welcome, mode, className }: { welcome: AppWel
         <AppWelcomeMark welcome={welcome} ink={ink} />
         <div className="min-w-0">
           <p className="truncate text-base font-semibold tracking-tight">{welcome.app.name}</p>
-          <p className={cn('text-sm', ink === 'light' ? 'text-white/80' : 'text-slate-700')}>{welcome.text.title ?? defaultTitle(welcome, mode)}</p>
+          <p className={cn('text-sm', ink === 'light' ? 'text-white' : 'text-slate-700')}>{welcome.text.title ?? defaultTitle(welcome, mode)}</p>
         </div>
       </div>
-      {welcome.text.message && <p className={cn('mt-3 whitespace-pre-line text-sm leading-relaxed', ink === 'light' ? 'text-white/85' : 'text-slate-800')}>{welcome.text.message}</p>}
+      {welcome.text.message && <p className={cn('mt-3 whitespace-pre-line text-sm leading-relaxed', ink === 'light' ? 'text-white/95' : 'text-slate-800')}>{welcome.text.message}</p>}
     </div>
   );
 }
