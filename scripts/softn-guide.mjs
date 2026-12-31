@@ -70,7 +70,7 @@ const FOR_FORMLOGIC = [
     'there are no props, no events and no `$emit`.',
   ],
   [
-    'The preview withholds them until the person presses Allow in preview above the app, so these calls fail there until then; Run opens the app in the runtime.',
+    'The preview withholds them until the person presses Allow above the app, so these calls fail there until then; Run opens the app in the runtime.',
     'On FormLogic an app\'s own permission.json grants none of these: FormLogic decides what a hosted app may use (get_softn_guide with no topic says what).',
   ],
   [
