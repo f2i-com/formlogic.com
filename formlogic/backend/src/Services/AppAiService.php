@@ -1549,8 +1549,9 @@ class AppAiService
     /** A DATETIME(3) value, UTC. */
     public static function stamp(int|float $time): string
     {
-        $whole = (int) floor($time);
-        return gmdate('Y-m-d H:i:s', $whole) . sprintf('.%03d', (int) round(($time - $whole) * 1000) % 1000);
+        // Rounded first: the last half millisecond of a second belongs to the next one.
+        $ms = (int) round($time * 1000);
+        return gmdate('Y-m-d H:i:s', intdiv($ms, 1000)) . sprintf('.%03d', $ms % 1000);
     }
 
     private function pdo(): PDO
