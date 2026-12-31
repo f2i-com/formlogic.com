@@ -1,0 +1,2231 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-032-skip-bin-hire",
+        "name": "FL-032 · Skip Bin Hire & Collection Scheduling (SoftN + Reports)",
+        "description": "Serialised skip bin yard stock & dispatch board with atomic bin exchange (closing old placement and opening replacement placement in one transaction), driver run sheets distinguishing deliveries, exchanges and pickups, weighbridge disposal dockets with excess weight & prohibited-waste billing, tomorrow return forecasting, and manual payment reconciliation. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-032",
+            "FL-032",
+            "dumpster rental",
+            "skip delivery",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "bins",
+            "title": "Bins",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"bins\" in FL-032 · Skip Bin Hire & Collection Scheduling.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Bins",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-032-skip-bin-hire-app",
+                    "table": "bins",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "bin_code": "bin_code",
+                        "size_m3": "size_m3",
+                        "bin_type": "bin_type",
+                        "weight_limit_kg": "weight_limit_kg",
+                        "tare_weight_kg": "tare_weight_kg",
+                        "status": "status",
+                        "current_order_id": "current_order_id",
+                        "current_placement_id": "current_placement_id",
+                        "last_returned_date": "last_returned_date",
+                        "notes": "notes",
+                        "retired_reason": "retired_reason"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-032 · Skip Bin Hire & Collection Scheduling application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Bins",
+                    "description": "Read-only reporting view bound to SQLite table \"bins\" in FL-032 · Skip Bin Hire & Collection Scheduling. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bin_code",
+                    "type": "short_text",
+                    "label": "Bin Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "size_m3",
+                    "type": "number",
+                    "label": "Size M3",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "bin_type",
+                    "type": "short_text",
+                    "label": "Bin Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weight_limit_kg",
+                    "type": "number",
+                    "label": "Weight Limit Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tare_weight_kg",
+                    "type": "number",
+                    "label": "Tare Weight Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_order_id",
+                    "type": "short_text",
+                    "label": "Current Order",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_placement_id",
+                    "type": "short_text",
+                    "label": "Current Placement",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "last_returned_date",
+                    "type": "date",
+                    "label": "Last Returned Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "retired_reason",
+                    "type": "long_text",
+                    "label": "Retired Reason",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Bins",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:bins",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Bins by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:bins",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Bins",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:bins",
+                                "titleField": "bin_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "orders",
+            "title": "Orders",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"orders\" in FL-032 · Skip Bin Hire & Collection Scheduling.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Orders",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-032-skip-bin-hire-app",
+                    "table": "orders",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "order_code": "order_code",
+                        "external_ref_id": "external_ref_id",
+                        "customer_name": "customer_name",
+                        "site_address": "site_address",
+                        "suburb": "suburb",
+                        "service_zone": "service_zone",
+                        "contact_name": "contact_name",
+                        "contact_phone": "contact_phone",
+                        "owner_user_id": "owner_user_id",
+                        "requested_size_m3": "requested_size_m3",
+                        "waste_type": "waste_type",
+                        "placement_surface": "placement_surface",
+                        "delivery_date": "delivery_date",
+                        "scheduled_pickup_date": "scheduled_pickup_date",
+                        "delivery_window": "delivery_window",
+                        "base_hire_cents": "base_hire_cents",
+                        "weight_limit_kg": "weight_limit_kg",
+                        "excess_rate_per_100kg_cents": "excess_rate_per_100kg_cents",
+                        "permit_fee_cents": "permit_fee_cents",
+                        "photo_url": "photo_url",
+                        "site_notes": "site_notes",
+                        "status": "status",
+                        "council_permit_ref": "council_permit_ref",
+                        "invoice_reference": "invoice_reference"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-032 · Skip Bin Hire & Collection Scheduling application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Orders",
+                    "description": "Read-only reporting view bound to SQLite table \"orders\" in FL-032 · Skip Bin Hire & Collection Scheduling. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "order_code",
+                    "type": "short_text",
+                    "label": "Order Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "external_ref_id",
+                    "type": "short_text",
+                    "label": "External Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_name",
+                    "type": "short_text",
+                    "label": "Customer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "site_address",
+                    "type": "long_text",
+                    "label": "Site Address",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "suburb",
+                    "type": "short_text",
+                    "label": "Suburb",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "service_zone",
+                    "type": "short_text",
+                    "label": "Service Zone",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_name",
+                    "type": "short_text",
+                    "label": "Contact Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_phone",
+                    "type": "phone",
+                    "label": "Contact Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "requested_size_m3",
+                    "type": "number",
+                    "label": "Requested Size M3",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "waste_type",
+                    "type": "short_text",
+                    "label": "Waste Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "placement_surface",
+                    "type": "short_text",
+                    "label": "Placement Surface",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_date",
+                    "type": "date",
+                    "label": "Delivery Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "scheduled_pickup_date",
+                    "type": "date",
+                    "label": "Scheduled Pickup Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_window",
+                    "type": "short_text",
+                    "label": "Delivery Window",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "base_hire_cents",
+                    "type": "number",
+                    "label": "Base Hire (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weight_limit_kg",
+                    "type": "number",
+                    "label": "Weight Limit Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "excess_rate_per_100kg_cents",
+                    "type": "number",
+                    "label": "Excess Rate Per 100kg (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "permit_fee_cents",
+                    "type": "number",
+                    "label": "Permit Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "photo_url",
+                    "type": "url",
+                    "label": "Photo URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "site_notes",
+                    "type": "long_text",
+                    "label": "Site Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "council_permit_ref",
+                    "type": "short_text",
+                    "label": "Council Permit Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "invoice_reference",
+                    "type": "short_text",
+                    "label": "Invoice Reference",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Orders",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:orders",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Orders by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:orders",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Orders",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:orders",
+                                "titleField": "customer_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "placements",
+            "title": "Placements",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"placements\" in FL-032 · Skip Bin Hire & Collection Scheduling.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Placements",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-032-skip-bin-hire-app",
+                    "table": "placements",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "order_id": "order_id",
+                        "bin_id": "bin_id",
+                        "previous_placement_id": "previous_placement_id",
+                        "owner_user_id": "owner_user_id",
+                        "sequence_no": "sequence_no",
+                        "placed_date": "placed_date",
+                        "expected_return_date": "expected_return_date",
+                        "closed_date": "closed_date",
+                        "placement_address": "placement_address",
+                        "placement_surface": "placement_surface",
+                        "waste_type": "waste_type",
+                        "weight_limit_kg": "weight_limit_kg",
+                        "driver_name": "driver_name",
+                        "truck_rego": "truck_rego",
+                        "photo_url": "photo_url",
+                        "notes": "notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-032 · Skip Bin Hire & Collection Scheduling application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Placements",
+                    "description": "Read-only reporting view bound to SQLite table \"placements\" in FL-032 · Skip Bin Hire & Collection Scheduling. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "order_id",
+                    "type": "linked_record",
+                    "label": "Order",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:orders",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "bin_id",
+                    "type": "linked_record",
+                    "label": "Bin",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:bins",
+                        "displayFieldIds": [
+                            "bin_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "previous_placement_id",
+                    "type": "short_text",
+                    "label": "Previous Placement",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sequence_no",
+                    "type": "number",
+                    "label": "Sequence No",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "placed_date",
+                    "type": "date",
+                    "label": "Placed Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_return_date",
+                    "type": "date",
+                    "label": "Expected Return Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "closed_date",
+                    "type": "date",
+                    "label": "Closed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "placement_address",
+                    "type": "long_text",
+                    "label": "Placement Address",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "placement_surface",
+                    "type": "short_text",
+                    "label": "Placement Surface",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "waste_type",
+                    "type": "short_text",
+                    "label": "Waste Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weight_limit_kg",
+                    "type": "number",
+                    "label": "Weight Limit Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "driver_name",
+                    "type": "short_text",
+                    "label": "Driver Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "truck_rego",
+                    "type": "short_text",
+                    "label": "Truck Rego",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "photo_url",
+                    "type": "url",
+                    "label": "Photo URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Placements",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:placements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Placements by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:placements",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Placements",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:placements",
+                                "titleField": "sequence_no",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "stops",
+            "title": "Stops",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"stops\" in FL-032 · Skip Bin Hire & Collection Scheduling.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Stops",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-032-skip-bin-hire-app",
+                    "table": "stops",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "order_id": "order_id",
+                        "placement_id": "placement_id",
+                        "new_placement_id": "new_placement_id",
+                        "outgoing_bin_id": "outgoing_bin_id",
+                        "incoming_bin_id": "incoming_bin_id",
+                        "owner_user_id": "owner_user_id",
+                        "stop_type": "stop_type",
+                        "scheduled_date": "scheduled_date",
+                        "time_window": "time_window",
+                        "driver_name": "driver_name",
+                        "truck_rego": "truck_rego",
+                        "run_sequence": "run_sequence",
+                        "status": "status",
+                        "completed_at": "completed_at",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-032 · Skip Bin Hire & Collection Scheduling application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Stops",
+                    "description": "Read-only reporting view bound to SQLite table \"stops\" in FL-032 · Skip Bin Hire & Collection Scheduling. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "order_id",
+                    "type": "linked_record",
+                    "label": "Order",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:orders",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "placement_id",
+                    "type": "linked_record",
+                    "label": "Placement",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:placements",
+                        "displayFieldIds": [
+                            "sequence_no",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "new_placement_id",
+                    "type": "short_text",
+                    "label": "New Placement",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "outgoing_bin_id",
+                    "type": "short_text",
+                    "label": "Outgoing Bin",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "incoming_bin_id",
+                    "type": "short_text",
+                    "label": "Incoming Bin",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "stop_type",
+                    "type": "short_text",
+                    "label": "Stop Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "scheduled_date",
+                    "type": "date",
+                    "label": "Scheduled Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "time_window",
+                    "type": "short_text",
+                    "label": "Time Window",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "driver_name",
+                    "type": "short_text",
+                    "label": "Driver Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "truck_rego",
+                    "type": "short_text",
+                    "label": "Truck Rego",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "run_sequence",
+                    "type": "number",
+                    "label": "Run Sequence",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_at",
+                    "type": "short_text",
+                    "label": "Completed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Stops",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:stops",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Stops by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:stops",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Stops",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:stops",
+                                "titleField": "stop_type",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "dockets",
+            "title": "Dockets",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"dockets\" in FL-032 · Skip Bin Hire & Collection Scheduling.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Dockets",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-032-skip-bin-hire-app",
+                    "table": "dockets",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "order_id": "order_id",
+                        "placement_id": "placement_id",
+                        "bin_id": "bin_id",
+                        "owner_user_id": "owner_user_id",
+                        "facility_name": "facility_name",
+                        "facility_norm": "facility_norm",
+                        "docket_number": "docket_number",
+                        "docket_number_norm": "docket_number_norm",
+                        "disposal_date": "disposal_date",
+                        "gross_weight_kg": "gross_weight_kg",
+                        "tare_weight_kg": "tare_weight_kg",
+                        "net_weight_kg": "net_weight_kg",
+                        "weight_limit_kg": "weight_limit_kg",
+                        "excess_weight_kg": "excess_weight_kg",
+                        "excess_charge_cents": "excess_charge_cents",
+                        "prohibited_waste_fee_cents": "prohibited_waste_fee_cents",
+                        "photo_url": "photo_url",
+                        "notes": "notes",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "voided_at": "voided_at",
+                        "tip_cost_cents": "tip_cost_cents",
+                        "prohibited_items_found": "prohibited_items_found",
+                        "recycled_percent": "recycled_percent"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-032 · Skip Bin Hire & Collection Scheduling application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Dockets",
+                    "description": "Read-only reporting view bound to SQLite table \"dockets\" in FL-032 · Skip Bin Hire & Collection Scheduling. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "order_id",
+                    "type": "linked_record",
+                    "label": "Order",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:orders",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "placement_id",
+                    "type": "linked_record",
+                    "label": "Placement",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:placements",
+                        "displayFieldIds": [
+                            "sequence_no",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "bin_id",
+                    "type": "linked_record",
+                    "label": "Bin",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:bins",
+                        "displayFieldIds": [
+                            "bin_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "facility_name",
+                    "type": "short_text",
+                    "label": "Facility Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "facility_norm",
+                    "type": "short_text",
+                    "label": "Facility Norm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "docket_number",
+                    "type": "short_text",
+                    "label": "Docket Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "docket_number_norm",
+                    "type": "short_text",
+                    "label": "Docket Number Norm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "disposal_date",
+                    "type": "date",
+                    "label": "Disposal Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "gross_weight_kg",
+                    "type": "number",
+                    "label": "Gross Weight Kg",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "tare_weight_kg",
+                    "type": "number",
+                    "label": "Tare Weight Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "net_weight_kg",
+                    "type": "number",
+                    "label": "Net Weight Kg",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "weight_limit_kg",
+                    "type": "number",
+                    "label": "Weight Limit Kg",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "excess_weight_kg",
+                    "type": "number",
+                    "label": "Excess Weight Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "excess_charge_cents",
+                    "type": "number",
+                    "label": "Excess Charge (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "prohibited_waste_fee_cents",
+                    "type": "number",
+                    "label": "Prohibited Waste Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "photo_url",
+                    "type": "url",
+                    "label": "Photo URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tip_cost_cents",
+                    "type": "number",
+                    "label": "Tip Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "prohibited_items_found",
+                    "type": "short_text",
+                    "label": "Prohibited Items Found",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recycled_percent",
+                    "type": "number",
+                    "label": "Recycled Percent",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Dockets",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:dockets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Dockets by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:dockets",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Dockets",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:dockets",
+                                "titleField": "docket_number",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "order-charges",
+            "title": "Order Charges",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"order_charges\" in FL-032 · Skip Bin Hire & Collection Scheduling.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Order Charges",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-032-skip-bin-hire-app",
+                    "table": "order_charges",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "order_id": "order_id",
+                        "placement_id": "placement_id",
+                        "docket_id": "docket_id",
+                        "owner_user_id": "owner_user_id",
+                        "charge_bucket": "charge_bucket",
+                        "charge_type": "charge_type",
+                        "description": "description",
+                        "amount_cents": "amount_cents",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "voided_at": "voided_at"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-032 · Skip Bin Hire & Collection Scheduling application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Order Charges",
+                    "description": "Read-only reporting view bound to SQLite table \"order_charges\" in FL-032 · Skip Bin Hire & Collection Scheduling. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "order_id",
+                    "type": "linked_record",
+                    "label": "Order",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:orders",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "placement_id",
+                    "type": "linked_record",
+                    "label": "Placement",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:placements",
+                        "displayFieldIds": [
+                            "sequence_no",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "docket_id",
+                    "type": "linked_record",
+                    "label": "Docket",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:dockets",
+                        "displayFieldIds": [
+                            "docket_number",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "charge_bucket",
+                    "type": "short_text",
+                    "label": "Charge Bucket",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "charge_type",
+                    "type": "short_text",
+                    "label": "Charge Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "description",
+                    "type": "long_text",
+                    "label": "Description",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Order Charges",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:order-charges",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Order Charges by Charge Type",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:order-charges",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "charge_type",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Order Charges",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:order-charges",
+                                "titleField": "charge_bucket",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "order-payments",
+            "title": "Order Payments",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"order_payments\" in FL-032 · Skip Bin Hire & Collection Scheduling.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Order Payments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-032-skip-bin-hire-app",
+                    "table": "order_payments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "order_id": "order_id",
+                        "owner_user_id": "owner_user_id",
+                        "bucket": "bucket",
+                        "payment_date": "payment_date",
+                        "amount_cents": "amount_cents",
+                        "method": "method",
+                        "reference": "reference",
+                        "notes": "notes",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "voided_at": "voided_at"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-032 · Skip Bin Hire & Collection Scheduling application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Order Payments",
+                    "description": "Read-only reporting view bound to SQLite table \"order_payments\" in FL-032 · Skip Bin Hire & Collection Scheduling. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "order_id",
+                    "type": "linked_record",
+                    "label": "Order",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:orders",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bucket",
+                    "type": "short_text",
+                    "label": "Bucket",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_date",
+                    "type": "date",
+                    "label": "Payment Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "method",
+                    "type": "short_text",
+                    "label": "Method",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reference",
+                    "type": "short_text",
+                    "label": "Reference",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Order Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:order-payments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Order Payments by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:order-payments",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Order Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:order-payments",
+                                "titleField": "reference",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-032-skip-bin-hire-app",
+            "name": "FL-032 · Skip Bin Hire & Collection Scheduling",
+            "description": "Serialised skip bin yard stock & dispatch board with atomic bin exchange (closing old placement and opening replacement placement in one transaction), driver run sheets distinguishing deliveries, exchanges and pickups, weighbridge disposal dockets with excess weight & prohibited-waste billing, tomorrow return forecasting, and manual payment reconciliation.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-032-skip-bin-hire-forms",
+            "name": "FL-032 · Skip Bin Hire & Collection Scheduling Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-032 · Skip Bin Hire & Collection Scheduling's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-032-skip-bin-hire-app",
+                "linkedSoftnAppId": "@packApp:fl-032-skip-bin-hire-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "bins",
+                    "displayName": "Bins",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "orders",
+                    "displayName": "Orders",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "placements",
+                    "displayName": "Placements",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "stops",
+                    "displayName": "Stops",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "dockets",
+                    "displayName": "Dockets",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "order-charges",
+                    "displayName": "Order Charges",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "order-payments",
+                    "displayName": "Order Payments",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_bins",
+                    "kind": "chart",
+                    "name": "Total Bins",
+                    "spec": {
+                        "formId": "@pack:bins",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_bins",
+                    "kind": "chart",
+                    "name": "Bins by Status",
+                    "spec": {
+                        "formId": "@pack:bins",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_orders",
+                    "kind": "chart",
+                    "name": "Total Orders",
+                    "spec": {
+                        "formId": "@pack:orders",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_orders",
+                    "kind": "chart",
+                    "name": "Orders by Status",
+                    "spec": {
+                        "formId": "@pack:orders",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_placements",
+                    "kind": "chart",
+                    "name": "Total Placements",
+                    "spec": {
+                        "formId": "@pack:placements",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_stops",
+                    "kind": "chart",
+                    "name": "Total Stops",
+                    "spec": {
+                        "formId": "@pack:stops",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Bins",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:bins",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Bins by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:bins",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Orders",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:orders",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Orders by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:orders",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Placements",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:placements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Stops",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:stops",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "bins",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "bins",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "orders",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "orders",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "placements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "placements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "stops",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "stops",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "dockets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "dockets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "order-charges",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "order-charges",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "order-payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "order-payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "bins",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "bins",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "orders",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "orders",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "placements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "placements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "stops",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "stops",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "dockets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "dockets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "order-charges",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "order-charges",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "order-payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "order-payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

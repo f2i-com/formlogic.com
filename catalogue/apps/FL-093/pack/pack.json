@@ -1,0 +1,38 @@
+{
+  "id": "fl-093-metal-fabrication-quoting",
+  "slug": "fl-093-metal-fabrication-quoting",
+  "catalogueId": "FL-093",
+  "name": "Custom Metal Fabrication Quoting",
+  "shortName": "Custom Metal Fabrication Quoting",
+  "description": "Sheet metal, laser cutting, folding, and welding estimator separating one-off shared machine setup charges from repeated per-unit material and labour costs across quantity price breaks, generating workshop job cards and material requisitions.",
+  "icon": "Layers",
+  "category": "Manufacturing & supply",
+  "tags": [
+    "sheet metal",
+    "welding estimate"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-093-metal-fabrication-quoting.softn",
+  "softnArchiveSha256": "0f77d609e472669f011f7b501826461eb8cb707637f2757cdec647beb8b9fc24",
+  "softnPackAppId": "fl-093-metal-fabrication-quoting-app",
+  "formsPackAppId": "fl-093-metal-fabrication-quoting-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "materials",
+    "quotes",
+    "parts",
+    "operations",
+    "price_breaks",
+    "jobs",
+    "payments"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

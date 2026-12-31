@@ -1,0 +1,2279 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-375-community-project-participatory-budgeting",
+        "name": "Community Project Participatory Budgeting (SoftN + Forms)",
+        "description": "Publish costed community proposals, issue single-use member ballots with private individual choices, publish approved aggregate preference counts, compare affordable project combinations against ring-fenced pool caps, and record separate human committee funding decisions.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-375",
+            "participatory-budgeting",
+            "community-projects",
+            "member-ballots",
+            "budget-scenarios",
+            "committee-decisions"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "funding-rounds",
+            "title": "Funding Rounds",
+            "icon": "Vote",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"funding_rounds\" in Community Project Participatory Budgeting.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Funding Rounds",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-375-community-project-participatory-budgeting-app",
+                    "table": "funding_rounds",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "round_code": "round_code",
+                        "title": "title",
+                        "fiscal_period": "fiscal_period",
+                        "budget_pool_cents": "budget_pool_cents",
+                        "currency": "currency",
+                        "max_votes_per_ballot": "max_votes_per_ballot",
+                        "tie_break_rule": "tie_break_rule",
+                        "proposal_close_date": "proposal_close_date",
+                        "voting_open_date": "voting_open_date",
+                        "voting_close_date": "voting_close_date",
+                        "contact_email": "contact_email",
+                        "guidelines_url": "guidelines_url",
+                        "notes": "notes",
+                        "ward_or_zone": "ward_or_zone"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Funding Rounds",
+                    "description": "Synced live to SQLite table \"funding_rounds\" in Community Project Participatory Budgeting. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "round_code",
+                    "type": "short_text",
+                    "label": "Round Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "fiscal_period",
+                    "type": "short_text",
+                    "label": "Fiscal Period",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "budget_pool_cents",
+                    "type": "number",
+                    "label": "Budget Pool (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_votes_per_ballot",
+                    "type": "number",
+                    "label": "Max Votes Per Ballot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tie_break_rule",
+                    "type": "short_text",
+                    "label": "Tie Break Rule",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "proposal_close_date",
+                    "type": "date",
+                    "label": "Proposal Close Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "voting_open_date",
+                    "type": "date",
+                    "label": "Voting Open Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "voting_close_date",
+                    "type": "date",
+                    "label": "Voting Close Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "guidelines_url",
+                    "type": "url",
+                    "label": "Guidelines URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ward_or_zone",
+                    "type": "short_text",
+                    "label": "Ward Or Zone",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Funding Rounds",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:funding-rounds",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Funding Rounds",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:funding-rounds",
+                                "titleField": "title",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "proposals",
+            "title": "Proposals",
+            "icon": "Vote",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"proposals\" in Community Project Participatory Budgeting.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Proposals",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-375-community-project-participatory-budgeting-app",
+                    "table": "proposals",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "round_id": "round_id",
+                        "proposal_code": "proposal_code",
+                        "title": "title",
+                        "category": "category",
+                        "proposer_name": "proposer_name",
+                        "proposer_email": "proposer_email",
+                        "location_area": "location_area",
+                        "summary": "summary",
+                        "total_cost_cents": "total_cost_cents",
+                        "cost_item_count": "cost_item_count",
+                        "feasibility_status": "feasibility_status",
+                        "feasibility_notes": "feasibility_notes",
+                        "vetted_by": "vetted_by",
+                        "vetted_at": "vetted_at",
+                        "award_status": "award_status",
+                        "awarded_scenario_id": "awarded_scenario_id",
+                        "awarded_at": "awarded_at",
+                        "submitted_date": "submitted_date",
+                        "notes": "notes",
+                        "beneficiary_group": "beneficiary_group"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Community Project Participatory Budgeting application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Proposals",
+                    "description": "Read-only reporting view bound to SQLite table \"proposals\" in Community Project Participatory Budgeting. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "round_id",
+                    "type": "linked_record",
+                    "label": "Round",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:funding-rounds",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "proposal_code",
+                    "type": "short_text",
+                    "label": "Proposal Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "proposer_name",
+                    "type": "short_text",
+                    "label": "Proposer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "proposer_email",
+                    "type": "email",
+                    "label": "Proposer Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "location_area",
+                    "type": "short_text",
+                    "label": "Location Area",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "summary",
+                    "type": "long_text",
+                    "label": "Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_cost_cents",
+                    "type": "number",
+                    "label": "Total Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cost_item_count",
+                    "type": "number",
+                    "label": "Cost Item Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "feasibility_status",
+                    "type": "short_text",
+                    "label": "Feasibility Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "feasibility_notes",
+                    "type": "long_text",
+                    "label": "Feasibility Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vetted_by",
+                    "type": "short_text",
+                    "label": "Vetted By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vetted_at",
+                    "type": "short_text",
+                    "label": "Vetted At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "award_status",
+                    "type": "short_text",
+                    "label": "Award Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "awarded_scenario_id",
+                    "type": "number",
+                    "label": "Awarded Scenario",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "awarded_at",
+                    "type": "short_text",
+                    "label": "Awarded At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "submitted_date",
+                    "type": "date",
+                    "label": "Submitted Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "beneficiary_group",
+                    "type": "short_text",
+                    "label": "Beneficiary Group",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Proposals",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:proposals",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Proposals by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:proposals",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Proposals",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:proposals",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "category"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "proposal-costs",
+            "title": "Proposal Costs",
+            "icon": "Vote",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"proposal_costs\" in Community Project Participatory Budgeting.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Proposal Costs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-375-community-project-participatory-budgeting-app",
+                    "table": "proposal_costs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "proposal_id": "proposal_id",
+                        "round_id": "round_id",
+                        "cost_code": "cost_code",
+                        "cost_category": "cost_category",
+                        "description": "description",
+                        "quantity": "quantity",
+                        "unit_cost_cents": "unit_cost_cents",
+                        "line_total_cents": "line_total_cents",
+                        "supplier_quote_ref": "supplier_quote_ref",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Community Project Participatory Budgeting application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Proposal Costs",
+                    "description": "Read-only reporting view bound to SQLite table \"proposal_costs\" in Community Project Participatory Budgeting. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "proposal_id",
+                    "type": "linked_record",
+                    "label": "Proposal",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:proposals",
+                        "displayFieldIds": [
+                            "title"
+                        ]
+                    }
+                },
+                {
+                    "id": "round_id",
+                    "type": "linked_record",
+                    "label": "Round",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:funding-rounds",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "cost_code",
+                    "type": "short_text",
+                    "label": "Cost Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cost_category",
+                    "type": "short_text",
+                    "label": "Cost Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "description",
+                    "type": "long_text",
+                    "label": "Description",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "quantity",
+                    "type": "number",
+                    "label": "Quantity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_cost_cents",
+                    "type": "number",
+                    "label": "Unit Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "line_total_cents",
+                    "type": "number",
+                    "label": "Line Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_quote_ref",
+                    "type": "short_text",
+                    "label": "Supplier Quote Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Proposal Costs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:proposal-costs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Proposal Costs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:proposal-costs",
+                                "titleField": "description",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "ballots",
+            "title": "Ballots",
+            "icon": "Vote",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"ballots\" in Community Project Participatory Budgeting.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Ballots",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-375-community-project-participatory-budgeting-app",
+                    "table": "ballots",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "round_id": "round_id",
+                        "ballot_ref": "ballot_ref",
+                        "member_label": "member_label",
+                        "member_reference": "member_reference",
+                        "status": "status",
+                        "issued_date": "issued_date",
+                        "issued_by": "issued_by",
+                        "cast_date": "cast_date",
+                        "cast_at": "cast_at",
+                        "cast_channel": "cast_channel",
+                        "choice_count": "choice_count",
+                        "void_reason": "void_reason",
+                        "voided_by": "voided_by",
+                        "voided_at": "voided_at",
+                        "notes": "notes",
+                        "precinct_tag": "precinct_tag"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Community Project Participatory Budgeting application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Ballots",
+                    "description": "Read-only reporting view bound to SQLite table \"ballots\" in Community Project Participatory Budgeting. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "round_id",
+                    "type": "linked_record",
+                    "label": "Round",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:funding-rounds",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "ballot_ref",
+                    "type": "short_text",
+                    "label": "Ballot Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "member_label",
+                    "type": "short_text",
+                    "label": "Member Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "member_reference",
+                    "type": "short_text",
+                    "label": "Member Reference",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_date",
+                    "type": "date",
+                    "label": "Issued Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_by",
+                    "type": "short_text",
+                    "label": "Issued By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cast_date",
+                    "type": "date",
+                    "label": "Cast Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cast_at",
+                    "type": "short_text",
+                    "label": "Cast At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cast_channel",
+                    "type": "short_text",
+                    "label": "Cast Channel",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "choice_count",
+                    "type": "number",
+                    "label": "Choice Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_by",
+                    "type": "short_text",
+                    "label": "Voided By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "precinct_tag",
+                    "type": "short_text",
+                    "label": "Precinct Tag",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Ballots",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:ballots",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Ballots by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:ballots",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Ballots",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:ballots",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "ballot-votes",
+            "title": "Ballot Votes",
+            "icon": "Vote",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"ballot_votes\" in Community Project Participatory Budgeting.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Ballot Votes",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-375-community-project-participatory-budgeting-app",
+                    "table": "ballot_votes",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "ballot_id": "ballot_id",
+                        "round_id": "round_id",
+                        "proposal_id": "proposal_id",
+                        "rank_order": "rank_order",
+                        "weight_points": "weight_points"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Community Project Participatory Budgeting application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Ballot Votes",
+                    "description": "Read-only reporting view bound to SQLite table \"ballot_votes\" in Community Project Participatory Budgeting. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ballot_id",
+                    "type": "linked_record",
+                    "label": "Ballot",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:ballots",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "round_id",
+                    "type": "linked_record",
+                    "label": "Round",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:funding-rounds",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "proposal_id",
+                    "type": "linked_record",
+                    "label": "Proposal",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:proposals",
+                        "displayFieldIds": [
+                            "title"
+                        ]
+                    }
+                },
+                {
+                    "id": "rank_order",
+                    "type": "number",
+                    "label": "Rank Order",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "weight_points",
+                    "type": "number",
+                    "label": "Weight Points",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Ballot Votes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:ballot-votes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Ballot Votes",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:ballot-votes",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "rank_order"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "funding-results",
+            "title": "Funding Results",
+            "icon": "Vote",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"funding_results\" in Community Project Participatory Budgeting.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Funding Results",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-375-community-project-participatory-budgeting-app",
+                    "table": "funding_results",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "round_id": "round_id",
+                        "result_code": "result_code",
+                        "as_of_date": "as_of_date",
+                        "status": "status",
+                        "ballots_issued_count": "ballots_issued_count",
+                        "ballots_cast_count": "ballots_cast_count",
+                        "total_votes_cast": "total_votes_cast",
+                        "eligible_proposal_count": "eligible_proposal_count",
+                        "budget_pool_cents": "budget_pool_cents",
+                        "currency": "currency",
+                        "tie_break_rule": "tie_break_rule",
+                        "snapshot_json": "snapshot_json",
+                        "snapshot_sha256": "snapshot_sha256",
+                        "prepared_by": "prepared_by",
+                        "approved_by": "approved_by",
+                        "approved_at": "approved_at",
+                        "approval_notes": "approval_notes",
+                        "superseded_by_id": "superseded_by_id",
+                        "notes": "notes",
+                        "quorum_note": "quorum_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Community Project Participatory Budgeting application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Funding Results",
+                    "description": "Read-only reporting view bound to SQLite table \"funding_results\" in Community Project Participatory Budgeting. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "round_id",
+                    "type": "linked_record",
+                    "label": "Round",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:funding-rounds",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "result_code",
+                    "type": "short_text",
+                    "label": "Result Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "as_of_date",
+                    "type": "date",
+                    "label": "As Of Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ballots_issued_count",
+                    "type": "number",
+                    "label": "Ballots Issued Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ballots_cast_count",
+                    "type": "number",
+                    "label": "Ballots Cast Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_votes_cast",
+                    "type": "number",
+                    "label": "Total Votes Cast",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "eligible_proposal_count",
+                    "type": "number",
+                    "label": "Eligible Proposal Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "budget_pool_cents",
+                    "type": "number",
+                    "label": "Budget Pool (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tie_break_rule",
+                    "type": "short_text",
+                    "label": "Tie Break Rule",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_json",
+                    "type": "long_text",
+                    "label": "Snapshot Json",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_sha256",
+                    "type": "short_text",
+                    "label": "Snapshot Sha256",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "prepared_by",
+                    "type": "short_text",
+                    "label": "Prepared By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_by",
+                    "type": "short_text",
+                    "label": "Approved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_at",
+                    "type": "short_text",
+                    "label": "Approved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approval_notes",
+                    "type": "long_text",
+                    "label": "Approval Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "superseded_by_id",
+                    "type": "number",
+                    "label": "Superseded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quorum_note",
+                    "type": "short_text",
+                    "label": "Quorum Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Funding Results",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:funding-results",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Funding Results by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:funding-results",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Funding Results",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:funding-results",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "budget-scenarios",
+            "title": "Budget Scenarios",
+            "icon": "Vote",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"budget_scenarios\" in Community Project Participatory Budgeting.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Budget Scenarios",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-375-community-project-participatory-budgeting-app",
+                    "table": "budget_scenarios",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "round_id": "round_id",
+                        "result_id": "result_id",
+                        "scenario_code": "scenario_code",
+                        "name": "name",
+                        "strategy": "strategy",
+                        "budget_pool_cents": "budget_pool_cents",
+                        "currency": "currency",
+                        "selected_count": "selected_count",
+                        "total_cost_cents": "total_cost_cents",
+                        "remaining_budget_cents": "remaining_budget_cents",
+                        "exceeds_by_cents": "exceeds_by_cents",
+                        "is_within_budget": "is_within_budget",
+                        "total_preference_votes": "total_preference_votes",
+                        "decision_status": "decision_status",
+                        "meeting_reference": "meeting_reference",
+                        "decision_rationale": "decision_rationale",
+                        "decision_date": "decision_date",
+                        "decided_by": "decided_by",
+                        "decided_at": "decided_at",
+                        "award_snapshot_json": "award_snapshot_json",
+                        "award_snapshot_sha256": "award_snapshot_sha256",
+                        "notes": "notes",
+                        "committee_quorum_ref": "committee_quorum_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Community Project Participatory Budgeting application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Budget Scenarios",
+                    "description": "Read-only reporting view bound to SQLite table \"budget_scenarios\" in Community Project Participatory Budgeting. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "round_id",
+                    "type": "linked_record",
+                    "label": "Round",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:funding-rounds",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "result_id",
+                    "type": "linked_record",
+                    "label": "Result",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:funding-results",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "scenario_code",
+                    "type": "short_text",
+                    "label": "Scenario Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "strategy",
+                    "type": "short_text",
+                    "label": "Strategy",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "budget_pool_cents",
+                    "type": "number",
+                    "label": "Budget Pool (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "selected_count",
+                    "type": "number",
+                    "label": "Selected Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_cost_cents",
+                    "type": "number",
+                    "label": "Total Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "remaining_budget_cents",
+                    "type": "number",
+                    "label": "Remaining Budget (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "exceeds_by_cents",
+                    "type": "number",
+                    "label": "Exceeds By (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_within_budget",
+                    "type": "number",
+                    "label": "Is Within Budget",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_preference_votes",
+                    "type": "number",
+                    "label": "Total Preference Votes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_status",
+                    "type": "short_text",
+                    "label": "Decision Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "meeting_reference",
+                    "type": "short_text",
+                    "label": "Meeting Reference",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_rationale",
+                    "type": "short_text",
+                    "label": "Decision Rationale",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_date",
+                    "type": "date",
+                    "label": "Decision Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decided_by",
+                    "type": "short_text",
+                    "label": "Decided By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decided_at",
+                    "type": "short_text",
+                    "label": "Decided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "award_snapshot_json",
+                    "type": "long_text",
+                    "label": "Award Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "award_snapshot_sha256",
+                    "type": "short_text",
+                    "label": "Award Snapshot Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "committee_quorum_ref",
+                    "type": "short_text",
+                    "label": "Committee Quorum Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Budget Scenarios",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:budget-scenarios",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Budget Scenarios",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:budget-scenarios",
+                                "titleField": "name",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "scenario-items",
+            "title": "Scenario Items",
+            "icon": "Vote",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"scenario_items\" in Community Project Participatory Budgeting.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Scenario Items",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-375-community-project-participatory-budgeting-app",
+                    "table": "scenario_items",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "scenario_id": "scenario_id",
+                        "proposal_id": "proposal_id",
+                        "round_id": "round_id",
+                        "included_order": "included_order",
+                        "cost_cents_at_eval": "cost_cents_at_eval",
+                        "votes_at_eval": "votes_at_eval"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Community Project Participatory Budgeting application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Scenario Items",
+                    "description": "Read-only reporting view bound to SQLite table \"scenario_items\" in Community Project Participatory Budgeting. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "scenario_id",
+                    "type": "linked_record",
+                    "label": "Scenario",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:budget-scenarios",
+                        "displayFieldIds": [
+                            "name"
+                        ]
+                    }
+                },
+                {
+                    "id": "proposal_id",
+                    "type": "linked_record",
+                    "label": "Proposal",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:proposals",
+                        "displayFieldIds": [
+                            "title"
+                        ]
+                    }
+                },
+                {
+                    "id": "round_id",
+                    "type": "linked_record",
+                    "label": "Round",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:funding-rounds",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "included_order",
+                    "type": "number",
+                    "label": "Included Order",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cost_cents_at_eval",
+                    "type": "number",
+                    "label": "Cost (Cents) At Eval",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "votes_at_eval",
+                    "type": "number",
+                    "label": "Votes At Eval",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Scenario Items",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:scenario-items",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Scenario Items",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:scenario-items",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "included_order"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-375-community-project-participatory-budgeting-app",
+            "name": "Community Project Participatory Budgeting",
+            "description": "Publish costed community proposals, issue single-use member ballots with private individual choices, publish approved aggregate preference counts, compare affordable project combinations against ring-fenced pool caps, and record separate human committee funding decisions.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-375-community-project-participatory-budgeting-forms",
+            "name": "Community Project Participatory Budgeting Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Community Project Participatory Budgeting's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-375-community-project-participatory-budgeting-app",
+                "linkedSoftnAppId": "@packApp:fl-375-community-project-participatory-budgeting-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "funding-rounds",
+                    "displayName": "Funding Rounds",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "proposals",
+                    "displayName": "Proposals",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "proposal-costs",
+                    "displayName": "Proposal Costs",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "ballots",
+                    "displayName": "Ballots",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "ballot-votes",
+                    "displayName": "Ballot Votes",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "funding-results",
+                    "displayName": "Funding Results",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "budget-scenarios",
+                    "displayName": "Budget Scenarios",
+                    "sortOrder": 6,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "scenario-items",
+                    "displayName": "Scenario Items",
+                    "sortOrder": 7,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_funding_rounds",
+                    "kind": "chart",
+                    "name": "Total Funding Rounds",
+                    "spec": {
+                        "formId": "@pack:funding-rounds",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_proposals",
+                    "kind": "chart",
+                    "name": "Total Proposals",
+                    "spec": {
+                        "formId": "@pack:proposals",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_proposals",
+                    "kind": "chart",
+                    "name": "Proposals by Category",
+                    "spec": {
+                        "formId": "@pack:proposals",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "category",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_proposal_costs",
+                    "kind": "chart",
+                    "name": "Total Proposal Costs",
+                    "spec": {
+                        "formId": "@pack:proposal-costs",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_ballots",
+                    "kind": "chart",
+                    "name": "Total Ballots",
+                    "spec": {
+                        "formId": "@pack:ballots",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Funding Rounds",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:funding-rounds",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Proposals",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:proposals",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Proposals by Category",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:proposals",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Proposal Costs",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:proposal-costs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Ballots",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:ballots",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "funding-rounds",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "funding-rounds",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "funding-rounds",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "funding-rounds",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "proposals",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "proposals",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "proposal-costs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "proposal-costs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "ballots",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "ballots",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "ballot-votes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "ballot-votes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "funding-results",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "funding-results",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "budget-scenarios",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "budget-scenarios",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "scenario-items",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "scenario-items",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "funding-rounds",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "funding-rounds",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "proposals",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "proposals",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "proposal-costs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "proposal-costs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "ballots",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "ballots",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "ballot-votes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "ballot-votes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "funding-results",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "funding-results",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "budget-scenarios",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "budget-scenarios",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "scenario-items",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "scenario-items",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

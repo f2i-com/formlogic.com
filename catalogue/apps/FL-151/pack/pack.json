@@ -1,0 +1,38 @@
+{
+  "id": "fl-151-barber-walk-in-queue",
+  "slug": "fl-151-barber-walk-in-queue",
+  "catalogueId": "FL-151",
+  "name": "Barber Walk-In Queue & Chair Management",
+  "shortName": "Barber Walk-In Queue & Chair Management",
+  "description": "Manage barbershop walk-in queues by service and preferred barber, blend timed appointments, update chair availability as cuts finish, display anonymised public lobby waits, and compare daily walk-aways and actual waits.",
+  "icon": "Scissors",
+  "category": "Beauty, fashion & personal care",
+  "tags": [
+    "barbershop",
+    "haircut waitlist"
+  ],
+  "version": "1.1.1",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-151-barber-walk-in-queue.softn",
+  "softnArchiveSha256": "203eedfdb9893298e4c8999d1bc0820be9a3afac832b78aeb30e60e80b251d11",
+  "softnPackAppId": "fl-151-barber-walk-in-queue-app",
+  "formsPackAppId": "fl-151-barber-walk-in-queue-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "barbers",
+    "chairs",
+    "tickets",
+    "appointments",
+    "sessions",
+    "queue_events"
+  ],
+  "formCount": 6,
+  "appCount": 2,
+  "screenshots": [],
+  "featured": true
+}

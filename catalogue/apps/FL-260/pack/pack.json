@@ -1,0 +1,66 @@
+{
+    "id": "fl-260-unbilled-work-invoice-coverage",
+    "slug": "fl-260-unbilled-work-invoice-coverage",
+    "catalogueId": "FL-260",
+    "name": "Unbilled Work & Invoice Coverage",
+    "shortName": "Unbilled Work & Invoice Coverage",
+    "description": "Compare approved labour, materials, and call-outs against billed invoice lines, record justified exclusions, group uncovered billable work by customer, and prepare an approved draft billing handoff with evidence.",
+    "icon": "ClipboardCheck",
+    "category": "Purchasing and sales",
+    "tags": [
+        "fl-260",
+        "unbilled-work",
+        "invoice-coverage",
+        "trades-billing",
+        "wip-review"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-260-unbilled-work-invoice-coverage.softn",
+    "softnArchiveSha256": "4ac723b28a42c5db35f809a7e5a1caebf41d8a6378416c50545a55b3663181cb",
+    "softnPackAppId": "fl-260-unbilled-work-invoice-coverage-app",
+    "formsPackAppId": "fl-260-unbilled-work-invoice-coverage-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "jobs": 4,
+            "approved_items": 9,
+            "invoice_lines": 4,
+            "coverages": 4,
+            "exclusions": 1,
+            "handoff_batches": 1,
+            "handoff_lines": 2
+        }
+    },
+    "tables": [
+        "jobs",
+        "approved_items",
+        "invoice_lines",
+        "coverages",
+        "exclusions",
+        "handoff_batches",
+        "handoff_lines"
+    ],
+    "writableTables": [
+        "jobs"
+    ],
+    "formCount": 7,
+    "appCount": 2,
+    "screenshots": []
+}

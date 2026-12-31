@@ -1,0 +1,2114 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-122-scrap-metal-purchasing",
+        "name": "FL-122 · Scrap Metal Purchasing & Yard Inventory (SoftN + Reports)",
+        "description": "Yard staff record incoming loads by material grade and net weight, applying the price agreed at intake. Sorting changes the grade balances through documented transfers. Managers reconcile outbound loads with remaining inventory and print supplier purchase statements. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-122",
+            "FL-122",
+            "recycling yard",
+            "scrap buying",
+            "scrap metal",
+            "yard inventory",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "suppliers",
+            "title": "Suppliers",
+            "icon": "Recycle",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"suppliers\" in FL-122 · Scrap Metal Purchasing & Yard Inventory.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Suppliers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-122-scrap-metal-purchasing-app",
+                    "table": "suppliers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "supplier_code": "supplier_code",
+                        "name": "name",
+                        "supplier_type": "supplier_type",
+                        "abn": "abn",
+                        "contact_name": "contact_name",
+                        "email": "email",
+                        "phone": "phone",
+                        "gst_registered": "gst_registered",
+                        "owner_user_id": "owner_user_id",
+                        "internal_notes": "internal_notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-122 · Scrap Metal Purchasing & Yard Inventory application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Suppliers",
+                    "description": "Read-only reporting view bound to SQLite table \"suppliers\" in FL-122 · Scrap Metal Purchasing & Yard Inventory. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_code",
+                    "type": "short_text",
+                    "label": "Supplier Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_type",
+                    "type": "short_text",
+                    "label": "Supplier Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "abn",
+                    "type": "short_text",
+                    "label": "ABN",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_name",
+                    "type": "short_text",
+                    "label": "Contact Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "email",
+                    "type": "email",
+                    "label": "Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "phone",
+                    "type": "phone",
+                    "label": "Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gst_registered",
+                    "type": "number",
+                    "label": "GST Registered",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Suppliers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:suppliers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Suppliers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:suppliers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Suppliers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:suppliers",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "grades",
+            "title": "Grades",
+            "icon": "Recycle",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"grades\" in FL-122 · Scrap Metal Purchasing & Yard Inventory.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Grades",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-122-scrap-metal-purchasing-app",
+                    "table": "grades",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "grade_code": "grade_code",
+                        "name": "name",
+                        "metal_group": "metal_group",
+                        "opening_kg": "opening_kg",
+                        "current_buy_price_cents_per_kg": "current_buy_price_cents_per_kg",
+                        "gst_applicable": "gst_applicable",
+                        "spec_url": "spec_url",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "target_resale_cents_per_kg": "target_resale_cents_per_kg"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-122 · Scrap Metal Purchasing & Yard Inventory application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Grades",
+                    "description": "Read-only reporting view bound to SQLite table \"grades\" in FL-122 · Scrap Metal Purchasing & Yard Inventory. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "grade_code",
+                    "type": "short_text",
+                    "label": "Grade Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "metal_group",
+                    "type": "short_text",
+                    "label": "Metal Group",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "opening_kg",
+                    "type": "number",
+                    "label": "Opening Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_buy_price_cents_per_kg",
+                    "type": "number",
+                    "label": "Current Buy Price (Cents) Per Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gst_applicable",
+                    "type": "number",
+                    "label": "GST Applicable",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "spec_url",
+                    "type": "url",
+                    "label": "Spec URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "target_resale_cents_per_kg",
+                    "type": "number",
+                    "label": "Target Resale (Cents) Per Kg",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Grades",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:grades",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Grades by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:grades",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Grades",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:grades",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "prices",
+            "title": "Prices",
+            "icon": "Recycle",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"prices\" in FL-122 · Scrap Metal Purchasing & Yard Inventory.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Prices",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-122-scrap-metal-purchasing-app",
+                    "table": "prices",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "price_code": "price_code",
+                        "grade_id": "grade_id",
+                        "effective_date": "effective_date",
+                        "buy_price_cents_per_kg": "buy_price_cents_per_kg",
+                        "notes": "notes",
+                        "recorded_by": "recorded_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-122 · Scrap Metal Purchasing & Yard Inventory application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Prices",
+                    "description": "Read-only reporting view bound to SQLite table \"prices\" in FL-122 · Scrap Metal Purchasing & Yard Inventory. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "price_code",
+                    "type": "short_text",
+                    "label": "Price Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "grade_id",
+                    "type": "linked_record",
+                    "label": "Grade",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:grades",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "effective_date",
+                    "type": "date",
+                    "label": "Effective Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "buy_price_cents_per_kg",
+                    "type": "number",
+                    "label": "Buy Price (Cents) Per Kg",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Prices",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:prices",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Prices",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:prices",
+                                "titleField": "price_code",
+                                "limit": 10,
+                                "subtitleField": "effective_date"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "receipts",
+            "title": "Receipts",
+            "icon": "Recycle",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"receipts\" in FL-122 · Scrap Metal Purchasing & Yard Inventory.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Receipts",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-122-scrap-metal-purchasing-app",
+                    "table": "receipts",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "receipt_code": "receipt_code",
+                        "supplier_id": "supplier_id",
+                        "supplier_code_snapshot": "supplier_code_snapshot",
+                        "supplier_name_snapshot": "supplier_name_snapshot",
+                        "owner_user_id_snapshot": "owner_user_id_snapshot",
+                        "grade_id": "grade_id",
+                        "grade_code_snapshot": "grade_code_snapshot",
+                        "grade_name_snapshot": "grade_name_snapshot",
+                        "metal_group_snapshot": "metal_group_snapshot",
+                        "intake_date": "intake_date",
+                        "docket_ref": "docket_ref",
+                        "vehicle_rego": "vehicle_rego",
+                        "gross_kg": "gross_kg",
+                        "tare_kg": "tare_kg",
+                        "deduction_kg": "deduction_kg",
+                        "net_kg": "net_kg",
+                        "agreed_price_cents_per_kg_snapshot": "agreed_price_cents_per_kg_snapshot",
+                        "price_id_snapshot": "price_id_snapshot",
+                        "gst_applicable": "gst_applicable",
+                        "gst_rate_bps": "gst_rate_bps",
+                        "currency": "currency",
+                        "subtotal_cents": "subtotal_cents",
+                        "gst_cents": "gst_cents",
+                        "total_cents": "total_cents",
+                        "paid_cents": "paid_cents",
+                        "statement_date": "statement_date",
+                        "statement_issued_at": "statement_issued_at",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "ticket_url": "ticket_url",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "recorded_by": "recorded_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-122 · Scrap Metal Purchasing & Yard Inventory application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Receipts",
+                    "description": "Read-only reporting view bound to SQLite table \"receipts\" in FL-122 · Scrap Metal Purchasing & Yard Inventory. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "receipt_code",
+                    "type": "short_text",
+                    "label": "Receipt Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_id",
+                    "type": "linked_record",
+                    "label": "Supplier",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:suppliers",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "supplier_code_snapshot",
+                    "type": "short_text",
+                    "label": "Supplier Code Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_name_snapshot",
+                    "type": "short_text",
+                    "label": "Supplier Name Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id_snapshot",
+                    "type": "short_text",
+                    "label": "Owner User Id Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "grade_id",
+                    "type": "linked_record",
+                    "label": "Grade",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:grades",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "grade_code_snapshot",
+                    "type": "short_text",
+                    "label": "Grade Code Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "grade_name_snapshot",
+                    "type": "short_text",
+                    "label": "Grade Name Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "metal_group_snapshot",
+                    "type": "short_text",
+                    "label": "Metal Group Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "intake_date",
+                    "type": "date",
+                    "label": "Intake Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "docket_ref",
+                    "type": "short_text",
+                    "label": "Docket Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vehicle_rego",
+                    "type": "short_text",
+                    "label": "Vehicle Rego",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gross_kg",
+                    "type": "number",
+                    "label": "Gross Kg",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "tare_kg",
+                    "type": "number",
+                    "label": "Tare Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "deduction_kg",
+                    "type": "number",
+                    "label": "Deduction Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "net_kg",
+                    "type": "number",
+                    "label": "Net Kg",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "agreed_price_cents_per_kg_snapshot",
+                    "type": "number",
+                    "label": "Agreed Price (Cents) Per Kg Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "price_id_snapshot",
+                    "type": "short_text",
+                    "label": "Price Id Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gst_applicable",
+                    "type": "number",
+                    "label": "GST Applicable",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gst_rate_bps",
+                    "type": "number",
+                    "label": "GST Rate Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "subtotal_cents",
+                    "type": "number",
+                    "label": "Subtotal (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gst_cents",
+                    "type": "number",
+                    "label": "GST (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_cents",
+                    "type": "number",
+                    "label": "Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_cents",
+                    "type": "number",
+                    "label": "Paid (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "statement_date",
+                    "type": "date",
+                    "label": "Statement Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "statement_issued_at",
+                    "type": "short_text",
+                    "label": "Statement Issued At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ticket_url",
+                    "type": "url",
+                    "label": "Ticket URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Receipts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:receipts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Receipts by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:receipts",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Receipts",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:receipts",
+                                "titleField": "receipt_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "movements",
+            "title": "Movements",
+            "icon": "Recycle",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"movements\" in FL-122 · Scrap Metal Purchasing & Yard Inventory.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Movements",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-122-scrap-metal-purchasing-app",
+                    "table": "movements",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "movement_code": "movement_code",
+                        "movement_date": "movement_date",
+                        "from_grade_id": "from_grade_id",
+                        "to_grade_id": "to_grade_id",
+                        "qty_kg": "qty_kg",
+                        "loss_kg": "loss_kg",
+                        "reason_code": "reason_code",
+                        "notes": "notes",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "voided_by": "voided_by",
+                        "voided_at": "voided_at",
+                        "recorded_by": "recorded_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-122 · Scrap Metal Purchasing & Yard Inventory application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Movements",
+                    "description": "Read-only reporting view bound to SQLite table \"movements\" in FL-122 · Scrap Metal Purchasing & Yard Inventory. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "movement_code",
+                    "type": "short_text",
+                    "label": "Movement Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "movement_date",
+                    "type": "date",
+                    "label": "Movement Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "from_grade_id",
+                    "type": "short_text",
+                    "label": "From Grade",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "to_grade_id",
+                    "type": "short_text",
+                    "label": "To Grade",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "qty_kg",
+                    "type": "number",
+                    "label": "Qty Kg",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "loss_kg",
+                    "type": "number",
+                    "label": "Loss Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reason_code",
+                    "type": "long_text",
+                    "label": "Reason Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_by",
+                    "type": "short_text",
+                    "label": "Voided By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Movements",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:movements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Movements by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:movements",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Movements",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:movements",
+                                "titleField": "movement_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "sales",
+            "title": "Sales",
+            "icon": "Recycle",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"sales\" in FL-122 · Scrap Metal Purchasing & Yard Inventory.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Sales",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-122-scrap-metal-purchasing-app",
+                    "table": "sales",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "sale_code": "sale_code",
+                        "sale_date": "sale_date",
+                        "buyer_name": "buyer_name",
+                        "docket_ref": "docket_ref",
+                        "grade_id": "grade_id",
+                        "grade_code_snapshot": "grade_code_snapshot",
+                        "grade_name_snapshot": "grade_name_snapshot",
+                        "qty_kg": "qty_kg",
+                        "sale_price_cents_per_kg": "sale_price_cents_per_kg",
+                        "currency": "currency",
+                        "revenue_cents": "revenue_cents",
+                        "cost_basis_cents": "cost_basis_cents",
+                        "gross_margin_cents": "gross_margin_cents",
+                        "weighbridge_url": "weighbridge_url",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "recorded_by": "recorded_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-122 · Scrap Metal Purchasing & Yard Inventory application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Sales",
+                    "description": "Read-only reporting view bound to SQLite table \"sales\" in FL-122 · Scrap Metal Purchasing & Yard Inventory. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sale_code",
+                    "type": "short_text",
+                    "label": "Sale Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sale_date",
+                    "type": "date",
+                    "label": "Sale Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "buyer_name",
+                    "type": "short_text",
+                    "label": "Buyer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "docket_ref",
+                    "type": "short_text",
+                    "label": "Docket Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "grade_id",
+                    "type": "linked_record",
+                    "label": "Grade",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:grades",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "grade_code_snapshot",
+                    "type": "short_text",
+                    "label": "Grade Code Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "grade_name_snapshot",
+                    "type": "short_text",
+                    "label": "Grade Name Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "qty_kg",
+                    "type": "number",
+                    "label": "Qty Kg",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sale_price_cents_per_kg",
+                    "type": "number",
+                    "label": "Sale Price (Cents) Per Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "revenue_cents",
+                    "type": "number",
+                    "label": "Revenue (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cost_basis_cents",
+                    "type": "number",
+                    "label": "Cost Basis (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gross_margin_cents",
+                    "type": "number",
+                    "label": "Gross Margin (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weighbridge_url",
+                    "type": "url",
+                    "label": "Weighbridge URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Sales",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sales",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Sales by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sales",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Sales",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:sales",
+                                "titleField": "sale_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "payouts",
+            "title": "Payouts",
+            "icon": "Recycle",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"payouts\" in FL-122 · Scrap Metal Purchasing & Yard Inventory.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Payouts",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-122-scrap-metal-purchasing-app",
+                    "table": "payouts",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "payout_code": "payout_code",
+                        "receipt_id": "receipt_id",
+                        "supplier_id": "supplier_id",
+                        "amount_cents": "amount_cents",
+                        "method": "method",
+                        "reference": "reference",
+                        "paid_date": "paid_date",
+                        "notes": "notes",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "voided_by": "voided_by",
+                        "voided_at": "voided_at",
+                        "recorded_by": "recorded_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-122 · Scrap Metal Purchasing & Yard Inventory application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Payouts",
+                    "description": "Read-only reporting view bound to SQLite table \"payouts\" in FL-122 · Scrap Metal Purchasing & Yard Inventory. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payout_code",
+                    "type": "short_text",
+                    "label": "Payout Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "receipt_id",
+                    "type": "linked_record",
+                    "label": "Receipt",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:receipts",
+                        "displayFieldIds": [
+                            "receipt_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "supplier_id",
+                    "type": "linked_record",
+                    "label": "Supplier",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:suppliers",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "method",
+                    "type": "short_text",
+                    "label": "Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reference",
+                    "type": "short_text",
+                    "label": "Reference",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_date",
+                    "type": "date",
+                    "label": "Paid Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_by",
+                    "type": "short_text",
+                    "label": "Voided By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Payouts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:payouts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Payouts by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:payouts",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Payouts",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:payouts",
+                                "titleField": "reference",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-122-scrap-metal-purchasing-app",
+            "name": "FL-122 · Scrap Metal Purchasing & Yard Inventory",
+            "description": "Yard staff record incoming loads by material grade and net weight, applying the price agreed at intake. Sorting changes the grade balances through documented transfers. Managers reconcile outbound loads with remaining inventory and print supplier purchase statements.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-122-scrap-metal-purchasing-forms",
+            "name": "FL-122 · Scrap Metal Purchasing & Yard Inventory Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-122 · Scrap Metal Purchasing & Yard Inventory's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-122-scrap-metal-purchasing-app",
+                "linkedSoftnAppId": "@packApp:fl-122-scrap-metal-purchasing-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "suppliers",
+                    "displayName": "Suppliers",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "grades",
+                    "displayName": "Grades",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "prices",
+                    "displayName": "Prices",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "receipts",
+                    "displayName": "Receipts",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "movements",
+                    "displayName": "Movements",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "sales",
+                    "displayName": "Sales",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "payouts",
+                    "displayName": "Payouts",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_suppliers",
+                    "kind": "chart",
+                    "name": "Total Suppliers",
+                    "spec": {
+                        "formId": "@pack:suppliers",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_suppliers",
+                    "kind": "chart",
+                    "name": "Suppliers by Status",
+                    "spec": {
+                        "formId": "@pack:suppliers",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_grades",
+                    "kind": "chart",
+                    "name": "Total Grades",
+                    "spec": {
+                        "formId": "@pack:grades",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_grades",
+                    "kind": "chart",
+                    "name": "Grades by Status",
+                    "spec": {
+                        "formId": "@pack:grades",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_prices",
+                    "kind": "chart",
+                    "name": "Total Prices",
+                    "spec": {
+                        "formId": "@pack:prices",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_receipts",
+                    "kind": "chart",
+                    "name": "Total Receipts",
+                    "spec": {
+                        "formId": "@pack:receipts",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Suppliers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:suppliers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Suppliers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:suppliers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Grades",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:grades",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Grades by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:grades",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Prices",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:prices",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Receipts",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:receipts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "suppliers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "suppliers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "grades",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "grades",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "prices",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "prices",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "receipts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "receipts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "movements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "movements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "sales",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sales",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "payouts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "payouts",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "suppliers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "suppliers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "grades",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "grades",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "prices",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "prices",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "receipts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "receipts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "movements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "movements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "sales",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sales",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "payouts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "payouts",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

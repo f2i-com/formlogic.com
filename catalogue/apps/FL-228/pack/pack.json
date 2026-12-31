@@ -1,0 +1,42 @@
+{
+  "id": "fl-228-interior-furniture-procurement",
+  "slug": "fl-228-interior-furniture-procurement",
+  "catalogueId": "FL-228",
+  "name": "Interior Design Furniture & Finish Procurement",
+  "shortName": "Interior Design Furniture & Finish Procurement",
+  "description": "Interior design FF&E specification, room budget control, finish swatch option proposals, client budget approvals, supplier purchase orders, partial delivery receipt tracking with an automatic supplier follow-up list for remaining undelivered units, manual client FF&E invoicing, and formula-safe pure-PHP CSV exports.",
+  "icon": "Sofa",
+  "category": "Professional & advisory services",
+  "tags": [
+    "interior designer",
+    "ff&e",
+    "furniture procurement",
+    "room schedule",
+    "partial delivery"
+  ],
+  "version": "1.0.2",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-228-interior-furniture-procurement.softn",
+  "softnArchiveSha256": "92272553898695de5aaa49e3e278d00605f59a3bfd3d276f97494a5ecb6d8b89",
+  "softnPackAppId": "fl-228-interior-furniture-procurement-app",
+  "formsPackAppId": "fl-228-interior-furniture-procurement-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "suppliers",
+    "rooms",
+    "products",
+    "options",
+    "approvals",
+    "orders",
+    "receipts",
+    "client_invoices"
+  ],
+  "formCount": 8,
+  "appCount": 2,
+  "screenshots": []
+}

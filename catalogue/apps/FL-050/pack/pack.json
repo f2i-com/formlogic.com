@@ -1,0 +1,40 @@
+{
+  "id": "fl-050-motorcycle-group-ride",
+  "slug": "fl-050-motorcycle-group-ride",
+  "catalogueId": "FL-050",
+  "name": "Motorcycle Group Ride Coordination",
+  "shortName": "Motorcycle Group Ride Coordination",
+  "description": "Publish motorcycle club routes with regroup points and fuel stops, assign lead and sweep marshals, cap each departure wave, and run a phone-friendly attendance, wave-transfer, checkpoint roll-call, and early-departure reconciliation sheet where every rider who transfers waves counts strictly once in the overall total.",
+  "icon": "Layers",
+  "category": "Automotive & marine services",
+  "tags": [
+    "motorbike club",
+    "ride organiser"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-050-motorcycle-group-ride.softn",
+  "softnArchiveSha256": "aaac9de7862b7584eff70b8d6cecdd9991adf25c968febc792ab255bba48ee44",
+  "softnPackAppId": "fl-050-motorcycle-group-ride-app",
+  "formsPackAppId": "fl-050-motorcycle-group-ride-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "rides",
+    "riders",
+    "waves",
+    "checkpoints",
+    "registrations",
+    "wave_transfers",
+    "checkins",
+    "ride_payments",
+    "ride_incidents"
+  ],
+  "formCount": 9,
+  "appCount": 2,
+  "screenshots": []
+}

@@ -1,0 +1,38 @@
+{
+  "id": "fl-204-podcast-production",
+  "slug": "fl-204-podcast-production",
+  "catalogueId": "FL-204",
+  "name": "Podcast Episode Production & Guest Coordination",
+  "shortName": "Podcast Episode Production & Guest Coordination",
+  "description": "Podcast producers collect guest biographies, topic suggestions and availability. A run sheet groups interview questions, recording notes and sponsor slots. Editors track outstanding audio, guest permissions and show notes through to a publication-ready episode folder.",
+  "icon": "Mic",
+  "category": "Creative production & media",
+  "tags": [
+    "podcast studio",
+    "show notes"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-204-podcast-production.softn",
+  "softnArchiveSha256": "1225086d502af863cccef3ad28b262a23318b0b7f704e6075d9c4de58d7df940",
+  "softnPackAppId": "fl-204-podcast-production-app",
+  "formsPackAppId": "fl-204-podcast-production-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "shows",
+    "episodes",
+    "guests",
+    "appearances",
+    "segments",
+    "assets",
+    "sponsor_payments"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

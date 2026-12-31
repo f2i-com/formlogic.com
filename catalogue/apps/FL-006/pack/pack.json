@@ -1,0 +1,39 @@
+{
+  "id": "fl-006-portable-toilet-hire",
+  "slug": "fl-006-portable-toilet-hire",
+  "catalogueId": "FL-006",
+  "name": "Portable Toilet Hire & Servicing",
+  "shortName": "Portable Toilet Hire & Servicing",
+  "description": "Portable restroom and site amenities hire operations: unit allocation to construction/event sites, interactive site placement map, driver pump-out run sheets, blocked-site revisit generation without marking units serviced, and separate missed-visit office billing review.",
+  "icon": "MapPin",
+  "category": "Equipment hire & lending",
+  "tags": [
+    "portable restroom",
+    "site amenities"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-006-portable-toilet-hire.softn",
+  "softnArchiveSha256": "3f0366f4eb8eb4b80e69bf5f034a811f208fa5e1d7c9e42d86e1990509e2bac8",
+  "softnPackAppId": "fl-006-portable-toilet-hire-app",
+  "formsPackAppId": "fl-006-portable-toilet-hire-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "units",
+    "sites",
+    "placements",
+    "run_sheets",
+    "visits",
+    "exceptions",
+    "charges",
+    "payments"
+  ],
+  "formCount": 8,
+  "appCount": 2,
+  "screenshots": []
+}

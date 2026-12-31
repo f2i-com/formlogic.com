@@ -1,0 +1,43 @@
+{
+    "id": "fl-111-mine-shift-handover",
+    "slug": "fl-111-mine-shift-handover",
+    "catalogueId": "FL-111",
+    "name": "FL-111 · Mine Shift Handover & Outstanding Actions — SoftN v2 App & Reporting Views",
+    "shortName": "FL-111 · Mine Shift Handover & Outstanding Actions",
+    "description": "Australian mine and quarry shift handover workspace tracking work-area equipment status notes, production exceptions, chronological shift comparisons, automatic carry-over of unresolved actions with immutable original owner and origin shift provenance, incoming supervisor acknowledgements and follow-up assignments, printable handover briefs, and CSV logs.",
+    "icon": "HardHat",
+    "category": "Mining, quarrying & heavy industry",
+    "tags": [
+        "fl-111",
+        "FL-111",
+        "pit handover",
+        "production shift log",
+        "softn",
+        "sqlite",
+        "shared-database"
+    ],
+    "version": "1.0.1",
+    "formatVersion": 1,
+    "itemType": "softn_app",
+    "softnArchive": "fl-111-mine-shift-handover.softn",
+    "softnArchiveSha256": "9ecae95ba4224d6ff3c61dec315093f5d1b3e9424fe3b577273371032034e04c",
+    "softnPackAppId": "fl-111-mine-shift-handover-app",
+    "formsPackAppId": "fl-111-mine-shift-handover-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "tables": [
+        "areas",
+        "shifts",
+        "entries",
+        "actions",
+        "acknowledgements",
+        "action_history",
+        "handover_carryovers"
+    ],
+    "formCount": 7,
+    "appCount": 2,
+    "screenshots": []
+}

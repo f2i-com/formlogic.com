@@ -1,0 +1,37 @@
+{
+  "id": "fl-176-community-race-timing",
+  "slug": "fl-176-community-race-timing",
+  "catalogueId": "FL-176",
+  "name": "Community Race Entries & Timing",
+  "shortName": "Community Race Entries & Timing",
+  "description": "Assign race bibs, configure staggered wave gun starts, import local finish timestamps, resolve unmatched bibs and reversible timing corrections, and publish grouped race results with exact wave-adjusted elapsed times.",
+  "icon": "Timer",
+  "category": "Sport & recreation",
+  "tags": [
+    "fun run",
+    "race results"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-176-community-race-timing.softn",
+  "softnArchiveSha256": "abda40420d0f14286d054baf3d87a722d43b3ee9df09920a6542691d43591122",
+  "softnPackAppId": "fl-176-community-race-timing-app",
+  "formsPackAppId": "fl-176-community-race-timing-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "events",
+    "waves",
+    "entries",
+    "bibs",
+    "timestamps",
+    "corrections"
+  ],
+  "formCount": 6,
+  "appCount": 2,
+  "screenshots": []
+}

@@ -1,0 +1,66 @@
+{
+    "id": "fl-455-shop-footfall-sales-conversion",
+    "slug": "fl-455-shop-footfall-sales-conversion",
+    "catalogueId": "FL-455",
+    "name": "Shop Footfall Conversion",
+    "shortName": "Shop Footfall Conversion",
+    "description": "Combine anonymous aggregate entrance counts with eligible till transactions across aligned non-overlapping local-time intervals, exclude missing counter windows and zero-visit sales anomalies from paired conversion rates, compute weighted transactions per 100 visits and sales per visit across branches and shifts, and seal immutable shift comparison dossiers without identifying individuals.",
+    "icon": "TrendingUp",
+    "category": "Marketing and repeat business",
+    "tags": [
+        "fl-455",
+        "retail",
+        "footfall",
+        "sales-conversion",
+        "shift-comparison",
+        "aggregates",
+        "coverage"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-455-shop-footfall-sales-conversion.softn",
+    "softnArchiveSha256": "988656b71b908cebb263ba2722397f20f99ed8db0bd7e0cb3dce88254435c948",
+    "softnPackAppId": "fl-455-shop-footfall-sales-conversion-app",
+    "formsPackAppId": "fl-455-shop-footfall-sales-conversion-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Perth",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "branches": 2,
+            "store_intervals": 6,
+            "visitor_counts": 5,
+            "till_transactions": 5,
+            "interval_exclusions": 2,
+            "shift_comparisons": 2
+        }
+    },
+    "tables": [
+        "branches",
+        "store_intervals",
+        "visitor_counts",
+        "till_transactions",
+        "interval_exclusions",
+        "shift_comparisons"
+    ],
+    "writableTables": [
+        "branches"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

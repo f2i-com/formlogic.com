@@ -1,0 +1,2198 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-374-mutual-aid-request-supply-matching",
+        "name": "Mutual Aid Request & Supply Matching (SoftN + Forms)",
+        "description": "Combine community offers of goods and practical help with anonymised household requests, reserve partial quantities, and arrange human-approved collections while protecting personal locations.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-374",
+            "mutual-aid",
+            "community-relief",
+            "donations",
+            "matching",
+            "partial-allocation",
+            "privacy"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "supply-items",
+            "title": "Supply Items",
+            "icon": "HeartHandshake",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"supply_items\" in Mutual Aid Request & Supply Matching.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Supply Items",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-374-mutual-aid-request-supply-matching-app",
+                    "table": "supply_items",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "item_code": "item_code",
+                        "item_name": "item_name",
+                        "category": "category",
+                        "unit_label": "unit_label",
+                        "spec_code": "spec_code",
+                        "estimated_unit_value_cents": "estimated_unit_value_cents",
+                        "handling_notes": "handling_notes",
+                        "info_url": "info_url",
+                        "business_code": "business_code"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Supply Items",
+                    "description": "Synced live to SQLite table \"supply_items\" in Mutual Aid Request & Supply Matching. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "item_code",
+                    "type": "short_text",
+                    "label": "Item Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "item_name",
+                    "type": "short_text",
+                    "label": "Item Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_label",
+                    "type": "short_text",
+                    "label": "Unit Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "spec_code",
+                    "type": "short_text",
+                    "label": "Spec Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_unit_value_cents",
+                    "type": "number",
+                    "label": "Estimated Unit Value (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "handling_notes",
+                    "type": "long_text",
+                    "label": "Handling Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "info_url",
+                    "type": "url",
+                    "label": "Info URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Supply Items",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:supply-items",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Supply Items by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:supply-items",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Supply Items",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:supply-items",
+                                "titleField": "item_code",
+                                "limit": 10,
+                                "subtitleField": "category"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "coordinators",
+            "title": "Coordinators",
+            "icon": "HeartHandshake",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"coordinators\" in Mutual Aid Request & Supply Matching.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Coordinators",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-374-mutual-aid-request-supply-matching-app",
+                    "table": "coordinators",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "coordinator_code": "coordinator_code",
+                        "display_name": "display_name",
+                        "hub_zone": "hub_zone",
+                        "contact_email": "contact_email",
+                        "max_active_holds": "max_active_holds",
+                        "status": "status",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Mutual Aid Request & Supply Matching application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Coordinators",
+                    "description": "Read-only reporting view bound to SQLite table \"coordinators\" in Mutual Aid Request & Supply Matching. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "coordinator_code",
+                    "type": "short_text",
+                    "label": "Coordinator Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "display_name",
+                    "type": "short_text",
+                    "label": "Display Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "hub_zone",
+                    "type": "short_text",
+                    "label": "Hub Zone",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_active_holds",
+                    "type": "number",
+                    "label": "Max Active Holds",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Coordinators",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:coordinators",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Coordinators by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:coordinators",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Coordinators",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:coordinators",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "aid-requests",
+            "title": "Aid Requests",
+            "icon": "HeartHandshake",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"aid_requests\" in Mutual Aid Request & Supply Matching.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Aid Requests",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-374-mutual-aid-request-supply-matching-app",
+                    "table": "aid_requests",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "request_code": "request_code",
+                        "household_alias": "household_alias",
+                        "suburb_zone": "suburb_zone",
+                        "item_id": "item_id",
+                        "coordinator_id": "coordinator_id",
+                        "authorised_user_id": "authorised_user_id",
+                        "quantity_requested": "quantity_requested",
+                        "quantity_reserved": "quantity_reserved",
+                        "quantity_fulfilled": "quantity_fulfilled",
+                        "quantity_outstanding": "quantity_outstanding",
+                        "urgency": "urgency",
+                        "requested_date": "requested_date",
+                        "needed_by_date": "needed_by_date",
+                        "status": "status",
+                        "notes": "notes",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "urgency_note": "urgency_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Mutual Aid Request & Supply Matching application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Aid Requests",
+                    "description": "Read-only reporting view bound to SQLite table \"aid_requests\" in Mutual Aid Request & Supply Matching. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "request_code",
+                    "type": "short_text",
+                    "label": "Request Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "household_alias",
+                    "type": "short_text",
+                    "label": "Household Alias",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "suburb_zone",
+                    "type": "short_text",
+                    "label": "Suburb Zone",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "item_id",
+                    "type": "linked_record",
+                    "label": "Item",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:supply-items",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "coordinator_id",
+                    "type": "linked_record",
+                    "label": "Coordinator",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:coordinators",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "authorised_user_id",
+                    "type": "short_text",
+                    "label": "Authorised User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quantity_requested",
+                    "type": "number",
+                    "label": "Quantity Requested",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "quantity_reserved",
+                    "type": "number",
+                    "label": "Quantity Reserved",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quantity_fulfilled",
+                    "type": "number",
+                    "label": "Quantity Fulfilled",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quantity_outstanding",
+                    "type": "number",
+                    "label": "Quantity Outstanding",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "urgency",
+                    "type": "short_text",
+                    "label": "Urgency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "requested_date",
+                    "type": "date",
+                    "label": "Requested Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "needed_by_date",
+                    "type": "date",
+                    "label": "Needed By Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "urgency_note",
+                    "type": "short_text",
+                    "label": "Urgency Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Aid Requests",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:aid-requests",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Aid Requests by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:aid-requests",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Aid Requests",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:aid-requests",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "supply-offers",
+            "title": "Supply Offers",
+            "icon": "HeartHandshake",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"supply_offers\" in Mutual Aid Request & Supply Matching.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Supply Offers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-374-mutual-aid-request-supply-matching-app",
+                    "table": "supply_offers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "offer_code": "offer_code",
+                        "donor_alias": "donor_alias",
+                        "pickup_zone": "pickup_zone",
+                        "item_id": "item_id",
+                        "coordinator_id": "coordinator_id",
+                        "authorised_user_id": "authorised_user_id",
+                        "quantity_offered": "quantity_offered",
+                        "quantity_reserved": "quantity_reserved",
+                        "quantity_delivered": "quantity_delivered",
+                        "quantity_available": "quantity_available",
+                        "item_condition": "item_condition",
+                        "offered_date": "offered_date",
+                        "available_until_date": "available_until_date",
+                        "status": "status",
+                        "notes": "notes",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "collection_window": "collection_window"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Mutual Aid Request & Supply Matching application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Supply Offers",
+                    "description": "Read-only reporting view bound to SQLite table \"supply_offers\" in Mutual Aid Request & Supply Matching. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "offer_code",
+                    "type": "short_text",
+                    "label": "Offer Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "donor_alias",
+                    "type": "short_text",
+                    "label": "Donor Alias",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pickup_zone",
+                    "type": "short_text",
+                    "label": "Pickup Zone",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "item_id",
+                    "type": "linked_record",
+                    "label": "Item",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:supply-items",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "coordinator_id",
+                    "type": "linked_record",
+                    "label": "Coordinator",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:coordinators",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "authorised_user_id",
+                    "type": "short_text",
+                    "label": "Authorised User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quantity_offered",
+                    "type": "number",
+                    "label": "Quantity Offered",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "quantity_reserved",
+                    "type": "number",
+                    "label": "Quantity Reserved",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quantity_delivered",
+                    "type": "number",
+                    "label": "Quantity Delivered",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quantity_available",
+                    "type": "number",
+                    "label": "Quantity Available",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "item_condition",
+                    "type": "short_text",
+                    "label": "Item Condition",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "offered_date",
+                    "type": "date",
+                    "label": "Offered Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "available_until_date",
+                    "type": "date",
+                    "label": "Available Until Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "collection_window",
+                    "type": "short_text",
+                    "label": "Collection Window",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Supply Offers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:supply-offers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Supply Offers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:supply-offers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Supply Offers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:supply-offers",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "match-holds",
+            "title": "Match Holds",
+            "icon": "HeartHandshake",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"match_holds\" in Mutual Aid Request & Supply Matching.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Match Holds",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-374-mutual-aid-request-supply-matching-app",
+                    "table": "match_holds",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "hold_code": "hold_code",
+                        "request_id": "request_id",
+                        "offer_id": "offer_id",
+                        "item_id": "item_id",
+                        "coordinator_id": "coordinator_id",
+                        "quantity_held": "quantity_held",
+                        "hold_date": "hold_date",
+                        "expires_date": "expires_date",
+                        "status": "status",
+                        "approved_by": "approved_by",
+                        "approved_at": "approved_at",
+                        "cancellation_reason": "cancellation_reason",
+                        "cancelled_by": "cancelled_by",
+                        "cancelled_at": "cancelled_at",
+                        "notes": "notes",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Mutual Aid Request & Supply Matching application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Match Holds",
+                    "description": "Read-only reporting view bound to SQLite table \"match_holds\" in Mutual Aid Request & Supply Matching. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hold_code",
+                    "type": "short_text",
+                    "label": "Hold Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "request_id",
+                    "type": "linked_record",
+                    "label": "Request",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:aid-requests",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "offer_id",
+                    "type": "linked_record",
+                    "label": "Offer",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:supply-offers",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "item_id",
+                    "type": "linked_record",
+                    "label": "Item",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:supply-items",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "coordinator_id",
+                    "type": "linked_record",
+                    "label": "Coordinator",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:coordinators",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "quantity_held",
+                    "type": "number",
+                    "label": "Quantity Held",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "hold_date",
+                    "type": "date",
+                    "label": "Hold Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "expires_date",
+                    "type": "date",
+                    "label": "Expires Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_by",
+                    "type": "short_text",
+                    "label": "Approved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_at",
+                    "type": "short_text",
+                    "label": "Approved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancellation_reason",
+                    "type": "long_text",
+                    "label": "Cancellation Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancelled_by",
+                    "type": "short_text",
+                    "label": "Cancelled By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancelled_at",
+                    "type": "short_text",
+                    "label": "Cancelled At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Match Holds",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:match-holds",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Match Holds by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:match-holds",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Match Holds",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:match-holds",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "handovers",
+            "title": "Handovers",
+            "icon": "HeartHandshake",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"handovers\" in Mutual Aid Request & Supply Matching.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Handovers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-374-mutual-aid-request-supply-matching-app",
+                    "table": "handovers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "handover_code": "handover_code",
+                        "hold_id": "hold_id",
+                        "request_id": "request_id",
+                        "offer_id": "offer_id",
+                        "item_id": "item_id",
+                        "coordinator_id": "coordinator_id",
+                        "quantity_units": "quantity_units",
+                        "collection_hub": "collection_hub",
+                        "scheduled_date": "scheduled_date",
+                        "time_slot_label": "time_slot_label",
+                        "privacy_verified": "privacy_verified",
+                        "status": "status",
+                        "completed_date": "completed_date",
+                        "cancellation_reason": "cancellation_reason",
+                        "notes": "notes",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "handoff_method": "handoff_method"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Mutual Aid Request & Supply Matching application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Handovers",
+                    "description": "Read-only reporting view bound to SQLite table \"handovers\" in Mutual Aid Request & Supply Matching. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "handover_code",
+                    "type": "short_text",
+                    "label": "Handover Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "hold_id",
+                    "type": "linked_record",
+                    "label": "Hold",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:match-holds",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "request_id",
+                    "type": "linked_record",
+                    "label": "Request",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:aid-requests",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "offer_id",
+                    "type": "linked_record",
+                    "label": "Offer",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:supply-offers",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "item_id",
+                    "type": "linked_record",
+                    "label": "Item",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:supply-items",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "coordinator_id",
+                    "type": "linked_record",
+                    "label": "Coordinator",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:coordinators",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "quantity_units",
+                    "type": "number",
+                    "label": "Quantity Units",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "collection_hub",
+                    "type": "short_text",
+                    "label": "Collection Hub",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "scheduled_date",
+                    "type": "date",
+                    "label": "Scheduled Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "time_slot_label",
+                    "type": "short_text",
+                    "label": "Time Slot Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "privacy_verified",
+                    "type": "number",
+                    "label": "Privacy Verified",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_date",
+                    "type": "date",
+                    "label": "Completed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancellation_reason",
+                    "type": "long_text",
+                    "label": "Cancellation Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "handoff_method",
+                    "type": "short_text",
+                    "label": "Handoff Method",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Handovers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:handovers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Handovers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:handovers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Handovers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:handovers",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "fulfilment-snapshots",
+            "title": "Fulfilment Snapshots",
+            "icon": "HeartHandshake",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"fulfilment_snapshots\" in Mutual Aid Request & Supply Matching.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Fulfilment Snapshots",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-374-mutual-aid-request-supply-matching-app",
+                    "table": "fulfilment_snapshots",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "snapshot_code": "snapshot_code",
+                        "revision_no": "revision_no",
+                        "title": "title",
+                        "as_of_date": "as_of_date",
+                        "organisation_name_snapshot": "organisation_name_snapshot",
+                        "business_code_snapshot": "business_code_snapshot",
+                        "hub_region_snapshot": "hub_region_snapshot",
+                        "currency_snapshot": "currency_snapshot",
+                        "total_requests_count": "total_requests_count",
+                        "total_offers_count": "total_offers_count",
+                        "total_units_requested": "total_units_requested",
+                        "total_units_reserved": "total_units_reserved",
+                        "total_units_fulfilled": "total_units_fulfilled",
+                        "total_units_outstanding": "total_units_outstanding",
+                        "estimated_delivered_value_cents": "estimated_delivered_value_cents",
+                        "notes": "notes",
+                        "snapshot_json": "snapshot_json",
+                        "published_by": "published_by",
+                        "business_code": "business_code"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Mutual Aid Request & Supply Matching application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Fulfilment Snapshots",
+                    "description": "Read-only reporting view bound to SQLite table \"fulfilment_snapshots\" in Mutual Aid Request & Supply Matching. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_code",
+                    "type": "short_text",
+                    "label": "Snapshot Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_no",
+                    "type": "number",
+                    "label": "Revision No",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "as_of_date",
+                    "type": "date",
+                    "label": "As Of Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "organisation_name_snapshot",
+                    "type": "short_text",
+                    "label": "Organisation Name Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code_snapshot",
+                    "type": "short_text",
+                    "label": "Business Code Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "hub_region_snapshot",
+                    "type": "short_text",
+                    "label": "Hub Region Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "currency_snapshot",
+                    "type": "short_text",
+                    "label": "Currency Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_requests_count",
+                    "type": "number",
+                    "label": "Total Requests Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_offers_count",
+                    "type": "number",
+                    "label": "Total Offers Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_units_requested",
+                    "type": "number",
+                    "label": "Total Units Requested",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_units_reserved",
+                    "type": "number",
+                    "label": "Total Units Reserved",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_units_fulfilled",
+                    "type": "number",
+                    "label": "Total Units Fulfilled",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_units_outstanding",
+                    "type": "number",
+                    "label": "Total Units Outstanding",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_delivered_value_cents",
+                    "type": "number",
+                    "label": "Estimated Delivered Value (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_json",
+                    "type": "long_text",
+                    "label": "Snapshot Json",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "published_by",
+                    "type": "short_text",
+                    "label": "Published By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Fulfilment Snapshots",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:fulfilment-snapshots",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Fulfilment Snapshots",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:fulfilment-snapshots",
+                                "titleField": "title",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-374-mutual-aid-request-supply-matching-app",
+            "name": "Mutual Aid Request & Supply Matching",
+            "description": "Combine community offers of goods and practical help with anonymised household requests, reserve partial quantities, and arrange human-approved collections while protecting personal locations.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-374-mutual-aid-request-supply-matching-forms",
+            "name": "Mutual Aid Request & Supply Matching Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Mutual Aid Request & Supply Matching's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-374-mutual-aid-request-supply-matching-app",
+                "linkedSoftnAppId": "@packApp:fl-374-mutual-aid-request-supply-matching-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "supply-items",
+                    "displayName": "Supply Items",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "coordinators",
+                    "displayName": "Coordinators",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "aid-requests",
+                    "displayName": "Aid Requests",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "supply-offers",
+                    "displayName": "Supply Offers",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "match-holds",
+                    "displayName": "Match Holds",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "handovers",
+                    "displayName": "Handovers",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "fulfilment-snapshots",
+                    "displayName": "Fulfilment Snapshots",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_supply_items",
+                    "kind": "chart",
+                    "name": "Total Supply Items",
+                    "spec": {
+                        "formId": "@pack:supply-items",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_supply_items",
+                    "kind": "chart",
+                    "name": "Supply Items by Category",
+                    "spec": {
+                        "formId": "@pack:supply-items",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "category",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_coordinators",
+                    "kind": "chart",
+                    "name": "Total Coordinators",
+                    "spec": {
+                        "formId": "@pack:coordinators",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_coordinators",
+                    "kind": "chart",
+                    "name": "Coordinators by Status",
+                    "spec": {
+                        "formId": "@pack:coordinators",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_aid_requests",
+                    "kind": "chart",
+                    "name": "Total Aid Requests",
+                    "spec": {
+                        "formId": "@pack:aid-requests",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_supply_offers",
+                    "kind": "chart",
+                    "name": "Total Supply Offers",
+                    "spec": {
+                        "formId": "@pack:supply-offers",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Supply Items",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:supply-items",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Supply Items by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:supply-items",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Coordinators",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:coordinators",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Coordinators by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:coordinators",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Aid Requests",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:aid-requests",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Supply Offers",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:supply-offers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "supply-items",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "supply-items",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "supply-items",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "supply-items",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "coordinators",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "coordinators",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "aid-requests",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "aid-requests",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "supply-offers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "supply-offers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "match-holds",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "match-holds",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "handovers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "handovers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "fulfilment-snapshots",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "fulfilment-snapshots",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "supply-items",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "supply-items",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "coordinators",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "coordinators",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "aid-requests",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "aid-requests",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "supply-offers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "supply-offers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "match-holds",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "match-holds",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "handovers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "handovers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "fulfilment-snapshots",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "fulfilment-snapshots",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

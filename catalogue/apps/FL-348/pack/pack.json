@@ -1,0 +1,66 @@
+{
+    "id": "fl-348-quarry-customer-tonnage-reservations",
+    "slug": "fl-348-quarry-customer-tonnage-reservations",
+    "catalogueId": "FL-348",
+    "name": "Quarry Customer Tonnage Reservations",
+    "shortName": "Quarry Customer Tonnage Reservations",
+    "description": "Reserve customer-booked quarry tonnes by aggregate product, quarry site, and dispatch day, deduct weighed weighbridge dockets once, release unused allocations at cutoff, and promote waitlisted customers awaiting capacity.",
+    "icon": "Truck",
+    "category": "Mine and quarry operations",
+    "tags": [
+        "fl-348",
+        "quarry-dispatch",
+        "tonnage-reservations",
+        "aggregate-sales",
+        "weighbridge-dockets",
+        "cutoff-release",
+        "capacity-waitlist"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-348-quarry-customer-tonnage-reservations.softn",
+    "softnArchiveSha256": "dff20f47349dbbd714ca5c24cf35923ebd3f051b3d5e6dd29ae41916e989d61d",
+    "softnPackAppId": "fl-348-quarry-customer-tonnage-reservations-app",
+    "formsPackAppId": "fl-348-quarry-customer-tonnage-reservations-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "accounts": 3,
+            "products": 3,
+            "daily_capacities": 3,
+            "reservations": 3,
+            "dockets": 2,
+            "releases": 1
+        }
+    },
+    "tables": [
+        "accounts",
+        "products",
+        "daily_capacities",
+        "reservations",
+        "dockets",
+        "releases"
+    ],
+    "writableTables": [
+        "accounts"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

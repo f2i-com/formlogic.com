@@ -1,0 +1,66 @@
+{
+    "id": "fl-425-warehouse-quarantine-stock-release",
+    "slug": "fl-425-warehouse-quarantine-stock-release",
+    "catalogueId": "FL-425",
+    "name": "Warehouse Quarantine & Stock Release",
+    "shortName": "Warehouse Quarantine & Stock Release",
+    "description": "Place uncertain deliveries into clearly marked quarantine holds, record staff inspection outcomes per received quantity, route partial and full stock releases to an authorised quality reviewer, confirm returns or scrap dispositions, and retain disputed items separately in locked cages. Controls pre-sale inventory status without inferring product safety.",
+    "icon": "ShieldAlert",
+    "category": "Warehouse operations",
+    "tags": [
+        "fl-425",
+        "warehouse-quarantine",
+        "stock-release",
+        "receiving-hold",
+        "quality-inspection",
+        "disputed-stock",
+        "partial-release"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-425-warehouse-quarantine-stock-release.softn",
+    "softnArchiveSha256": "db31d6b45a52e1e55553ecf8273127ecee52e7a29b6bc77bc95365d1f33b08be",
+    "softnPackAppId": "fl-425-warehouse-quarantine-stock-release-app",
+    "formsPackAppId": "fl-425-warehouse-quarantine-stock-release-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "quarantine_locations": 4,
+            "quarantine_receipts": 3,
+            "quarantine_holds": 3,
+            "quarantine_inspections": 3,
+            "quarantine_dispositions": 3,
+            "stock_releases": 3
+        }
+    },
+    "tables": [
+        "quarantine_locations",
+        "quarantine_receipts",
+        "quarantine_holds",
+        "quarantine_inspections",
+        "quarantine_dispositions",
+        "stock_releases"
+    ],
+    "writableTables": [
+        "quarantine_receipts"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

@@ -1,0 +1,1924 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-127-solar-installation-enquiries",
+        "name": "FL-127 · Solar Installation Enquiries & Proposal Tracking (SoftN + Reports)",
+        "description": "Solar rooftop enquiry, roof site assessment, electricity usage tracking, equipment option comparison, immutable revision-bound approvals preventing earlier approval reuse, and installation handover checklist. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-127",
+            "FL-127",
+            "solar sales",
+            "rooftop proposals",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "leads",
+            "title": "Leads",
+            "icon": "Sun",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"leads\" in FL-127 · Solar Installation Enquiries & Proposal Tracking.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Leads",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-127-solar-installation-enquiries-app",
+                    "table": "leads",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "lead_code": "lead_code",
+                        "customer_name": "customer_name",
+                        "contact_email": "contact_email",
+                        "contact_phone": "contact_phone",
+                        "source_channel": "source_channel",
+                        "property_type": "property_type",
+                        "enquiry_date": "enquiry_date",
+                        "stage": "stage",
+                        "notes": "notes",
+                        "estimated_margin_bps": "estimated_margin_bps",
+                        "internal_notes": "internal_notes",
+                        "owner_user_id": "owner_user_id",
+                        "assigned_estimator": "assigned_estimator"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "stage"
+                },
+                "closedMessage": "Managed via the FL-127 · Solar Installation Enquiries & Proposal Tracking application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Leads",
+                    "description": "Read-only reporting view bound to SQLite table \"leads\" in FL-127 · Solar Installation Enquiries & Proposal Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lead_code",
+                    "type": "short_text",
+                    "label": "Lead Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_name",
+                    "type": "short_text",
+                    "label": "Customer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_phone",
+                    "type": "phone",
+                    "label": "Contact Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "source_channel",
+                    "type": "short_text",
+                    "label": "Source Channel",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "property_type",
+                    "type": "short_text",
+                    "label": "Property Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "enquiry_date",
+                    "type": "date",
+                    "label": "Enquiry Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "stage",
+                    "type": "short_text",
+                    "label": "Stage",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_margin_bps",
+                    "type": "number",
+                    "label": "Estimated Margin Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "assigned_estimator",
+                    "type": "short_text",
+                    "label": "Assigned Estimator",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Leads",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:leads",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Leads",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:leads",
+                                "titleField": "customer_name",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "sites",
+            "title": "Sites",
+            "icon": "Sun",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"sites\" in FL-127 · Solar Installation Enquiries & Proposal Tracking.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Sites",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-127-solar-installation-enquiries-app",
+                    "table": "sites",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "site_code": "site_code",
+                        "lead_id": "lead_id",
+                        "street_address": "street_address",
+                        "suburb": "suburb",
+                        "state_code": "state_code",
+                        "postcode": "postcode",
+                        "roof_type": "roof_type",
+                        "roof_pitch_deg": "roof_pitch_deg",
+                        "roof_azimuth": "roof_azimuth",
+                        "phase_type": "phase_type",
+                        "shading_rating": "shading_rating",
+                        "switchboard_upgrade_needed": "switchboard_upgrade_needed",
+                        "meter_number": "meter_number",
+                        "roof_photo_url": "roof_photo_url",
+                        "assessed_date": "assessed_date",
+                        "notes": "notes",
+                        "owner_user_id": "owner_user_id",
+                        "nmi_ref": "nmi_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-127 · Solar Installation Enquiries & Proposal Tracking application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Sites",
+                    "description": "Read-only reporting view bound to SQLite table \"sites\" in FL-127 · Solar Installation Enquiries & Proposal Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "site_code",
+                    "type": "short_text",
+                    "label": "Site Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "lead_id",
+                    "type": "linked_record",
+                    "label": "Lead",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:leads",
+                        "displayFieldIds": [
+                            "customer_name"
+                        ]
+                    }
+                },
+                {
+                    "id": "street_address",
+                    "type": "long_text",
+                    "label": "Street Address",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "suburb",
+                    "type": "short_text",
+                    "label": "Suburb",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "state_code",
+                    "type": "short_text",
+                    "label": "State Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "postcode",
+                    "type": "short_text",
+                    "label": "Postcode",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "roof_type",
+                    "type": "short_text",
+                    "label": "Roof Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "roof_pitch_deg",
+                    "type": "number",
+                    "label": "Roof Pitch Deg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "roof_azimuth",
+                    "type": "short_text",
+                    "label": "Roof Azimuth",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "phase_type",
+                    "type": "short_text",
+                    "label": "Phase Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shading_rating",
+                    "type": "short_text",
+                    "label": "Shading Rating",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "switchboard_upgrade_needed",
+                    "type": "number",
+                    "label": "Switchboard Upgrade Needed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "meter_number",
+                    "type": "short_text",
+                    "label": "Meter Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "roof_photo_url",
+                    "type": "url",
+                    "label": "Roof Photo URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "assessed_date",
+                    "type": "date",
+                    "label": "Assessed Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "nmi_ref",
+                    "type": "short_text",
+                    "label": "Nmi Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Sites",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sites",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Sites",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:sites",
+                                "titleField": "site_code",
+                                "limit": 10,
+                                "subtitleField": "street_address"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "usage-entries",
+            "title": "Usage Entries",
+            "icon": "Sun",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"usage_entries\" in FL-127 · Solar Installation Enquiries & Proposal Tracking.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Usage Entries",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-127-solar-installation-enquiries-app",
+                    "table": "usage_entries",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "entry_code": "entry_code",
+                        "lead_id": "lead_id",
+                        "site_id": "site_id",
+                        "bill_period_start": "bill_period_start",
+                        "bill_period_end": "bill_period_end",
+                        "total_kwh": "total_kwh",
+                        "daily_avg_kwh_tenths": "daily_avg_kwh_tenths",
+                        "daytime_share_pct": "daytime_share_pct",
+                        "tariff_cents_per_kwh": "tariff_cents_per_kwh",
+                        "feed_in_cents_per_kwh": "feed_in_cents_per_kwh",
+                        "bill_amount_cents": "bill_amount_cents",
+                        "notes": "notes",
+                        "owner_user_id": "owner_user_id",
+                        "bill_doc_url": "bill_doc_url"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-127 · Solar Installation Enquiries & Proposal Tracking application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Usage Entries",
+                    "description": "Read-only reporting view bound to SQLite table \"usage_entries\" in FL-127 · Solar Installation Enquiries & Proposal Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "entry_code",
+                    "type": "short_text",
+                    "label": "Entry Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "lead_id",
+                    "type": "linked_record",
+                    "label": "Lead",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:leads",
+                        "displayFieldIds": [
+                            "customer_name"
+                        ]
+                    }
+                },
+                {
+                    "id": "site_id",
+                    "type": "linked_record",
+                    "label": "Site",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:sites",
+                        "displayFieldIds": [
+                            "site_code",
+                            "street_address"
+                        ]
+                    }
+                },
+                {
+                    "id": "bill_period_start",
+                    "type": "short_text",
+                    "label": "Bill Period Start",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "bill_period_end",
+                    "type": "short_text",
+                    "label": "Bill Period End",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "total_kwh",
+                    "type": "number",
+                    "label": "Total Kwh",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "daily_avg_kwh_tenths",
+                    "type": "number",
+                    "label": "Daily Avg Kwh Tenths",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "daytime_share_pct",
+                    "type": "number",
+                    "label": "Daytime Share Pct",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tariff_cents_per_kwh",
+                    "type": "number",
+                    "label": "Tariff (Cents) Per Kwh",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "feed_in_cents_per_kwh",
+                    "type": "number",
+                    "label": "Feed In (Cents) Per Kwh",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bill_amount_cents",
+                    "type": "number",
+                    "label": "Bill Amount (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bill_doc_url",
+                    "type": "url",
+                    "label": "Bill Doc URL",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Usage Entries",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:usage-entries",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Usage Entries",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:usage-entries",
+                                "titleField": "entry_code",
+                                "limit": 10,
+                                "subtitleField": "bill_period_start"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "options",
+            "title": "Options",
+            "icon": "Sun",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"options\" in FL-127 · Solar Installation Enquiries & Proposal Tracking.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Options",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-127-solar-installation-enquiries-app",
+                    "table": "options",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "option_code": "option_code",
+                        "lead_id": "lead_id",
+                        "site_id": "site_id",
+                        "option_name": "option_name",
+                        "revision_number": "revision_number",
+                        "panel_brand": "panel_brand",
+                        "panel_model": "panel_model",
+                        "panel_watts": "panel_watts",
+                        "panel_count": "panel_count",
+                        "system_kw_tenths": "system_kw_tenths",
+                        "inverter_brand": "inverter_brand",
+                        "inverter_model": "inverter_model",
+                        "inverter_kw_tenths": "inverter_kw_tenths",
+                        "battery_brand": "battery_brand",
+                        "battery_model": "battery_model",
+                        "battery_kwh_tenths": "battery_kwh_tenths",
+                        "est_annual_kwh": "est_annual_kwh",
+                        "est_annual_savings_cents": "est_annual_savings_cents",
+                        "warranty_years": "warranty_years",
+                        "assumptions_notes": "assumptions_notes",
+                        "status": "status",
+                        "gross_price_cents": "gross_price_cents",
+                        "stc_rebate_cents": "stc_rebate_cents",
+                        "gst_cents": "gst_cents",
+                        "net_payable_cents": "net_payable_cents",
+                        "equipment_cost_cents": "equipment_cost_cents",
+                        "install_cost_cents": "install_cost_cents",
+                        "margin_cents": "margin_cents",
+                        "cancel_reason": "cancel_reason",
+                        "internal_notes": "internal_notes",
+                        "owner_user_id": "owner_user_id",
+                        "spec_sheet_url": "spec_sheet_url",
+                        "last_revision_reason": "last_revision_reason"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-127 · Solar Installation Enquiries & Proposal Tracking application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Options",
+                    "description": "Read-only reporting view bound to SQLite table \"options\" in FL-127 · Solar Installation Enquiries & Proposal Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "option_code",
+                    "type": "short_text",
+                    "label": "Option Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "lead_id",
+                    "type": "linked_record",
+                    "label": "Lead",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:leads",
+                        "displayFieldIds": [
+                            "customer_name"
+                        ]
+                    }
+                },
+                {
+                    "id": "site_id",
+                    "type": "linked_record",
+                    "label": "Site",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:sites",
+                        "displayFieldIds": [
+                            "site_code",
+                            "street_address"
+                        ]
+                    }
+                },
+                {
+                    "id": "option_name",
+                    "type": "short_text",
+                    "label": "Option Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_number",
+                    "type": "number",
+                    "label": "Revision Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "panel_brand",
+                    "type": "short_text",
+                    "label": "Panel Brand",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "panel_model",
+                    "type": "short_text",
+                    "label": "Panel Model",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "panel_watts",
+                    "type": "number",
+                    "label": "Panel Watts",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "panel_count",
+                    "type": "number",
+                    "label": "Panel Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "system_kw_tenths",
+                    "type": "number",
+                    "label": "System Kw Tenths",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "inverter_brand",
+                    "type": "short_text",
+                    "label": "Inverter Brand",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "inverter_model",
+                    "type": "short_text",
+                    "label": "Inverter Model",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "inverter_kw_tenths",
+                    "type": "number",
+                    "label": "Inverter Kw Tenths",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "battery_brand",
+                    "type": "short_text",
+                    "label": "Battery Brand",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "battery_model",
+                    "type": "short_text",
+                    "label": "Battery Model",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "battery_kwh_tenths",
+                    "type": "number",
+                    "label": "Battery Kwh Tenths",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "est_annual_kwh",
+                    "type": "number",
+                    "label": "Est Annual Kwh",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "est_annual_savings_cents",
+                    "type": "number",
+                    "label": "Est Annual Savings (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "warranty_years",
+                    "type": "number",
+                    "label": "Warranty Years",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "assumptions_notes",
+                    "type": "long_text",
+                    "label": "Assumptions Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gross_price_cents",
+                    "type": "number",
+                    "label": "Gross Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "stc_rebate_cents",
+                    "type": "number",
+                    "label": "Stc Rebate (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gst_cents",
+                    "type": "number",
+                    "label": "GST (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "net_payable_cents",
+                    "type": "number",
+                    "label": "Net Payable (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "equipment_cost_cents",
+                    "type": "number",
+                    "label": "Equipment Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "install_cost_cents",
+                    "type": "number",
+                    "label": "Install Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "margin_cents",
+                    "type": "number",
+                    "label": "Margin (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "spec_sheet_url",
+                    "type": "url",
+                    "label": "Spec Sheet URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "last_revision_reason",
+                    "type": "long_text",
+                    "label": "Last Revision Reason",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Options",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:options",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Options by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:options",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Options",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:options",
+                                "titleField": "option_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "proposals",
+            "title": "Proposals",
+            "icon": "Sun",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"proposals\" in FL-127 · Solar Installation Enquiries & Proposal Tracking.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Proposals",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-127-solar-installation-enquiries-app",
+                    "table": "proposals",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "proposal_code": "proposal_code",
+                        "lead_id": "lead_id",
+                        "option_id": "option_id",
+                        "option_revision_number": "option_revision_number",
+                        "proposal_version": "proposal_version",
+                        "title": "title",
+                        "issued_date": "issued_date",
+                        "valid_until_date": "valid_until_date",
+                        "sections_json": "sections_json",
+                        "handover_docs_json": "handover_docs_json",
+                        "status": "status",
+                        "deposit_cents": "deposit_cents",
+                        "deposit_status": "deposit_status",
+                        "deposit_paid_date": "deposit_paid_date",
+                        "deposit_reference": "deposit_reference",
+                        "customer_notes": "customer_notes",
+                        "cancel_reason": "cancel_reason",
+                        "recorded_by": "recorded_by",
+                        "internal_notes": "internal_notes",
+                        "owner_user_id": "owner_user_id",
+                        "handover_completed_date": "handover_completed_date"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-127 · Solar Installation Enquiries & Proposal Tracking application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Proposals",
+                    "description": "Read-only reporting view bound to SQLite table \"proposals\" in FL-127 · Solar Installation Enquiries & Proposal Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "proposal_code",
+                    "type": "short_text",
+                    "label": "Proposal Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "lead_id",
+                    "type": "linked_record",
+                    "label": "Lead",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:leads",
+                        "displayFieldIds": [
+                            "customer_name"
+                        ]
+                    }
+                },
+                {
+                    "id": "option_id",
+                    "type": "linked_record",
+                    "label": "Option",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:options",
+                        "displayFieldIds": [
+                            "option_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "option_revision_number",
+                    "type": "number",
+                    "label": "Option Revision Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "proposal_version",
+                    "type": "number",
+                    "label": "Proposal Version",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_date",
+                    "type": "date",
+                    "label": "Issued Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "valid_until_date",
+                    "type": "date",
+                    "label": "Valid Until Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sections_json",
+                    "type": "long_text",
+                    "label": "Sections Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "handover_docs_json",
+                    "type": "long_text",
+                    "label": "Handover Docs Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "deposit_cents",
+                    "type": "number",
+                    "label": "Deposit (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "deposit_status",
+                    "type": "short_text",
+                    "label": "Deposit Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "deposit_paid_date",
+                    "type": "date",
+                    "label": "Deposit Paid Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "deposit_reference",
+                    "type": "short_text",
+                    "label": "Deposit Reference",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_notes",
+                    "type": "long_text",
+                    "label": "Customer Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "handover_completed_date",
+                    "type": "date",
+                    "label": "Handover Completed Date",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Proposals",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:proposals",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Proposals by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:proposals",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Proposals",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:proposals",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "approvals",
+            "title": "Approvals",
+            "icon": "Sun",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"approvals\" in FL-127 · Solar Installation Enquiries & Proposal Tracking.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Approvals",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-127-solar-installation-enquiries-app",
+                    "table": "approvals",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "approval_code": "approval_code",
+                        "lead_id": "lead_id",
+                        "proposal_id": "proposal_id",
+                        "option_id": "option_id",
+                        "option_revision_number": "option_revision_number",
+                        "approval_type": "approval_type",
+                        "approver_name": "approver_name",
+                        "approver_role_label": "approver_role_label",
+                        "approved_date": "approved_date",
+                        "decision_notes": "decision_notes",
+                        "status": "status",
+                        "invalidated_reason": "invalidated_reason",
+                        "invalidated_at": "invalidated_at",
+                        "owner_user_id": "owner_user_id"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-127 · Solar Installation Enquiries & Proposal Tracking application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Approvals",
+                    "description": "Read-only reporting view bound to SQLite table \"approvals\" in FL-127 · Solar Installation Enquiries & Proposal Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approval_code",
+                    "type": "short_text",
+                    "label": "Approval Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "lead_id",
+                    "type": "linked_record",
+                    "label": "Lead",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:leads",
+                        "displayFieldIds": [
+                            "customer_name"
+                        ]
+                    }
+                },
+                {
+                    "id": "proposal_id",
+                    "type": "linked_record",
+                    "label": "Proposal",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:proposals",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "option_id",
+                    "type": "linked_record",
+                    "label": "Option",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:options",
+                        "displayFieldIds": [
+                            "option_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "option_revision_number",
+                    "type": "number",
+                    "label": "Option Revision Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "approval_type",
+                    "type": "short_text",
+                    "label": "Approval Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approver_name",
+                    "type": "short_text",
+                    "label": "Approver Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "approver_role_label",
+                    "type": "short_text",
+                    "label": "Approver Role Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_date",
+                    "type": "date",
+                    "label": "Approved Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_notes",
+                    "type": "long_text",
+                    "label": "Decision Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "invalidated_reason",
+                    "type": "long_text",
+                    "label": "Invalidated Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "invalidated_at",
+                    "type": "short_text",
+                    "label": "Invalidated At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Approvals",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:approvals",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Approvals by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:approvals",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Approvals",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:approvals",
+                                "titleField": "approval_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-127-solar-installation-enquiries-app",
+            "name": "FL-127 · Solar Installation Enquiries & Proposal Tracking",
+            "description": "Solar rooftop enquiry, roof site assessment, electricity usage tracking, equipment option comparison, immutable revision-bound approvals preventing earlier approval reuse, and installation handover checklist.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-127-solar-installation-enquiries-forms",
+            "name": "FL-127 · Solar Installation Enquiries & Proposal Tracking Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-127 · Solar Installation Enquiries & Proposal Tracking's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-127-solar-installation-enquiries-app",
+                "linkedSoftnAppId": "@packApp:fl-127-solar-installation-enquiries-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "leads",
+                    "displayName": "Leads",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "sites",
+                    "displayName": "Sites",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "usage-entries",
+                    "displayName": "Usage Entries",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "options",
+                    "displayName": "Options",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "proposals",
+                    "displayName": "Proposals",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "approvals",
+                    "displayName": "Approvals",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_leads",
+                    "kind": "chart",
+                    "name": "Total Leads",
+                    "spec": {
+                        "formId": "@pack:leads",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_sites",
+                    "kind": "chart",
+                    "name": "Total Sites",
+                    "spec": {
+                        "formId": "@pack:sites",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "kpi_usage_entries",
+                    "kind": "chart",
+                    "name": "Total Usage Entries",
+                    "spec": {
+                        "formId": "@pack:usage-entries",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_options",
+                    "kind": "chart",
+                    "name": "Total Options",
+                    "spec": {
+                        "formId": "@pack:options",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Leads",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:leads",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Sites",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:sites",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Usage Entries",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:usage-entries",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Options",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:options",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "leads",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "leads",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "sites",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sites",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "usage-entries",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "usage-entries",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "options",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "options",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "proposals",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "proposals",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "approvals",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "approvals",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "leads",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "leads",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "sites",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sites",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "usage-entries",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "usage-entries",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "options",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "options",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "proposals",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "proposals",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "approvals",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "approvals",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

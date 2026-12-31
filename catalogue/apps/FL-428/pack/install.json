@@ -1,0 +1,2014 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-428-rainwater-tank-storage-demand-planner",
+        "name": "Rainwater Tank Planner (SoftN + Forms)",
+        "description": "Simulate daily rainwater tank balances from operator-entered inflows and demand under a stated event order, compare tank capacity scenarios side by side, highlight overflow losses, and record shortfall days when demand exceeds available water.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-428",
+            "rainwater",
+            "water-storage",
+            "tank-sizing",
+            "nursery",
+            "irrigation",
+            "hydrology"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "tanks",
+            "title": "Tanks",
+            "icon": "Droplets",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"tanks\" in Rainwater Tank Planner.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Tanks",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-428-rainwater-tank-storage-demand-planner-app",
+                    "table": "tanks",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "tank_code": "tank_code",
+                        "tank_name": "tank_name",
+                        "facility_zone": "facility_zone",
+                        "tank_material": "tank_material",
+                        "catchment_area_m2": "catchment_area_m2",
+                        "existing_capacity_litres": "existing_capacity_litres",
+                        "min_reserve_litres": "min_reserve_litres",
+                        "operator_email": "operator_email",
+                        "site_plan_url": "site_plan_url",
+                        "public_notes": "public_notes",
+                        "catchment_notes": "catchment_notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Tanks",
+                    "description": "Synced live to SQLite table \"tanks\" in Rainwater Tank Planner. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tank_code",
+                    "type": "short_text",
+                    "label": "Tank Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "tank_name",
+                    "type": "short_text",
+                    "label": "Tank Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "facility_zone",
+                    "type": "short_text",
+                    "label": "Facility Zone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tank_material",
+                    "type": "short_text",
+                    "label": "Tank Material",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "catchment_area_m2",
+                    "type": "number",
+                    "label": "Catchment Area M2",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "existing_capacity_litres",
+                    "type": "number",
+                    "label": "Existing Capacity Litres",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "min_reserve_litres",
+                    "type": "number",
+                    "label": "Min Reserve Litres",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "operator_email",
+                    "type": "email",
+                    "label": "Operator Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "site_plan_url",
+                    "type": "url",
+                    "label": "Site Plan URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "catchment_notes",
+                    "type": "long_text",
+                    "label": "Catchment Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Tanks",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:tanks",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Tanks",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:tanks",
+                                "titleField": "tank_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "capacity-scenarios",
+            "title": "Capacity Scenarios",
+            "icon": "Droplets",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"capacity_scenarios\" in Rainwater Tank Planner.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Capacity Scenarios",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-428-rainwater-tank-storage-demand-planner-app",
+                    "table": "capacity_scenarios",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "scenario_code": "scenario_code",
+                        "scenario_name": "scenario_name",
+                        "tank_id": "tank_id",
+                        "capacity_litres": "capacity_litres",
+                        "min_reserve_litres": "min_reserve_litres",
+                        "opening_balance_litres": "opening_balance_litres",
+                        "event_order": "event_order",
+                        "window_start_date": "window_start_date",
+                        "window_end_date": "window_end_date",
+                        "tank_upgrade_cost_cents": "tank_upgrade_cost_cents",
+                        "carted_water_cost_per_kl_cents": "carted_water_cost_per_kl_cents",
+                        "currency": "currency",
+                        "reviewer_user_id": "reviewer_user_id",
+                        "simulated_days_count": "simulated_days_count",
+                        "total_inflow_litres": "total_inflow_litres",
+                        "total_demand_litres": "total_demand_litres",
+                        "total_supplied_litres": "total_supplied_litres",
+                        "total_overflow_litres": "total_overflow_litres",
+                        "total_shortfall_litres": "total_shortfall_litres",
+                        "overflow_days_count": "overflow_days_count",
+                        "shortfall_days_count": "shortfall_days_count",
+                        "closing_balance_litres": "closing_balance_litres",
+                        "min_closing_balance_litres": "min_closing_balance_litres",
+                        "est_shortfall_cost_cents": "est_shortfall_cost_cents",
+                        "daily_ledger_json": "daily_ledger_json",
+                        "needs_recalc": "needs_recalc",
+                        "last_simulated_date": "last_simulated_date",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "was_locked": "was_locked",
+                        "was_sealed": "was_sealed",
+                        "sealed_at": "sealed_at",
+                        "sealed_snapshot_json": "sealed_snapshot_json",
+                        "snapshot_sha256": "snapshot_sha256",
+                        "notes": "notes",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "engineering_note": "engineering_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Rainwater Tank Planner application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Capacity Scenarios",
+                    "description": "Read-only reporting view bound to SQLite table \"capacity_scenarios\" in Rainwater Tank Planner. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "scenario_code",
+                    "type": "short_text",
+                    "label": "Scenario Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "scenario_name",
+                    "type": "short_text",
+                    "label": "Scenario Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "tank_id",
+                    "type": "linked_record",
+                    "label": "Tank",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:tanks",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "capacity_litres",
+                    "type": "number",
+                    "label": "Capacity Litres",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "min_reserve_litres",
+                    "type": "number",
+                    "label": "Min Reserve Litres",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "opening_balance_litres",
+                    "type": "number",
+                    "label": "Opening Balance Litres",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "event_order",
+                    "type": "short_text",
+                    "label": "Event Order",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "window_start_date",
+                    "type": "date",
+                    "label": "Window Start Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "window_end_date",
+                    "type": "date",
+                    "label": "Window End Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "tank_upgrade_cost_cents",
+                    "type": "number",
+                    "label": "Tank Upgrade Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "carted_water_cost_per_kl_cents",
+                    "type": "number",
+                    "label": "Carted Water Cost Per Kl (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewer_user_id",
+                    "type": "short_text",
+                    "label": "Reviewer User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "simulated_days_count",
+                    "type": "number",
+                    "label": "Simulated Days Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_inflow_litres",
+                    "type": "number",
+                    "label": "Total Inflow Litres",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_demand_litres",
+                    "type": "number",
+                    "label": "Total Demand Litres",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_supplied_litres",
+                    "type": "number",
+                    "label": "Total Supplied Litres",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_overflow_litres",
+                    "type": "number",
+                    "label": "Total Overflow Litres",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_shortfall_litres",
+                    "type": "number",
+                    "label": "Total Shortfall Litres",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "overflow_days_count",
+                    "type": "number",
+                    "label": "Overflow Days Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shortfall_days_count",
+                    "type": "number",
+                    "label": "Shortfall Days Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "closing_balance_litres",
+                    "type": "number",
+                    "label": "Closing Balance Litres",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "min_closing_balance_litres",
+                    "type": "number",
+                    "label": "Min Closing Balance Litres",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "est_shortfall_cost_cents",
+                    "type": "number",
+                    "label": "Est Shortfall Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "daily_ledger_json",
+                    "type": "long_text",
+                    "label": "Daily Ledger Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "needs_recalc",
+                    "type": "number",
+                    "label": "Needs Recalc",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "last_simulated_date",
+                    "type": "date",
+                    "label": "Last Simulated Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_sealed",
+                    "type": "number",
+                    "label": "Was Sealed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_at",
+                    "type": "short_text",
+                    "label": "Sealed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_snapshot_json",
+                    "type": "long_text",
+                    "label": "Sealed Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_sha256",
+                    "type": "short_text",
+                    "label": "Snapshot Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "engineering_note",
+                    "type": "short_text",
+                    "label": "Engineering Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Capacity Scenarios",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:capacity-scenarios",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Capacity Scenarios by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:capacity-scenarios",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Capacity Scenarios",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:capacity-scenarios",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "inflows",
+            "title": "Inflows",
+            "icon": "Droplets",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"inflows\" in Rainwater Tank Planner.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Inflows",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-428-rainwater-tank-storage-demand-planner-app",
+                    "table": "inflows",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "inflow_code": "inflow_code",
+                        "tank_id": "tank_id",
+                        "entry_date": "entry_date",
+                        "inflow_litres": "inflow_litres",
+                        "inflow_source": "inflow_source",
+                        "rainfall_mm_tenths": "rainfall_mm_tenths",
+                        "recorded_by": "recorded_by",
+                        "notes": "notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "import_batch_note": "import_batch_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Rainwater Tank Planner application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Inflows",
+                    "description": "Read-only reporting view bound to SQLite table \"inflows\" in Rainwater Tank Planner. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "inflow_code",
+                    "type": "short_text",
+                    "label": "Inflow Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "tank_id",
+                    "type": "linked_record",
+                    "label": "Tank",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:tanks",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "entry_date",
+                    "type": "date",
+                    "label": "Entry Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "inflow_litres",
+                    "type": "number",
+                    "label": "Inflow Litres",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "inflow_source",
+                    "type": "short_text",
+                    "label": "Inflow Source",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rainfall_mm_tenths",
+                    "type": "number",
+                    "label": "Rainfall Mm Tenths",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "import_batch_note",
+                    "type": "short_text",
+                    "label": "Import Batch Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Inflows",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:inflows",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Inflows by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:inflows",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Inflows",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:inflows",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "demands",
+            "title": "Demands",
+            "icon": "Droplets",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"demands\" in Rainwater Tank Planner.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Demands",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-428-rainwater-tank-storage-demand-planner-app",
+                    "table": "demands",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "demand_code": "demand_code",
+                        "tank_id": "tank_id",
+                        "entry_date": "entry_date",
+                        "demand_litres": "demand_litres",
+                        "demand_category": "demand_category",
+                        "recorded_by": "recorded_by",
+                        "notes": "notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "import_batch_note": "import_batch_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Rainwater Tank Planner application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Demands",
+                    "description": "Read-only reporting view bound to SQLite table \"demands\" in Rainwater Tank Planner. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "demand_code",
+                    "type": "short_text",
+                    "label": "Demand Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "tank_id",
+                    "type": "linked_record",
+                    "label": "Tank",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:tanks",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "entry_date",
+                    "type": "date",
+                    "label": "Entry Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "demand_litres",
+                    "type": "number",
+                    "label": "Demand Litres",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "demand_category",
+                    "type": "short_text",
+                    "label": "Demand Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "import_batch_note",
+                    "type": "short_text",
+                    "label": "Import Batch Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Demands",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:demands",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Demands by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:demands",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Demands",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:demands",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "overflow-events",
+            "title": "Overflow Events",
+            "icon": "Droplets",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"overflow_events\" in Rainwater Tank Planner.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Overflow Events",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-428-rainwater-tank-storage-demand-planner-app",
+                    "table": "overflow_events",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "event_code": "event_code",
+                        "scenario_id": "scenario_id",
+                        "tank_id": "tank_id",
+                        "event_date": "event_date",
+                        "opening_litres": "opening_litres",
+                        "inflow_litres": "inflow_litres",
+                        "capacity_litres": "capacity_litres",
+                        "overflow_litres": "overflow_litres",
+                        "demand_litres": "demand_litres",
+                        "closing_litres": "closing_litres",
+                        "event_order": "event_order",
+                        "notes": "notes",
+                        "status": "status",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "capture_note": "capture_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Rainwater Tank Planner application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Overflow Events",
+                    "description": "Read-only reporting view bound to SQLite table \"overflow_events\" in Rainwater Tank Planner. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "event_code",
+                    "type": "short_text",
+                    "label": "Event Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "scenario_id",
+                    "type": "linked_record",
+                    "label": "Scenario",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:capacity-scenarios",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "tank_id",
+                    "type": "linked_record",
+                    "label": "Tank",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:tanks",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "event_date",
+                    "type": "date",
+                    "label": "Event Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "opening_litres",
+                    "type": "number",
+                    "label": "Opening Litres",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "inflow_litres",
+                    "type": "number",
+                    "label": "Inflow Litres",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "capacity_litres",
+                    "type": "number",
+                    "label": "Capacity Litres",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "overflow_litres",
+                    "type": "number",
+                    "label": "Overflow Litres",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "demand_litres",
+                    "type": "number",
+                    "label": "Demand Litres",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "closing_litres",
+                    "type": "number",
+                    "label": "Closing Litres",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "event_order",
+                    "type": "short_text",
+                    "label": "Event Order",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "capture_note",
+                    "type": "short_text",
+                    "label": "Capture Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Overflow Events",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:overflow-events",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Overflow Events by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:overflow-events",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Overflow Events",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:overflow-events",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "shortfall-events",
+            "title": "Shortfall Events",
+            "icon": "Droplets",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"shortfall_events\" in Rainwater Tank Planner.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Shortfall Events",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-428-rainwater-tank-storage-demand-planner-app",
+                    "table": "shortfall_events",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "event_code": "event_code",
+                        "scenario_id": "scenario_id",
+                        "tank_id": "tank_id",
+                        "event_date": "event_date",
+                        "opening_litres": "opening_litres",
+                        "inflow_litres": "inflow_litres",
+                        "available_litres": "available_litres",
+                        "demand_litres": "demand_litres",
+                        "supplied_litres": "supplied_litres",
+                        "shortfall_litres": "shortfall_litres",
+                        "closing_litres": "closing_litres",
+                        "est_carted_cost_cents": "est_carted_cost_cents",
+                        "currency": "currency",
+                        "event_order": "event_order",
+                        "mitigation_status": "mitigation_status",
+                        "notes": "notes",
+                        "status": "status",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "contingency_note": "contingency_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Rainwater Tank Planner application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Shortfall Events",
+                    "description": "Read-only reporting view bound to SQLite table \"shortfall_events\" in Rainwater Tank Planner. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "event_code",
+                    "type": "short_text",
+                    "label": "Event Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "scenario_id",
+                    "type": "linked_record",
+                    "label": "Scenario",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:capacity-scenarios",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "tank_id",
+                    "type": "linked_record",
+                    "label": "Tank",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:tanks",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "event_date",
+                    "type": "date",
+                    "label": "Event Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "opening_litres",
+                    "type": "number",
+                    "label": "Opening Litres",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "inflow_litres",
+                    "type": "number",
+                    "label": "Inflow Litres",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "available_litres",
+                    "type": "number",
+                    "label": "Available Litres",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "demand_litres",
+                    "type": "number",
+                    "label": "Demand Litres",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supplied_litres",
+                    "type": "number",
+                    "label": "Supplied Litres",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shortfall_litres",
+                    "type": "number",
+                    "label": "Shortfall Litres",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "closing_litres",
+                    "type": "number",
+                    "label": "Closing Litres",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "est_carted_cost_cents",
+                    "type": "number",
+                    "label": "Est Carted Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "event_order",
+                    "type": "short_text",
+                    "label": "Event Order",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "mitigation_status",
+                    "type": "short_text",
+                    "label": "Mitigation Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contingency_note",
+                    "type": "short_text",
+                    "label": "Contingency Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Shortfall Events",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:shortfall-events",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Shortfall Events by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:shortfall-events",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Shortfall Events",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:shortfall-events",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-428-rainwater-tank-storage-demand-planner-app",
+            "name": "Rainwater Tank Planner",
+            "description": "Simulate daily rainwater tank balances from operator-entered inflows and demand under a stated event order, compare tank capacity scenarios side by side, highlight overflow losses, and record shortfall days when demand exceeds available water.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-428-rainwater-tank-storage-demand-planner-forms",
+            "name": "Rainwater Tank Planner Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Rainwater Tank Planner's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-428-rainwater-tank-storage-demand-planner-app",
+                "linkedSoftnAppId": "@packApp:fl-428-rainwater-tank-storage-demand-planner-app"
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "tanks",
+                    "displayName": "Tanks",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "capacity-scenarios",
+                    "displayName": "Capacity Scenarios",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "inflows",
+                    "displayName": "Inflows",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "demands",
+                    "displayName": "Demands",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "overflow-events",
+                    "displayName": "Overflow Events",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "shortfall-events",
+                    "displayName": "Shortfall Events",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_tanks",
+                    "kind": "chart",
+                    "name": "Total Tanks",
+                    "spec": {
+                        "formId": "@pack:tanks",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_capacity_scenarios",
+                    "kind": "chart",
+                    "name": "Total Capacity Scenarios",
+                    "spec": {
+                        "formId": "@pack:capacity-scenarios",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_capacity_scenarios",
+                    "kind": "chart",
+                    "name": "Capacity Scenarios by Status",
+                    "spec": {
+                        "formId": "@pack:capacity-scenarios",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_inflows",
+                    "kind": "chart",
+                    "name": "Total Inflows",
+                    "spec": {
+                        "formId": "@pack:inflows",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_demands",
+                    "kind": "chart",
+                    "name": "Total Demands",
+                    "spec": {
+                        "formId": "@pack:demands",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Tanks",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:tanks",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Capacity Scenarios",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:capacity-scenarios",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Capacity Scenarios by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:capacity-scenarios",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Inflows",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:inflows",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Demands",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:demands",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "tanks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "tanks",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "tanks",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "tanks",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "capacity-scenarios",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "capacity-scenarios",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "inflows",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "inflows",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "demands",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "demands",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "overflow-events",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "overflow-events",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "shortfall-events",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "shortfall-events",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "tanks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "tanks",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "capacity-scenarios",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "capacity-scenarios",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "inflows",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "inflows",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "demands",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "demands",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "overflow-events",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "overflow-events",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "shortfall-events",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "shortfall-events",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,56 @@
+{
+    "id": "fl-296-allotment-water-rosters-turn-exchanges",
+    "slug": "fl-296-allotment-water-rosters-turn-exchanges",
+    "catalogueId": "FL-296",
+    "name": "Allotment Water Rosters & Turn Exchanges",
+    "shortName": "Allotment Water Rosters & Turn Exchanges",
+    "description": "Manage weekly shared irrigation water rosters by outlet and allotment plot, execute conflict-checked bilateral turn exchanges with unchanged allocations, log actual used minutes, and keep missed turns visible for equitable redistribution.",
+    "icon": "Layers",
+    "category": "Agriculture & Community",
+    "tags": [
+        "fl-296"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-296-allotment-water-rosters-turn-exchanges.softn",
+    "softnArchiveSha256": "22d9f45026bda855e3857e0152f92a825fec59a08eb4dbbef3f0a4adb4e3ede4",
+    "softnPackAppId": "fl-296-allotment-water-rosters-turn-exchanges-app",
+    "formsPackAppId": "fl-296-allotment-water-rosters-turn-exchanges-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "seed": "required",
+        "endpoint": "/api/demo/load",
+        "resetEndpoint": "/api/demo/reset",
+        "expectedRows": {
+            "plots": 3,
+            "outlets": 2,
+            "allocations": 3,
+            "turns": 5,
+            "exchanges": 1,
+            "usages": 2
+        }
+    },
+    "tables": [
+        "plots",
+        "outlets",
+        "allocations",
+        "turns",
+        "exchanges",
+        "usages"
+    ],
+    "writableTables": [
+        "plots"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

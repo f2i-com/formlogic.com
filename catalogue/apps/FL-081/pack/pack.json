@@ -1,0 +1,40 @@
+{
+  "id": "fl-081-clothing-alterations-orders",
+  "slug": "fl-081-clothing-alterations-orders",
+  "catalogueId": "FL-081",
+  "name": "Clothing Alterations & Fitting Orders",
+  "shortName": "Clothing Alterations & Fitting Orders",
+  "description": "Tailoring and dressmaking workbench for multi-garment alteration tickets, interactive garment sketches, fitting diaries, exact measurements, partial counter collections (collecting trousers leaves an unfinished jacket open on the ticket), and manual payments.",
+  "icon": "Scissors",
+  "category": "Retail & specialist shops",
+  "tags": [
+    "tailor",
+    "dressmaking"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-081-clothing-alterations-orders.softn",
+  "softnArchiveSha256": "c04a66c3795760ded020ef2ce71b9848af1f3506b9681060a0eb0c14e713d040",
+  "softnPackAppId": "fl-081-clothing-alterations-orders-app",
+  "formsPackAppId": "fl-081-clothing-alterations-orders-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "services",
+    "customers",
+    "tickets",
+    "pickups",
+    "garments",
+    "fittings",
+    "measurements",
+    "tasks",
+    "payments"
+  ],
+  "formCount": 9,
+  "appCount": 2,
+  "screenshots": []
+}

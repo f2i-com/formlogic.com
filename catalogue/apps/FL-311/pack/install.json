@@ -1,0 +1,1874 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-311-hotel-room-block-pickup-release",
+        "name": "Hotel Room Block Pickup & Release (SoftN + Forms)",
+        "description": "Manage commercial hotel group room allotments by night, track individual multi-night pickup uptake, release unused inventory at cutoff dates, and produce guest-identity-free organiser summaries.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-311"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "room-types",
+            "title": "Room Types",
+            "icon": "Layers",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"room_types\" in Hotel Room Block Pickup & Release.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Room Types",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-311-hotel-room-block-pickup-release-app",
+                    "table": "room_types",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "type_code": "type_code",
+                        "name": "name",
+                        "bed_config": "bed_config",
+                        "max_occupancy": "max_occupancy",
+                        "total_inventory": "total_inventory",
+                        "default_rate_cents": "default_rate_cents",
+                        "notes": "notes",
+                        "wing_code": "wing_code"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Room Types",
+                    "description": "Synced live to SQLite table \"room_types\" in Hotel Room Block Pickup & Release. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "type_code",
+                    "type": "short_text",
+                    "label": "Type Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "bed_config",
+                    "type": "short_text",
+                    "label": "Bed Config",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_occupancy",
+                    "type": "number",
+                    "label": "Max Occupancy",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_inventory",
+                    "type": "number",
+                    "label": "Total Inventory",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_rate_cents",
+                    "type": "number",
+                    "label": "Default Rate (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "wing_code",
+                    "type": "short_text",
+                    "label": "Wing Code",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Room Types",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:room-types",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Room Types",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:room-types",
+                                "titleField": "name",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "groups",
+            "title": "Groups",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"groups\" in Hotel Room Block Pickup & Release.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Groups",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-311-hotel-room-block-pickup-release-app",
+                    "table": "groups",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "group_code": "group_code",
+                        "group_name": "group_name",
+                        "event_type": "event_type",
+                        "organiser_name": "organiser_name",
+                        "organiser_org": "organiser_org",
+                        "organiser_email": "organiser_email",
+                        "organiser_phone": "organiser_phone",
+                        "organiser_user_id": "organiser_user_id",
+                        "agreement_ref": "agreement_ref",
+                        "agreement_url": "agreement_url",
+                        "arrival_date": "arrival_date",
+                        "departure_date": "departure_date",
+                        "cutoff_date": "cutoff_date",
+                        "attrition_min_pct": "attrition_min_pct",
+                        "status": "status",
+                        "total_held_room_nights": "total_held_room_nights",
+                        "total_picked_up_room_nights": "total_picked_up_room_nights",
+                        "total_released_room_nights": "total_released_room_nights",
+                        "total_remaining_room_nights": "total_remaining_room_nights",
+                        "contracted_revenue_cents": "contracted_revenue_cents",
+                        "picked_up_revenue_cents": "picked_up_revenue_cents",
+                        "notes": "notes",
+                        "sales_manager_ref": "sales_manager_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Hotel Room Block Pickup & Release application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Groups",
+                    "description": "Read-only reporting view bound to SQLite table \"groups\" in Hotel Room Block Pickup & Release. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "group_code",
+                    "type": "short_text",
+                    "label": "Group Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "group_name",
+                    "type": "short_text",
+                    "label": "Group Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "event_type",
+                    "type": "short_text",
+                    "label": "Event Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "organiser_name",
+                    "type": "short_text",
+                    "label": "Organiser Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "organiser_org",
+                    "type": "short_text",
+                    "label": "Organiser Org",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "organiser_email",
+                    "type": "email",
+                    "label": "Organiser Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "organiser_phone",
+                    "type": "phone",
+                    "label": "Organiser Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "organiser_user_id",
+                    "type": "short_text",
+                    "label": "Organiser User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "agreement_ref",
+                    "type": "short_text",
+                    "label": "Agreement Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "agreement_url",
+                    "type": "url",
+                    "label": "Agreement URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "arrival_date",
+                    "type": "date",
+                    "label": "Arrival Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "departure_date",
+                    "type": "date",
+                    "label": "Departure Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cutoff_date",
+                    "type": "date",
+                    "label": "Cutoff Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "attrition_min_pct",
+                    "type": "number",
+                    "label": "Attrition Min Pct",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_held_room_nights",
+                    "type": "number",
+                    "label": "Total Held Room Nights",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_picked_up_room_nights",
+                    "type": "number",
+                    "label": "Total Picked Up Room Nights",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_released_room_nights",
+                    "type": "number",
+                    "label": "Total Released Room Nights",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_remaining_room_nights",
+                    "type": "number",
+                    "label": "Total Remaining Room Nights",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contracted_revenue_cents",
+                    "type": "number",
+                    "label": "Contracted Revenue (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "picked_up_revenue_cents",
+                    "type": "number",
+                    "label": "Picked Up Revenue (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sales_manager_ref",
+                    "type": "short_text",
+                    "label": "Sales Manager Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Groups",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:groups",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Groups by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:groups",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Groups",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:groups",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "block-nights",
+            "title": "Block Nights",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"block_nights\" in Hotel Room Block Pickup & Release.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Block Nights",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-311-hotel-room-block-pickup-release-app",
+                    "table": "block_nights",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "group_id": "group_id",
+                        "stay_date": "stay_date",
+                        "cutoff_date": "cutoff_date",
+                        "status": "status",
+                        "held_rooms": "held_rooms",
+                        "picked_up_rooms": "picked_up_rooms",
+                        "released_rooms": "released_rooms",
+                        "remaining_rooms": "remaining_rooms",
+                        "contracted_revenue_cents": "contracted_revenue_cents",
+                        "picked_up_revenue_cents": "picked_up_revenue_cents",
+                        "notes": "notes",
+                        "event_day_label": "event_day_label"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Hotel Room Block Pickup & Release application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Block Nights",
+                    "description": "Read-only reporting view bound to SQLite table \"block_nights\" in Hotel Room Block Pickup & Release. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "group_id",
+                    "type": "linked_record",
+                    "label": "Group",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:groups",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "stay_date",
+                    "type": "date",
+                    "label": "Stay Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cutoff_date",
+                    "type": "date",
+                    "label": "Cutoff Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "held_rooms",
+                    "type": "number",
+                    "label": "Held Rooms",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "picked_up_rooms",
+                    "type": "number",
+                    "label": "Picked Up Rooms",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "released_rooms",
+                    "type": "number",
+                    "label": "Released Rooms",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "remaining_rooms",
+                    "type": "number",
+                    "label": "Remaining Rooms",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contracted_revenue_cents",
+                    "type": "number",
+                    "label": "Contracted Revenue (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "picked_up_revenue_cents",
+                    "type": "number",
+                    "label": "Picked Up Revenue (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "event_day_label",
+                    "type": "short_text",
+                    "label": "Event Day Label",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Block Nights",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:block-nights",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Block Nights by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:block-nights",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Block Nights",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:block-nights",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "allotments",
+            "title": "Allotments",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"allotments\" in Hotel Room Block Pickup & Release.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Allotments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-311-hotel-room-block-pickup-release-app",
+                    "table": "allotments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "allotment_code": "allotment_code",
+                        "group_id": "group_id",
+                        "block_night_id": "block_night_id",
+                        "room_type_id": "room_type_id",
+                        "stay_date": "stay_date",
+                        "cutoff_date": "cutoff_date",
+                        "held_rooms": "held_rooms",
+                        "picked_up_rooms": "picked_up_rooms",
+                        "released_rooms": "released_rooms",
+                        "remaining_rooms": "remaining_rooms",
+                        "nightly_rate_cents": "nightly_rate_cents",
+                        "status": "status",
+                        "notes": "notes",
+                        "rate_plan_code": "rate_plan_code"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Hotel Room Block Pickup & Release application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Allotments",
+                    "description": "Read-only reporting view bound to SQLite table \"allotments\" in Hotel Room Block Pickup & Release. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allotment_code",
+                    "type": "short_text",
+                    "label": "Allotment Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "group_id",
+                    "type": "linked_record",
+                    "label": "Group",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:groups",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "block_night_id",
+                    "type": "linked_record",
+                    "label": "Block Night",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:block-nights",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "room_type_id",
+                    "type": "linked_record",
+                    "label": "Room Type",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:room-types",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "stay_date",
+                    "type": "date",
+                    "label": "Stay Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cutoff_date",
+                    "type": "date",
+                    "label": "Cutoff Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "held_rooms",
+                    "type": "number",
+                    "label": "Held Rooms",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "picked_up_rooms",
+                    "type": "number",
+                    "label": "Picked Up Rooms",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "released_rooms",
+                    "type": "number",
+                    "label": "Released Rooms",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "remaining_rooms",
+                    "type": "number",
+                    "label": "Remaining Rooms",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "nightly_rate_cents",
+                    "type": "number",
+                    "label": "Nightly Rate (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rate_plan_code",
+                    "type": "short_text",
+                    "label": "Rate Plan Code",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Allotments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:allotments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Allotments by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:allotments",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Allotments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:allotments",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "pickups",
+            "title": "Pickups",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"pickups\" in Hotel Room Block Pickup & Release.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Pickups",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-311-hotel-room-block-pickup-release-app",
+                    "table": "pickups",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "booking_ref": "booking_ref",
+                        "group_id": "group_id",
+                        "room_type_id": "room_type_id",
+                        "check_in_date": "check_in_date",
+                        "check_out_date": "check_out_date",
+                        "nights_count": "nights_count",
+                        "rooms_count": "rooms_count",
+                        "total_room_nights": "total_room_nights",
+                        "nightly_rate_cents": "nightly_rate_cents",
+                        "total_value_cents": "total_value_cents",
+                        "guest_name": "guest_name",
+                        "guest_email": "guest_email",
+                        "guest_phone": "guest_phone",
+                        "special_requests": "special_requests",
+                        "status": "status",
+                        "cancel_reason": "cancel_reason",
+                        "booked_by": "booked_by",
+                        "notes": "notes",
+                        "pms_confirmation_ref": "pms_confirmation_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Hotel Room Block Pickup & Release application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Pickups",
+                    "description": "Read-only reporting view bound to SQLite table \"pickups\" in Hotel Room Block Pickup & Release. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "booking_ref",
+                    "type": "short_text",
+                    "label": "Booking Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "group_id",
+                    "type": "linked_record",
+                    "label": "Group",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:groups",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "room_type_id",
+                    "type": "linked_record",
+                    "label": "Room Type",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:room-types",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "check_in_date",
+                    "type": "date",
+                    "label": "Check In Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "check_out_date",
+                    "type": "date",
+                    "label": "Check Out Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "nights_count",
+                    "type": "number",
+                    "label": "Nights Count",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "rooms_count",
+                    "type": "number",
+                    "label": "Rooms Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_room_nights",
+                    "type": "number",
+                    "label": "Total Room Nights",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "nightly_rate_cents",
+                    "type": "number",
+                    "label": "Nightly Rate (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_value_cents",
+                    "type": "number",
+                    "label": "Total Value (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "guest_name",
+                    "type": "short_text",
+                    "label": "Guest Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "guest_email",
+                    "type": "email",
+                    "label": "Guest Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "guest_phone",
+                    "type": "phone",
+                    "label": "Guest Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "special_requests",
+                    "type": "short_text",
+                    "label": "Special Requests",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "booked_by",
+                    "type": "short_text",
+                    "label": "Booked By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pms_confirmation_ref",
+                    "type": "short_text",
+                    "label": "Pms Confirmation Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Pickups",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pickups",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Pickups by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pickups",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Pickups",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:pickups",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "releases",
+            "title": "Releases",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"releases\" in Hotel Room Block Pickup & Release.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Releases",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-311-hotel-room-block-pickup-release-app",
+                    "table": "releases",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "release_code": "release_code",
+                        "group_id": "group_id",
+                        "block_night_id": "block_night_id",
+                        "allotment_id": "allotment_id",
+                        "room_type_id": "room_type_id",
+                        "stay_date": "stay_date",
+                        "rooms_released": "rooms_released",
+                        "release_type": "release_type",
+                        "released_on": "released_on",
+                        "reason": "reason",
+                        "released_by": "released_by",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "notes": "notes",
+                        "release_batch_ref": "release_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Hotel Room Block Pickup & Release application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Releases",
+                    "description": "Read-only reporting view bound to SQLite table \"releases\" in Hotel Room Block Pickup & Release. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "release_code",
+                    "type": "short_text",
+                    "label": "Release Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "group_id",
+                    "type": "linked_record",
+                    "label": "Group",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:groups",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "block_night_id",
+                    "type": "linked_record",
+                    "label": "Block Night",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:block-nights",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "allotment_id",
+                    "type": "linked_record",
+                    "label": "Allotment",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:allotments",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "room_type_id",
+                    "type": "linked_record",
+                    "label": "Room Type",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:room-types",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "stay_date",
+                    "type": "date",
+                    "label": "Stay Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "rooms_released",
+                    "type": "number",
+                    "label": "Rooms Released",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "release_type",
+                    "type": "short_text",
+                    "label": "Release Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "released_on",
+                    "type": "short_text",
+                    "label": "Released On",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reason",
+                    "type": "long_text",
+                    "label": "Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "released_by",
+                    "type": "short_text",
+                    "label": "Released By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "release_batch_ref",
+                    "type": "short_text",
+                    "label": "Release Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Releases",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:releases",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Releases by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:releases",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Releases",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:releases",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-311-hotel-room-block-pickup-release-app",
+            "name": "Hotel Room Block Pickup & Release",
+            "description": "Manage commercial hotel group room allotments by night, track individual multi-night pickup uptake, release unused inventory at cutoff dates, and produce guest-identity-free organiser summaries.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-311-hotel-room-block-pickup-release-forms",
+            "name": "Hotel Room Block Pickup & Release Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Hotel Room Block Pickup & Release's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-311-hotel-room-block-pickup-release-app",
+                "linkedSoftnAppId": "@packApp:fl-311-hotel-room-block-pickup-release-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "room-types",
+                    "displayName": "Room Types",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "groups",
+                    "displayName": "Groups",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "block-nights",
+                    "displayName": "Block Nights",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "allotments",
+                    "displayName": "Allotments",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "pickups",
+                    "displayName": "Pickups",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "releases",
+                    "displayName": "Releases",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_room_types",
+                    "kind": "chart",
+                    "name": "Total Room Types",
+                    "spec": {
+                        "formId": "@pack:room-types",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_groups",
+                    "kind": "chart",
+                    "name": "Total Groups",
+                    "spec": {
+                        "formId": "@pack:groups",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_groups",
+                    "kind": "chart",
+                    "name": "Groups by Status",
+                    "spec": {
+                        "formId": "@pack:groups",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_block_nights",
+                    "kind": "chart",
+                    "name": "Total Block Nights",
+                    "spec": {
+                        "formId": "@pack:block-nights",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_allotments",
+                    "kind": "chart",
+                    "name": "Total Allotments",
+                    "spec": {
+                        "formId": "@pack:allotments",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Room Types",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:room-types",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Groups",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:groups",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Groups by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:groups",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Block Nights",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:block-nights",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Allotments",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:allotments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "room-types",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "room-types",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "room-types",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "room-types",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "groups",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "groups",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "block-nights",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "block-nights",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "allotments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "allotments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "pickups",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pickups",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "releases",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "releases",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "room-types",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "room-types",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "groups",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "groups",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "block-nights",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "block-nights",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "allotments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "allotments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "pickups",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pickups",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "releases",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "releases",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

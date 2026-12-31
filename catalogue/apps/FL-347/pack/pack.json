@@ -1,0 +1,68 @@
+{
+    "id": "fl-347-shift-production-targets-shortfall-reasons",
+    "slug": "fl-347-shift-production-targets-shortfall-reasons",
+    "catalogueId": "FL-347",
+    "name": "Shift Production Targets & Shortfall Reasons",
+    "shortName": "Shift Production Targets & Shortfall Reasons",
+    "description": "Freeze shift production targets by work area and material at shift start, compare posted actual quantities against original and revised plans, attribute shortfall reasons with Pareto tracking, and hand off unexplained gaps on supervisor sign-off.",
+    "icon": "Pickaxe",
+    "category": "Mine and quarry operations",
+    "tags": [
+        "fl-347",
+        "shift-production-targets",
+        "shortfall-reasons",
+        "mine-planning",
+        "shift-handover",
+        "mine-and-quarry-operations"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-347-shift-production-targets-shortfall-reasons.softn",
+    "softnArchiveSha256": "9c33626df3de4826f469ded3a94864f299542c4e72dd803d498ce24c2b265268",
+    "softnPackAppId": "fl-347-shift-production-targets-shortfall-reasons-app",
+    "formsPackAppId": "fl-347-shift-production-targets-shortfall-reasons-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Perth",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "work_areas": 4,
+            "materials": 4,
+            "shifts": 3,
+            "baseline_targets": 6,
+            "target_revisions": 3,
+            "actual_outputs": 7,
+            "shortfall_reasons": 5
+        }
+    },
+    "tables": [
+        "work_areas",
+        "materials",
+        "shifts",
+        "baseline_targets",
+        "target_revisions",
+        "actual_outputs",
+        "shortfall_reasons"
+    ],
+    "writableTables": [
+        "work_areas",
+        "materials"
+    ],
+    "formCount": 7,
+    "appCount": 2,
+    "screenshots": []
+}

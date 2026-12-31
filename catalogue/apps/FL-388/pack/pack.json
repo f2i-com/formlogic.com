@@ -1,0 +1,60 @@
+{
+    "id": "fl-388-garment-pattern-grading-review",
+    "slug": "fl-388-garment-pattern-grading-review",
+    "catalogueId": "FL-388",
+    "name": "Garment Pattern Grading Review",
+    "shortName": "Garment Pattern Grading Review",
+    "description": "Display graded garment measurements against a base sample, highlight missing sizes and out-of-tolerance variances against designer-supplied grade rules, manage exception sign-offs, and seal immutable production pattern versions.",
+    "icon": "Ruler",
+    "category": "Textiles and apparel",
+    "tags": [
+        "fl-388"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-388-garment-pattern-grading-review.softn",
+    "softnArchiveSha256": "d601dd74677ffc8144b8888f356178911731242e71054dec3d2cd12e4ba3b060",
+    "softnPackAppId": "fl-388-garment-pattern-grading-review-app",
+    "formsPackAppId": "fl-388-garment-pattern-grading-review-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "seed": "required",
+        "loadEndpoint": "/api/demo/load",
+        "resetEndpoint": "/api/demo/reset",
+        "expectedRows": {
+            "garment_patterns": 2,
+            "pattern_sizes": 8,
+            "measurement_points": 5,
+            "pattern_versions": 2,
+            "grading_increments": 6,
+            "graded_measurements": 21,
+            "grading_exceptions": 1,
+            "production_releases": 1
+        }
+    },
+    "tables": [
+        "garment_patterns",
+        "pattern_sizes",
+        "measurement_points",
+        "pattern_versions",
+        "grading_increments",
+        "graded_measurements",
+        "grading_exceptions",
+        "production_releases"
+    ],
+    "writableTables": [
+        "garment_patterns"
+    ],
+    "formCount": 8,
+    "appCount": 2,
+    "screenshots": []
+}

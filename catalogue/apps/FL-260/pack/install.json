@@ -1,0 +1,2029 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-260-unbilled-work-invoice-coverage",
+        "name": "Unbilled Work & Invoice Coverage (SoftN + Forms)",
+        "description": "Compare approved labour, materials, and call-outs against billed invoice lines, record justified exclusions, group uncovered billable work by customer, and prepare an approved draft billing handoff with evidence.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-260",
+            "unbilled-work",
+            "invoice-coverage",
+            "trades-billing",
+            "wip-review"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "jobs",
+            "title": "Jobs",
+            "icon": "ClipboardCheck",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"jobs\" in Unbilled Work & Invoice Coverage.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Jobs",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-260-unbilled-work-invoice-coverage-app",
+                    "table": "jobs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "job_number": "job_number",
+                        "customer_code": "customer_code",
+                        "customer_name": "customer_name",
+                        "site_address": "site_address",
+                        "contact_name": "contact_name",
+                        "email": "email",
+                        "phone": "phone",
+                        "service_type": "service_type",
+                        "job_status": "job_status",
+                        "completed_date": "completed_date",
+                        "external_job_ref": "external_job_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                }
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Jobs",
+                    "description": "Synced live to SQLite table \"jobs\" in Unbilled Work & Invoice Coverage. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "job_number",
+                    "type": "short_text",
+                    "label": "Job Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_code",
+                    "type": "short_text",
+                    "label": "Customer Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_name",
+                    "type": "short_text",
+                    "label": "Customer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "site_address",
+                    "type": "long_text",
+                    "label": "Site Address",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_name",
+                    "type": "short_text",
+                    "label": "Contact Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "email",
+                    "type": "email",
+                    "label": "Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "phone",
+                    "type": "phone",
+                    "label": "Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "service_type",
+                    "type": "short_text",
+                    "label": "Service Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "job_status",
+                    "type": "short_text",
+                    "label": "Job Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_date",
+                    "type": "date",
+                    "label": "Completed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "external_job_ref",
+                    "type": "short_text",
+                    "label": "External Job Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Jobs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:jobs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Jobs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:jobs",
+                                "titleField": "customer_name",
+                                "limit": 10,
+                                "subtitleField": "email"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "approved-items",
+            "title": "Approved Items",
+            "icon": "ClipboardCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"approved_items\" in Unbilled Work & Invoice Coverage.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Approved Items",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-260-unbilled-work-invoice-coverage-app",
+                    "table": "approved_items",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "job_id": "job_id",
+                        "customer_code": "customer_code",
+                        "customer_name": "customer_name",
+                        "source_ref": "source_ref",
+                        "item_type": "item_type",
+                        "description": "description",
+                        "work_date": "work_date",
+                        "technician_name": "technician_name",
+                        "unit_label": "unit_label",
+                        "approved_qty_milli": "approved_qty_milli",
+                        "unit_rate_cents": "unit_rate_cents",
+                        "approved_cents": "approved_cents",
+                        "billed_qty_milli": "billed_qty_milli",
+                        "billed_cents": "billed_cents",
+                        "excluded_qty_milli": "excluded_qty_milli",
+                        "excluded_cents": "excluded_cents",
+                        "uncovered_qty_milli": "uncovered_qty_milli",
+                        "uncovered_cents": "uncovered_cents",
+                        "coverage_status": "coverage_status",
+                        "evidence_note": "evidence_note",
+                        "import_batch_ref": "import_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Unbilled Work & Invoice Coverage application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Approved Items",
+                    "description": "Read-only reporting view bound to SQLite table \"approved_items\" in Unbilled Work & Invoice Coverage. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "job_id",
+                    "type": "linked_record",
+                    "label": "Job",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:jobs",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "email"
+                        ]
+                    }
+                },
+                {
+                    "id": "customer_code",
+                    "type": "short_text",
+                    "label": "Customer Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_name",
+                    "type": "short_text",
+                    "label": "Customer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "source_ref",
+                    "type": "short_text",
+                    "label": "Source Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "item_type",
+                    "type": "short_text",
+                    "label": "Item Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "description",
+                    "type": "long_text",
+                    "label": "Description",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "work_date",
+                    "type": "date",
+                    "label": "Work Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "technician_name",
+                    "type": "short_text",
+                    "label": "Technician Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_label",
+                    "type": "short_text",
+                    "label": "Unit Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_qty_milli",
+                    "type": "number",
+                    "label": "Approved Qty Milli",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_rate_cents",
+                    "type": "number",
+                    "label": "Unit Rate (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_cents",
+                    "type": "number",
+                    "label": "Approved (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "billed_qty_milli",
+                    "type": "number",
+                    "label": "Billed Qty Milli",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "billed_cents",
+                    "type": "number",
+                    "label": "Billed (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "excluded_qty_milli",
+                    "type": "number",
+                    "label": "Excluded Qty Milli",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "excluded_cents",
+                    "type": "number",
+                    "label": "Excluded (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "uncovered_qty_milli",
+                    "type": "number",
+                    "label": "Uncovered Qty Milli",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "uncovered_cents",
+                    "type": "number",
+                    "label": "Uncovered (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "coverage_status",
+                    "type": "short_text",
+                    "label": "Coverage Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "evidence_note",
+                    "type": "long_text",
+                    "label": "Evidence Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "import_batch_ref",
+                    "type": "short_text",
+                    "label": "Import Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Approved Items",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:approved-items",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Approved Items",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:approved-items",
+                                "titleField": "customer_name",
+                                "limit": 10,
+                                "subtitleField": "description"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "invoice-lines",
+            "title": "Invoice Lines",
+            "icon": "ClipboardCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"invoice_lines\" in Unbilled Work & Invoice Coverage.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Invoice Lines",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-260-unbilled-work-invoice-coverage-app",
+                    "table": "invoice_lines",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "job_id": "job_id",
+                        "customer_code": "customer_code",
+                        "customer_name": "customer_name",
+                        "invoice_number": "invoice_number",
+                        "invoice_line_number": "invoice_line_number",
+                        "item_type": "item_type",
+                        "description": "description",
+                        "invoice_date": "invoice_date",
+                        "unit_label": "unit_label",
+                        "billed_qty_milli": "billed_qty_milli",
+                        "unit_rate_cents": "unit_rate_cents",
+                        "billed_cents": "billed_cents",
+                        "allocated_qty_milli": "allocated_qty_milli",
+                        "allocated_cents": "allocated_cents",
+                        "unallocated_qty_milli": "unallocated_qty_milli",
+                        "unallocated_cents": "unallocated_cents",
+                        "status": "status",
+                        "import_batch_ref": "import_batch_ref",
+                        "external_invoice_ref": "external_invoice_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Unbilled Work & Invoice Coverage application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Invoice Lines",
+                    "description": "Read-only reporting view bound to SQLite table \"invoice_lines\" in Unbilled Work & Invoice Coverage. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "job_id",
+                    "type": "linked_record",
+                    "label": "Job",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:jobs",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "email"
+                        ]
+                    }
+                },
+                {
+                    "id": "customer_code",
+                    "type": "short_text",
+                    "label": "Customer Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_name",
+                    "type": "short_text",
+                    "label": "Customer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "invoice_number",
+                    "type": "short_text",
+                    "label": "Invoice Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "invoice_line_number",
+                    "type": "short_text",
+                    "label": "Invoice Line Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "item_type",
+                    "type": "short_text",
+                    "label": "Item Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "description",
+                    "type": "long_text",
+                    "label": "Description",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "invoice_date",
+                    "type": "date",
+                    "label": "Invoice Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_label",
+                    "type": "short_text",
+                    "label": "Unit Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "billed_qty_milli",
+                    "type": "number",
+                    "label": "Billed Qty Milli",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_rate_cents",
+                    "type": "number",
+                    "label": "Unit Rate (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "billed_cents",
+                    "type": "number",
+                    "label": "Billed (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "allocated_qty_milli",
+                    "type": "number",
+                    "label": "Allocated Qty Milli",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allocated_cents",
+                    "type": "number",
+                    "label": "Allocated (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unallocated_qty_milli",
+                    "type": "number",
+                    "label": "Unallocated Qty Milli",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "unallocated_cents",
+                    "type": "number",
+                    "label": "Unallocated (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "import_batch_ref",
+                    "type": "short_text",
+                    "label": "Import Batch Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "external_invoice_ref",
+                    "type": "short_text",
+                    "label": "External Invoice Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Invoice Lines",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:invoice-lines",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Invoice Lines by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:invoice-lines",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Invoice Lines",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:invoice-lines",
+                                "titleField": "customer_name",
+                                "limit": 10,
+                                "subtitleField": "invoice_number"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "coverages",
+            "title": "Coverages",
+            "icon": "ClipboardCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"coverages\" in Unbilled Work & Invoice Coverage.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Coverages",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-260-unbilled-work-invoice-coverage-app",
+                    "table": "coverages",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "job_id": "job_id",
+                        "approved_item_id": "approved_item_id",
+                        "invoice_line_id": "invoice_line_id",
+                        "covered_qty_milli": "covered_qty_milli",
+                        "covered_cents": "covered_cents",
+                        "status": "status",
+                        "linked_by": "linked_by",
+                        "linked_at": "linked_at",
+                        "reversed_by": "reversed_by",
+                        "reversed_at": "reversed_at",
+                        "reversal_reason": "reversal_reason",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Unbilled Work & Invoice Coverage application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Coverages",
+                    "description": "Read-only reporting view bound to SQLite table \"coverages\" in Unbilled Work & Invoice Coverage. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "job_id",
+                    "type": "linked_record",
+                    "label": "Job",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:jobs",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "email"
+                        ]
+                    }
+                },
+                {
+                    "id": "approved_item_id",
+                    "type": "linked_record",
+                    "label": "Approved Item",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:approved-items",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "description"
+                        ]
+                    }
+                },
+                {
+                    "id": "invoice_line_id",
+                    "type": "linked_record",
+                    "label": "Invoice Line",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:invoice-lines",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "invoice_number"
+                        ]
+                    }
+                },
+                {
+                    "id": "covered_qty_milli",
+                    "type": "number",
+                    "label": "Covered Qty Milli",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "covered_cents",
+                    "type": "number",
+                    "label": "Covered (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "linked_by",
+                    "type": "url",
+                    "label": "Linked By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "linked_at",
+                    "type": "url",
+                    "label": "Linked At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reversed_by",
+                    "type": "short_text",
+                    "label": "Reversed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reversed_at",
+                    "type": "short_text",
+                    "label": "Reversed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reversal_reason",
+                    "type": "long_text",
+                    "label": "Reversal Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Coverages",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:coverages",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Coverages by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:coverages",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Coverages",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:coverages",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "exclusions",
+            "title": "Exclusions",
+            "icon": "ClipboardCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"exclusions\" in Unbilled Work & Invoice Coverage.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Exclusions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-260-unbilled-work-invoice-coverage-app",
+                    "table": "exclusions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "job_id": "job_id",
+                        "approved_item_id": "approved_item_id",
+                        "reason_code": "reason_code",
+                        "reason_text": "reason_text",
+                        "excluded_qty_milli": "excluded_qty_milli",
+                        "excluded_cents": "excluded_cents",
+                        "status": "status",
+                        "recorded_by": "recorded_by",
+                        "recorded_at": "recorded_at",
+                        "reversed_by": "reversed_by",
+                        "reversed_at": "reversed_at",
+                        "reversal_reason": "reversal_reason"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Unbilled Work & Invoice Coverage application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Exclusions",
+                    "description": "Read-only reporting view bound to SQLite table \"exclusions\" in Unbilled Work & Invoice Coverage. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "job_id",
+                    "type": "linked_record",
+                    "label": "Job",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:jobs",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "email"
+                        ]
+                    }
+                },
+                {
+                    "id": "approved_item_id",
+                    "type": "linked_record",
+                    "label": "Approved Item",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:approved-items",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "description"
+                        ]
+                    }
+                },
+                {
+                    "id": "reason_code",
+                    "type": "long_text",
+                    "label": "Reason Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reason_text",
+                    "type": "long_text",
+                    "label": "Reason Text",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "excluded_qty_milli",
+                    "type": "number",
+                    "label": "Excluded Qty Milli",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "excluded_cents",
+                    "type": "number",
+                    "label": "Excluded (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_at",
+                    "type": "short_text",
+                    "label": "Recorded At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reversed_by",
+                    "type": "short_text",
+                    "label": "Reversed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reversed_at",
+                    "type": "short_text",
+                    "label": "Reversed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reversal_reason",
+                    "type": "long_text",
+                    "label": "Reversal Reason",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Exclusions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:exclusions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Exclusions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:exclusions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Exclusions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:exclusions",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "handoff-batches",
+            "title": "Handoff Batches",
+            "icon": "ClipboardCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"handoff_batches\" in Unbilled Work & Invoice Coverage.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Handoff Batches",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-260-unbilled-work-invoice-coverage-app",
+                    "table": "handoff_batches",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "handoff_ref": "handoff_ref",
+                        "customer_code": "customer_code",
+                        "customer_name": "customer_name",
+                        "status": "status",
+                        "item_count": "item_count",
+                        "total_qty_milli": "total_qty_milli",
+                        "total_billable_cents": "total_billable_cents",
+                        "prepared_by": "prepared_by",
+                        "approved_by": "approved_by",
+                        "approved_at": "approved_at",
+                        "exported_at": "exported_at",
+                        "voided_at": "voided_at",
+                        "void_reason": "void_reason",
+                        "evidence_summary": "evidence_summary",
+                        "target_billing_date": "target_billing_date"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Unbilled Work & Invoice Coverage application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Handoff Batches",
+                    "description": "Read-only reporting view bound to SQLite table \"handoff_batches\" in Unbilled Work & Invoice Coverage. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "handoff_ref",
+                    "type": "short_text",
+                    "label": "Handoff Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_code",
+                    "type": "short_text",
+                    "label": "Customer Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_name",
+                    "type": "short_text",
+                    "label": "Customer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "item_count",
+                    "type": "number",
+                    "label": "Item Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_qty_milli",
+                    "type": "number",
+                    "label": "Total Qty Milli",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_billable_cents",
+                    "type": "number",
+                    "label": "Total Billable (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "prepared_by",
+                    "type": "short_text",
+                    "label": "Prepared By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_by",
+                    "type": "short_text",
+                    "label": "Approved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_at",
+                    "type": "short_text",
+                    "label": "Approved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "exported_at",
+                    "type": "short_text",
+                    "label": "Exported At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "evidence_summary",
+                    "type": "long_text",
+                    "label": "Evidence Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "target_billing_date",
+                    "type": "date",
+                    "label": "Target Billing Date",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Handoff Batches",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:handoff-batches",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Handoff Batches by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:handoff-batches",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Handoff Batches",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:handoff-batches",
+                                "titleField": "customer_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "handoff-lines",
+            "title": "Handoff Lines",
+            "icon": "ClipboardCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"handoff_lines\" in Unbilled Work & Invoice Coverage.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Handoff Lines",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-260-unbilled-work-invoice-coverage-app",
+                    "table": "handoff_lines",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "handoff_batch_id": "handoff_batch_id",
+                        "job_id": "job_id",
+                        "approved_item_id": "approved_item_id",
+                        "billable_qty_milli": "billable_qty_milli",
+                        "unit_rate_cents": "unit_rate_cents",
+                        "billable_cents": "billable_cents",
+                        "evidence_snapshot": "evidence_snapshot",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Unbilled Work & Invoice Coverage application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Handoff Lines",
+                    "description": "Read-only reporting view bound to SQLite table \"handoff_lines\" in Unbilled Work & Invoice Coverage. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "handoff_batch_id",
+                    "type": "linked_record",
+                    "label": "Handoff Batch",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:handoff-batches",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "job_id",
+                    "type": "linked_record",
+                    "label": "Job",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:jobs",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "email"
+                        ]
+                    }
+                },
+                {
+                    "id": "approved_item_id",
+                    "type": "linked_record",
+                    "label": "Approved Item",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:approved-items",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "description"
+                        ]
+                    }
+                },
+                {
+                    "id": "billable_qty_milli",
+                    "type": "number",
+                    "label": "Billable Qty Milli",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_rate_cents",
+                    "type": "number",
+                    "label": "Unit Rate (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "billable_cents",
+                    "type": "number",
+                    "label": "Billable (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "evidence_snapshot",
+                    "type": "long_text",
+                    "label": "Evidence Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Handoff Lines",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:handoff-lines",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Handoff Lines by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:handoff-lines",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Handoff Lines",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:handoff-lines",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-260-unbilled-work-invoice-coverage-app",
+            "name": "Unbilled Work & Invoice Coverage",
+            "description": "Compare approved labour, materials, and call-outs against billed invoice lines, record justified exclusions, group uncovered billable work by customer, and prepare an approved draft billing handoff with evidence.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-260-unbilled-work-invoice-coverage-forms",
+            "name": "Unbilled Work & Invoice Coverage Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Unbilled Work & Invoice Coverage's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-260-unbilled-work-invoice-coverage-app",
+                "linkedSoftnAppId": "@packApp:fl-260-unbilled-work-invoice-coverage-app"
+            },
+            "theme": {
+                "primaryColor": "#1e3a5f",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "jobs",
+                    "displayName": "Jobs",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "approved-items",
+                    "displayName": "Approved Items",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "invoice-lines",
+                    "displayName": "Invoice Lines",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "coverages",
+                    "displayName": "Coverages",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "exclusions",
+                    "displayName": "Exclusions",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "handoff-batches",
+                    "displayName": "Handoff Batches",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "handoff-lines",
+                    "displayName": "Handoff Lines",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_jobs",
+                    "kind": "chart",
+                    "name": "Total Jobs",
+                    "spec": {
+                        "formId": "@pack:jobs",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_approved_items",
+                    "kind": "chart",
+                    "name": "Total Approved Items",
+                    "spec": {
+                        "formId": "@pack:approved-items",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "kpi_invoice_lines",
+                    "kind": "chart",
+                    "name": "Total Invoice Lines",
+                    "spec": {
+                        "formId": "@pack:invoice-lines",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_coverages",
+                    "kind": "chart",
+                    "name": "Total Coverages",
+                    "spec": {
+                        "formId": "@pack:coverages",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Jobs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:jobs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Approved Items",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:approved-items",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Invoice Lines",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:invoice-lines",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Coverages",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:coverages",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "jobs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "jobs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "jobs",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "jobs",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "approved-items",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "approved-items",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "invoice-lines",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "invoice-lines",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "coverages",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "coverages",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "exclusions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "exclusions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "handoff-batches",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "handoff-batches",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "handoff-lines",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "handoff-lines",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "jobs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "jobs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "approved-items",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "approved-items",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "invoice-lines",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "invoice-lines",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "coverages",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "coverages",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "exclusions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "exclusions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "handoff-batches",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "handoff-batches",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "handoff-lines",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "handoff-lines",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "fl-231-staff-rostering-swaps",
+  "slug": "fl-231-staff-rostering-swaps",
+  "catalogueId": "FL-231",
+  "name": "Staff Rostering & Shift Swaps",
+  "shortName": "Staff Rostering & Shift Swaps",
+  "description": "Publish weekly staff rosters by required role, manage employee shift swap offers and replacement nominations, and enforce supervisor conflict review before assignments transfer.",
+  "icon": "Layers",
+  "category": "Staffing & workplace operations",
+  "tags": [
+    "employee scheduling",
+    "shift exchange"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-231-staff-rostering-swaps.softn",
+  "softnArchiveSha256": "5e69d099f5b2f71f0c64831d222ade388bd1e5d03e495f8064bec4778598f860",
+  "softnPackAppId": "fl-231-staff-rostering-swaps-app",
+  "formsPackAppId": "fl-231-staff-rostering-swaps-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "roles",
+    "employees",
+    "shifts",
+    "assignments",
+    "offers",
+    "approvals",
+    "shift_allowances"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

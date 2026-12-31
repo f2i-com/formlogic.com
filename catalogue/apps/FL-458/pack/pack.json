@@ -1,0 +1,68 @@
+{
+    "id": "fl-458-franchise-sales-royalty-statements",
+    "slug": "fl-458-franchise-sales-royalty-statements",
+    "catalogueId": "FL-458",
+    "name": "Franchise Royalties",
+    "shortName": "Franchise Royalties",
+    "description": "Import branch period sales files, reconcile refunds and agreed exclusions, apply dated staff-entered royalty and marketing fund rates, record traceable adjustments, and issue sealed B2B statements while keeping each operator's sales strictly private.",
+    "icon": "Receipt",
+    "category": "Franchises and branch operations",
+    "tags": [
+        "fl-458",
+        "franchise",
+        "royalty",
+        "marketing-fund",
+        "statements",
+        "branch-sales",
+        "reconciliation"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-458-franchise-sales-royalty-statements.softn",
+    "softnArchiveSha256": "11c76d066a12dde5d4df25cd189daca47e41130c57eff7b6f375699dac7592d8",
+    "softnPackAppId": "fl-458-franchise-sales-royalty-statements-app",
+    "formsPackAppId": "fl-458-franchise-sales-royalty-statements-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Melbourne",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "branches": 3,
+            "reporting_periods": 2,
+            "rate_versions": 2,
+            "sales_files": 4,
+            "agreed_exclusions": 3,
+            "statement_adjustments": 2,
+            "royalty_statements": 3
+        }
+    },
+    "tables": [
+        "branches",
+        "reporting_periods",
+        "rate_versions",
+        "sales_files",
+        "agreed_exclusions",
+        "statement_adjustments",
+        "royalty_statements"
+    ],
+    "writableTables": [
+        "branches"
+    ],
+    "formCount": 7,
+    "appCount": 2,
+    "screenshots": []
+}

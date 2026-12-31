@@ -1,0 +1,39 @@
+{
+  "id": "fl-155-wig-hairpiece-orders",
+  "slug": "fl-155-wig-hairpiece-orders",
+  "catalogueId": "FL-155",
+  "name": "Wig & Hairpiece Custom Orders",
+  "shortName": "Wig & Hairpiece Custom Orders",
+  "description": "Bespoke wig and hairpiece custom specification sheets, restricted-access cap dimensions, colour samples, supplier lead times, fitting adjustments, and immutable repeat-order revision tracking.",
+  "icon": "Scissors",
+  "category": "Beauty, fashion & personal care",
+  "tags": [
+    "hair systems",
+    "wig fitting",
+    "bespoke hairpieces",
+    "custom specifications"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-155-wig-hairpiece-orders.softn",
+  "softnArchiveSha256": "15a757d9c587f87f45656cba55f0ecae874e182ce223504b0799e78eb712c24a",
+  "softnPackAppId": "fl-155-wig-hairpiece-orders-app",
+  "formsPackAppId": "fl-155-wig-hairpiece-orders-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "clients",
+    "profiles",
+    "samples",
+    "orders",
+    "revisions",
+    "fittings"
+  ],
+  "formCount": 6,
+  "appCount": 2,
+  "screenshots": []
+}

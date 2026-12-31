@@ -1,0 +1,41 @@
+{
+  "id": "fl-110-shearing-shed-bales",
+  "slug": "fl-110-shearing-shed-bales",
+  "catalogueId": "FL-110",
+  "name": "Shearing Shed Team & Bale Records",
+  "shortName": "Shearing Shed Team & Bale Records",
+  "description": "Shed managers roster shearing teams, record tallies by run and link wool lines to numbered bales. Clerks reconcile each shift with pen totals, carry forward partly filled bales across shifts, and print a dispatch manifest.",
+  "icon": "Package",
+  "category": "Agriculture & horticulture",
+  "tags": [
+    "wool handling",
+    "shearing tally",
+    "bales",
+    "dispatch manifest"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-110-shearing-shed-bales.softn",
+  "softnArchiveSha256": "2486a1bd8f903da3f8bb2694e6a7f927e2c1842ff2cffd9f920d71311e38579f",
+  "softnPackAppId": "fl-110-shearing-shed-bales-app",
+  "formsPackAppId": "fl-110-shearing-shed-bales-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "teams",
+    "lines",
+    "runs",
+    "tallies",
+    "bales",
+    "bale_fills",
+    "dispatches",
+    "statements"
+  ],
+  "formCount": 8,
+  "appCount": 2,
+  "screenshots": []
+}

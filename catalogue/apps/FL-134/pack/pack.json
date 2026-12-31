@@ -1,0 +1,38 @@
+{
+  "id": "fl-134-animal-rescue-foster",
+  "slug": "fl-134-animal-rescue-foster",
+  "catalogueId": "FL-134",
+  "name": "Animal Rescue Foster & Adoption Placements",
+  "shortName": "Animal Rescue Foster & Adoption Placements",
+  "description": "Australian animal rescue foster care and adoption placement workspace: manage animal profiles, foster carer capacity and custody history, coordinator reviews on proposed placements, dated private care timelines, adoption enquiries, and privacy-safe public adoption profiles that never expose a foster carer's residential address.",
+  "icon": "Heart",
+  "category": "Animal care & equestrian services",
+  "tags": [
+    "rescue shelter",
+    "foster carers"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-134-animal-rescue-foster.softn",
+  "softnArchiveSha256": "fbfc561b89293453c4d5c1af7bedb6e2e6d1b3459b515706ef37162663e1506d",
+  "softnPackAppId": "fl-134-animal-rescue-foster-app",
+  "formsPackAppId": "fl-134-animal-rescue-foster-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "carers",
+    "animals",
+    "enquiries",
+    "placements",
+    "reviews",
+    "updates",
+    "custody_events"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

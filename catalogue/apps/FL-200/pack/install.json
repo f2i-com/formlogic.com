@@ -1,0 +1,2381 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-200-escape-room-sessions",
+        "name": "FL-200 · Escape Room Sessions & Puzzle Resets (SoftN + Reports)",
+        "description": "Escape room venue session board, game master assignments, live clue tracking, and mandatory prop-verified puzzle reset checklists preventing walk-in readiness when any required prop is missing. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-200",
+            "FL-200",
+            "escape game",
+            "room turnaround",
+            "escape room",
+            "puzzle reset",
+            "walk-in",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "rooms",
+            "title": "Rooms",
+            "icon": "KeyRound",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"rooms\" in FL-200 · Escape Room Sessions & Puzzle Resets.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Rooms",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-200-escape-room-sessions-app",
+                    "table": "rooms",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "room_code": "room_code",
+                        "name": "name",
+                        "theme": "theme",
+                        "difficulty": "difficulty",
+                        "duration_min": "duration_min",
+                        "reset_minutes": "reset_minutes",
+                        "min_players": "min_players",
+                        "max_players": "max_players",
+                        "ticket_price_cents": "ticket_price_cents",
+                        "briefing_url": "briefing_url",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "safety_exit_verified": "safety_exit_verified"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-200 · Escape Room Sessions & Puzzle Resets application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Rooms",
+                    "description": "Read-only reporting view bound to SQLite table \"rooms\" in FL-200 · Escape Room Sessions & Puzzle Resets. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "room_code",
+                    "type": "short_text",
+                    "label": "Room Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "theme",
+                    "type": "short_text",
+                    "label": "Theme",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "difficulty",
+                    "type": "short_text",
+                    "label": "Difficulty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "duration_min",
+                    "type": "number",
+                    "label": "Duration Min",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reset_minutes",
+                    "type": "number",
+                    "label": "Reset Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "min_players",
+                    "type": "number",
+                    "label": "Min Players",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_players",
+                    "type": "number",
+                    "label": "Max Players",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ticket_price_cents",
+                    "type": "number",
+                    "label": "Ticket Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "briefing_url",
+                    "type": "url",
+                    "label": "Briefing URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "safety_exit_verified",
+                    "type": "number",
+                    "label": "Safety Exit Verified",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Rooms",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:rooms",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Rooms by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:rooms",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Rooms",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:rooms",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "room-props",
+            "title": "Room Props",
+            "icon": "KeyRound",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"room_props\" in FL-200 · Escape Room Sessions & Puzzle Resets.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Room Props",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-200-escape-room-sessions-app",
+                    "table": "room_props",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "prop_code": "prop_code",
+                        "room_id": "room_id",
+                        "prop_order": "prop_order",
+                        "prop_name": "prop_name",
+                        "reset_instruction": "reset_instruction",
+                        "location_hint": "location_hint",
+                        "is_required": "is_required",
+                        "replacement_cost_cents": "replacement_cost_cents",
+                        "prop_condition": "prop_condition",
+                        "last_verified_at": "last_verified_at",
+                        "last_verified_by": "last_verified_by",
+                        "issue_note": "issue_note",
+                        "status": "status",
+                        "spare_count": "spare_count"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-200 · Escape Room Sessions & Puzzle Resets application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Room Props",
+                    "description": "Read-only reporting view bound to SQLite table \"room_props\" in FL-200 · Escape Room Sessions & Puzzle Resets. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "prop_code",
+                    "type": "short_text",
+                    "label": "Prop Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "room_id",
+                    "type": "linked_record",
+                    "label": "Room",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:rooms",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "prop_order",
+                    "type": "number",
+                    "label": "Prop Order",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "prop_name",
+                    "type": "short_text",
+                    "label": "Prop Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reset_instruction",
+                    "type": "short_text",
+                    "label": "Reset Instruction",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "location_hint",
+                    "type": "short_text",
+                    "label": "Location Hint",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_required",
+                    "type": "number",
+                    "label": "Is Required",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "replacement_cost_cents",
+                    "type": "number",
+                    "label": "Replacement Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "prop_condition",
+                    "type": "short_text",
+                    "label": "Prop Condition",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "last_verified_at",
+                    "type": "short_text",
+                    "label": "Last Verified At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "last_verified_by",
+                    "type": "short_text",
+                    "label": "Last Verified By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issue_note",
+                    "type": "short_text",
+                    "label": "Issue Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "spare_count",
+                    "type": "number",
+                    "label": "Spare Count",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Room Props",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:room-props",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Room Props by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:room-props",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Room Props",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:room-props",
+                                "titleField": "prop_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "hosts",
+            "title": "Hosts",
+            "icon": "KeyRound",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"hosts\" in FL-200 · Escape Room Sessions & Puzzle Resets.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Hosts",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-200-escape-room-sessions-app",
+                    "table": "hosts",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "host_code": "host_code",
+                        "full_name": "full_name",
+                        "role_title": "role_title",
+                        "email": "email",
+                        "phone": "phone",
+                        "certified_rooms_csv": "certified_rooms_csv",
+                        "hourly_rate_cents": "hourly_rate_cents",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-200 · Escape Room Sessions & Puzzle Resets application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Hosts",
+                    "description": "Read-only reporting view bound to SQLite table \"hosts\" in FL-200 · Escape Room Sessions & Puzzle Resets. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "host_code",
+                    "type": "short_text",
+                    "label": "Host Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "full_name",
+                    "type": "short_text",
+                    "label": "Full Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "role_title",
+                    "type": "short_text",
+                    "label": "Role Title",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "email",
+                    "type": "email",
+                    "label": "Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "phone",
+                    "type": "phone",
+                    "label": "Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "certified_rooms_csv",
+                    "type": "short_text",
+                    "label": "Certified Rooms CSV",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hourly_rate_cents",
+                    "type": "number",
+                    "label": "Hourly Rate (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Hosts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:hosts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Hosts by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:hosts",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Hosts",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:hosts",
+                                "titleField": "full_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "parties",
+            "title": "Parties",
+            "icon": "KeyRound",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"parties\" in FL-200 · Escape Room Sessions & Puzzle Resets.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Parties",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-200-escape-room-sessions-app",
+                    "table": "parties",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "party_code": "party_code",
+                        "team_name": "team_name",
+                        "lead_contact_name": "lead_contact_name",
+                        "lead_email": "lead_email",
+                        "lead_phone": "lead_phone",
+                        "player_count": "player_count",
+                        "booking_source": "booking_source",
+                        "owner_user_id": "owner_user_id",
+                        "waiver_signed": "waiver_signed",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-200 · Escape Room Sessions & Puzzle Resets application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Parties",
+                    "description": "Read-only reporting view bound to SQLite table \"parties\" in FL-200 · Escape Room Sessions & Puzzle Resets. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "party_code",
+                    "type": "short_text",
+                    "label": "Party Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "team_name",
+                    "type": "short_text",
+                    "label": "Team Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "lead_contact_name",
+                    "type": "short_text",
+                    "label": "Lead Contact Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "lead_email",
+                    "type": "email",
+                    "label": "Lead Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lead_phone",
+                    "type": "phone",
+                    "label": "Lead Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "player_count",
+                    "type": "number",
+                    "label": "Player Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "booking_source",
+                    "type": "short_text",
+                    "label": "Booking Source",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "waiver_signed",
+                    "type": "number",
+                    "label": "Waiver Signed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Parties",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:parties",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Parties by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:parties",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Parties",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:parties",
+                                "titleField": "party_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "sessions",
+            "title": "Sessions",
+            "icon": "KeyRound",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"sessions\" in FL-200 · Escape Room Sessions & Puzzle Resets.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Sessions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-200-escape-room-sessions-app",
+                    "table": "sessions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "session_code": "session_code",
+                        "room_id": "room_id",
+                        "party_id": "party_id",
+                        "host_id": "host_id",
+                        "owner_user_id": "owner_user_id",
+                        "session_date": "session_date",
+                        "start_time": "start_time",
+                        "end_time": "end_time",
+                        "start_min": "start_min",
+                        "end_min": "end_min",
+                        "duration_min": "duration_min",
+                        "actual_started_at": "actual_started_at",
+                        "actual_finished_at": "actual_finished_at",
+                        "elapsed_min": "elapsed_min",
+                        "escaped": "escaped",
+                        "clues_used": "clues_used",
+                        "booking_type": "booking_type",
+                        "ticket_total_cents": "ticket_total_cents",
+                        "deposit_cents": "deposit_cents",
+                        "payment_status": "payment_status",
+                        "paid_date": "paid_date",
+                        "payment_method": "payment_method",
+                        "payment_ref": "payment_ref",
+                        "refund_amount_cents": "refund_amount_cents",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "briefing_completed": "briefing_completed"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-200 · Escape Room Sessions & Puzzle Resets application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Sessions",
+                    "description": "Read-only reporting view bound to SQLite table \"sessions\" in FL-200 · Escape Room Sessions & Puzzle Resets. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "session_code",
+                    "type": "short_text",
+                    "label": "Session Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "room_id",
+                    "type": "linked_record",
+                    "label": "Room",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:rooms",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "party_id",
+                    "type": "linked_record",
+                    "label": "Party",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:parties",
+                        "displayFieldIds": [
+                            "party_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "host_id",
+                    "type": "linked_record",
+                    "label": "Host",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:hosts",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "session_date",
+                    "type": "date",
+                    "label": "Session Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_time",
+                    "type": "time",
+                    "label": "Start Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_time",
+                    "type": "time",
+                    "label": "End Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_min",
+                    "type": "number",
+                    "label": "Start Min",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_min",
+                    "type": "number",
+                    "label": "End Min",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "duration_min",
+                    "type": "number",
+                    "label": "Duration Min",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "actual_started_at",
+                    "type": "short_text",
+                    "label": "Actual Started At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "actual_finished_at",
+                    "type": "short_text",
+                    "label": "Actual Finished At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "elapsed_min",
+                    "type": "number",
+                    "label": "Elapsed Min",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "escaped",
+                    "type": "short_text",
+                    "label": "Escaped",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "clues_used",
+                    "type": "number",
+                    "label": "Clues Used",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "booking_type",
+                    "type": "short_text",
+                    "label": "Booking Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ticket_total_cents",
+                    "type": "number",
+                    "label": "Ticket Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "deposit_cents",
+                    "type": "number",
+                    "label": "Deposit (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_status",
+                    "type": "short_text",
+                    "label": "Payment Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_date",
+                    "type": "date",
+                    "label": "Paid Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_method",
+                    "type": "short_text",
+                    "label": "Payment Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_ref",
+                    "type": "short_text",
+                    "label": "Payment Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "refund_amount_cents",
+                    "type": "number",
+                    "label": "Refund Amount (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "briefing_completed",
+                    "type": "number",
+                    "label": "Briefing Completed",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Sessions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sessions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Sessions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sessions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Sessions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:sessions",
+                                "titleField": "session_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "clues",
+            "title": "Clues",
+            "icon": "KeyRound",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"clues\" in FL-200 · Escape Room Sessions & Puzzle Resets.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Clues",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-200-escape-room-sessions-app",
+                    "table": "clues",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "clue_code": "clue_code",
+                        "session_id": "session_id",
+                        "room_id": "room_id",
+                        "host_id": "host_id",
+                        "owner_user_id": "owner_user_id",
+                        "puzzle_stage": "puzzle_stage",
+                        "request_source": "request_source",
+                        "requested_at": "requested_at",
+                        "delivered_at": "delivered_at",
+                        "hint_text": "hint_text",
+                        "puzzle_solution_note": "puzzle_solution_note",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-200 · Escape Room Sessions & Puzzle Resets application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Clues",
+                    "description": "Read-only reporting view bound to SQLite table \"clues\" in FL-200 · Escape Room Sessions & Puzzle Resets. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "clue_code",
+                    "type": "short_text",
+                    "label": "Clue Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "session_id",
+                    "type": "linked_record",
+                    "label": "Session",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:sessions",
+                        "displayFieldIds": [
+                            "session_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "room_id",
+                    "type": "linked_record",
+                    "label": "Room",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:rooms",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "host_id",
+                    "type": "linked_record",
+                    "label": "Host",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:hosts",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "puzzle_stage",
+                    "type": "short_text",
+                    "label": "Puzzle Stage",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "request_source",
+                    "type": "short_text",
+                    "label": "Request Source",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "requested_at",
+                    "type": "short_text",
+                    "label": "Requested At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "delivered_at",
+                    "type": "short_text",
+                    "label": "Delivered At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hint_text",
+                    "type": "short_text",
+                    "label": "Hint Text",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "puzzle_solution_note",
+                    "type": "short_text",
+                    "label": "Puzzle Solution Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Clues",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:clues",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Clues by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:clues",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Clues",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:clues",
+                                "titleField": "clue_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "resets",
+            "title": "Resets",
+            "icon": "KeyRound",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"resets\" in FL-200 · Escape Room Sessions & Puzzle Resets.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Resets",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-200-escape-room-sessions-app",
+                    "table": "resets",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "reset_code": "reset_code",
+                        "room_id": "room_id",
+                        "session_id": "session_id",
+                        "host_id": "host_id",
+                        "started_at": "started_at",
+                        "completed_at": "completed_at",
+                        "target_minutes": "target_minutes",
+                        "actual_minutes": "actual_minutes",
+                        "verified_by": "verified_by",
+                        "missing_props_count": "missing_props_count",
+                        "damaged_props_count": "damaged_props_count",
+                        "pending_props_count": "pending_props_count",
+                        "notes": "notes",
+                        "status": "status",
+                        "handover_note": "handover_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-200 · Escape Room Sessions & Puzzle Resets application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Resets",
+                    "description": "Read-only reporting view bound to SQLite table \"resets\" in FL-200 · Escape Room Sessions & Puzzle Resets. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reset_code",
+                    "type": "short_text",
+                    "label": "Reset Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "room_id",
+                    "type": "linked_record",
+                    "label": "Room",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:rooms",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "session_id",
+                    "type": "linked_record",
+                    "label": "Session",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:sessions",
+                        "displayFieldIds": [
+                            "session_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "host_id",
+                    "type": "linked_record",
+                    "label": "Host",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:hosts",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "started_at",
+                    "type": "short_text",
+                    "label": "Started At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_at",
+                    "type": "short_text",
+                    "label": "Completed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "target_minutes",
+                    "type": "number",
+                    "label": "Target Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "actual_minutes",
+                    "type": "number",
+                    "label": "Actual Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "verified_by",
+                    "type": "short_text",
+                    "label": "Verified By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "missing_props_count",
+                    "type": "number",
+                    "label": "Missing Props Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "damaged_props_count",
+                    "type": "number",
+                    "label": "Damaged Props Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pending_props_count",
+                    "type": "number",
+                    "label": "Pending Props Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "handover_note",
+                    "type": "short_text",
+                    "label": "Handover Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Resets",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:resets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Resets by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:resets",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Resets",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:resets",
+                                "titleField": "started_at",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "reset-items",
+            "title": "Reset Items",
+            "icon": "KeyRound",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"reset_items\" in FL-200 · Escape Room Sessions & Puzzle Resets.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Reset Items",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-200-escape-room-sessions-app",
+                    "table": "reset_items",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "reset_id": "reset_id",
+                        "room_id": "room_id",
+                        "prop_id": "prop_id",
+                        "prop_code": "prop_code",
+                        "prop_name": "prop_name",
+                        "prop_order": "prop_order",
+                        "is_required": "is_required",
+                        "check_status": "check_status",
+                        "checked_by": "checked_by",
+                        "checked_at": "checked_at",
+                        "issue_note": "issue_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-200 · Escape Room Sessions & Puzzle Resets application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Reset Items",
+                    "description": "Read-only reporting view bound to SQLite table \"reset_items\" in FL-200 · Escape Room Sessions & Puzzle Resets. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reset_id",
+                    "type": "linked_record",
+                    "label": "Reset",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:resets",
+                        "displayFieldIds": [
+                            "started_at",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "room_id",
+                    "type": "linked_record",
+                    "label": "Room",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:rooms",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "prop_id",
+                    "type": "linked_record",
+                    "label": "Prop",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:room-props",
+                        "displayFieldIds": [
+                            "prop_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "prop_code",
+                    "type": "short_text",
+                    "label": "Prop Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "prop_name",
+                    "type": "short_text",
+                    "label": "Prop Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "prop_order",
+                    "type": "number",
+                    "label": "Prop Order",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_required",
+                    "type": "number",
+                    "label": "Is Required",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "check_status",
+                    "type": "short_text",
+                    "label": "Check Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "checked_by",
+                    "type": "short_text",
+                    "label": "Checked By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "checked_at",
+                    "type": "short_text",
+                    "label": "Checked At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issue_note",
+                    "type": "short_text",
+                    "label": "Issue Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Reset Items",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:reset-items",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Reset Items",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:reset-items",
+                                "titleField": "prop_code",
+                                "limit": 10,
+                                "subtitleField": "prop_name"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-200-escape-room-sessions-app",
+            "name": "FL-200 · Escape Room Sessions & Puzzle Resets",
+            "description": "Escape room venue session board, game master assignments, live clue tracking, and mandatory prop-verified puzzle reset checklists preventing walk-in readiness when any required prop is missing.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-200-escape-room-sessions-forms",
+            "name": "FL-200 · Escape Room Sessions & Puzzle Resets Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-200 · Escape Room Sessions & Puzzle Resets's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-200-escape-room-sessions-app",
+                "linkedSoftnAppId": "@packApp:fl-200-escape-room-sessions-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "rooms",
+                    "displayName": "Rooms",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "room-props",
+                    "displayName": "Room Props",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "hosts",
+                    "displayName": "Hosts",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "parties",
+                    "displayName": "Parties",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "sessions",
+                    "displayName": "Sessions",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "clues",
+                    "displayName": "Clues",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "resets",
+                    "displayName": "Resets",
+                    "sortOrder": 6,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "reset-items",
+                    "displayName": "Reset Items",
+                    "sortOrder": 7,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_rooms",
+                    "kind": "chart",
+                    "name": "Total Rooms",
+                    "spec": {
+                        "formId": "@pack:rooms",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_rooms",
+                    "kind": "chart",
+                    "name": "Rooms by Status",
+                    "spec": {
+                        "formId": "@pack:rooms",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_room_props",
+                    "kind": "chart",
+                    "name": "Total Room Props",
+                    "spec": {
+                        "formId": "@pack:room-props",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_room_props",
+                    "kind": "chart",
+                    "name": "Room Props by Status",
+                    "spec": {
+                        "formId": "@pack:room-props",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_hosts",
+                    "kind": "chart",
+                    "name": "Total Hosts",
+                    "spec": {
+                        "formId": "@pack:hosts",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_parties",
+                    "kind": "chart",
+                    "name": "Total Parties",
+                    "spec": {
+                        "formId": "@pack:parties",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Rooms",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:rooms",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Rooms by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:rooms",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Room Props",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:room-props",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Room Props by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:room-props",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Hosts",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:hosts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Parties",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:parties",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "rooms",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "rooms",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "room-props",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "room-props",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "hosts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "hosts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "parties",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "parties",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "sessions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sessions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "clues",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "clues",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "resets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "resets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "reset-items",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "reset-items",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "rooms",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "rooms",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "room-props",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "room-props",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "hosts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "hosts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "parties",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "parties",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "sessions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sessions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "clues",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "clues",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "resets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "resets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "reset-items",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "reset-items",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

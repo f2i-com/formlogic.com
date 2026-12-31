@@ -1,0 +1,40 @@
+{
+  "id": "fl-137-pet-transport-handover",
+  "slug": "fl-137-pet-transport-handover",
+  "catalogueId": "FL-137",
+  "name": "Pet Transport & Handover Tracking",
+  "shortName": "Pet Transport & Handover Tracking",
+  "description": "Transport teams plan multi-stop journeys with carrier allocations and named handover contacts. Each pickup records the animal, belongings and journey leg. Dispatch can see missed connections and give the owner a chronological record of completed transfers.",
+  "icon": "Truck",
+  "category": "Animal care & equestrian services",
+  "tags": [
+    "animal courier",
+    "pet relocation",
+    "pet transport",
+    "handover tracking"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-137-pet-transport-handover.softn",
+  "softnArchiveSha256": "bad8f55a29e80e95e2425a06b068af0fb10206d017535a2a18503231b9adb064",
+  "softnPackAppId": "fl-137-pet-transport-handover-app",
+  "formsPackAppId": "fl-137-pet-transport-handover-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "pets",
+    "carriers",
+    "contacts",
+    "journeys",
+    "legs",
+    "handovers",
+    "care_checks"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

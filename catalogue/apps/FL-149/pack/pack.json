@@ -1,0 +1,43 @@
+{
+  "id": "fl-149-practice-room-bookings",
+  "slug": "fl-149-practice-room-bookings",
+  "catalogueId": "FL-149",
+  "name": "Practice Room & Shared Equipment Bookings",
+  "shortName": "Practice Room & Shared Equipment Bookings",
+  "description": "Independent practitioners reserve consulting rooms and optional shared equipment against a weekly availability grid. Reception handles recurring sessions, one-off releases and invoices for occupied periods. A utilisation view shows which rooms sit unused during peak hours.",
+  "icon": "Calendar",
+  "category": "Health & support service administration",
+  "tags": [
+    "consulting suites",
+    "therapy rooms",
+    "practice rooms",
+    "shared equipment",
+    "utilisation"
+  ],
+  "version": "1.1.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-149-practice-room-bookings.softn",
+  "softnArchiveSha256": "d4d130d52645877a8e7d224cfa072d9724278a594ee6a0741ac8971962320cb6",
+  "softnPackAppId": "fl-149-practice-room-bookings-app",
+  "formsPackAppId": "fl-149-practice-room-bookings-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "rooms",
+    "practitioners",
+    "resources",
+    "series",
+    "bookings",
+    "booking_resources",
+    "charges",
+    "equipment_holds"
+  ],
+  "formCount": 8,
+  "appCount": 2,
+  "screenshots": [],
+  "featured": true
+}

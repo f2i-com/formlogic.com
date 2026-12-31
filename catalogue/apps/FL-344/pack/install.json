@@ -1,0 +1,1975 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-344-window-furnishing-measurements-installation-packs",
+        "name": "Window Furnishing Measurements & Installation Packs (SoftN + Forms)",
+        "description": "Record each window opening by room with mounting choices and staff-confirmed measurements, freeze confirmed production sizes, pair rails and panels per opening, and print room-by-room fitting labels.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-344"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "rooms",
+            "title": "Rooms",
+            "icon": "Ruler",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"rooms\" in Window Furnishing Measurements & Installation Packs.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Rooms",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-344-window-furnishing-measurements-installation-packs-app",
+                    "table": "rooms",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "room_code": "room_code",
+                        "room_name": "room_name",
+                        "project_name": "project_name",
+                        "customer_name": "customer_name",
+                        "floor_level": "floor_level",
+                        "site_address": "site_address",
+                        "spec_sheet_url": "spec_sheet_url",
+                        "notes": "notes",
+                        "site_access_notes": "site_access_notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Rooms",
+                    "description": "Synced live to SQLite table \"rooms\" in Window Furnishing Measurements & Installation Packs. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "room_code",
+                    "type": "short_text",
+                    "label": "Room Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "room_name",
+                    "type": "short_text",
+                    "label": "Room Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "project_name",
+                    "type": "short_text",
+                    "label": "Project Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_name",
+                    "type": "short_text",
+                    "label": "Customer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "floor_level",
+                    "type": "short_text",
+                    "label": "Floor Level",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "site_address",
+                    "type": "long_text",
+                    "label": "Site Address",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "spec_sheet_url",
+                    "type": "url",
+                    "label": "Spec Sheet URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "site_access_notes",
+                    "type": "long_text",
+                    "label": "Site Access Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Rooms",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:rooms",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Rooms",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:rooms",
+                                "titleField": "customer_name",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "openings",
+            "title": "Openings",
+            "icon": "Ruler",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"openings\" in Window Furnishing Measurements & Installation Packs.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Openings",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-344-window-furnishing-measurements-installation-packs-app",
+                    "table": "openings",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "opening_code": "opening_code",
+                        "room_id": "room_id",
+                        "opening_tag": "opening_tag",
+                        "window_label": "window_label",
+                        "furnishing_type": "furnishing_type",
+                        "mount_type": "mount_type",
+                        "control_side": "control_side",
+                        "stack_side": "stack_side",
+                        "obstruction_notes": "obstruction_notes",
+                        "install_fee_cents": "install_fee_cents",
+                        "current_measurement_id": "current_measurement_id",
+                        "active_approved_size_id": "active_approved_size_id",
+                        "install_status": "install_status",
+                        "installed_date": "installed_date",
+                        "installed_label_id": "installed_label_id",
+                        "notes": "notes",
+                        "bracket_clearance_mm": "bracket_clearance_mm"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Window Furnishing Measurements & Installation Packs application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Openings",
+                    "description": "Read-only reporting view bound to SQLite table \"openings\" in Window Furnishing Measurements & Installation Packs. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "opening_code",
+                    "type": "short_text",
+                    "label": "Opening Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "room_id",
+                    "type": "linked_record",
+                    "label": "Room",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:rooms",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "opening_tag",
+                    "type": "short_text",
+                    "label": "Opening Tag",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "window_label",
+                    "type": "short_text",
+                    "label": "Window Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "furnishing_type",
+                    "type": "short_text",
+                    "label": "Furnishing Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "mount_type",
+                    "type": "short_text",
+                    "label": "Mount Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "control_side",
+                    "type": "short_text",
+                    "label": "Control Side",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "stack_side",
+                    "type": "short_text",
+                    "label": "Stack Side",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "obstruction_notes",
+                    "type": "long_text",
+                    "label": "Obstruction Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "install_fee_cents",
+                    "type": "number",
+                    "label": "Install Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_measurement_id",
+                    "type": "number",
+                    "label": "Current Measurement",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "active_approved_size_id",
+                    "type": "number",
+                    "label": "Active Approved Size",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "install_status",
+                    "type": "short_text",
+                    "label": "Install Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "installed_date",
+                    "type": "date",
+                    "label": "Installed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "installed_label_id",
+                    "type": "number",
+                    "label": "Installed Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bracket_clearance_mm",
+                    "type": "number",
+                    "label": "Bracket Clearance Mm",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Openings",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:openings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Openings",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:openings",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "opening_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "measurements",
+            "title": "Measurements",
+            "icon": "Ruler",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"measurements\" in Window Furnishing Measurements & Installation Packs.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Measurements",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-344-window-furnishing-measurements-installation-packs-app",
+                    "table": "measurements",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "measurement_code": "measurement_code",
+                        "opening_id": "opening_id",
+                        "revision_number": "revision_number",
+                        "measure_stage": "measure_stage",
+                        "measured_date": "measured_date",
+                        "measured_by_name": "measured_by_name",
+                        "staff_confirmed": "staff_confirmed",
+                        "width_top_mm": "width_top_mm",
+                        "width_mid_mm": "width_mid_mm",
+                        "width_bottom_mm": "width_bottom_mm",
+                        "drop_left_mm": "drop_left_mm",
+                        "drop_mid_mm": "drop_mid_mm",
+                        "drop_right_mm": "drop_right_mm",
+                        "tightest_width_mm": "tightest_width_mm",
+                        "tightest_drop_mm": "tightest_drop_mm",
+                        "reveal_depth_mm": "reveal_depth_mm",
+                        "record_status": "record_status",
+                        "void_reason": "void_reason",
+                        "notes": "notes",
+                        "laser_tool_ref": "laser_tool_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Window Furnishing Measurements & Installation Packs application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Measurements",
+                    "description": "Read-only reporting view bound to SQLite table \"measurements\" in Window Furnishing Measurements & Installation Packs. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "measurement_code",
+                    "type": "short_text",
+                    "label": "Measurement Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "opening_id",
+                    "type": "linked_record",
+                    "label": "Opening",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:openings",
+                        "displayFieldIds": [
+                            "business_code",
+                            "opening_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "revision_number",
+                    "type": "number",
+                    "label": "Revision Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "measure_stage",
+                    "type": "short_text",
+                    "label": "Measure Stage",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "measured_date",
+                    "type": "date",
+                    "label": "Measured Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "measured_by_name",
+                    "type": "short_text",
+                    "label": "Measured By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "staff_confirmed",
+                    "type": "number",
+                    "label": "Staff Confirmed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "width_top_mm",
+                    "type": "number",
+                    "label": "Width Top Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "width_mid_mm",
+                    "type": "number",
+                    "label": "Width Mid Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "width_bottom_mm",
+                    "type": "number",
+                    "label": "Width Bottom Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "drop_left_mm",
+                    "type": "number",
+                    "label": "Drop Left Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "drop_mid_mm",
+                    "type": "number",
+                    "label": "Drop Mid Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "drop_right_mm",
+                    "type": "number",
+                    "label": "Drop Right Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "tightest_width_mm",
+                    "type": "number",
+                    "label": "Tightest Width Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "tightest_drop_mm",
+                    "type": "number",
+                    "label": "Tightest Drop Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reveal_depth_mm",
+                    "type": "number",
+                    "label": "Reveal Depth Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "record_status",
+                    "type": "short_text",
+                    "label": "Record Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "laser_tool_ref",
+                    "type": "short_text",
+                    "label": "Laser Tool Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Measurements",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:measurements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Measurements",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:measurements",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "measurement_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "approved-sizes",
+            "title": "Approved Sizes",
+            "icon": "Ruler",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"approved_sizes\" in Window Furnishing Measurements & Installation Packs.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Approved Sizes",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-344-window-furnishing-measurements-installation-packs-app",
+                    "table": "approved_sizes",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "approval_code": "approval_code",
+                        "opening_id": "opening_id",
+                        "measurement_id": "measurement_id",
+                        "size_version": "size_version",
+                        "mount_type": "mount_type",
+                        "width_deduction_mm": "width_deduction_mm",
+                        "drop_allowance_mm": "drop_allowance_mm",
+                        "production_width_mm": "production_width_mm",
+                        "production_drop_mm": "production_drop_mm",
+                        "approved_date": "approved_date",
+                        "approved_by_name": "approved_by_name",
+                        "status": "status",
+                        "invalidation_reason": "invalidation_reason",
+                        "notes": "notes",
+                        "tolerance_class": "tolerance_class"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Window Furnishing Measurements & Installation Packs application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Approved Sizes",
+                    "description": "Read-only reporting view bound to SQLite table \"approved_sizes\" in Window Furnishing Measurements & Installation Packs. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "approval_code",
+                    "type": "short_text",
+                    "label": "Approval Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "opening_id",
+                    "type": "linked_record",
+                    "label": "Opening",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:openings",
+                        "displayFieldIds": [
+                            "business_code",
+                            "opening_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "measurement_id",
+                    "type": "linked_record",
+                    "label": "Measurement",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:measurements",
+                        "displayFieldIds": [
+                            "business_code",
+                            "measurement_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "size_version",
+                    "type": "number",
+                    "label": "Size Version",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "mount_type",
+                    "type": "short_text",
+                    "label": "Mount Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "width_deduction_mm",
+                    "type": "number",
+                    "label": "Width Deduction Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "drop_allowance_mm",
+                    "type": "number",
+                    "label": "Drop Allowance Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "production_width_mm",
+                    "type": "number",
+                    "label": "Production Width Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "production_drop_mm",
+                    "type": "number",
+                    "label": "Production Drop Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_date",
+                    "type": "date",
+                    "label": "Approved Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_by_name",
+                    "type": "short_text",
+                    "label": "Approved By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "invalidation_reason",
+                    "type": "long_text",
+                    "label": "Invalidation Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tolerance_class",
+                    "type": "short_text",
+                    "label": "Tolerance Class",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Approved Sizes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:approved-sizes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Approved Sizes by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:approved-sizes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Approved Sizes",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:approved-sizes",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "rails",
+            "title": "Rails",
+            "icon": "Ruler",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"rails\" in Window Furnishing Measurements & Installation Packs.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Rails",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-344-window-furnishing-measurements-installation-packs-app",
+                    "table": "rails",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "rail_code": "rail_code",
+                        "opening_id": "opening_id",
+                        "approved_size_id": "approved_size_id",
+                        "rail_type": "rail_type",
+                        "profile_finish": "profile_finish",
+                        "cut_length_mm": "cut_length_mm",
+                        "bracket_count": "bracket_count",
+                        "mount_bracket_type": "mount_bracket_type",
+                        "status": "status",
+                        "notes": "notes",
+                        "batch_lot_ref": "batch_lot_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Window Furnishing Measurements & Installation Packs application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Rails",
+                    "description": "Read-only reporting view bound to SQLite table \"rails\" in Window Furnishing Measurements & Installation Packs. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "rail_code",
+                    "type": "short_text",
+                    "label": "Rail Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "opening_id",
+                    "type": "linked_record",
+                    "label": "Opening",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:openings",
+                        "displayFieldIds": [
+                            "business_code",
+                            "opening_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "approved_size_id",
+                    "type": "linked_record",
+                    "label": "Approved Size",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:approved-sizes",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "rail_type",
+                    "type": "short_text",
+                    "label": "Rail Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "profile_finish",
+                    "type": "short_text",
+                    "label": "Profile Finish",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cut_length_mm",
+                    "type": "number",
+                    "label": "Cut Length Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "bracket_count",
+                    "type": "number",
+                    "label": "Bracket Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "mount_bracket_type",
+                    "type": "short_text",
+                    "label": "Mount Bracket Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "batch_lot_ref",
+                    "type": "short_text",
+                    "label": "Batch Lot Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Rails",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:rails",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Rails by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:rails",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Rails",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:rails",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "panels",
+            "title": "Panels",
+            "icon": "Ruler",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"panels\" in Window Furnishing Measurements & Installation Packs.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Panels",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-344-window-furnishing-measurements-installation-packs-app",
+                    "table": "panels",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "panel_code": "panel_code",
+                        "opening_id": "opening_id",
+                        "approved_size_id": "approved_size_id",
+                        "panel_kind": "panel_kind",
+                        "fabric_or_material": "fabric_or_material",
+                        "panel_width_mm": "panel_width_mm",
+                        "panel_drop_mm": "panel_drop_mm",
+                        "panel_quantity": "panel_quantity",
+                        "hem_style": "hem_style",
+                        "status": "status",
+                        "notes": "notes",
+                        "dye_lot_code": "dye_lot_code"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Window Furnishing Measurements & Installation Packs application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Panels",
+                    "description": "Read-only reporting view bound to SQLite table \"panels\" in Window Furnishing Measurements & Installation Packs. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "panel_code",
+                    "type": "short_text",
+                    "label": "Panel Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "opening_id",
+                    "type": "linked_record",
+                    "label": "Opening",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:openings",
+                        "displayFieldIds": [
+                            "business_code",
+                            "opening_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "approved_size_id",
+                    "type": "linked_record",
+                    "label": "Approved Size",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:approved-sizes",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "panel_kind",
+                    "type": "short_text",
+                    "label": "Panel Kind",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fabric_or_material",
+                    "type": "short_text",
+                    "label": "Fabric Or Material",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "panel_width_mm",
+                    "type": "number",
+                    "label": "Panel Width Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "panel_drop_mm",
+                    "type": "number",
+                    "label": "Panel Drop Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "panel_quantity",
+                    "type": "number",
+                    "label": "Panel Quantity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hem_style",
+                    "type": "short_text",
+                    "label": "Hem Style",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dye_lot_code",
+                    "type": "short_text",
+                    "label": "Dye Lot Code",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Panels",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:panels",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Panels by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:panels",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Panels",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:panels",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "fitting-labels",
+            "title": "Fitting Labels",
+            "icon": "Ruler",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"fitting_labels\" in Window Furnishing Measurements & Installation Packs.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Fitting Labels",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-344-window-furnishing-measurements-installation-packs-app",
+                    "table": "fitting_labels",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "label_code": "label_code",
+                        "opening_id": "opening_id",
+                        "room_id": "room_id",
+                        "approved_size_id": "approved_size_id",
+                        "measurement_id": "measurement_id",
+                        "label_version": "label_version",
+                        "issued_date": "issued_date",
+                        "issued_by_name": "issued_by_name",
+                        "pack_snapshot_json": "pack_snapshot_json",
+                        "label_status": "label_status",
+                        "invalidated_reason": "invalidated_reason",
+                        "installed_date": "installed_date",
+                        "installer_notes": "installer_notes",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Window Furnishing Measurements & Installation Packs application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Fitting Labels",
+                    "description": "Read-only reporting view bound to SQLite table \"fitting_labels\" in Window Furnishing Measurements & Installation Packs. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "label_code",
+                    "type": "short_text",
+                    "label": "Label Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "opening_id",
+                    "type": "linked_record",
+                    "label": "Opening",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:openings",
+                        "displayFieldIds": [
+                            "business_code",
+                            "opening_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "room_id",
+                    "type": "linked_record",
+                    "label": "Room",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:rooms",
+                        "displayFieldIds": [
+                            "customer_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "approved_size_id",
+                    "type": "linked_record",
+                    "label": "Approved Size",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:approved-sizes",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "measurement_id",
+                    "type": "linked_record",
+                    "label": "Measurement",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:measurements",
+                        "displayFieldIds": [
+                            "business_code",
+                            "measurement_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "label_version",
+                    "type": "number",
+                    "label": "Label Version",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_date",
+                    "type": "date",
+                    "label": "Issued Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_by_name",
+                    "type": "short_text",
+                    "label": "Issued By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pack_snapshot_json",
+                    "type": "long_text",
+                    "label": "Pack Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "label_status",
+                    "type": "short_text",
+                    "label": "Label Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "invalidated_reason",
+                    "type": "long_text",
+                    "label": "Invalidated Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "installed_date",
+                    "type": "date",
+                    "label": "Installed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "installer_notes",
+                    "type": "long_text",
+                    "label": "Installer Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Fitting Labels",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:fitting-labels",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Fitting Labels",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:fitting-labels",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "label_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-344-window-furnishing-measurements-installation-packs-app",
+            "name": "Window Furnishing Measurements & Installation Packs",
+            "description": "Record each window opening by room with mounting choices and staff-confirmed measurements, freeze confirmed production sizes, pair rails and panels per opening, and print room-by-room fitting labels.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-344-window-furnishing-measurements-installation-packs-forms",
+            "name": "Window Furnishing Measurements & Installation Packs Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Window Furnishing Measurements & Installation Packs's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-344-window-furnishing-measurements-installation-packs-app",
+                "linkedSoftnAppId": "@packApp:fl-344-window-furnishing-measurements-installation-packs-app"
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "rooms",
+                    "displayName": "Rooms",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "openings",
+                    "displayName": "Openings",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "measurements",
+                    "displayName": "Measurements",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "approved-sizes",
+                    "displayName": "Approved Sizes",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "rails",
+                    "displayName": "Rails",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "panels",
+                    "displayName": "Panels",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "fitting-labels",
+                    "displayName": "Fitting Labels",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_rooms",
+                    "kind": "chart",
+                    "name": "Total Rooms",
+                    "spec": {
+                        "formId": "@pack:rooms",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_openings",
+                    "kind": "chart",
+                    "name": "Total Openings",
+                    "spec": {
+                        "formId": "@pack:openings",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "kpi_measurements",
+                    "kind": "chart",
+                    "name": "Total Measurements",
+                    "spec": {
+                        "formId": "@pack:measurements",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_approved_sizes",
+                    "kind": "chart",
+                    "name": "Total Approved Sizes",
+                    "spec": {
+                        "formId": "@pack:approved-sizes",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Rooms",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:rooms",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Openings",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:openings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Measurements",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:measurements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Approved Sizes",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:approved-sizes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "rooms",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "rooms",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "rooms",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "rooms",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "openings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "openings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "measurements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "measurements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "approved-sizes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "approved-sizes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "rails",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "rails",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "panels",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "panels",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "fitting-labels",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "fitting-labels",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "rooms",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "rooms",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "openings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "openings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "measurements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "measurements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "approved-sizes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "approved-sizes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "rails",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "rails",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "panels",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "panels",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "fitting-labels",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "fitting-labels",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

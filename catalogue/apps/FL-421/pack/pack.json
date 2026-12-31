@@ -1,0 +1,68 @@
+{
+    "id": "fl-421-cycle-count-stock-variance-investigations",
+    "slug": "fl-421-cycle-count-stock-variance-investigations",
+    "catalogueId": "FL-421",
+    "name": "Cycle Count & Stock Variance Investigations",
+    "shortName": "Cycle Count & Stock Variance Investigations",
+    "description": "Schedule blind bin counts, record in-flight stock movements while counts are under way, assign blind recounts without revealing expected stock to staff, and export SHA-256 sealed proposed stock adjustments only after approval.",
+    "icon": "ClipboardCheck",
+    "category": "Warehouse & Inventory Operations",
+    "tags": [
+        "fl-421",
+        "cycle-count",
+        "blind-count",
+        "stock-variance",
+        "inventory-reconciliation",
+        "warehouse-supervision",
+        "proposed-adjustments"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-421-cycle-count-stock-variance-investigations.softn",
+    "softnArchiveSha256": "b59891b9135565e8dd8483c2fbd130156cbe5ea2cf0e774433726258047a38ca",
+    "softnPackAppId": "fl-421-cycle-count-stock-variance-investigations-app",
+    "formsPackAppId": "fl-421-cycle-count-stock-variance-investigations-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "bins": 2,
+            "skus": 3,
+            "snapshots": 3,
+            "movements": 4,
+            "counts": 3,
+            "recounts": 2,
+            "variances": 3
+        }
+    },
+    "tables": [
+        "bins",
+        "skus",
+        "snapshots",
+        "movements",
+        "counts",
+        "recounts",
+        "variances"
+    ],
+    "writableTables": [
+        "bins"
+    ],
+    "formCount": 7,
+    "appCount": 2,
+    "screenshots": []
+}

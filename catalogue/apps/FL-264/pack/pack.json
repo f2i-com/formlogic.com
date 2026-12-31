@@ -1,0 +1,65 @@
+{
+    "id": "fl-264-crusher-run-yield-downtime-costing",
+    "slug": "fl-264-crusher-run-yield-downtime-costing",
+    "catalogueId": "FL-264",
+    "name": "Crusher Run Yield & Downtime Costing",
+    "shortName": "Crusher Run Yield & Downtime Costing",
+    "description": "Break each quarry crusher run into feed, saleable output grades, rejects, work in progress, and deduplicated net operating time. Show tonnes per operating hour, unexplained mass, and grade-level process cost beside the shift log.",
+    "icon": "Activity",
+    "category": "Quarries and fleet",
+    "tags": [
+        "fl-264",
+        "quarry-crusher",
+        "mass-balance",
+        "yield-costing",
+        "downtime-intervals",
+        "shift-log"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-264-crusher-run-yield-downtime-costing.softn",
+    "softnArchiveSha256": "f0137e0a5c01c92402b20a47e55f6e052d1440c26a38497e045ded90c9026543",
+    "softnPackAppId": "fl-264-crusher-run-yield-downtime-costing-app",
+    "formsPackAppId": "fl-264-crusher-run-yield-downtime-costing-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "runs": 3,
+            "inputs": 5,
+            "products": 7,
+            "rejects": 3,
+            "interruptions": 5,
+            "balances": 3
+        }
+    },
+    "tables": [
+        "runs",
+        "inputs",
+        "products",
+        "rejects",
+        "interruptions",
+        "balances"
+    ],
+    "writableTables": [
+        "runs"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

@@ -1,0 +1,41 @@
+{
+  "id": "fl-226-research-interview-management",
+  "slug": "fl-226-research-interview-management",
+  "catalogueId": "FL-226",
+  "name": "Independent Research Interview Management",
+  "shortName": "Independent Research Interview Management",
+  "description": "Independent qualitative research interview manager with participant schedule and granular permission matrix, separation of restricted contact details from coded session notes, automatic exclusion of withdrawn participants from all subsequent anonymised working exports, immutable withdrawal compliance log, restricted participant reimbursement tracking, participant portal, and formula-safe CSV exports.",
+  "icon": "ClipboardCheck",
+  "category": "Professional & advisory services",
+  "tags": [
+    "qualitative research",
+    "participant scheduling",
+    "consent matrix",
+    "interview notes",
+    "reimbursements"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-226-research-interview-management.softn",
+  "softnArchiveSha256": "eff600c0f2f0de440861bd73941f0ae94632276f3fa2b466fb92ebf349f3ae52",
+  "softnPackAppId": "fl-226-research-interview-management-app",
+  "formsPackAppId": "fl-226-research-interview-management-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "studies",
+    "participants",
+    "permissions",
+    "sessions",
+    "notes",
+    "payments",
+    "withdrawal_logs"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

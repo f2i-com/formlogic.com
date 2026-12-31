@@ -1,0 +1,1875 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-417-product-bundle-stock-availability",
+        "name": "Product Bundle Stock Availability (SoftN + Forms)",
+        "description": "Calculate buildable product bundles from shared component stock, account for loose-unit and kit reservations across storefronts without double-booking, and pinpoint which component blocks the next sale.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-417"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "components",
+            "title": "Components",
+            "icon": "PackageCheck",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"components\" in Product Bundle Stock Availability.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Components",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-417-product-bundle-stock-availability-app",
+                    "table": "components",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "component_code": "component_code",
+                        "sku_name": "sku_name",
+                        "category": "category",
+                        "unit_label": "unit_label",
+                        "warehouse_bin": "warehouse_bin",
+                        "supplier_email": "supplier_email",
+                        "spec_url": "spec_url",
+                        "public_notes": "public_notes",
+                        "barcode_ean_ref": "barcode_ean_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Components",
+                    "description": "Synced live to SQLite table \"components\" in Product Bundle Stock Availability. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "component_code",
+                    "type": "short_text",
+                    "label": "Component Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sku_name",
+                    "type": "short_text",
+                    "label": "SKU Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_label",
+                    "type": "short_text",
+                    "label": "Unit Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "warehouse_bin",
+                    "type": "short_text",
+                    "label": "Warehouse Bin",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_email",
+                    "type": "email",
+                    "label": "Supplier Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "spec_url",
+                    "type": "url",
+                    "label": "Spec URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "barcode_ean_ref",
+                    "type": "short_text",
+                    "label": "Barcode Ean Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Components",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:components",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Components by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:components",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Components",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:components",
+                                "titleField": "component_code",
+                                "limit": 10,
+                                "subtitleField": "category"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "bundles",
+            "title": "Bundles",
+            "icon": "PackageCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"bundles\" in Product Bundle Stock Availability.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Bundles",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-417-product-bundle-stock-availability-app",
+                    "table": "bundles",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "bundle_code": "bundle_code",
+                        "bundle_name": "bundle_name",
+                        "channel_code": "channel_code",
+                        "channel_viewer_user_id": "channel_viewer_user_id",
+                        "retail_price_cents": "retail_price_cents",
+                        "currency_code": "currency_code",
+                        "description": "description",
+                        "internal_margin_notes": "internal_margin_notes",
+                        "buildable_qty": "buildable_qty",
+                        "blocking_component_id": "blocking_component_id",
+                        "blocking_component_code": "blocking_component_code",
+                        "blocking_shortfall_qty": "blocking_shortfall_qty",
+                        "blocking_reason": "blocking_reason",
+                        "pre_archive_status": "pre_archive_status",
+                        "status": "status",
+                        "was_paused": "was_paused",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "storefront_handle_ref": "storefront_handle_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Product Bundle Stock Availability application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Bundles",
+                    "description": "Read-only reporting view bound to SQLite table \"bundles\" in Product Bundle Stock Availability. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "bundle_code",
+                    "type": "short_text",
+                    "label": "Bundle Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "bundle_name",
+                    "type": "short_text",
+                    "label": "Bundle Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "channel_code",
+                    "type": "short_text",
+                    "label": "Channel Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "channel_viewer_user_id",
+                    "type": "short_text",
+                    "label": "Channel Viewer User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "retail_price_cents",
+                    "type": "number",
+                    "label": "Retail Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency_code",
+                    "type": "short_text",
+                    "label": "Currency Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "description",
+                    "type": "long_text",
+                    "label": "Description",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_margin_notes",
+                    "type": "long_text",
+                    "label": "Internal Margin Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "buildable_qty",
+                    "type": "number",
+                    "label": "Buildable Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "blocking_component_id",
+                    "type": "number",
+                    "label": "Blocking Component",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "blocking_component_code",
+                    "type": "short_text",
+                    "label": "Blocking Component Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "blocking_shortfall_qty",
+                    "type": "number",
+                    "label": "Blocking Shortfall Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "blocking_reason",
+                    "type": "long_text",
+                    "label": "Blocking Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_paused",
+                    "type": "number",
+                    "label": "Was Paused",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "storefront_handle_ref",
+                    "type": "short_text",
+                    "label": "Storefront Handle Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Bundles",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:bundles",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Bundles by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:bundles",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Bundles",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:bundles",
+                                "titleField": "status",
+                                "limit": 10,
+                                "subtitleField": "description"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "bundle-items",
+            "title": "Bundle Items",
+            "icon": "PackageCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"bundle_items\" in Product Bundle Stock Availability.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Bundle Items",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-417-product-bundle-stock-availability-app",
+                    "table": "bundle_items",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "bundle_id": "bundle_id",
+                        "component_id": "component_id",
+                        "component_code_snap": "component_code_snap",
+                        "qty_per_bundle": "qty_per_bundle",
+                        "status": "status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "pack_position_ref": "pack_position_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Product Bundle Stock Availability application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Bundle Items",
+                    "description": "Read-only reporting view bound to SQLite table \"bundle_items\" in Product Bundle Stock Availability. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "bundle_id",
+                    "type": "linked_record",
+                    "label": "Bundle",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:bundles",
+                        "displayFieldIds": [
+                            "status",
+                            "description"
+                        ]
+                    }
+                },
+                {
+                    "id": "component_id",
+                    "type": "linked_record",
+                    "label": "Component",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:components",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "component_code_snap",
+                    "type": "short_text",
+                    "label": "Component Code Snap",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "qty_per_bundle",
+                    "type": "number",
+                    "label": "Qty Per Bundle",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pack_position_ref",
+                    "type": "short_text",
+                    "label": "Pack Position Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Bundle Items",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:bundle-items",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Bundle Items by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:bundle-items",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Bundle Items",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:bundle-items",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "stock-snapshots",
+            "title": "Stock Snapshots",
+            "icon": "PackageCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"stock_snapshots\" in Product Bundle Stock Availability.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Stock Snapshots",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-417-product-bundle-stock-availability-app",
+                    "table": "stock_snapshots",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "snapshot_code": "snapshot_code",
+                        "component_id": "component_id",
+                        "snapshot_date": "snapshot_date",
+                        "previous_on_hand_qty": "previous_on_hand_qty",
+                        "new_on_hand_qty": "new_on_hand_qty",
+                        "delta_qty": "delta_qty",
+                        "source_label": "source_label",
+                        "reference_note": "reference_note",
+                        "private_audit_notes": "private_audit_notes",
+                        "recorded_by": "recorded_by",
+                        "recorded_at": "recorded_at",
+                        "count_batch_ref": "count_batch_ref"
+                    },
+                    "createdAtColumn": null,
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Product Bundle Stock Availability application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Stock Snapshots",
+                    "description": "Read-only reporting view bound to SQLite table \"stock_snapshots\" in Product Bundle Stock Availability. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_code",
+                    "type": "short_text",
+                    "label": "Snapshot Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "component_id",
+                    "type": "linked_record",
+                    "label": "Component",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:components",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "snapshot_date",
+                    "type": "date",
+                    "label": "Snapshot Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "previous_on_hand_qty",
+                    "type": "number",
+                    "label": "Previous On Hand Qty",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "new_on_hand_qty",
+                    "type": "number",
+                    "label": "New On Hand Qty",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "delta_qty",
+                    "type": "number",
+                    "label": "Delta Qty",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "source_label",
+                    "type": "short_text",
+                    "label": "Source Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reference_note",
+                    "type": "short_text",
+                    "label": "Reference Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "private_audit_notes",
+                    "type": "long_text",
+                    "label": "Private AUDit Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_at",
+                    "type": "short_text",
+                    "label": "Recorded At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "count_batch_ref",
+                    "type": "short_text",
+                    "label": "Count Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Stock Snapshots",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:stock-snapshots",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Stock Snapshots",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:stock-snapshots",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "snapshot_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "stock-reservations",
+            "title": "Stock Reservations",
+            "icon": "PackageCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"stock_reservations\" in Product Bundle Stock Availability.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Stock Reservations",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-417-product-bundle-stock-availability-app",
+                    "table": "stock_reservations",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "reservation_code": "reservation_code",
+                        "reservation_type": "reservation_type",
+                        "channel_code": "channel_code",
+                        "component_id": "component_id",
+                        "bundle_id": "bundle_id",
+                        "qty_requested": "qty_requested",
+                        "allocations_json": "allocations_json",
+                        "reservation_date": "reservation_date",
+                        "reference_order": "reference_order",
+                        "public_notes": "public_notes",
+                        "private_channel_notes": "private_channel_notes",
+                        "pre_archive_status": "pre_archive_status",
+                        "was_completed": "was_completed",
+                        "was_released": "was_released",
+                        "was_cancelled": "was_cancelled",
+                        "status": "status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "channel_order_ref": "channel_order_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Product Bundle Stock Availability application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Stock Reservations",
+                    "description": "Read-only reporting view bound to SQLite table \"stock_reservations\" in Product Bundle Stock Availability. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reservation_code",
+                    "type": "short_text",
+                    "label": "Reservation Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reservation_type",
+                    "type": "short_text",
+                    "label": "Reservation Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "channel_code",
+                    "type": "short_text",
+                    "label": "Channel Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "component_id",
+                    "type": "linked_record",
+                    "label": "Component",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:components",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "bundle_id",
+                    "type": "linked_record",
+                    "label": "Bundle",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:bundles",
+                        "displayFieldIds": [
+                            "status",
+                            "description"
+                        ]
+                    }
+                },
+                {
+                    "id": "qty_requested",
+                    "type": "number",
+                    "label": "Qty Requested",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "allocations_json",
+                    "type": "long_text",
+                    "label": "Allocations Json",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reservation_date",
+                    "type": "date",
+                    "label": "Reservation Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reference_order",
+                    "type": "short_text",
+                    "label": "Reference Order",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "private_channel_notes",
+                    "type": "long_text",
+                    "label": "Private Channel Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_completed",
+                    "type": "number",
+                    "label": "Was Completed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_released",
+                    "type": "number",
+                    "label": "Was Released",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_cancelled",
+                    "type": "number",
+                    "label": "Was Cancelled",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "channel_order_ref",
+                    "type": "short_text",
+                    "label": "Channel Order Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Stock Reservations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:stock-reservations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Stock Reservations by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:stock-reservations",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Stock Reservations",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:stock-reservations",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "availability-records",
+            "title": "Availability Records",
+            "icon": "PackageCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"availability_records\" in Product Bundle Stock Availability.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Availability Records",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-417-product-bundle-stock-availability-app",
+                    "table": "availability_records",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "availability_code": "availability_code",
+                        "bundle_id": "bundle_id",
+                        "channel_code": "channel_code",
+                        "calculated_date": "calculated_date",
+                        "buildable_qty": "buildable_qty",
+                        "blocking_component_id": "blocking_component_id",
+                        "blocking_component_code": "blocking_component_code",
+                        "blocking_shortfall_qty": "blocking_shortfall_qty",
+                        "blocking_reason": "blocking_reason",
+                        "private_channel_notes": "private_channel_notes",
+                        "snapshot_json": "snapshot_json",
+                        "snapshot_sha256": "snapshot_sha256",
+                        "published_by": "published_by",
+                        "published_at": "published_at",
+                        "pre_archive_status": "pre_archive_status",
+                        "was_sealed": "was_sealed",
+                        "was_superseded": "was_superseded",
+                        "status": "status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "feed_export_ref": "feed_export_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Product Bundle Stock Availability application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Availability Records",
+                    "description": "Read-only reporting view bound to SQLite table \"availability_records\" in Product Bundle Stock Availability. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "availability_code",
+                    "type": "short_text",
+                    "label": "Availability Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "bundle_id",
+                    "type": "linked_record",
+                    "label": "Bundle",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:bundles",
+                        "displayFieldIds": [
+                            "status",
+                            "description"
+                        ]
+                    }
+                },
+                {
+                    "id": "channel_code",
+                    "type": "short_text",
+                    "label": "Channel Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "calculated_date",
+                    "type": "date",
+                    "label": "Calculated Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "buildable_qty",
+                    "type": "number",
+                    "label": "Buildable Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "blocking_component_id",
+                    "type": "number",
+                    "label": "Blocking Component",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "blocking_component_code",
+                    "type": "short_text",
+                    "label": "Blocking Component Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "blocking_shortfall_qty",
+                    "type": "number",
+                    "label": "Blocking Shortfall Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "blocking_reason",
+                    "type": "long_text",
+                    "label": "Blocking Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "private_channel_notes",
+                    "type": "long_text",
+                    "label": "Private Channel Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_json",
+                    "type": "long_text",
+                    "label": "Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_sha256",
+                    "type": "short_text",
+                    "label": "Snapshot Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "published_by",
+                    "type": "short_text",
+                    "label": "Published By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "published_at",
+                    "type": "short_text",
+                    "label": "Published At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_sealed",
+                    "type": "number",
+                    "label": "Was Sealed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_superseded",
+                    "type": "number",
+                    "label": "Was Superseded",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "feed_export_ref",
+                    "type": "short_text",
+                    "label": "Feed Export Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Availability Records",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:availability-records",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Availability Records by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:availability-records",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Availability Records",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:availability-records",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-417-product-bundle-stock-availability-app",
+            "name": "Product Bundle Stock Availability",
+            "description": "Calculate buildable product bundles from shared component stock, account for loose-unit and kit reservations across storefronts without double-booking, and pinpoint which component blocks the next sale.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-417-product-bundle-stock-availability-forms",
+            "name": "Product Bundle Stock Availability Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Product Bundle Stock Availability's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-417-product-bundle-stock-availability-app",
+                "linkedSoftnAppId": "@packApp:fl-417-product-bundle-stock-availability-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "components",
+                    "displayName": "Components",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "bundles",
+                    "displayName": "Bundles",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "bundle-items",
+                    "displayName": "Bundle Items",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "stock-snapshots",
+                    "displayName": "Stock Snapshots",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "stock-reservations",
+                    "displayName": "Stock Reservations",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "availability-records",
+                    "displayName": "Availability Records",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_components",
+                    "kind": "chart",
+                    "name": "Total Components",
+                    "spec": {
+                        "formId": "@pack:components",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_components",
+                    "kind": "chart",
+                    "name": "Components by Category",
+                    "spec": {
+                        "formId": "@pack:components",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "category",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_bundles",
+                    "kind": "chart",
+                    "name": "Total Bundles",
+                    "spec": {
+                        "formId": "@pack:bundles",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_bundles",
+                    "kind": "chart",
+                    "name": "Bundles by Status",
+                    "spec": {
+                        "formId": "@pack:bundles",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_bundle_items",
+                    "kind": "chart",
+                    "name": "Total Bundle Items",
+                    "spec": {
+                        "formId": "@pack:bundle-items",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_stock_snapshots",
+                    "kind": "chart",
+                    "name": "Total Stock Snapshots",
+                    "spec": {
+                        "formId": "@pack:stock-snapshots",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Components",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:components",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Components by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:components",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Bundles",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:bundles",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Bundles by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:bundles",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Bundle Items",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:bundle-items",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Stock Snapshots",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:stock-snapshots",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "components",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "components",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "components",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "components",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "bundles",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "bundles",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "bundle-items",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "bundle-items",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "stock-snapshots",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "stock-snapshots",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "stock-reservations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "stock-reservations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "availability-records",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "availability-records",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "components",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "components",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "bundles",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "bundles",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "bundle-items",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "bundle-items",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "stock-snapshots",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "stock-snapshots",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "stock-reservations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "stock-reservations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "availability-records",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "availability-records",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

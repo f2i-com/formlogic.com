@@ -1,0 +1,1818 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-316-kitchen-waste-portion-yield-review",
+        "name": "Kitchen Waste & Portion Yield Review (SoftN + Forms)",
+        "description": "Record prepared quantity, served portions, chilled carryovers, and discarded stock by reason to review each shift waterfall, unexplained gram losses, and recorded waste cost.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-316"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "items",
+            "title": "Items",
+            "icon": "ChefHat",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"items\" in Kitchen Waste & Portion Yield Review.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Items",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-316-kitchen-waste-portion-yield-review-app",
+                    "table": "items",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "item_code": "item_code",
+                        "item_name": "item_name",
+                        "kitchen_section": "kitchen_section",
+                        "allergen_summary": "allergen_summary",
+                        "standard_cost_per_kg_cents": "standard_cost_per_kg_cents",
+                        "target_yield_pct": "target_yield_pct",
+                        "shelf_life_hours": "shelf_life_hours",
+                        "recipe_url": "recipe_url",
+                        "notes": "notes",
+                        "recipe_card_ref": "recipe_card_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1e4d3b",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Items",
+                    "description": "Synced live to SQLite table \"items\" in Kitchen Waste & Portion Yield Review. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "item_code",
+                    "type": "short_text",
+                    "label": "Item Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "item_name",
+                    "type": "short_text",
+                    "label": "Item Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "kitchen_section",
+                    "type": "short_text",
+                    "label": "Kitchen Section",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allergen_summary",
+                    "type": "long_text",
+                    "label": "Allergen Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "standard_cost_per_kg_cents",
+                    "type": "number",
+                    "label": "Standard Cost Per Kg (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "target_yield_pct",
+                    "type": "number",
+                    "label": "Target Yield Pct",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shelf_life_hours",
+                    "type": "number",
+                    "label": "Shelf Life Hours",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recipe_url",
+                    "type": "url",
+                    "label": "Recipe URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recipe_card_ref",
+                    "type": "short_text",
+                    "label": "Recipe Card Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Items",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:items",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Items",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:items",
+                                "titleField": "item_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "portion-sizes",
+            "title": "Portion Sizes",
+            "icon": "ChefHat",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"portion_sizes\" in Kitchen Waste & Portion Yield Review.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Portion Sizes",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-316-kitchen-waste-portion-yield-review-app",
+                    "table": "portion_sizes",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "portion_code": "portion_code",
+                        "item_id": "item_id",
+                        "portion_name": "portion_name",
+                        "portion_grams": "portion_grams",
+                        "service_channel": "service_channel",
+                        "status": "status",
+                        "notes": "notes",
+                        "plating_guide_ref": "plating_guide_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Kitchen Waste & Portion Yield Review application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e4d3b",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Portion Sizes",
+                    "description": "Read-only reporting view bound to SQLite table \"portion_sizes\" in Kitchen Waste & Portion Yield Review. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "portion_code",
+                    "type": "short_text",
+                    "label": "Portion Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "item_id",
+                    "type": "linked_record",
+                    "label": "Item",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:items",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "portion_name",
+                    "type": "short_text",
+                    "label": "Portion Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "portion_grams",
+                    "type": "number",
+                    "label": "Portion Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "service_channel",
+                    "type": "short_text",
+                    "label": "Service Channel",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "plating_guide_ref",
+                    "type": "short_text",
+                    "label": "Plating Guide Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Portion Sizes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:portion-sizes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Portion Sizes by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:portion-sizes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Portion Sizes",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:portion-sizes",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "prep-runs",
+            "title": "Prep Runs",
+            "icon": "ChefHat",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"prep_runs\" in Kitchen Waste & Portion Yield Review.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Prep Runs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-316-kitchen-waste-portion-yield-review-app",
+                    "table": "prep_runs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "prep_run_code": "prep_run_code",
+                        "item_id": "item_id",
+                        "default_portion_id": "default_portion_id",
+                        "shift_date": "shift_date",
+                        "shift_name": "shift_name",
+                        "chef_name": "chef_name",
+                        "prepared_grams": "prepared_grams",
+                        "unit_cost_per_kg_cents": "unit_cost_per_kg_cents",
+                        "prepared_cost_cents": "prepared_cost_cents",
+                        "served_portions_count": "served_portions_count",
+                        "served_grams": "served_grams",
+                        "carryover_grams": "carryover_grams",
+                        "discard_grams": "discard_grams",
+                        "accounted_grams": "accounted_grams",
+                        "unexplained_grams": "unexplained_grams",
+                        "variance_grams": "variance_grams",
+                        "recorded_discard_cost_cents": "recorded_discard_cost_cents",
+                        "unexplained_loss_cost_cents": "unexplained_loss_cost_cents",
+                        "served_yield_bps": "served_yield_bps",
+                        "status": "status",
+                        "reviewed_by_id": "reviewed_by_id",
+                        "reviewed_date": "reviewed_date",
+                        "closed_date": "closed_date",
+                        "cancel_reason": "cancel_reason",
+                        "notes": "notes",
+                        "batch_temp_log_ref": "batch_temp_log_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Kitchen Waste & Portion Yield Review application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e4d3b",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Prep Runs",
+                    "description": "Read-only reporting view bound to SQLite table \"prep_runs\" in Kitchen Waste & Portion Yield Review. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "prep_run_code",
+                    "type": "short_text",
+                    "label": "Prep Run Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "item_id",
+                    "type": "linked_record",
+                    "label": "Item",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:items",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "default_portion_id",
+                    "type": "number",
+                    "label": "Default Portion",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shift_date",
+                    "type": "date",
+                    "label": "Shift Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shift_name",
+                    "type": "short_text",
+                    "label": "Shift Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "chef_name",
+                    "type": "short_text",
+                    "label": "Chef Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "prepared_grams",
+                    "type": "number",
+                    "label": "Prepared Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_cost_per_kg_cents",
+                    "type": "number",
+                    "label": "Unit Cost Per Kg (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "prepared_cost_cents",
+                    "type": "number",
+                    "label": "Prepared Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "served_portions_count",
+                    "type": "number",
+                    "label": "Served Portions Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "served_grams",
+                    "type": "number",
+                    "label": "Served Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "carryover_grams",
+                    "type": "number",
+                    "label": "Carryover Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "discard_grams",
+                    "type": "number",
+                    "label": "Discard Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "accounted_grams",
+                    "type": "number",
+                    "label": "Accounted Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unexplained_grams",
+                    "type": "number",
+                    "label": "Unexplained Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "variance_grams",
+                    "type": "number",
+                    "label": "Variance Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_discard_cost_cents",
+                    "type": "number",
+                    "label": "Recorded Discard Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unexplained_loss_cost_cents",
+                    "type": "number",
+                    "label": "Unexplained Loss Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "served_yield_bps",
+                    "type": "number",
+                    "label": "Served Yield Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewed_by_id",
+                    "type": "short_text",
+                    "label": "Reviewed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewed_date",
+                    "type": "date",
+                    "label": "Reviewed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "closed_date",
+                    "type": "date",
+                    "label": "Closed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "batch_temp_log_ref",
+                    "type": "short_text",
+                    "label": "Batch Temp Log Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Prep Runs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:prep-runs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Prep Runs by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:prep-runs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Prep Runs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:prep-runs",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "service-counts",
+            "title": "Service Counts",
+            "icon": "ChefHat",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"service_counts\" in Kitchen Waste & Portion Yield Review.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Service Counts",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-316-kitchen-waste-portion-yield-review-app",
+                    "table": "service_counts",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "service_code": "service_code",
+                        "prep_run_id": "prep_run_id",
+                        "item_id": "item_id",
+                        "portion_size_id": "portion_size_id",
+                        "service_date": "service_date",
+                        "portions_served": "portions_served",
+                        "portion_grams_snapshot": "portion_grams_snapshot",
+                        "total_served_grams": "total_served_grams",
+                        "service_channel": "service_channel",
+                        "recorded_by_name": "recorded_by_name",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "notes": "notes",
+                        "pos_zread_ref": "pos_zread_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Kitchen Waste & Portion Yield Review application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e4d3b",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Service Counts",
+                    "description": "Read-only reporting view bound to SQLite table \"service_counts\" in Kitchen Waste & Portion Yield Review. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "service_code",
+                    "type": "short_text",
+                    "label": "Service Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "prep_run_id",
+                    "type": "linked_record",
+                    "label": "Prep Run",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:prep-runs",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "item_id",
+                    "type": "linked_record",
+                    "label": "Item",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:items",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "portion_size_id",
+                    "type": "linked_record",
+                    "label": "Portion Size",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:portion-sizes",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "service_date",
+                    "type": "date",
+                    "label": "Service Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "portions_served",
+                    "type": "number",
+                    "label": "Portions Served",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "portion_grams_snapshot",
+                    "type": "number",
+                    "label": "Portion Grams Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_served_grams",
+                    "type": "number",
+                    "label": "Total Served Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "service_channel",
+                    "type": "short_text",
+                    "label": "Service Channel",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by_name",
+                    "type": "short_text",
+                    "label": "Recorded By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pos_zread_ref",
+                    "type": "short_text",
+                    "label": "Pos Zread Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Service Counts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:service-counts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Service Counts by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:service-counts",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Service Counts",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:service-counts",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "carryovers",
+            "title": "Carryovers",
+            "icon": "ChefHat",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"carryovers\" in Kitchen Waste & Portion Yield Review.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Carryovers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-316-kitchen-waste-portion-yield-review-app",
+                    "table": "carryovers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "carryover_code": "carryover_code",
+                        "prep_run_id": "prep_run_id",
+                        "item_id": "item_id",
+                        "recorded_date": "recorded_date",
+                        "kept_grams": "kept_grams",
+                        "storage_location": "storage_location",
+                        "use_by_date": "use_by_date",
+                        "destination": "destination",
+                        "recorded_by_name": "recorded_by_name",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "notes": "notes",
+                        "chill_label_ref": "chill_label_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Kitchen Waste & Portion Yield Review application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e4d3b",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Carryovers",
+                    "description": "Read-only reporting view bound to SQLite table \"carryovers\" in Kitchen Waste & Portion Yield Review. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "carryover_code",
+                    "type": "short_text",
+                    "label": "Carryover Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "prep_run_id",
+                    "type": "linked_record",
+                    "label": "Prep Run",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:prep-runs",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "item_id",
+                    "type": "linked_record",
+                    "label": "Item",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:items",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "recorded_date",
+                    "type": "date",
+                    "label": "Recorded Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "kept_grams",
+                    "type": "number",
+                    "label": "Kept Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "storage_location",
+                    "type": "short_text",
+                    "label": "Storage Location",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "use_by_date",
+                    "type": "date",
+                    "label": "Use By Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "destination",
+                    "type": "short_text",
+                    "label": "Destination",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by_name",
+                    "type": "short_text",
+                    "label": "Recorded By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "chill_label_ref",
+                    "type": "short_text",
+                    "label": "Chill Label Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Carryovers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:carryovers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Carryovers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:carryovers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Carryovers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:carryovers",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "discards",
+            "title": "Discards",
+            "icon": "ChefHat",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"discards\" in Kitchen Waste & Portion Yield Review.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Discards",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-316-kitchen-waste-portion-yield-review-app",
+                    "table": "discards",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "discard_code": "discard_code",
+                        "prep_run_id": "prep_run_id",
+                        "item_id": "item_id",
+                        "recorded_date": "recorded_date",
+                        "discarded_grams": "discarded_grams",
+                        "reason_code": "reason_code",
+                        "reason_detail": "reason_detail",
+                        "unit_cost_per_kg_cents": "unit_cost_per_kg_cents",
+                        "discard_cost_cents": "discard_cost_cents",
+                        "recorded_by_name": "recorded_by_name",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "notes": "notes",
+                        "waste_bin_scale_ref": "waste_bin_scale_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Kitchen Waste & Portion Yield Review application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1e4d3b",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Discards",
+                    "description": "Read-only reporting view bound to SQLite table \"discards\" in Kitchen Waste & Portion Yield Review. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "discard_code",
+                    "type": "short_text",
+                    "label": "Discard Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "prep_run_id",
+                    "type": "linked_record",
+                    "label": "Prep Run",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:prep-runs",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "item_id",
+                    "type": "linked_record",
+                    "label": "Item",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:items",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "recorded_date",
+                    "type": "date",
+                    "label": "Recorded Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "discarded_grams",
+                    "type": "number",
+                    "label": "Discarded Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reason_code",
+                    "type": "long_text",
+                    "label": "Reason Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reason_detail",
+                    "type": "long_text",
+                    "label": "Reason Detail",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_cost_per_kg_cents",
+                    "type": "number",
+                    "label": "Unit Cost Per Kg (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "discard_cost_cents",
+                    "type": "number",
+                    "label": "Discard Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by_name",
+                    "type": "short_text",
+                    "label": "Recorded By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "waste_bin_scale_ref",
+                    "type": "short_text",
+                    "label": "Waste Bin Scale Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Discards",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:discards",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Discards by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:discards",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Discards",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:discards",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-316-kitchen-waste-portion-yield-review-app",
+            "name": "Kitchen Waste & Portion Yield Review",
+            "description": "Record prepared quantity, served portions, chilled carryovers, and discarded stock by reason to review each shift waterfall, unexplained gram losses, and recorded waste cost.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1e4d3b",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-316-kitchen-waste-portion-yield-review-forms",
+            "name": "Kitchen Waste & Portion Yield Review Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Kitchen Waste & Portion Yield Review's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-316-kitchen-waste-portion-yield-review-app",
+                "linkedSoftnAppId": "@packApp:fl-316-kitchen-waste-portion-yield-review-app"
+            },
+            "theme": {
+                "primaryColor": "#1e4d3b",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "items",
+                    "displayName": "Items",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "portion-sizes",
+                    "displayName": "Portion Sizes",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "prep-runs",
+                    "displayName": "Prep Runs",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "service-counts",
+                    "displayName": "Service Counts",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "carryovers",
+                    "displayName": "Carryovers",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "discards",
+                    "displayName": "Discards",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_items",
+                    "kind": "chart",
+                    "name": "Total Items",
+                    "spec": {
+                        "formId": "@pack:items",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_portion_sizes",
+                    "kind": "chart",
+                    "name": "Total Portion Sizes",
+                    "spec": {
+                        "formId": "@pack:portion-sizes",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_portion_sizes",
+                    "kind": "chart",
+                    "name": "Portion Sizes by Status",
+                    "spec": {
+                        "formId": "@pack:portion-sizes",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_prep_runs",
+                    "kind": "chart",
+                    "name": "Total Prep Runs",
+                    "spec": {
+                        "formId": "@pack:prep-runs",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_service_counts",
+                    "kind": "chart",
+                    "name": "Total Service Counts",
+                    "spec": {
+                        "formId": "@pack:service-counts",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Items",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:items",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Portion Sizes",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:portion-sizes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Portion Sizes by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:portion-sizes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Prep Runs",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:prep-runs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Service Counts",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:service-counts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "items",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "items",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "items",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "items",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "portion-sizes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "portion-sizes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "prep-runs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "prep-runs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "service-counts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "service-counts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "carryovers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "carryovers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "discards",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "discards",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "items",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "items",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "portion-sizes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "portion-sizes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "prep-runs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "prep-runs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "service-counts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "service-counts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "carryovers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "carryovers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "discards",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "discards",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

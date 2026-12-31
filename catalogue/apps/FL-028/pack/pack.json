@@ -1,0 +1,39 @@
+{
+  "id": "fl-028-construction-handover",
+  "slug": "fl-028-construction-handover",
+  "catalogueId": "FL-028",
+  "name": "Construction Handover & Defect Closure",
+  "shortName": "Construction Handover & Defect Closure",
+  "description": "Australian construction handover and snag closure manager with interactive room plan defect pins, trade assignments and rectification proof, reviewer reopen workflows that strictly block premature clean completion reports, separated outstanding vs accepted handover packs, sealed SHA-256 Practical Completion certificates, and pure-PHP CSV exports.",
+  "icon": "ClipboardCheck",
+  "category": "Building, design & construction",
+  "tags": [
+    "snag list",
+    "punch list"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-028-construction-handover.softn",
+  "softnArchiveSha256": "f235a77ab79ed028d585e86ecf191e75efcf79ca26b4c37148cd4839de26bb0f",
+  "softnPackAppId": "fl-028-construction-handover-app",
+  "formsPackAppId": "fl-028-construction-handover-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "trades",
+    "properties",
+    "rooms",
+    "defects",
+    "assignments",
+    "evidence",
+    "reviews",
+    "completion_reports"
+  ],
+  "formCount": 8,
+  "appCount": 2,
+  "screenshots": []
+}

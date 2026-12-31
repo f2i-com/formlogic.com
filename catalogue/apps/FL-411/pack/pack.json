@@ -1,0 +1,66 @@
+{
+    "id": "fl-411-construction-lookahead-blocker-register",
+    "slug": "fl-411-construction-lookahead-blocker-register",
+    "catalogueId": "FL-411",
+    "name": "Construction Lookahead & Blocker Register",
+    "shortName": "Construction Lookahead & Blocker Register",
+    "description": "Place construction tasks on a rolling three-week lookahead board, link missing drawings, deliveries, decisions, and FL-271 RFI constraints to dependent work, and compare frozen weekly commitments against actual completed outcomes.",
+    "icon": "CalendarCheck",
+    "category": "Construction planning and civil works",
+    "tags": [
+        "fl-411",
+        "construction-lookahead",
+        "blocker-register",
+        "constraint-log",
+        "weekly-work-plan",
+        "last-planner",
+        "site-supervision"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-411-construction-lookahead-blocker-register.softn",
+    "softnArchiveSha256": "e3067b4cf979f26f0144a4da905d9f606e8a738d29ee95495e23c14f409364c1",
+    "softnPackAppId": "fl-411-construction-lookahead-blocker-register-app",
+    "formsPackAppId": "fl-411-construction-lookahead-blocker-register-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "work_areas": 2,
+            "tasks": 7,
+            "constraints": 3,
+            "dependencies": 5,
+            "commitments": 2,
+            "outcomes": 2
+        }
+    },
+    "tables": [
+        "work_areas",
+        "tasks",
+        "constraints",
+        "dependencies",
+        "commitments",
+        "outcomes"
+    ],
+    "writableTables": [
+        "work_areas"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

@@ -1,0 +1,2067 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-460-inter-branch-labour-recharges",
+        "name": "Inter-Branch Labour Recharges (SoftN + Forms)",
+        "description": "Match approved staff shifts worked at host branches to the home branch internal rate agreement, prevent double-allocation of split shift hours across locations, reconcile disputed hours and exceptions, track each branch receivable and payable share in exact integer minutes and cents, and prepare SHA-256 sealed matching internal statements without touching payroll, wages, or employee performance records.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-460"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "branches",
+            "title": "Branches",
+            "icon": "ArrowLeftRight",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"branches\" in Inter-Branch Labour Recharges.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Branches",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-460-inter-branch-labour-recharges-app",
+                    "table": "branches",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "branch_code": "branch_code",
+                        "branch_name": "branch_name",
+                        "region_label": "region_label",
+                        "cost_centre_code": "cost_centre_code",
+                        "manager_name": "manager_name",
+                        "contact_email": "contact_email",
+                        "portal_url": "portal_url",
+                        "opened_date": "opened_date",
+                        "last_reconciled_date": "last_reconciled_date",
+                        "public_notes": "public_notes",
+                        "branch_external_ref": "branch_external_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#0f4c81",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Branches",
+                    "description": "Synced live to SQLite table \"branches\" in Inter-Branch Labour Recharges. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "branch_code",
+                    "type": "short_text",
+                    "label": "Branch Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "branch_name",
+                    "type": "short_text",
+                    "label": "Branch Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "region_label",
+                    "type": "short_text",
+                    "label": "Region Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cost_centre_code",
+                    "type": "short_text",
+                    "label": "Cost Centre Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "manager_name",
+                    "type": "short_text",
+                    "label": "Manager Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "portal_url",
+                    "type": "url",
+                    "label": "Portal URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "opened_date",
+                    "type": "date",
+                    "label": "Opened Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "last_reconciled_date",
+                    "type": "date",
+                    "label": "Last Reconciled Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "branch_external_ref",
+                    "type": "short_text",
+                    "label": "Branch External Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Branches",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:branches",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Branches",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:branches",
+                                "titleField": "branch_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "rate-agreements",
+            "title": "Rate Agreements",
+            "icon": "ArrowLeftRight",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"rate_agreements\" in Inter-Branch Labour Recharges.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Rate Agreements",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-460-inter-branch-labour-recharges-app",
+                    "table": "rate_agreements",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "rate_code": "rate_code",
+                        "home_branch_id": "home_branch_id",
+                        "host_branch_id": "host_branch_id",
+                        "role_classification": "role_classification",
+                        "hourly_rate_cents": "hourly_rate_cents",
+                        "currency_snapshot": "currency_snapshot",
+                        "effective_from": "effective_from",
+                        "effective_to": "effective_to",
+                        "agreement_ref": "agreement_ref",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "was_locked": "was_locked",
+                        "public_notes": "public_notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "rate_policy_ref": "rate_policy_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Inter-Branch Labour Recharges application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f4c81",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Rate Agreements",
+                    "description": "Read-only reporting view bound to SQLite table \"rate_agreements\" in Inter-Branch Labour Recharges. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rate_code",
+                    "type": "short_text",
+                    "label": "Rate Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "home_branch_id",
+                    "type": "number",
+                    "label": "Home Branch",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "host_branch_id",
+                    "type": "number",
+                    "label": "Host Branch",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "role_classification",
+                    "type": "short_text",
+                    "label": "Role Classification",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hourly_rate_cents",
+                    "type": "url",
+                    "label": "Hourly Rate (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "currency_snapshot",
+                    "type": "short_text",
+                    "label": "Currency Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_from",
+                    "type": "short_text",
+                    "label": "Effective From",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_to",
+                    "type": "short_text",
+                    "label": "Effective To",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "agreement_ref",
+                    "type": "short_text",
+                    "label": "Agreement Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rate_policy_ref",
+                    "type": "short_text",
+                    "label": "Rate Policy Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Rate Agreements",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:rate-agreements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Rate Agreements by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:rate-agreements",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Rate Agreements",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:rate-agreements",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "approved-shifts",
+            "title": "Approved Shifts",
+            "icon": "ArrowLeftRight",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"approved_shifts\" in Inter-Branch Labour Recharges.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Approved Shifts",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-460-inter-branch-labour-recharges-app",
+                    "table": "approved_shifts",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "shift_code": "shift_code",
+                        "home_branch_id": "home_branch_id",
+                        "rate_agreement_id": "rate_agreement_id",
+                        "worker_ref": "worker_ref",
+                        "role_classification": "role_classification",
+                        "shift_date": "shift_date",
+                        "approved_minutes": "approved_minutes",
+                        "hourly_rate_cents": "hourly_rate_cents",
+                        "currency_snapshot": "currency_snapshot",
+                        "approval_ref": "approval_ref",
+                        "approved_by_name": "approved_by_name",
+                        "allocated_minutes": "allocated_minutes",
+                        "unallocated_minutes": "unallocated_minutes",
+                        "recharged_cents": "recharged_cents",
+                        "disputed_cents": "disputed_cents",
+                        "reconciliation_state": "reconciliation_state",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "was_locked": "was_locked",
+                        "public_notes": "public_notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "shift_batch_ref": "shift_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Inter-Branch Labour Recharges application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f4c81",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Approved Shifts",
+                    "description": "Read-only reporting view bound to SQLite table \"approved_shifts\" in Inter-Branch Labour Recharges. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shift_code",
+                    "type": "short_text",
+                    "label": "Shift Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "home_branch_id",
+                    "type": "number",
+                    "label": "Home Branch",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "rate_agreement_id",
+                    "type": "linked_record",
+                    "label": "Rate Agreement",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:rate-agreements",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "worker_ref",
+                    "type": "short_text",
+                    "label": "Worker Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "role_classification",
+                    "type": "short_text",
+                    "label": "Role Classification",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shift_date",
+                    "type": "date",
+                    "label": "Shift Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_minutes",
+                    "type": "number",
+                    "label": "Approved Minutes",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "hourly_rate_cents",
+                    "type": "url",
+                    "label": "Hourly Rate (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "currency_snapshot",
+                    "type": "short_text",
+                    "label": "Currency Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approval_ref",
+                    "type": "short_text",
+                    "label": "Approval Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_by_name",
+                    "type": "short_text",
+                    "label": "Approved By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allocated_minutes",
+                    "type": "number",
+                    "label": "Allocated Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unallocated_minutes",
+                    "type": "number",
+                    "label": "Unallocated Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recharged_cents",
+                    "type": "number",
+                    "label": "Recharged (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "disputed_cents",
+                    "type": "number",
+                    "label": "Disputed (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reconciliation_state",
+                    "type": "short_text",
+                    "label": "Reconciliation State",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shift_batch_ref",
+                    "type": "short_text",
+                    "label": "Shift Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Approved Shifts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:approved-shifts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Approved Shifts by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:approved-shifts",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Approved Shifts",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:approved-shifts",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "internal-statements",
+            "title": "Internal Statements",
+            "icon": "ArrowLeftRight",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"internal_statements\" in Inter-Branch Labour Recharges.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Internal Statements",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-460-inter-branch-labour-recharges-app",
+                    "table": "internal_statements",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "statement_code": "statement_code",
+                        "home_branch_id": "home_branch_id",
+                        "host_branch_id": "host_branch_id",
+                        "period_start": "period_start",
+                        "period_end": "period_end",
+                        "currency_snapshot": "currency_snapshot",
+                        "split_count": "split_count",
+                        "total_minutes": "total_minutes",
+                        "draft_cents": "draft_cents",
+                        "sealed_cents": "sealed_cents",
+                        "statement_status": "statement_status",
+                        "statement_json": "statement_json",
+                        "seal_sha256": "seal_sha256",
+                        "sealed_by": "sealed_by",
+                        "sealed_date": "sealed_date",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "was_locked": "was_locked",
+                        "was_sealed": "was_sealed",
+                        "public_notes": "public_notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "statement_gl_ref": "statement_gl_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Inter-Branch Labour Recharges application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f4c81",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Internal Statements",
+                    "description": "Read-only reporting view bound to SQLite table \"internal_statements\" in Inter-Branch Labour Recharges. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "statement_code",
+                    "type": "short_text",
+                    "label": "Statement Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "home_branch_id",
+                    "type": "number",
+                    "label": "Home Branch",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "host_branch_id",
+                    "type": "number",
+                    "label": "Host Branch",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "period_start",
+                    "type": "short_text",
+                    "label": "Period Start",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "period_end",
+                    "type": "short_text",
+                    "label": "Period End",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "currency_snapshot",
+                    "type": "short_text",
+                    "label": "Currency Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "split_count",
+                    "type": "number",
+                    "label": "Split Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_minutes",
+                    "type": "number",
+                    "label": "Total Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "draft_cents",
+                    "type": "number",
+                    "label": "Draft (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_cents",
+                    "type": "number",
+                    "label": "Sealed (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "statement_status",
+                    "type": "short_text",
+                    "label": "Statement Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "statement_json",
+                    "type": "long_text",
+                    "label": "Statement Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "seal_sha256",
+                    "type": "short_text",
+                    "label": "Seal Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_by",
+                    "type": "short_text",
+                    "label": "Sealed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_date",
+                    "type": "date",
+                    "label": "Sealed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_sealed",
+                    "type": "number",
+                    "label": "Was Sealed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "statement_gl_ref",
+                    "type": "short_text",
+                    "label": "Statement Gl Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Internal Statements",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:internal-statements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Internal Statements by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:internal-statements",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Internal Statements",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:internal-statements",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "recharge-splits",
+            "title": "Recharge Splits",
+            "icon": "ArrowLeftRight",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"recharge_splits\" in Inter-Branch Labour Recharges.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Recharge Splits",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-460-inter-branch-labour-recharges-app",
+                    "table": "recharge_splits",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "split_code": "split_code",
+                        "shift_id": "shift_id",
+                        "home_branch_id": "home_branch_id",
+                        "host_branch_id": "host_branch_id",
+                        "rate_agreement_id": "rate_agreement_id",
+                        "allocated_minutes": "allocated_minutes",
+                        "hourly_rate_cents": "hourly_rate_cents",
+                        "recharge_cents": "recharge_cents",
+                        "currency_snapshot": "currency_snapshot",
+                        "split_status": "split_status",
+                        "statement_id": "statement_id",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "was_locked": "was_locked",
+                        "public_notes": "public_notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "split_ledger_ref": "split_ledger_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Inter-Branch Labour Recharges application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f4c81",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Recharge Splits",
+                    "description": "Read-only reporting view bound to SQLite table \"recharge_splits\" in Inter-Branch Labour Recharges. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "split_code",
+                    "type": "short_text",
+                    "label": "Split Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shift_id",
+                    "type": "linked_record",
+                    "label": "Shift",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:approved-shifts",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "home_branch_id",
+                    "type": "number",
+                    "label": "Home Branch",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "host_branch_id",
+                    "type": "number",
+                    "label": "Host Branch",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "rate_agreement_id",
+                    "type": "linked_record",
+                    "label": "Rate Agreement",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:rate-agreements",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "allocated_minutes",
+                    "type": "number",
+                    "label": "Allocated Minutes",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "hourly_rate_cents",
+                    "type": "url",
+                    "label": "Hourly Rate (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "recharge_cents",
+                    "type": "number",
+                    "label": "Recharge (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "currency_snapshot",
+                    "type": "short_text",
+                    "label": "Currency Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "split_status",
+                    "type": "short_text",
+                    "label": "Split Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "statement_id",
+                    "type": "linked_record",
+                    "label": "Statement",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:internal-statements",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "split_ledger_ref",
+                    "type": "short_text",
+                    "label": "Split Ledger Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Recharge Splits",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:recharge-splits",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Recharge Splits by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:recharge-splits",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Recharge Splits",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:recharge-splits",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "hour-exceptions",
+            "title": "Hour Exceptions",
+            "icon": "ArrowLeftRight",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"hour_exceptions\" in Inter-Branch Labour Recharges.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Hour Exceptions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-460-inter-branch-labour-recharges-app",
+                    "table": "hour_exceptions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "exception_code": "exception_code",
+                        "split_id": "split_id",
+                        "shift_id": "shift_id",
+                        "home_branch_id": "home_branch_id",
+                        "host_branch_id": "host_branch_id",
+                        "exception_type": "exception_type",
+                        "claimed_minutes": "claimed_minutes",
+                        "proposed_minutes": "proposed_minutes",
+                        "delta_minutes": "delta_minutes",
+                        "disputed_cents": "disputed_cents",
+                        "currency_snapshot": "currency_snapshot",
+                        "raised_by_branch_id": "raised_by_branch_id",
+                        "raised_date": "raised_date",
+                        "reason_summary": "reason_summary",
+                        "triage_state": "triage_state",
+                        "resolution_minutes": "resolution_minutes",
+                        "resolution_host_branch_id": "resolution_host_branch_id",
+                        "resolution_notes": "resolution_notes",
+                        "resolved_by": "resolved_by",
+                        "resolved_date": "resolved_date",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "was_locked": "was_locked",
+                        "public_notes": "public_notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "exception_ticket_ref": "exception_ticket_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Inter-Branch Labour Recharges application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f4c81",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Hour Exceptions",
+                    "description": "Read-only reporting view bound to SQLite table \"hour_exceptions\" in Inter-Branch Labour Recharges. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "exception_code",
+                    "type": "short_text",
+                    "label": "Exception Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "split_id",
+                    "type": "linked_record",
+                    "label": "Split",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:recharge-splits",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "shift_id",
+                    "type": "linked_record",
+                    "label": "Shift",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:approved-shifts",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "home_branch_id",
+                    "type": "number",
+                    "label": "Home Branch",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "host_branch_id",
+                    "type": "number",
+                    "label": "Host Branch",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "exception_type",
+                    "type": "short_text",
+                    "label": "Exception Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "claimed_minutes",
+                    "type": "number",
+                    "label": "Claimed Minutes",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "proposed_minutes",
+                    "type": "number",
+                    "label": "Proposed Minutes",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "delta_minutes",
+                    "type": "number",
+                    "label": "Delta Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "disputed_cents",
+                    "type": "number",
+                    "label": "Disputed (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency_snapshot",
+                    "type": "short_text",
+                    "label": "Currency Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "raised_by_branch_id",
+                    "type": "number",
+                    "label": "Raised By Branch",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "raised_date",
+                    "type": "date",
+                    "label": "Raised Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reason_summary",
+                    "type": "long_text",
+                    "label": "Reason Summary",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "triage_state",
+                    "type": "short_text",
+                    "label": "Triage State",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolution_minutes",
+                    "type": "number",
+                    "label": "Resolution Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolution_host_branch_id",
+                    "type": "number",
+                    "label": "Resolution Host Branch",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolution_notes",
+                    "type": "long_text",
+                    "label": "Resolution Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_by",
+                    "type": "short_text",
+                    "label": "Resolved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_date",
+                    "type": "date",
+                    "label": "Resolved Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "exception_ticket_ref",
+                    "type": "short_text",
+                    "label": "Exception Ticket Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Hour Exceptions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:hour-exceptions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Hour Exceptions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:hour-exceptions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Hour Exceptions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:hour-exceptions",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-460-inter-branch-labour-recharges-app",
+            "name": "Inter-Branch Labour Recharges",
+            "description": "Match approved staff shifts worked at host branches to the home branch internal rate agreement, prevent double-allocation of split shift hours across locations, reconcile disputed hours and exceptions, track each branch receivable and payable share in exact integer minutes and cents, and prepare SHA-256 sealed matching internal statements without touching payroll, wages, or employee performance records.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#0f4c81",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-460-inter-branch-labour-recharges-forms",
+            "name": "Inter-Branch Labour Recharges Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Inter-Branch Labour Recharges's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-460-inter-branch-labour-recharges-app",
+                "linkedSoftnAppId": "@packApp:fl-460-inter-branch-labour-recharges-app"
+            },
+            "theme": {
+                "primaryColor": "#0f4c81",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "branches",
+                    "displayName": "Branches",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "rate-agreements",
+                    "displayName": "Rate Agreements",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "approved-shifts",
+                    "displayName": "Approved Shifts",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "internal-statements",
+                    "displayName": "Internal Statements",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "recharge-splits",
+                    "displayName": "Recharge Splits",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "hour-exceptions",
+                    "displayName": "Hour Exceptions",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_branches",
+                    "kind": "chart",
+                    "name": "Total Branches",
+                    "spec": {
+                        "formId": "@pack:branches",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_rate_agreements",
+                    "kind": "chart",
+                    "name": "Total Rate Agreements",
+                    "spec": {
+                        "formId": "@pack:rate-agreements",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_rate_agreements",
+                    "kind": "chart",
+                    "name": "Rate Agreements by Status",
+                    "spec": {
+                        "formId": "@pack:rate-agreements",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_approved_shifts",
+                    "kind": "chart",
+                    "name": "Total Approved Shifts",
+                    "spec": {
+                        "formId": "@pack:approved-shifts",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_internal_statements",
+                    "kind": "chart",
+                    "name": "Total Internal Statements",
+                    "spec": {
+                        "formId": "@pack:internal-statements",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Branches",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:branches",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Rate Agreements",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:rate-agreements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Rate Agreements by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:rate-agreements",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Approved Shifts",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:approved-shifts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Internal Statements",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:internal-statements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "branches",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "branches",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "branches",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "branches",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "rate-agreements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "rate-agreements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "approved-shifts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "approved-shifts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "internal-statements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "internal-statements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "recharge-splits",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "recharge-splits",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "hour-exceptions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "hour-exceptions",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "branches",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "branches",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "rate-agreements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "rate-agreements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "approved-shifts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "approved-shifts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "internal-statements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "internal-statements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "recharge-splits",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "recharge-splits",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "hour-exceptions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "hour-exceptions",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

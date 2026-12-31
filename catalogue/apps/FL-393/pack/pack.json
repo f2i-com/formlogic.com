@@ -1,0 +1,58 @@
+{
+    "id": "fl-393-artwork-conservation-treatment-records",
+    "slug": "fl-393-artwork-conservation-treatment-records",
+    "catalogueId": "FL-393",
+    "name": "Artwork Conservation Treatment Records",
+    "shortName": "Artwork Conservation Treatment Records",
+    "description": "Annotate a condition image, compare proposed conservation work with owner authorisation, capture before-and-after photographic evidence by area, flag remaining work after consent withdrawal, and export cost-redacted treatment histories.",
+    "icon": "Palette",
+    "category": "Art, framing and restoration",
+    "tags": [
+        "fl-393"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-393-artwork-conservation-treatment-records.softn",
+    "softnArchiveSha256": "20f261c640becc82648b3256ae7513682f0f1be4410a8839c7ab5fec4db07f33",
+    "softnPackAppId": "fl-393-artwork-conservation-treatment-records-app",
+    "formsPackAppId": "fl-393-artwork-conservation-treatment-records-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "seed": "required",
+        "loadEndpoint": "/api/demo/load",
+        "resetEndpoint": "/api/demo/reset",
+        "expectedRows": {
+            "artwork_objects": 2,
+            "condition_areas": 4,
+            "treatment_proposals": 4,
+            "owner_consents": 3,
+            "interventions": 3,
+            "evidence_photos": 7,
+            "treatment_reports": 1
+        }
+    },
+    "tables": [
+        "artwork_objects",
+        "condition_areas",
+        "treatment_proposals",
+        "owner_consents",
+        "interventions",
+        "evidence_photos",
+        "treatment_reports"
+    ],
+    "writableTables": [
+        "artwork_objects"
+    ],
+    "formCount": 7,
+    "appCount": 2,
+    "screenshots": []
+}

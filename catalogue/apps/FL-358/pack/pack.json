@@ -1,0 +1,68 @@
+{
+    "id": "fl-358-customer-contact-preference-centre",
+    "slug": "fl-358-customer-contact-preference-centre",
+    "catalogueId": "FL-358",
+    "name": "Customer Contact Preference Centre",
+    "shortName": "Customer Contact Preference Centre",
+    "description": "Record customer contact channel, purpose, and time-window preferences across multiple service desks, preview which pending contact tasks must be held before applying changes, explain every eligibility decision, and seal immutable preference snapshots.",
+    "icon": "SlidersHorizontal",
+    "category": "Reception & Service Desks",
+    "tags": [
+        "fl-358",
+        "contact-preferences",
+        "service-desk",
+        "reception",
+        "consent-register",
+        "quiet-hours",
+        "preference-centre"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-358-customer-contact-preference-centre.softn",
+    "softnArchiveSha256": "1bb87cff8ba2f13b4d901082f3b21d9c7bde45c797b7093292451dd35425412d",
+    "softnPackAppId": "fl-358-customer-contact-preference-centre-app",
+    "formsPackAppId": "fl-358-customer-contact-preference-centre-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "contacts": 4,
+            "purposes": 5,
+            "contact_windows": 4,
+            "preferences": 8,
+            "preference_changes": 8,
+            "pending_tasks": 7,
+            "preference_snapshots": 1
+        }
+    },
+    "tables": [
+        "contacts",
+        "purposes",
+        "contact_windows",
+        "preferences",
+        "preference_changes",
+        "pending_tasks",
+        "preference_snapshots"
+    ],
+    "writableTables": [
+        "contacts"
+    ],
+    "formCount": 7,
+    "appCount": 2,
+    "screenshots": []
+}

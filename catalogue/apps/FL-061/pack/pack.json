@@ -1,0 +1,37 @@
+{
+  "id": "fl-061-caravan-park-reservations",
+  "slug": "fl-061-caravan-park-reservations",
+  "catalogueId": "FL-061",
+  "name": "Caravan Park & Campsite Reservations",
+  "shortName": "Caravan Park & Campsite Reservations",
+  "description": "Australian caravan park and campsite reservation register featuring an interactive SVG park plan linked to a multi-day occupancy grid, strict caravan/rig length and amenity fit enforcement in PHP and SQLite triggers, seasonal tariffs, guest adjacent-site requests, and printable arrivals sheets with outstanding balances.",
+  "icon": "Compass",
+  "category": "Accommodation, tourism & travel",
+  "tags": [
+    "rv park",
+    "campground bookings"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-061-caravan-park-reservations.softn",
+  "softnArchiveSha256": "82c82f0f8d012a382293b8da03ea703b42b38a406683414074cdf7a8e86c8f61",
+  "softnPackAppId": "fl-061-caravan-park-reservations-app",
+  "formsPackAppId": "fl-061-caravan-park-reservations-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "sites",
+    "rates",
+    "guests",
+    "bookings",
+    "requests",
+    "balances"
+  ],
+  "formCount": 6,
+  "appCount": 2,
+  "screenshots": []
+}

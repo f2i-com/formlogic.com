@@ -1,0 +1,2158 @@
+{
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-164-workplace-competency-matrix",
+    "name": "FL-164 · Workplace Training Competency Matrix (SoftN + Reports)",
+    "description": "Workplace training competency matrix managing role skill requirements, worker coverage against upcoming assignments, evidence drawers, assessor competency sign-off where attendance alone never changes an assessment to competent, refresher cohorts, and audit-ready CSV exports. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.0.2",
+    "author": "FormLogic",
+    "tags": [
+      "fl-164",
+      "FL-164",
+      "skills matrix",
+      "refresher training",
+      "competency matrix",
+      "workplace training",
+      "WHS compliance",
+      "softn",
+      "sqlite",
+      "shared-database"
+    ]
+  },
+  "forms": [
+    {
+      "packFormId": "roles",
+      "title": "Roles",
+      "icon": "ShieldCheck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"roles\" in FL-164 · Workplace Training Competency Matrix.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Roles",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-164-workplace-competency-matrix-app",
+          "table": "roles",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "role_code": "role_code",
+            "role_name": "role_name",
+            "department": "department",
+            "site_location": "site_location",
+            "default_review_months": "default_review_months",
+            "description": "description",
+            "status": "status",
+            "regulatory_framework": "regulatory_framework"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-164 · Workplace Training Competency Matrix application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Roles",
+          "description": "Read-only reporting view bound to SQLite table \"roles\" in FL-164 · Workplace Training Competency Matrix. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "role_code",
+          "type": "short_text",
+          "label": "Role Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "role_name",
+          "type": "short_text",
+          "label": "Role Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "department",
+          "type": "short_text",
+          "label": "Department",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "site_location",
+          "type": "short_text",
+          "label": "Site Location",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "default_review_months",
+          "type": "number",
+          "label": "Default Review Months",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "description",
+          "type": "long_text",
+          "label": "Description",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "regulatory_framework",
+          "type": "short_text",
+          "label": "Regulatory Framework",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Roles",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:roles",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Roles by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:roles",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Roles",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:roles",
+                "titleField": "role_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "staff",
+      "title": "Staff",
+      "icon": "ShieldCheck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"staff\" in FL-164 · Workplace Training Competency Matrix.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Staff",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-164-workplace-competency-matrix-app",
+          "table": "staff",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "employee_code": "employee_code",
+            "full_name": "full_name",
+            "role_id": "role_id",
+            "site_location": "site_location",
+            "employment_start_date": "employment_start_date",
+            "upcoming_assignment_label": "upcoming_assignment_label",
+            "upcoming_assignment_date": "upcoming_assignment_date",
+            "email": "email",
+            "phone": "phone",
+            "internal_notes": "internal_notes",
+            "owner_user_id": "owner_user_id",
+            "status": "status",
+            "supervisor_name": "supervisor_name"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-164 · Workplace Training Competency Matrix application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Staff",
+          "description": "Read-only reporting view bound to SQLite table \"staff\" in FL-164 · Workplace Training Competency Matrix. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "employee_code",
+          "type": "short_text",
+          "label": "Employee Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "full_name",
+          "type": "short_text",
+          "label": "Full Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "role_id",
+          "type": "linked_record",
+          "label": "Role",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:roles",
+            "displayFieldIds": [
+              "role_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "site_location",
+          "type": "short_text",
+          "label": "Site Location",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "employment_start_date",
+          "type": "date",
+          "label": "Employment Start Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "upcoming_assignment_label",
+          "type": "short_text",
+          "label": "Upcoming Assignment Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "upcoming_assignment_date",
+          "type": "date",
+          "label": "Upcoming Assignment Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "email",
+          "type": "email",
+          "label": "Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "phone",
+          "type": "phone",
+          "label": "Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "supervisor_name",
+          "type": "short_text",
+          "label": "Supervisor Name",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Staff",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:staff",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Staff by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:staff",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Staff",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:staff",
+                "titleField": "full_name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "skills",
+      "title": "Skills",
+      "icon": "ShieldCheck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"skills\" in FL-164 · Workplace Training Competency Matrix.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Skills",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-164-workplace-competency-matrix-app",
+          "table": "skills",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "skill_code": "skill_code",
+            "skill_name": "skill_name",
+            "category": "category",
+            "default_validity_months": "default_validity_months",
+            "assessment_method": "assessment_method",
+            "requires_practical_assessment": "requires_practical_assessment",
+            "training_duration_minutes": "training_duration_minutes",
+            "standard_cost_cents": "standard_cost_cents",
+            "provider_url": "provider_url",
+            "notes": "notes",
+            "status": "status",
+            "unit_code": "unit_code"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-164 · Workplace Training Competency Matrix application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Skills",
+          "description": "Read-only reporting view bound to SQLite table \"skills\" in FL-164 · Workplace Training Competency Matrix. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "skill_code",
+          "type": "short_text",
+          "label": "Skill Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "skill_name",
+          "type": "short_text",
+          "label": "Skill Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "default_validity_months",
+          "type": "number",
+          "label": "Default Validity Months",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "assessment_method",
+          "type": "short_text",
+          "label": "Assessment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "requires_practical_assessment",
+          "type": "number",
+          "label": "Requires Practical Assessment",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "training_duration_minutes",
+          "type": "number",
+          "label": "Training Duration Minutes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "standard_cost_cents",
+          "type": "number",
+          "label": "Standard Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "provider_url",
+          "type": "url",
+          "label": "Provider URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_code",
+          "type": "short_text",
+          "label": "Unit Code",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Skills",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:skills",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Skills by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:skills",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Skills",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:skills",
+                "titleField": "skill_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "requirements",
+      "title": "Requirements",
+      "icon": "ShieldCheck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"requirements\" in FL-164 · Workplace Training Competency Matrix.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Requirements",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-164-workplace-competency-matrix-app",
+          "table": "requirements",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "role_id": "role_id",
+            "skill_id": "skill_id",
+            "priority": "priority",
+            "review_period_months": "review_period_months",
+            "grace_period_days": "grace_period_days",
+            "status": "status",
+            "required_before_assignment": "required_before_assignment"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-164 · Workplace Training Competency Matrix application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Requirements",
+          "description": "Read-only reporting view bound to SQLite table \"requirements\" in FL-164 · Workplace Training Competency Matrix. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "role_id",
+          "type": "linked_record",
+          "label": "Role",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:roles",
+            "displayFieldIds": [
+              "role_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "skill_id",
+          "type": "linked_record",
+          "label": "Skill",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:skills",
+            "displayFieldIds": [
+              "skill_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "priority",
+          "type": "short_text",
+          "label": "Priority",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "review_period_months",
+          "type": "number",
+          "label": "Review Period Months",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "grace_period_days",
+          "type": "number",
+          "label": "Grace Period Days",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "required_before_assignment",
+          "type": "number",
+          "label": "Required Before Assignment",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Requirements",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:requirements",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Requirements by Priority",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:requirements",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "priority",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Requirements",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:requirements",
+                "titleField": "priority",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "refresher-groups",
+      "title": "Refresher Groups",
+      "icon": "ShieldCheck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"refresher_groups\" in FL-164 · Workplace Training Competency Matrix.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Refresher Groups",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-164-workplace-competency-matrix-app",
+          "table": "refresher_groups",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "group_code": "group_code",
+            "group_name": "group_name",
+            "skill_id": "skill_id",
+            "scheduled_date": "scheduled_date",
+            "trainer_name": "trainer_name",
+            "site_location": "site_location",
+            "capacity": "capacity",
+            "session_cost_cents": "session_cost_cents",
+            "status": "status",
+            "notes": "notes",
+            "completed_date": "completed_date"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-164 · Workplace Training Competency Matrix application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Refresher Groups",
+          "description": "Read-only reporting view bound to SQLite table \"refresher_groups\" in FL-164 · Workplace Training Competency Matrix. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "group_code",
+          "type": "short_text",
+          "label": "Group Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "group_name",
+          "type": "short_text",
+          "label": "Group Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "skill_id",
+          "type": "linked_record",
+          "label": "Skill",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:skills",
+            "displayFieldIds": [
+              "skill_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "scheduled_date",
+          "type": "date",
+          "label": "Scheduled Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "trainer_name",
+          "type": "short_text",
+          "label": "Trainer Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "site_location",
+          "type": "short_text",
+          "label": "Site Location",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "capacity",
+          "type": "number",
+          "label": "Capacity",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "session_cost_cents",
+          "type": "number",
+          "label": "Session Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "completed_date",
+          "type": "date",
+          "label": "Completed Date",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Refresher Groups",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:refresher-groups",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Refresher Groups by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:refresher-groups",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Refresher Groups",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:refresher-groups",
+                "titleField": "group_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "evidence",
+      "title": "Evidence",
+      "icon": "ShieldCheck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"evidence\" in FL-164 · Workplace Training Competency Matrix.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Evidence",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-164-workplace-competency-matrix-app",
+          "table": "evidence",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "evidence_code": "evidence_code",
+            "staff_id": "staff_id",
+            "skill_id": "skill_id",
+            "owner_user_id": "owner_user_id",
+            "evidence_type": "evidence_type",
+            "session_title": "session_title",
+            "evidence_date": "evidence_date",
+            "duration_minutes": "duration_minutes",
+            "trainer_name": "trainer_name",
+            "provider_name": "provider_name",
+            "certificate_ref": "certificate_ref",
+            "document_url": "document_url",
+            "training_cost_cents": "training_cost_cents",
+            "payment_status": "payment_status",
+            "paid_date": "paid_date",
+            "payment_method": "payment_method",
+            "payment_ref": "payment_ref",
+            "notes": "notes",
+            "status": "status",
+            "refresher_group_id": "refresher_group_id"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-164 · Workplace Training Competency Matrix application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Evidence",
+          "description": "Read-only reporting view bound to SQLite table \"evidence\" in FL-164 · Workplace Training Competency Matrix. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "evidence_code",
+          "type": "long_text",
+          "label": "Evidence Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "staff_id",
+          "type": "linked_record",
+          "label": "Staff",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:staff",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "skill_id",
+          "type": "linked_record",
+          "label": "Skill",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:skills",
+            "displayFieldIds": [
+              "skill_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "evidence_type",
+          "type": "long_text",
+          "label": "Evidence Type",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "session_title",
+          "type": "short_text",
+          "label": "Session Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "evidence_date",
+          "type": "date",
+          "label": "Evidence Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "duration_minutes",
+          "type": "number",
+          "label": "Duration Minutes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "trainer_name",
+          "type": "short_text",
+          "label": "Trainer Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "provider_name",
+          "type": "short_text",
+          "label": "Provider Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "certificate_ref",
+          "type": "short_text",
+          "label": "Certificate Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "document_url",
+          "type": "url",
+          "label": "Document URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "training_cost_cents",
+          "type": "number",
+          "label": "Training Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_status",
+          "type": "short_text",
+          "label": "Payment Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_date",
+          "type": "date",
+          "label": "Paid Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_ref",
+          "type": "short_text",
+          "label": "Payment Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "refresher_group_id",
+          "type": "linked_record",
+          "label": "Refresher Group",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:refresher-groups",
+            "displayFieldIds": [
+              "group_code",
+              "status"
+            ]
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Evidence",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:evidence",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Evidence by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:evidence",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Evidence",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:evidence",
+                "titleField": "evidence_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "reviews",
+      "title": "Reviews",
+      "icon": "ShieldCheck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"reviews\" in FL-164 · Workplace Training Competency Matrix.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Reviews",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-164-workplace-competency-matrix-app",
+          "table": "reviews",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "review_code": "review_code",
+            "staff_id": "staff_id",
+            "skill_id": "skill_id",
+            "evidence_id": "evidence_id",
+            "owner_user_id": "owner_user_id",
+            "outcome": "outcome",
+            "review_date": "review_date",
+            "valid_until_date": "valid_until_date",
+            "assessor_name": "assessor_name",
+            "assessor_role": "assessor_role",
+            "assessor_fee_cents": "assessor_fee_cents",
+            "findings": "findings",
+            "internal_assessor_notes": "internal_assessor_notes",
+            "verification_ref": "verification_ref"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-164 · Workplace Training Competency Matrix application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Reviews",
+          "description": "Read-only reporting view bound to SQLite table \"reviews\" in FL-164 · Workplace Training Competency Matrix. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "review_code",
+          "type": "short_text",
+          "label": "Review Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "staff_id",
+          "type": "linked_record",
+          "label": "Staff",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:staff",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "skill_id",
+          "type": "linked_record",
+          "label": "Skill",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:skills",
+            "displayFieldIds": [
+              "skill_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "evidence_id",
+          "type": "linked_record",
+          "label": "Evidence",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:evidence",
+            "displayFieldIds": [
+              "evidence_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "outcome",
+          "type": "short_text",
+          "label": "Outcome",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "review_date",
+          "type": "date",
+          "label": "Review Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "valid_until_date",
+          "type": "date",
+          "label": "Valid Until Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "assessor_name",
+          "type": "short_text",
+          "label": "Assessor Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "assessor_role",
+          "type": "short_text",
+          "label": "Assessor Role",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "assessor_fee_cents",
+          "type": "number",
+          "label": "Assessor Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "findings",
+          "type": "short_text",
+          "label": "Findings",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_assessor_notes",
+          "type": "long_text",
+          "label": "Internal Assessor Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "verification_ref",
+          "type": "short_text",
+          "label": "Verification Ref",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Reviews",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:reviews",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Reviews",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:reviews",
+                "titleField": "review_code",
+                "limit": 10,
+                "subtitleField": "outcome"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "refresher-enrolments",
+      "title": "Refresher Enrolments",
+      "icon": "ShieldCheck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"refresher_enrolments\" in FL-164 · Workplace Training Competency Matrix.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Refresher Enrolments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-164-workplace-competency-matrix-app",
+          "table": "refresher_enrolments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "group_id": "group_id",
+            "staff_id": "staff_id",
+            "owner_user_id": "owner_user_id",
+            "attendance_status": "attendance_status",
+            "attended_date": "attended_date",
+            "attendance_evidence_id": "attendance_evidence_id",
+            "notes": "notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-164 · Workplace Training Competency Matrix application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Refresher Enrolments",
+          "description": "Read-only reporting view bound to SQLite table \"refresher_enrolments\" in FL-164 · Workplace Training Competency Matrix. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "group_id",
+          "type": "linked_record",
+          "label": "Group",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:refresher-groups",
+            "displayFieldIds": [
+              "group_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "staff_id",
+          "type": "linked_record",
+          "label": "Staff",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:staff",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "attendance_status",
+          "type": "short_text",
+          "label": "Attendance Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "attended_date",
+          "type": "date",
+          "label": "Attended Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "attendance_evidence_id",
+          "type": "long_text",
+          "label": "Attendance Evidence",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Refresher Enrolments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:refresher-enrolments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Refresher Enrolments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:refresher-enrolments",
+                "titleField": "attendance_status",
+                "limit": 10,
+                "subtitleField": "attended_date"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-164-workplace-competency-matrix-app",
+      "name": "FL-164 · Workplace Training Competency Matrix",
+      "description": "Workplace training competency matrix managing role skill requirements, worker coverage against upcoming assignments, evidence drawers, assessor competency sign-off where attendance alone never changes an assessment to competent, refresher cohorts, and audit-ready CSV exports.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-164-workplace-competency-matrix-forms",
+      "name": "FL-164 · Workplace Training Competency Matrix Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-164 · Workplace Training Competency Matrix's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-164-workplace-competency-matrix-app",
+        "linkedSoftnAppId": "@packApp:fl-164-workplace-competency-matrix-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "roles",
+          "displayName": "Roles",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "staff",
+          "displayName": "Staff",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "skills",
+          "displayName": "Skills",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "requirements",
+          "displayName": "Requirements",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "refresher-groups",
+          "displayName": "Refresher Groups",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "evidence",
+          "displayName": "Evidence",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "reviews",
+          "displayName": "Reviews",
+          "sortOrder": 6,
+          "isVisible": true
+        },
+        {
+          "packFormId": "refresher-enrolments",
+          "displayName": "Refresher Enrolments",
+          "sortOrder": 7,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_roles",
+          "kind": "chart",
+          "name": "Total Roles",
+          "spec": {
+            "formId": "@pack:roles",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_roles",
+          "kind": "chart",
+          "name": "Roles by Status",
+          "spec": {
+            "formId": "@pack:roles",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_staff",
+          "kind": "chart",
+          "name": "Total Staff",
+          "spec": {
+            "formId": "@pack:staff",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_staff",
+          "kind": "chart",
+          "name": "Staff by Status",
+          "spec": {
+            "formId": "@pack:staff",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_skills",
+          "kind": "chart",
+          "name": "Total Skills",
+          "spec": {
+            "formId": "@pack:skills",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_requirements",
+          "kind": "chart",
+          "name": "Total Requirements",
+          "spec": {
+            "formId": "@pack:requirements",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Roles",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:roles",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Roles by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:roles",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Staff",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:staff",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Staff by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:staff",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Skills",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:skills",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Requirements",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:requirements",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "roles",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "roles",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "staff",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "staff",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "skills",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "skills",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "requirements",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "requirements",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "refresher-groups",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "refresher-groups",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "evidence",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "evidence",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "reviews",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "reviews",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "refresher-enrolments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "refresher-enrolments",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "roles",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "roles",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "staff",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "staff",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "skills",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "skills",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "requirements",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "requirements",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "refresher-groups",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "refresher-groups",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "evidence",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "evidence",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "reviews",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "reviews",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "refresher-enrolments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "refresher-enrolments",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

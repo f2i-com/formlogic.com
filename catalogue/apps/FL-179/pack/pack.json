@@ -1,0 +1,43 @@
+{
+  "id": "fl-179-fishing-club-catch-log",
+  "slug": "fl-179-fishing-club-catch-log",
+  "catalogueId": "FL-179",
+  "name": "Fishing Club Catch & Competition Log",
+  "shortName": "Fishing Club Catch & Competition Log",
+  "description": "Fishing clubs register entrants and approved competition categories. Members submit catches with photos and measurements. Judges accept, reject or query entries and publish a leaderboard that hides exact fishing locations and separates junior divisions.",
+  "icon": "Fish",
+  "category": "Sport & recreation",
+  "tags": [
+    "angling",
+    "fishing tournament",
+    "catch log",
+    "leaderboard"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-179-fishing-club-catch-log.softn",
+  "softnArchiveSha256": "ccbd6136e812475ce43abce3c7bf4c6eb4dbc6418da066d52375d0badccfde9d",
+  "softnPackAppId": "fl-179-fishing-club-catch-log-app",
+  "formsPackAppId": "fl-179-fishing-club-catch-log-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "species",
+    "events",
+    "divisions",
+    "anglers",
+    "catches",
+    "evidence",
+    "decisions",
+    "standings_publications",
+    "published_entries",
+    "entry_fees"
+  ],
+  "formCount": 10,
+  "appCount": 2,
+  "screenshots": []
+}

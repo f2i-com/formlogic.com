@@ -1,0 +1,43 @@
+{
+  "id": "fl-163-music-recital-planner",
+  "slug": "fl-163-music-recital-planner",
+  "catalogueId": "FL-163",
+  "name": "Music Teacher Practice & Recital Planner",
+  "shortName": "Music Teacher Practice & Recital Planner",
+  "description": "Music teacher practice assignments, bar-level student questions, repertoire readiness, and recital programme running-order planner with accurate duet timing.",
+  "icon": "Music",
+  "category": "Education & training",
+  "tags": [
+    "piano teacher",
+    "music lessons",
+    "music teacher",
+    "piano lessons",
+    "practice log",
+    "recital planner",
+    "duets"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-163-music-recital-planner.softn",
+  "softnArchiveSha256": "7b75c795a6a391e5b4d3647ddf92de885d70a739c7c45a3e8ca0d0ec5ae86305",
+  "softnPackAppId": "fl-163-music-recital-planner-app",
+  "formsPackAppId": "fl-163-music-recital-planner-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "students",
+    "works",
+    "assignments",
+    "logs",
+    "recitals",
+    "performances",
+    "performance_students"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

@@ -1,0 +1,2215 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-396-boat-share-usage-owner-rotations",
+        "name": "Boat Share Usage & Owner Rotations (SoftN + Forms)",
+        "description": "Track syndicate ownership shares, seasonal weekend and peak-period allowances, voluntary two-owner swaps with zero balance drift, shared maintenance closures that block pending swap legs, and a private syndicate cost ledger. Represents ownership allowances across seasons without berth assignment, passenger ticketing, or vessel operation decisions.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-396",
+            "boat-share",
+            "marine-syndicate",
+            "owner-rotations",
+            "weekend-swaps",
+            "maintenance-closures",
+            "cost-ledger"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "vessels",
+            "title": "Vessels",
+            "icon": "Anchor",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"vessels\" in Boat Share Usage & Owner Rotations.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Vessels",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-396-boat-share-usage-owner-rotations-app",
+                    "table": "vessels",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "vessel_code": "vessel_code",
+                        "vessel_name": "vessel_name",
+                        "vessel_class": "vessel_class",
+                        "home_port": "home_port",
+                        "registration_no": "registration_no",
+                        "syndicate_contact_email": "syndicate_contact_email",
+                        "syndicate_portal_url": "syndicate_portal_url",
+                        "notes": "notes",
+                        "hull_id_number": "hull_id_number"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#0e2439",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Vessels",
+                    "description": "Synced live to SQLite table \"vessels\" in Boat Share Usage & Owner Rotations. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vessel_code",
+                    "type": "short_text",
+                    "label": "Vessel Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "vessel_name",
+                    "type": "short_text",
+                    "label": "Vessel Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "vessel_class",
+                    "type": "short_text",
+                    "label": "Vessel Class",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "home_port",
+                    "type": "short_text",
+                    "label": "Home Port",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "registration_no",
+                    "type": "short_text",
+                    "label": "Registration No",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "syndicate_contact_email",
+                    "type": "email",
+                    "label": "Syndicate Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "syndicate_portal_url",
+                    "type": "url",
+                    "label": "Syndicate Portal URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hull_id_number",
+                    "type": "short_text",
+                    "label": "Hull Id Number",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Vessels",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:vessels",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Vessels",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:vessels",
+                                "titleField": "business_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "shares",
+            "title": "Shares",
+            "icon": "Anchor",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"shares\" in Boat Share Usage & Owner Rotations.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Shares",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-396-boat-share-usage-owner-rotations-app",
+                    "table": "shares",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "vessel_id": "vessel_id",
+                        "share_code": "share_code",
+                        "owner_name": "owner_name",
+                        "share_bps": "share_bps",
+                        "rotation_group": "rotation_group",
+                        "contact_email": "contact_email",
+                        "status": "status",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "member_badge_ref": "member_badge_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Boat Share Usage & Owner Rotations application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0e2439",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Shares",
+                    "description": "Read-only reporting view bound to SQLite table \"shares\" in Boat Share Usage & Owner Rotations. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vessel_id",
+                    "type": "linked_record",
+                    "label": "Vessel",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:vessels",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "share_code",
+                    "type": "short_text",
+                    "label": "Share Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_name",
+                    "type": "short_text",
+                    "label": "Owner Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "share_bps",
+                    "type": "number",
+                    "label": "Share Bps",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "rotation_group",
+                    "type": "short_text",
+                    "label": "Rotation Group",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "member_badge_ref",
+                    "type": "short_text",
+                    "label": "Member Badge Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Shares",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:shares",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Shares by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:shares",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Shares",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:shares",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "entitlements",
+            "title": "Entitlements",
+            "icon": "Anchor",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"entitlements\" in Boat Share Usage & Owner Rotations.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Entitlements",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-396-boat-share-usage-owner-rotations-app",
+                    "table": "entitlements",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "vessel_id": "vessel_id",
+                        "share_id": "share_id",
+                        "entitlement_code": "entitlement_code",
+                        "season_code": "season_code",
+                        "season_label": "season_label",
+                        "season_start": "season_start",
+                        "season_end": "season_end",
+                        "weekend_allowance": "weekend_allowance",
+                        "peak_allowance": "peak_allowance",
+                        "weekday_allowance": "weekday_allowance",
+                        "weekend_used": "weekend_used",
+                        "peak_used": "peak_used",
+                        "weekday_used": "weekday_used",
+                        "status": "status",
+                        "was_locked": "was_locked",
+                        "sealed_summary_json": "sealed_summary_json",
+                        "sealed_summary_sha256": "sealed_summary_sha256",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Boat Share Usage & Owner Rotations application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0e2439",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Entitlements",
+                    "description": "Read-only reporting view bound to SQLite table \"entitlements\" in Boat Share Usage & Owner Rotations. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vessel_id",
+                    "type": "linked_record",
+                    "label": "Vessel",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:vessels",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "share_id",
+                    "type": "linked_record",
+                    "label": "Share",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:shares",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "entitlement_code",
+                    "type": "short_text",
+                    "label": "Entitlement Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "season_code",
+                    "type": "short_text",
+                    "label": "Season Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "season_label",
+                    "type": "short_text",
+                    "label": "Season Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "season_start",
+                    "type": "short_text",
+                    "label": "Season Start",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "season_end",
+                    "type": "short_text",
+                    "label": "Season End",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "weekend_allowance",
+                    "type": "number",
+                    "label": "Weekend Allowance",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "peak_allowance",
+                    "type": "number",
+                    "label": "Peak Allowance",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "weekday_allowance",
+                    "type": "number",
+                    "label": "Weekday Allowance",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weekend_used",
+                    "type": "number",
+                    "label": "Weekend Used",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "peak_used",
+                    "type": "number",
+                    "label": "Peak Used",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weekday_used",
+                    "type": "number",
+                    "label": "Weekday Used",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_summary_json",
+                    "type": "long_text",
+                    "label": "Sealed Summary Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_summary_sha256",
+                    "type": "long_text",
+                    "label": "Sealed Summary Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Entitlements",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:entitlements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Entitlements by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:entitlements",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Entitlements",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:entitlements",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "periods",
+            "title": "Periods",
+            "icon": "Anchor",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"periods\" in Boat Share Usage & Owner Rotations.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Periods",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-396-boat-share-usage-owner-rotations-app",
+                    "table": "periods",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "vessel_id": "vessel_id",
+                        "share_id": "share_id",
+                        "entitlement_id": "entitlement_id",
+                        "period_code": "period_code",
+                        "period_title": "period_title",
+                        "period_kind": "period_kind",
+                        "start_date": "start_date",
+                        "end_date": "end_date",
+                        "unit_cost": "unit_cost",
+                        "is_peak": "is_peak",
+                        "assignment_source": "assignment_source",
+                        "original_share_id": "original_share_id",
+                        "status": "status",
+                        "was_completed": "was_completed",
+                        "was_cancelled": "was_cancelled",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Boat Share Usage & Owner Rotations application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0e2439",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Periods",
+                    "description": "Read-only reporting view bound to SQLite table \"periods\" in Boat Share Usage & Owner Rotations. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vessel_id",
+                    "type": "linked_record",
+                    "label": "Vessel",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:vessels",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "share_id",
+                    "type": "linked_record",
+                    "label": "Share",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:shares",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "entitlement_id",
+                    "type": "linked_record",
+                    "label": "Entitlement",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:entitlements",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "period_code",
+                    "type": "short_text",
+                    "label": "Period Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "period_title",
+                    "type": "short_text",
+                    "label": "Period Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "period_kind",
+                    "type": "short_text",
+                    "label": "Period Kind",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "start_date",
+                    "type": "date",
+                    "label": "Start Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_date",
+                    "type": "date",
+                    "label": "End Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_cost",
+                    "type": "number",
+                    "label": "Unit Cost",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_peak",
+                    "type": "number",
+                    "label": "Is Peak",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "assignment_source",
+                    "type": "short_text",
+                    "label": "Assignment Source",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "original_share_id",
+                    "type": "number",
+                    "label": "Original Share",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_completed",
+                    "type": "number",
+                    "label": "Was Completed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_cancelled",
+                    "type": "number",
+                    "label": "Was Cancelled",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Periods",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:periods",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Periods by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:periods",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Periods",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:periods",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "closures",
+            "title": "Closures",
+            "icon": "Anchor",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"closures\" in Boat Share Usage & Owner Rotations.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Closures",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-396-boat-share-usage-owner-rotations-app",
+                    "table": "closures",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "vessel_id": "vessel_id",
+                        "closure_code": "closure_code",
+                        "closure_title": "closure_title",
+                        "closure_type": "closure_type",
+                        "start_date": "start_date",
+                        "end_date": "end_date",
+                        "status": "status",
+                        "was_completed": "was_completed",
+                        "provider_name": "provider_name",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Boat Share Usage & Owner Rotations application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0e2439",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Closures",
+                    "description": "Read-only reporting view bound to SQLite table \"closures\" in Boat Share Usage & Owner Rotations. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vessel_id",
+                    "type": "linked_record",
+                    "label": "Vessel",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:vessels",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "closure_code",
+                    "type": "short_text",
+                    "label": "Closure Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "closure_title",
+                    "type": "short_text",
+                    "label": "Closure Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "closure_type",
+                    "type": "short_text",
+                    "label": "Closure Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "start_date",
+                    "type": "date",
+                    "label": "Start Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_date",
+                    "type": "date",
+                    "label": "End Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_completed",
+                    "type": "number",
+                    "label": "Was Completed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "provider_name",
+                    "type": "short_text",
+                    "label": "Provider Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Closures",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:closures",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Closures by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:closures",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Closures",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:closures",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "exchanges",
+            "title": "Exchanges",
+            "icon": "Anchor",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"exchanges\" in Boat Share Usage & Owner Rotations.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Exchanges",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-396-boat-share-usage-owner-rotations-app",
+                    "table": "exchanges",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "vessel_id": "vessel_id",
+                        "exchange_code": "exchange_code",
+                        "offering_share_id": "offering_share_id",
+                        "offered_period_id": "offered_period_id",
+                        "counterparty_share_id": "counterparty_share_id",
+                        "requested_period_id": "requested_period_id",
+                        "requested_date": "requested_date",
+                        "status": "status",
+                        "leg1_blocked": "leg1_blocked",
+                        "leg2_blocked": "leg2_blocked",
+                        "blocking_closure_id": "blocking_closure_id",
+                        "blocked_reason": "blocked_reason",
+                        "decision_date": "decision_date",
+                        "decided_by_name": "decided_by_name",
+                        "decided_by_user_id": "decided_by_user_id",
+                        "decision_notes": "decision_notes",
+                        "was_approved": "was_approved",
+                        "sealed_snapshot_json": "sealed_snapshot_json",
+                        "sealed_snapshot_sha256": "sealed_snapshot_sha256",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "handshake_ref": "handshake_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Boat Share Usage & Owner Rotations application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0e2439",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Exchanges",
+                    "description": "Read-only reporting view bound to SQLite table \"exchanges\" in Boat Share Usage & Owner Rotations. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vessel_id",
+                    "type": "linked_record",
+                    "label": "Vessel",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:vessels",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "exchange_code",
+                    "type": "short_text",
+                    "label": "Exchange Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "offering_share_id",
+                    "type": "number",
+                    "label": "Offering Share",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "offered_period_id",
+                    "type": "number",
+                    "label": "Offered Period",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "counterparty_share_id",
+                    "type": "number",
+                    "label": "Counterparty Share",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "requested_period_id",
+                    "type": "number",
+                    "label": "Requested Period",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "requested_date",
+                    "type": "date",
+                    "label": "Requested Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "leg1_blocked",
+                    "type": "number",
+                    "label": "Leg1 Blocked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "leg2_blocked",
+                    "type": "number",
+                    "label": "Leg2 Blocked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "blocking_closure_id",
+                    "type": "number",
+                    "label": "Blocking Closure",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "blocked_reason",
+                    "type": "long_text",
+                    "label": "Blocked Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_date",
+                    "type": "date",
+                    "label": "Decision Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decided_by_name",
+                    "type": "short_text",
+                    "label": "Decided By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decided_by_user_id",
+                    "type": "short_text",
+                    "label": "Decided By User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_notes",
+                    "type": "long_text",
+                    "label": "Decision Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_approved",
+                    "type": "number",
+                    "label": "Was Approved",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_snapshot_json",
+                    "type": "long_text",
+                    "label": "Sealed Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_snapshot_sha256",
+                    "type": "short_text",
+                    "label": "Sealed Snapshot Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "handshake_ref",
+                    "type": "short_text",
+                    "label": "Handshake Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Exchanges",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:exchanges",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Exchanges by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:exchanges",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Exchanges",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:exchanges",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "cost-entries",
+            "title": "Cost Entries",
+            "icon": "Anchor",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"cost_entries\" in Boat Share Usage & Owner Rotations.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Cost Entries",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-396-boat-share-usage-owner-rotations-app",
+                    "table": "cost_entries",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "vessel_id": "vessel_id",
+                        "share_id": "share_id",
+                        "closure_id": "closure_id",
+                        "period_id": "period_id",
+                        "entry_code": "entry_code",
+                        "entry_date": "entry_date",
+                        "category": "category",
+                        "description": "description",
+                        "amount_cents": "amount_cents",
+                        "currency": "currency",
+                        "split_mode": "split_mode",
+                        "status": "status",
+                        "was_settled": "was_settled",
+                        "was_voided": "was_voided",
+                        "splits_json": "splits_json",
+                        "visibility": "visibility",
+                        "invoice_ref": "invoice_ref",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Boat Share Usage & Owner Rotations application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0e2439",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Cost Entries",
+                    "description": "Read-only reporting view bound to SQLite table \"cost_entries\" in Boat Share Usage & Owner Rotations. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vessel_id",
+                    "type": "linked_record",
+                    "label": "Vessel",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:vessels",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "share_id",
+                    "type": "linked_record",
+                    "label": "Share",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:shares",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "closure_id",
+                    "type": "linked_record",
+                    "label": "Closure",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:closures",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "period_id",
+                    "type": "linked_record",
+                    "label": "Period",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:periods",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "entry_code",
+                    "type": "short_text",
+                    "label": "Entry Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "entry_date",
+                    "type": "date",
+                    "label": "Entry Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "description",
+                    "type": "long_text",
+                    "label": "Description",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "split_mode",
+                    "type": "short_text",
+                    "label": "Split Mode",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_settled",
+                    "type": "number",
+                    "label": "Was Settled",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_voided",
+                    "type": "number",
+                    "label": "Was Voided",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "splits_json",
+                    "type": "long_text",
+                    "label": "Splits Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "visibility",
+                    "type": "short_text",
+                    "label": "Visibility",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "invoice_ref",
+                    "type": "short_text",
+                    "label": "Invoice Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Cost Entries",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:cost-entries",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Cost Entries by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:cost-entries",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Cost Entries",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:cost-entries",
+                                "titleField": "status",
+                                "limit": 10,
+                                "subtitleField": "description"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-396-boat-share-usage-owner-rotations-app",
+            "name": "Boat Share Usage & Owner Rotations",
+            "description": "Track syndicate ownership shares, seasonal weekend and peak-period allowances, voluntary two-owner swaps with zero balance drift, shared maintenance closures that block pending swap legs, and a private syndicate cost ledger. Represents ownership allowances across seasons without berth assignment, passenger ticketing, or vessel operation decisions.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#0e2439",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-396-boat-share-usage-owner-rotations-forms",
+            "name": "Boat Share Usage & Owner Rotations Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Boat Share Usage & Owner Rotations's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-396-boat-share-usage-owner-rotations-app",
+                "linkedSoftnAppId": "@packApp:fl-396-boat-share-usage-owner-rotations-app"
+            },
+            "theme": {
+                "primaryColor": "#0e2439",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "vessels",
+                    "displayName": "Vessels",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "shares",
+                    "displayName": "Shares",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "entitlements",
+                    "displayName": "Entitlements",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "periods",
+                    "displayName": "Periods",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "closures",
+                    "displayName": "Closures",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "exchanges",
+                    "displayName": "Exchanges",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "cost-entries",
+                    "displayName": "Cost Entries",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_vessels",
+                    "kind": "chart",
+                    "name": "Total Vessels",
+                    "spec": {
+                        "formId": "@pack:vessels",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_shares",
+                    "kind": "chart",
+                    "name": "Total Shares",
+                    "spec": {
+                        "formId": "@pack:shares",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_shares",
+                    "kind": "chart",
+                    "name": "Shares by Status",
+                    "spec": {
+                        "formId": "@pack:shares",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_entitlements",
+                    "kind": "chart",
+                    "name": "Total Entitlements",
+                    "spec": {
+                        "formId": "@pack:entitlements",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_periods",
+                    "kind": "chart",
+                    "name": "Total Periods",
+                    "spec": {
+                        "formId": "@pack:periods",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Vessels",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:vessels",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Shares",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:shares",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Shares by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:shares",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Entitlements",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:entitlements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Periods",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:periods",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "vessels",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "vessels",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "vessels",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "vessels",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "shares",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "shares",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "entitlements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "entitlements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "periods",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "periods",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "closures",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "closures",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "exchanges",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "exchanges",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "cost-entries",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "cost-entries",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "vessels",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "vessels",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "shares",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "shares",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "entitlements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "entitlements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "periods",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "periods",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "closures",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "closures",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "exchanges",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "exchanges",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "cost-entries",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "cost-entries",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

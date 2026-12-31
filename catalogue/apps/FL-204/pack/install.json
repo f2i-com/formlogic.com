@@ -1,0 +1,2127 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-204-podcast-production",
+        "name": "FL-204 · Podcast Episode Production & Guest Coordination (SoftN + Reports)",
+        "description": "Podcast producers collect guest biographies, topic suggestions and availability. A run sheet groups interview questions, recording notes and sponsor slots. Editors track outstanding audio, guest permissions and show notes through to a publication-ready episode folder. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-204",
+            "FL-204",
+            "podcast studio",
+            "show notes",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "shows",
+            "title": "Shows",
+            "icon": "Mic",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"shows\" in FL-204 · Podcast Episode Production & Guest Coordination.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Shows",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-204-podcast-production-app",
+                    "table": "shows",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "show_code": "show_code",
+                        "title": "title",
+                        "host_name": "host_name",
+                        "cadence": "cadence",
+                        "default_episode_mins": "default_episode_mins",
+                        "rss_feed_url": "rss_feed_url",
+                        "description": "description",
+                        "internal_notes": "internal_notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-204 · Podcast Episode Production & Guest Coordination application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Shows",
+                    "description": "Read-only reporting view bound to SQLite table \"shows\" in FL-204 · Podcast Episode Production & Guest Coordination. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "show_code",
+                    "type": "short_text",
+                    "label": "Show Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "host_name",
+                    "type": "short_text",
+                    "label": "Host Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cadence",
+                    "type": "short_text",
+                    "label": "Cadence",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_episode_mins",
+                    "type": "number",
+                    "label": "Default Episode Mins",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rss_feed_url",
+                    "type": "url",
+                    "label": "Rss Feed URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "description",
+                    "type": "long_text",
+                    "label": "Description",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Shows",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:shows",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Shows by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:shows",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Shows",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:shows",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "episodes",
+            "title": "Episodes",
+            "icon": "Mic",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"episodes\" in FL-204 · Podcast Episode Production & Guest Coordination.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Episodes",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-204-podcast-production-app",
+                    "table": "episodes",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "episode_code": "episode_code",
+                        "show_id": "show_id",
+                        "episode_number": "episode_number",
+                        "title": "title",
+                        "synopsis": "synopsis",
+                        "stage": "stage",
+                        "record_date": "record_date",
+                        "target_publish_date": "target_publish_date",
+                        "published_at": "published_at",
+                        "target_duration_secs": "target_duration_secs",
+                        "show_notes": "show_notes",
+                        "recording_notes": "recording_notes",
+                        "published_snapshot_json": "published_snapshot_json",
+                        "published_snapshot_sha256": "published_snapshot_sha256",
+                        "sponsor_fee_cents": "sponsor_fee_cents",
+                        "production_budget_cents": "production_budget_cents",
+                        "cancel_reason": "cancel_reason",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "paid_cents": "paid_cents",
+                        "payment_status": "payment_status",
+                        "paid_date": "paid_date",
+                        "payment_method": "payment_method",
+                        "payment_ref": "payment_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "stage"
+                },
+                "closedMessage": "Managed via the FL-204 · Podcast Episode Production & Guest Coordination application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Episodes",
+                    "description": "Read-only reporting view bound to SQLite table \"episodes\" in FL-204 · Podcast Episode Production & Guest Coordination. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "episode_code",
+                    "type": "short_text",
+                    "label": "Episode Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "show_id",
+                    "type": "linked_record",
+                    "label": "Show",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:shows",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "episode_number",
+                    "type": "number",
+                    "label": "Episode Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "synopsis",
+                    "type": "short_text",
+                    "label": "Synopsis",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "stage",
+                    "type": "short_text",
+                    "label": "Stage",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "record_date",
+                    "type": "date",
+                    "label": "Record Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "target_publish_date",
+                    "type": "date",
+                    "label": "Target Publish Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "published_at",
+                    "type": "short_text",
+                    "label": "Published At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "target_duration_secs",
+                    "type": "number",
+                    "label": "Target Duration Secs",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "show_notes",
+                    "type": "long_text",
+                    "label": "Show Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recording_notes",
+                    "type": "long_text",
+                    "label": "Recording Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "published_snapshot_json",
+                    "type": "long_text",
+                    "label": "Published Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "published_snapshot_sha256",
+                    "type": "short_text",
+                    "label": "Published Snapshot Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sponsor_fee_cents",
+                    "type": "number",
+                    "label": "Sponsor Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "production_budget_cents",
+                    "type": "number",
+                    "label": "Production Budget (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_cents",
+                    "type": "number",
+                    "label": "Paid (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_status",
+                    "type": "short_text",
+                    "label": "Payment Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_date",
+                    "type": "date",
+                    "label": "Paid Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_method",
+                    "type": "short_text",
+                    "label": "Payment Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_ref",
+                    "type": "short_text",
+                    "label": "Payment Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Episodes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:episodes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Episodes by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:episodes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Episodes",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:episodes",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "guests",
+            "title": "Guests",
+            "icon": "Mic",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"guests\" in FL-204 · Podcast Episode Production & Guest Coordination.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Guests",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-204-podcast-production-app",
+                    "table": "guests",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "guest_code": "guest_code",
+                        "full_name": "full_name",
+                        "pronouns": "pronouns",
+                        "role_title": "role_title",
+                        "organisation": "organisation",
+                        "biography": "biography",
+                        "topic_suggestions": "topic_suggestions",
+                        "availability_notes": "availability_notes",
+                        "available_from": "available_from",
+                        "available_to": "available_to",
+                        "website_url": "website_url",
+                        "email": "email",
+                        "phone": "phone",
+                        "billing_address": "billing_address",
+                        "appearance_fee_cents": "appearance_fee_cents",
+                        "owner_user_id": "owner_user_id",
+                        "internal_notes": "internal_notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-204 · Podcast Episode Production & Guest Coordination application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Guests",
+                    "description": "Read-only reporting view bound to SQLite table \"guests\" in FL-204 · Podcast Episode Production & Guest Coordination. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "guest_code",
+                    "type": "short_text",
+                    "label": "Guest Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "full_name",
+                    "type": "short_text",
+                    "label": "Full Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pronouns",
+                    "type": "short_text",
+                    "label": "Pronouns",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "role_title",
+                    "type": "short_text",
+                    "label": "Role Title",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "organisation",
+                    "type": "short_text",
+                    "label": "Organisation",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "biography",
+                    "type": "short_text",
+                    "label": "Biography",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "topic_suggestions",
+                    "type": "short_text",
+                    "label": "Topic Suggestions",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "availability_notes",
+                    "type": "long_text",
+                    "label": "Availability Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "available_from",
+                    "type": "short_text",
+                    "label": "Available From",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "available_to",
+                    "type": "short_text",
+                    "label": "Available To",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "website_url",
+                    "type": "url",
+                    "label": "Website URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "email",
+                    "type": "email",
+                    "label": "Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "phone",
+                    "type": "phone",
+                    "label": "Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "billing_address",
+                    "type": "long_text",
+                    "label": "Billing Address",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "appearance_fee_cents",
+                    "type": "number",
+                    "label": "Appearance Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Guests",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:guests",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Guests by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:guests",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Guests",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:guests",
+                                "titleField": "full_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "appearances",
+            "title": "Appearances",
+            "icon": "Mic",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"appearances\" in FL-204 · Podcast Episode Production & Guest Coordination.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Appearances",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-204-podcast-production-app",
+                    "table": "appearances",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "episode_id": "episode_id",
+                        "guest_id": "guest_id",
+                        "owner_user_id_snapshot": "owner_user_id_snapshot",
+                        "role_in_episode": "role_in_episode",
+                        "guest_name_snapshot": "guest_name_snapshot",
+                        "guest_role_snapshot": "guest_role_snapshot",
+                        "guest_bio_snapshot": "guest_bio_snapshot",
+                        "topic_angle": "topic_angle",
+                        "permission_status": "permission_status",
+                        "permission_signed_date": "permission_signed_date",
+                        "recording_confirmed": "recording_confirmed",
+                        "honorarium_cents": "honorarium_cents",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-204 · Podcast Episode Production & Guest Coordination application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Appearances",
+                    "description": "Read-only reporting view bound to SQLite table \"appearances\" in FL-204 · Podcast Episode Production & Guest Coordination. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "episode_id",
+                    "type": "linked_record",
+                    "label": "Episode",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:episodes",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "guest_id",
+                    "type": "linked_record",
+                    "label": "Guest",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:guests",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id_snapshot",
+                    "type": "short_text",
+                    "label": "Owner User Id Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "role_in_episode",
+                    "type": "short_text",
+                    "label": "Role In Episode",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "guest_name_snapshot",
+                    "type": "short_text",
+                    "label": "Guest Name Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "guest_role_snapshot",
+                    "type": "short_text",
+                    "label": "Guest Role Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "guest_bio_snapshot",
+                    "type": "short_text",
+                    "label": "Guest Bio Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "topic_angle",
+                    "type": "short_text",
+                    "label": "Topic Angle",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "permission_status",
+                    "type": "short_text",
+                    "label": "Permission Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "permission_signed_date",
+                    "type": "date",
+                    "label": "Permission Signed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recording_confirmed",
+                    "type": "number",
+                    "label": "Recording Confirmed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "honorarium_cents",
+                    "type": "number",
+                    "label": "Honorarium (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Appearances",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:appearances",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Appearances by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:appearances",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Appearances",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:appearances",
+                                "titleField": "permission_signed_date",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "segments",
+            "title": "Segments",
+            "icon": "Mic",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"segments\" in FL-204 · Podcast Episode Production & Guest Coordination.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Segments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-204-podcast-production-app",
+                    "table": "segments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "episode_id": "episode_id",
+                        "sort_order": "sort_order",
+                        "segment_type": "segment_type",
+                        "title": "title",
+                        "duration_secs": "duration_secs",
+                        "talking_points": "talking_points",
+                        "sponsor_name": "sponsor_name",
+                        "sponsor_read_copy": "sponsor_read_copy",
+                        "sponsor_fee_cents": "sponsor_fee_cents",
+                        "recording_notes": "recording_notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-204 · Podcast Episode Production & Guest Coordination application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Segments",
+                    "description": "Read-only reporting view bound to SQLite table \"segments\" in FL-204 · Podcast Episode Production & Guest Coordination. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "episode_id",
+                    "type": "linked_record",
+                    "label": "Episode",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:episodes",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "sort_order",
+                    "type": "number",
+                    "label": "Sort Order",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "segment_type",
+                    "type": "short_text",
+                    "label": "Segment Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "duration_secs",
+                    "type": "number",
+                    "label": "Duration Secs",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "talking_points",
+                    "type": "short_text",
+                    "label": "Talking Points",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sponsor_name",
+                    "type": "short_text",
+                    "label": "Sponsor Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sponsor_read_copy",
+                    "type": "short_text",
+                    "label": "Sponsor Read Copy",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sponsor_fee_cents",
+                    "type": "number",
+                    "label": "Sponsor Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recording_notes",
+                    "type": "long_text",
+                    "label": "Recording Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Segments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:segments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Segments by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:segments",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Segments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:segments",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "assets",
+            "title": "Assets",
+            "icon": "Mic",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"assets\" in FL-204 · Podcast Episode Production & Guest Coordination.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Assets",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-204-podcast-production-app",
+                    "table": "assets",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "asset_code": "asset_code",
+                        "episode_id": "episode_id",
+                        "asset_type": "asset_type",
+                        "title": "title",
+                        "file_ref": "file_ref",
+                        "file_url": "file_url",
+                        "duration_secs": "duration_secs",
+                        "file_size_kb": "file_size_kb",
+                        "is_required": "is_required",
+                        "asset_status": "asset_status",
+                        "editor_notes": "editor_notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-204 · Podcast Episode Production & Guest Coordination application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Assets",
+                    "description": "Read-only reporting view bound to SQLite table \"assets\" in FL-204 · Podcast Episode Production & Guest Coordination. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "asset_code",
+                    "type": "short_text",
+                    "label": "Asset Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "episode_id",
+                    "type": "linked_record",
+                    "label": "Episode",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:episodes",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "asset_type",
+                    "type": "short_text",
+                    "label": "Asset Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "file_ref",
+                    "type": "short_text",
+                    "label": "File Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "file_url",
+                    "type": "url",
+                    "label": "File URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "duration_secs",
+                    "type": "number",
+                    "label": "Duration Secs",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "file_size_kb",
+                    "type": "number",
+                    "label": "File Size Kb",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_required",
+                    "type": "number",
+                    "label": "Is Required",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "asset_status",
+                    "type": "short_text",
+                    "label": "Asset Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "editor_notes",
+                    "type": "long_text",
+                    "label": "Editor Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Assets",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:assets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Assets by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:assets",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Assets",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:assets",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "sponsor-payments",
+            "title": "Sponsor Payments",
+            "icon": "Mic",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"sponsor_payments\" in FL-204 · Podcast Episode Production & Guest Coordination.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Sponsor Payments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-204-podcast-production-app",
+                    "table": "sponsor_payments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "payment_code": "payment_code",
+                        "episode_id": "episode_id",
+                        "show_id": "show_id",
+                        "sponsor_name": "sponsor_name",
+                        "amount_cents": "amount_cents",
+                        "payment_method": "payment_method",
+                        "payment_ref": "payment_ref",
+                        "paid_date": "paid_date",
+                        "notes": "notes",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "voided_by": "voided_by",
+                        "voided_at": "voided_at",
+                        "recorded_by": "recorded_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-204 · Podcast Episode Production & Guest Coordination application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Sponsor Payments",
+                    "description": "Read-only reporting view bound to SQLite table \"sponsor_payments\" in FL-204 · Podcast Episode Production & Guest Coordination. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_code",
+                    "type": "short_text",
+                    "label": "Payment Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "episode_id",
+                    "type": "linked_record",
+                    "label": "Episode",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:episodes",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "show_id",
+                    "type": "linked_record",
+                    "label": "Show",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:shows",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "sponsor_name",
+                    "type": "short_text",
+                    "label": "Sponsor Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_method",
+                    "type": "short_text",
+                    "label": "Payment Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_ref",
+                    "type": "short_text",
+                    "label": "Payment Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_date",
+                    "type": "date",
+                    "label": "Paid Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_by",
+                    "type": "short_text",
+                    "label": "Voided By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Sponsor Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sponsor-payments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Sponsor Payments by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sponsor-payments",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Sponsor Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:sponsor-payments",
+                                "titleField": "payment_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-204-podcast-production-app",
+            "name": "FL-204 · Podcast Episode Production & Guest Coordination",
+            "description": "Podcast producers collect guest biographies, topic suggestions and availability. A run sheet groups interview questions, recording notes and sponsor slots. Editors track outstanding audio, guest permissions and show notes through to a publication-ready episode folder.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-204-podcast-production-forms",
+            "name": "FL-204 · Podcast Episode Production & Guest Coordination Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-204 · Podcast Episode Production & Guest Coordination's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-204-podcast-production-app",
+                "linkedSoftnAppId": "@packApp:fl-204-podcast-production-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "shows",
+                    "displayName": "Shows",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "episodes",
+                    "displayName": "Episodes",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "guests",
+                    "displayName": "Guests",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "appearances",
+                    "displayName": "Appearances",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "segments",
+                    "displayName": "Segments",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "assets",
+                    "displayName": "Assets",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "sponsor-payments",
+                    "displayName": "Sponsor Payments",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_shows",
+                    "kind": "chart",
+                    "name": "Total Shows",
+                    "spec": {
+                        "formId": "@pack:shows",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_shows",
+                    "kind": "chart",
+                    "name": "Shows by Status",
+                    "spec": {
+                        "formId": "@pack:shows",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_episodes",
+                    "kind": "chart",
+                    "name": "Total Episodes",
+                    "spec": {
+                        "formId": "@pack:episodes",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_episodes",
+                    "kind": "chart",
+                    "name": "Episodes by Status",
+                    "spec": {
+                        "formId": "@pack:episodes",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_guests",
+                    "kind": "chart",
+                    "name": "Total Guests",
+                    "spec": {
+                        "formId": "@pack:guests",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_appearances",
+                    "kind": "chart",
+                    "name": "Total Appearances",
+                    "spec": {
+                        "formId": "@pack:appearances",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Shows",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:shows",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Shows by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:shows",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Episodes",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:episodes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Episodes by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:episodes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Guests",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:guests",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Appearances",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:appearances",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "shows",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "shows",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "episodes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "episodes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "guests",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "guests",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "appearances",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "appearances",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "segments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "segments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "assets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "assets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "sponsor-payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sponsor-payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "shows",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "shows",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "episodes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "episodes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "guests",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "guests",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "appearances",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "appearances",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "segments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "segments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "assets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "assets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "sponsor-payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sponsor-payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

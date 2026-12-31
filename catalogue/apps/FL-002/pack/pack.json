@@ -1,0 +1,41 @@
+{
+  "id": "fl-002-party-hire-packages",
+  "slug": "fl-002-party-hire-packages",
+  "catalogueId": "FL-002",
+  "name": "Party Hire Package Planning",
+  "shortName": "Party Hire Package Planning",
+  "description": "Party hire and event rental package planner with marquee, table, chair, and lighting component inventory, turnaround-aware sweep-line availability, atomic package confirmation, customer-separated van packing checklists, and missing-component dispatch checks.",
+  "icon": "Tent",
+  "category": "Equipment hire & lending",
+  "tags": [
+    "event rentals",
+    "party supplies"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-002-party-hire-packages.softn",
+  "softnArchiveSha256": "87aeb84dc04ca32fca927f99dc7bbd95fb1d06d70a1c80589037e17c78cd77e2",
+  "softnPackAppId": "fl-002-party-hire-packages-app",
+  "formsPackAppId": "fl-002-party-hire-packages-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "components",
+    "kits",
+    "kit_items",
+    "reservations",
+    "reservation_kits",
+    "reservation_components",
+    "loads",
+    "load_items",
+    "charges",
+    "payments"
+  ],
+  "formCount": 10,
+  "appCount": 2,
+  "screenshots": []
+}

@@ -1,0 +1,56 @@
+{
+    "id": "fl-367-course-prerequisite-transfer-credit-review",
+    "slug": "fl-367-course-prerequisite-transfer-credit-review",
+    "catalogueId": "FL-367",
+    "name": "Transfer Credit Review",
+    "shortName": "Transfer Credit Review",
+    "description": "Map completed modules to a course version. Approve equivalent units with documented evidence, preserve original rulings when courses change by opening review items, and show outstanding prerequisites on a private study plan without automating admissions or credential issuance.",
+    "icon": "Layers",
+    "category": "Education and training",
+    "tags": [
+        "fl-367"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-367-course-prerequisite-transfer-credit-review.softn",
+    "softnArchiveSha256": "6768564d630566453968dd7e0fc9332d5e714fa86b9cac13985f59066cce09a7",
+    "softnPackAppId": "fl-367-course-prerequisite-transfer-credit-review-app",
+    "formsPackAppId": "fl-367-course-prerequisite-transfer-credit-review-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "seed": "required",
+        "loadPath": "/api/demo/load",
+        "resetPath": "/api/demo/reset",
+        "expectedRows": {
+            "course_versions": 2,
+            "course_units": 7,
+            "unit_prerequisites": 4,
+            "learner_evidence": 3,
+            "unit_equivalences": 2,
+            "credit_decisions": 3
+        }
+    },
+    "tables": [
+        "course_versions",
+        "course_units",
+        "unit_prerequisites",
+        "learner_evidence",
+        "unit_equivalences",
+        "credit_decisions"
+    ],
+    "writableTables": [
+        "course_versions"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

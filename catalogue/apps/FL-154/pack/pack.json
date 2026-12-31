@@ -1,0 +1,41 @@
+{
+  "id": "fl-154-tattoo-enquiries-deposits",
+  "slug": "fl-154-tattoo-enquiries-deposits",
+  "catalogueId": "FL-154",
+  "name": "Tattoo Enquiries & Design Deposits",
+  "shortName": "Tattoo Enquiries & Design Deposits",
+  "description": "Studios organise design requests by artist, reference material and estimated session count. Artists record revisions and attach an approved concept to the booking. The desk allocates one deposit across several sessions and shows any remaining credit.",
+  "icon": "PenTool",
+  "category": "Beauty, fashion & personal care",
+  "tags": [
+    "tattoo studio",
+    "artist booking",
+    "design deposits",
+    "session ledger"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-154-tattoo-enquiries-deposits.softn",
+  "softnArchiveSha256": "07b6442c8b0c5e8f459f9dd7daaf14bef7293454709a3595ebd5ba2c607dff0f",
+  "softnPackAppId": "fl-154-tattoo-enquiries-deposits-app",
+  "formsPackAppId": "fl-154-tattoo-enquiries-deposits-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "artists",
+    "requests",
+    "concepts",
+    "revisions",
+    "credits",
+    "sessions",
+    "session_moves",
+    "settlement_payments"
+  ],
+  "formCount": 8,
+  "appCount": 2,
+  "screenshots": []
+}

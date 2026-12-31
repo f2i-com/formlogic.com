@@ -1,0 +1,1646 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-307-spare-parts-fitment-cross-reference",
+        "name": "Spare Parts Fitment & Cross-Reference (SoftN + Forms)",
+        "description": "Search supplier part numbers, superseded codes, and recorded vehicle or bike model variants with exact compatibility sources, effective dates, flagged exclusions, and staff review routing without certifying suitability.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-307",
+            "spare-parts",
+            "fitment",
+            "cross-reference",
+            "supersession"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "manufacturers",
+            "title": "Manufacturers",
+            "icon": "Wrench",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"manufacturers\" in Spare Parts Fitment & Cross-Reference.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Manufacturers",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-307-spare-parts-fitment-cross-reference-app",
+                    "table": "manufacturers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "manufacturer_code": "manufacturer_code",
+                        "name": "name",
+                        "country_code": "country_code",
+                        "manufacturer_type": "manufacturer_type",
+                        "notes": "notes",
+                        "website_url": "website_url"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#2563eb",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Manufacturers",
+                    "description": "Synced live to SQLite table \"manufacturers\" in Spare Parts Fitment & Cross-Reference. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "manufacturer_code",
+                    "type": "short_text",
+                    "label": "Manufacturer Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "country_code",
+                    "type": "short_text",
+                    "label": "Country Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "manufacturer_type",
+                    "type": "short_text",
+                    "label": "Manufacturer Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "website_url",
+                    "type": "url",
+                    "label": "Website URL",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Manufacturers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:manufacturers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Manufacturers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:manufacturers",
+                                "titleField": "name",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "sources",
+            "title": "Sources",
+            "icon": "Wrench",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"sources\" in Spare Parts Fitment & Cross-Reference.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Sources",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-307-spare-parts-fitment-cross-reference-app",
+                    "table": "sources",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "source_code": "source_code",
+                        "title": "title",
+                        "publisher_name": "publisher_name",
+                        "source_type": "source_type",
+                        "effective_date": "effective_date",
+                        "expiry_date": "expiry_date",
+                        "reference_url": "reference_url",
+                        "status": "status",
+                        "notes": "notes",
+                        "document_revision": "document_revision"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Spare Parts Fitment & Cross-Reference application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#2563eb",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Sources",
+                    "description": "Read-only reporting view bound to SQLite table \"sources\" in Spare Parts Fitment & Cross-Reference. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "source_code",
+                    "type": "short_text",
+                    "label": "Source Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "publisher_name",
+                    "type": "short_text",
+                    "label": "Publisher Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "source_type",
+                    "type": "short_text",
+                    "label": "Source Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_date",
+                    "type": "date",
+                    "label": "Effective Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "expiry_date",
+                    "type": "date",
+                    "label": "Expiry Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reference_url",
+                    "type": "url",
+                    "label": "Reference URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "document_revision",
+                    "type": "short_text",
+                    "label": "Document Revision",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Sources",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sources",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Sources by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sources",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Sources",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:sources",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "variants",
+            "title": "Variants",
+            "icon": "Wrench",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"variants\" in Spare Parts Fitment & Cross-Reference.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Variants",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-307-spare-parts-fitment-cross-reference-app",
+                    "table": "variants",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "manufacturer_id": "manufacturer_id",
+                        "variant_code": "variant_code",
+                        "model_name": "model_name",
+                        "model_year": "model_year",
+                        "trim_label": "trim_label",
+                        "variant_type": "variant_type",
+                        "parent_variant_id": "parent_variant_id",
+                        "equipment_flags": "equipment_flags",
+                        "status": "status",
+                        "notes": "notes",
+                        "chassis_or_frame_code": "chassis_or_frame_code"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Spare Parts Fitment & Cross-Reference application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#2563eb",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Variants",
+                    "description": "Read-only reporting view bound to SQLite table \"variants\" in Spare Parts Fitment & Cross-Reference. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "manufacturer_id",
+                    "type": "linked_record",
+                    "label": "Manufacturer",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:manufacturers",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "variant_code",
+                    "type": "short_text",
+                    "label": "Variant Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "model_name",
+                    "type": "short_text",
+                    "label": "Model Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "model_year",
+                    "type": "number",
+                    "label": "Model Year",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "trim_label",
+                    "type": "short_text",
+                    "label": "Trim Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "variant_type",
+                    "type": "short_text",
+                    "label": "Variant Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "parent_variant_id",
+                    "type": "number",
+                    "label": "Parent Variant",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "equipment_flags",
+                    "type": "short_text",
+                    "label": "Equipment Flags",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "chassis_or_frame_code",
+                    "type": "short_text",
+                    "label": "Chassis Or Frame Code",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Variants",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:variants",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Variants by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:variants",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Variants",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:variants",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "parts",
+            "title": "Parts",
+            "icon": "Wrench",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"parts\" in Spare Parts Fitment & Cross-Reference.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Parts",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-307-spare-parts-fitment-cross-reference-app",
+                    "table": "parts",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "manufacturer_id": "manufacturer_id",
+                        "part_code": "part_code",
+                        "supplier_part_number": "supplier_part_number",
+                        "part_name": "part_name",
+                        "category": "category",
+                        "supplier_name": "supplier_name",
+                        "list_price_cents": "list_price_cents",
+                        "supersession_status": "supersession_status",
+                        "superseded_by_part_id": "superseded_by_part_id",
+                        "status": "status",
+                        "notes": "notes",
+                        "oem_cross_ref": "oem_cross_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Spare Parts Fitment & Cross-Reference application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#2563eb",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Parts",
+                    "description": "Read-only reporting view bound to SQLite table \"parts\" in Spare Parts Fitment & Cross-Reference. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "manufacturer_id",
+                    "type": "linked_record",
+                    "label": "Manufacturer",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:manufacturers",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "part_code",
+                    "type": "short_text",
+                    "label": "Part Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_part_number",
+                    "type": "short_text",
+                    "label": "Supplier Part Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "part_name",
+                    "type": "short_text",
+                    "label": "Part Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_name",
+                    "type": "short_text",
+                    "label": "Supplier Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "list_price_cents",
+                    "type": "number",
+                    "label": "List Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supersession_status",
+                    "type": "short_text",
+                    "label": "Supersession Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "superseded_by_part_id",
+                    "type": "number",
+                    "label": "Superseded By Part",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "oem_cross_ref",
+                    "type": "short_text",
+                    "label": "Oem Cross Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Parts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:parts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Parts by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:parts",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Parts",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:parts",
+                                "titleField": "supplier_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "supersessions",
+            "title": "Supersessions",
+            "icon": "Wrench",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"supersessions\" in Spare Parts Fitment & Cross-Reference.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Supersessions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-307-spare-parts-fitment-cross-reference-app",
+                    "table": "supersessions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "supersession_code": "supersession_code",
+                        "old_part_id": "old_part_id",
+                        "new_part_id": "new_part_id",
+                        "source_id": "source_id",
+                        "effective_date": "effective_date",
+                        "interchange_type": "interchange_type",
+                        "status": "status",
+                        "notes": "notes",
+                        "bulletin_ref": "bulletin_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Spare Parts Fitment & Cross-Reference application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#2563eb",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Supersessions",
+                    "description": "Read-only reporting view bound to SQLite table \"supersessions\" in Spare Parts Fitment & Cross-Reference. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supersession_code",
+                    "type": "short_text",
+                    "label": "Supersession Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "old_part_id",
+                    "type": "number",
+                    "label": "Old Part",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "new_part_id",
+                    "type": "number",
+                    "label": "New Part",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "source_id",
+                    "type": "linked_record",
+                    "label": "Source",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:sources",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "effective_date",
+                    "type": "date",
+                    "label": "Effective Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "interchange_type",
+                    "type": "short_text",
+                    "label": "Interchange Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bulletin_ref",
+                    "type": "short_text",
+                    "label": "Bulletin Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Supersessions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:supersessions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Supersessions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:supersessions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Supersessions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:supersessions",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "fitment-records",
+            "title": "Fitment Records",
+            "icon": "Wrench",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"fitment_records\" in Spare Parts Fitment & Cross-Reference.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Fitment Records",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-307-spare-parts-fitment-cross-reference-app",
+                    "table": "fitment_records",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "fitment_code": "fitment_code",
+                        "part_id": "part_id",
+                        "variant_id": "variant_id",
+                        "source_id": "source_id",
+                        "fitment_type": "fitment_type",
+                        "position_or_side": "position_or_side",
+                        "effective_date": "effective_date",
+                        "exception_summary": "exception_summary",
+                        "review_status": "review_status",
+                        "reviewed_by": "reviewed_by",
+                        "reviewed_at": "reviewed_at",
+                        "review_note": "review_note",
+                        "status": "status",
+                        "notes": "notes",
+                        "catalog_page_ref": "catalog_page_ref",
+                        "import_batch_ref": "import_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Spare Parts Fitment & Cross-Reference application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#2563eb",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Fitment Records",
+                    "description": "Read-only reporting view bound to SQLite table \"fitment_records\" in Spare Parts Fitment & Cross-Reference. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fitment_code",
+                    "type": "short_text",
+                    "label": "Fitment Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "part_id",
+                    "type": "linked_record",
+                    "label": "Part",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:parts",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "variant_id",
+                    "type": "linked_record",
+                    "label": "Variant",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:variants",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "source_id",
+                    "type": "linked_record",
+                    "label": "Source",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:sources",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "fitment_type",
+                    "type": "short_text",
+                    "label": "Fitment Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "position_or_side",
+                    "type": "short_text",
+                    "label": "Position Or Side",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_date",
+                    "type": "date",
+                    "label": "Effective Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "exception_summary",
+                    "type": "long_text",
+                    "label": "Exception Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "review_status",
+                    "type": "short_text",
+                    "label": "Review Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewed_by",
+                    "type": "short_text",
+                    "label": "Reviewed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewed_at",
+                    "type": "short_text",
+                    "label": "Reviewed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "review_note",
+                    "type": "short_text",
+                    "label": "Review Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "catalog_page_ref",
+                    "type": "short_text",
+                    "label": "Catalog Page Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "import_batch_ref",
+                    "type": "short_text",
+                    "label": "Import Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Fitment Records",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:fitment-records",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Fitment Records by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:fitment-records",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Fitment Records",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:fitment-records",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-307-spare-parts-fitment-cross-reference-app",
+            "name": "Spare Parts Fitment & Cross-Reference",
+            "description": "Search supplier part numbers, superseded codes, and recorded vehicle or bike model variants with exact compatibility sources, effective dates, flagged exclusions, and staff review routing without certifying suitability.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#2563eb",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-307-spare-parts-fitment-cross-reference-forms",
+            "name": "Spare Parts Fitment & Cross-Reference Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Spare Parts Fitment & Cross-Reference's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-307-spare-parts-fitment-cross-reference-app",
+                "linkedSoftnAppId": "@packApp:fl-307-spare-parts-fitment-cross-reference-app"
+            },
+            "theme": {
+                "primaryColor": "#2563eb",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "manufacturers",
+                    "displayName": "Manufacturers",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "sources",
+                    "displayName": "Sources",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "variants",
+                    "displayName": "Variants",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "parts",
+                    "displayName": "Parts",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "supersessions",
+                    "displayName": "Supersessions",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "fitment-records",
+                    "displayName": "Fitment Records",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_manufacturers",
+                    "kind": "chart",
+                    "name": "Total Manufacturers",
+                    "spec": {
+                        "formId": "@pack:manufacturers",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_sources",
+                    "kind": "chart",
+                    "name": "Total Sources",
+                    "spec": {
+                        "formId": "@pack:sources",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_sources",
+                    "kind": "chart",
+                    "name": "Sources by Status",
+                    "spec": {
+                        "formId": "@pack:sources",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_variants",
+                    "kind": "chart",
+                    "name": "Total Variants",
+                    "spec": {
+                        "formId": "@pack:variants",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_parts",
+                    "kind": "chart",
+                    "name": "Total Parts",
+                    "spec": {
+                        "formId": "@pack:parts",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Manufacturers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:manufacturers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Sources",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:sources",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Sources by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:sources",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Variants",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:variants",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Parts",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:parts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "manufacturers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "manufacturers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "manufacturers",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "manufacturers",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "sources",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sources",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "variants",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "variants",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "parts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "parts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "supersessions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "supersessions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "fitment-records",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "fitment-records",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "manufacturers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "manufacturers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "sources",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sources",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "variants",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "variants",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "parts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "parts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "supersessions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "supersessions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "fitment-records",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "fitment-records",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

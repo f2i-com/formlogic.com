@@ -1,0 +1,60 @@
+{
+    "id": "fl-413-building-material-submittal-register",
+    "slug": "fl-413-building-material-submittal-register",
+    "catalogueId": "FL-413",
+    "name": "Building Material Submittal Register",
+    "shortName": "Building Material Submittal Register",
+    "description": "Turn specification sections into a submission schedule, route material samples and technical sheets through reviewers, compute last acceptable procurement decision dates and schedule variance, and preserve prior comments across every resubmission.",
+    "icon": "FileCheck2",
+    "category": "Construction planning and civil works",
+    "tags": [
+        "fl-413"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-413-building-material-submittal-register.softn",
+    "softnArchiveSha256": "7345fc28d4be0612712ddf613f8a9c4c0c4deb0f5ad01e27caed6567da4e97dd",
+    "softnPackAppId": "fl-413-building-material-submittal-register-app",
+    "formsPackAppId": "fl-413-building-material-submittal-register-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Melbourne",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "specifications": 3,
+            "reviewers": 2,
+            "lead_time_profiles": 3,
+            "submittals": 3,
+            "submittal_revisions": 4,
+            "review_decisions": 2
+        }
+    },
+    "tables": [
+        "specifications",
+        "reviewers",
+        "lead_time_profiles",
+        "submittals",
+        "submittal_revisions",
+        "review_decisions"
+    ],
+    "writableTables": [
+        "specifications"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

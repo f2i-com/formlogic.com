@@ -1,0 +1,66 @@
+{
+    "id": "fl-253-exchange-parts-core-credit-recovery",
+    "slug": "fl-253-exchange-parts-core-credit-recovery",
+    "catalogueId": "FL-253",
+    "name": "Exchange Parts & Core Credit Recovery",
+    "shortName": "Exchange Parts & Core Credit Recovery",
+    "description": "Track exchange part core deposit charges, print old-unit return tags, consolidate returns into supplier consignments, and reconcile supplier credit notes against original core charges with aged supplier balances.",
+    "icon": "RefreshCw",
+    "category": "Five to try first",
+    "tags": [
+        "fl-253",
+        "core-credits",
+        "exchange-parts",
+        "heavy-equipment",
+        "workshop-recovery"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-253-exchange-parts-core-credit-recovery.softn",
+    "softnArchiveSha256": "4ac4b0e721e64016898d77bdfefac26a83c80ec5e6deabaea3f875a9afd55683",
+    "softnPackAppId": "fl-253-exchange-parts-core-credit-recovery-app",
+    "formsPackAppId": "fl-253-exchange-parts-core-credit-recovery-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "suppliers": 3,
+            "parts": 5,
+            "core_charges": 7,
+            "old_units": 7,
+            "consignments": 3,
+            "supplier_credits": 3,
+            "credit_allocations": 2
+        }
+    },
+    "tables": [
+        "suppliers",
+        "parts",
+        "core_charges",
+        "consignments",
+        "old_units",
+        "supplier_credits",
+        "credit_allocations"
+    ],
+    "writableTables": [
+        "suppliers"
+    ],
+    "formCount": 7,
+    "appCount": 2,
+    "screenshots": []
+}

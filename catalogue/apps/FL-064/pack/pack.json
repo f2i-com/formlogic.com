@@ -1,0 +1,38 @@
+{
+  "id": "fl-064-travel-agent-itinerary",
+  "slug": "fl-064-travel-agent-itinerary",
+  "catalogueId": "FL-064",
+  "name": "Travel Agent Itinerary & Quote Builder",
+  "shortName": "Travel Agent Itinerary & Quote Builder",
+  "description": "Day-by-day travel itinerary builder, two-option quote comparison with strict agency cost/margin redaction on traveller exports, option freezing, supplier confirmation checklist, and manual payment tracking.",
+  "icon": "Compass",
+  "category": "Accommodation, tourism & travel",
+  "tags": [
+    "trip planner",
+    "travel agency"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-064-travel-agent-itinerary.softn",
+  "softnArchiveSha256": "5884357be0466ae4e289a5a6c28500673b40f6dab350c339cb1501d2eb712b01",
+  "softnPackAppId": "fl-064-travel-agent-itinerary-app",
+  "formsPackAppId": "fl-064-travel-agent-itinerary-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "suppliers",
+    "trips",
+    "versions",
+    "days",
+    "services",
+    "confirmations",
+    "payments"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

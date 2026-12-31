@@ -1,0 +1,42 @@
+{
+  "id": "fl-229-tender-response-coordination",
+  "slug": "fl-229-tender-response-coordination",
+  "catalogueId": "FL-229",
+  "name": "Tender Response & Submission Coordination",
+  "shortName": "Tender Response & Submission Coordination",
+  "description": "Structured tender requirement matrices, SME response ownership, versioned supporting attachments with automatic re-review on replacement of approved files, reviewer flags for unanswered criteria and stale certificates, and ordered manual submission manifests.",
+  "icon": "FileCheck2",
+  "category": "Professional & advisory services",
+  "tags": [
+    "proposal management",
+    "bid preparation",
+    "tender coordination",
+    "compliance matrix",
+    "submission pack",
+    "rft"
+  ],
+  "version": "1.0.1",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-229-tender-response-coordination.softn",
+  "softnArchiveSha256": "9fc7297d6f38eb0dadb1c3cf223c364b37aaca8ad2f94c26e7eedf5ea6bb07ef",
+  "softnPackAppId": "fl-229-tender-response-coordination-app",
+  "formsPackAppId": "fl-229-tender-response-coordination-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "owners",
+    "tenders",
+    "requirements",
+    "responses",
+    "attachments",
+    "reviews",
+    "submission_packs"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

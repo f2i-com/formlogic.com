@@ -1,0 +1,38 @@
+{
+  "id": "fl-033-courier-dispatch-pod",
+  "slug": "fl-033-courier-dispatch-pod",
+  "catalogueId": "FL-033",
+  "name": "Courier Dispatch & Proof of Delivery",
+  "shortName": "Courier Dispatch & Proof of Delivery",
+  "description": "Courier dispatch runs, mobile driver stop lists, piece-by-piece parcel scanning & proof of delivery, partial-delivery shortage tracking, reattempt scheduling, customer parcel timelines, and downloadable delivery receipts.",
+  "icon": "Layers",
+  "category": "Removals, freight & delivery",
+  "tags": [
+    "messenger service",
+    "parcel tracking"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-033-courier-dispatch-pod.softn",
+  "softnArchiveSha256": "763bcffd44fe9e49873e58f460f8798629acbb33880b088f60a4377af75559a8",
+  "softnPackAppId": "fl-033-courier-dispatch-pod-app",
+  "formsPackAppId": "fl-033-courier-dispatch-pod-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "runs",
+    "consignments",
+    "parcels",
+    "stops",
+    "attempts",
+    "receipts",
+    "consignment_payments"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

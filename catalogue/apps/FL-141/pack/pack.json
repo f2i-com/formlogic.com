@@ -1,0 +1,38 @@
+{
+  "id": "fl-141-allied-health-waitlist",
+  "slug": "fl-141-allied-health-waitlist",
+  "catalogueId": "FL-141",
+  "name": "Allied Health Referral & Waitlist Management",
+  "shortName": "Allied Health Referral & Waitlist Management",
+  "description": "Australian allied health referral intake, administrative document checks, structured appointment preferences, clinician vacancy matching, outreach logs, and offer history where declining one day never removes a person from the waiting list.",
+  "icon": "Stethoscope",
+  "category": "Health & support service administration",
+  "tags": [
+    "therapy referrals",
+    "appointment vacancies"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-141-allied-health-waitlist.softn",
+  "softnArchiveSha256": "e9d36283a539b7e4ff7bc9cbfbadfc39f176f82487b6b015f9bc0baf6d91fb8f",
+  "softnPackAppId": "fl-141-allied-health-waitlist-app",
+  "formsPackAppId": "fl-141-allied-health-waitlist-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "referrals",
+    "documents",
+    "preferences",
+    "slots",
+    "offers",
+    "outcomes",
+    "contact_attempts"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

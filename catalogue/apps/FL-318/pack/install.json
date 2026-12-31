@@ -1,0 +1,1656 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-318-commercial-kitchen-station-reservations",
+        "name": "Commercial Kitchen Station Reservations (SoftN + Forms)",
+        "description": "Reserve shared commercial kitchen preparation benches, ovens, and packing areas as an atomic timed sequence with setup and cleanup buffers. Print a private plan for each tenant and a master kitchen room schedule.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-318",
+            "commercial-kitchen",
+            "shared-kitchen",
+            "commissary",
+            "station-reservations",
+            "timed-sequence",
+            "cleaning-buffers"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "tenants",
+            "title": "Tenants",
+            "icon": "Flame",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"tenants\" in Commercial Kitchen Station Reservations.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Tenants",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-318-commercial-kitchen-station-reservations-app",
+                    "table": "tenants",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "tenant_code": "tenant_code",
+                        "business_name": "business_name",
+                        "contact_name": "contact_name",
+                        "email": "email",
+                        "phone": "phone",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#9a3412",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Tenants",
+                    "description": "Synced live to SQLite table \"tenants\" in Commercial Kitchen Station Reservations. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tenant_code",
+                    "type": "short_text",
+                    "label": "Tenant Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "business_name",
+                    "type": "short_text",
+                    "label": "Business Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_name",
+                    "type": "short_text",
+                    "label": "Contact Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "email",
+                    "type": "email",
+                    "label": "Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "phone",
+                    "type": "phone",
+                    "label": "Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Tenants",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:tenants",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Tenants",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:tenants",
+                                "titleField": "email",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "stations",
+            "title": "Stations",
+            "icon": "Flame",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"stations\" in Commercial Kitchen Station Reservations.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Stations",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-318-commercial-kitchen-station-reservations-app",
+                    "table": "stations",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "station_code": "station_code",
+                        "station_name": "station_name",
+                        "stage_type": "stage_type",
+                        "zone_label": "zone_label",
+                        "hourly_rate_cents": "hourly_rate_cents",
+                        "default_setup_minutes": "default_setup_minutes",
+                        "default_cleanup_minutes": "default_cleanup_minutes",
+                        "status": "status",
+                        "notes": "notes",
+                        "asset_tag": "asset_tag"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Commercial Kitchen Station Reservations application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#9a3412",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Stations",
+                    "description": "Read-only reporting view bound to SQLite table \"stations\" in Commercial Kitchen Station Reservations. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "station_code",
+                    "type": "short_text",
+                    "label": "Station Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "station_name",
+                    "type": "short_text",
+                    "label": "Station Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "stage_type",
+                    "type": "short_text",
+                    "label": "Stage Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "zone_label",
+                    "type": "short_text",
+                    "label": "Zone Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hourly_rate_cents",
+                    "type": "url",
+                    "label": "Hourly Rate (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_setup_minutes",
+                    "type": "number",
+                    "label": "Default Setup Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_cleanup_minutes",
+                    "type": "number",
+                    "label": "Default Cleanup Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "asset_tag",
+                    "type": "short_text",
+                    "label": "Asset Tag",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Stations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:stations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Stations by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:stations",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Stations",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:stations",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "buffers",
+            "title": "Buffers",
+            "icon": "Flame",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"buffers\" in Commercial Kitchen Station Reservations.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Buffers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-318-commercial-kitchen-station-reservations-app",
+                    "table": "buffers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "buffer_code": "buffer_code",
+                        "station_id": "station_id",
+                        "stage_type": "stage_type",
+                        "setup_minutes": "setup_minutes",
+                        "cleanup_minutes": "cleanup_minutes",
+                        "status": "status",
+                        "notes": "notes",
+                        "sanitation_ref": "sanitation_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Commercial Kitchen Station Reservations application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#9a3412",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Buffers",
+                    "description": "Read-only reporting view bound to SQLite table \"buffers\" in Commercial Kitchen Station Reservations. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "buffer_code",
+                    "type": "short_text",
+                    "label": "Buffer Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "station_id",
+                    "type": "linked_record",
+                    "label": "Station",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:stations",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "stage_type",
+                    "type": "short_text",
+                    "label": "Stage Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "setup_minutes",
+                    "type": "number",
+                    "label": "Setup Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cleanup_minutes",
+                    "type": "number",
+                    "label": "Cleanup Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sanitation_ref",
+                    "type": "short_text",
+                    "label": "Sanitation Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Buffers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:buffers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Buffers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:buffers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Buffers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:buffers",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "closures",
+            "title": "Closures",
+            "icon": "Flame",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"closures\" in Commercial Kitchen Station Reservations.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Closures",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-318-commercial-kitchen-station-reservations-app",
+                    "table": "closures",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "closure_code": "closure_code",
+                        "station_id": "station_id",
+                        "closure_date": "closure_date",
+                        "start_time": "start_time",
+                        "end_time": "end_time",
+                        "closure_type": "closure_type",
+                        "reason": "reason",
+                        "status": "status",
+                        "notes": "notes",
+                        "ticket_ref": "ticket_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Commercial Kitchen Station Reservations application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#9a3412",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Closures",
+                    "description": "Read-only reporting view bound to SQLite table \"closures\" in Commercial Kitchen Station Reservations. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "closure_code",
+                    "type": "short_text",
+                    "label": "Closure Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "station_id",
+                    "type": "linked_record",
+                    "label": "Station",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:stations",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "closure_date",
+                    "type": "date",
+                    "label": "Closure Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_time",
+                    "type": "time",
+                    "label": "Start Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_time",
+                    "type": "time",
+                    "label": "End Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "closure_type",
+                    "type": "short_text",
+                    "label": "Closure Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reason",
+                    "type": "long_text",
+                    "label": "Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ticket_ref",
+                    "type": "short_text",
+                    "label": "Ticket Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Closures",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:closures",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Closures by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:closures",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Closures",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:closures",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "bookings",
+            "title": "Bookings",
+            "icon": "Flame",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"bookings\" in Commercial Kitchen Station Reservations.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Bookings",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-318-commercial-kitchen-station-reservations-app",
+                    "table": "bookings",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "booking_code": "booking_code",
+                        "tenant_id": "tenant_id",
+                        "booking_date": "booking_date",
+                        "run_title": "run_title",
+                        "status": "status",
+                        "phase_count": "phase_count",
+                        "total_duration_minutes": "total_duration_minutes",
+                        "total_fee_cents": "total_fee_cents",
+                        "cancel_reason": "cancel_reason",
+                        "notes": "notes",
+                        "batch_label": "batch_label"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Commercial Kitchen Station Reservations application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#9a3412",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Bookings",
+                    "description": "Read-only reporting view bound to SQLite table \"bookings\" in Commercial Kitchen Station Reservations. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "booking_code",
+                    "type": "short_text",
+                    "label": "Booking Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "tenant_id",
+                    "type": "linked_record",
+                    "label": "Tenant",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:tenants",
+                        "displayFieldIds": [
+                            "status",
+                            "email"
+                        ]
+                    }
+                },
+                {
+                    "id": "booking_date",
+                    "type": "date",
+                    "label": "Booking Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "run_title",
+                    "type": "short_text",
+                    "label": "Run Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "phase_count",
+                    "type": "number",
+                    "label": "Phase Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_duration_minutes",
+                    "type": "number",
+                    "label": "Total Duration Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_fee_cents",
+                    "type": "number",
+                    "label": "Total Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "batch_label",
+                    "type": "short_text",
+                    "label": "Batch Label",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Bookings",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:bookings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Bookings by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:bookings",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Bookings",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:bookings",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "phases",
+            "title": "Phases",
+            "icon": "Flame",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"phases\" in Commercial Kitchen Station Reservations.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Phases",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-318-commercial-kitchen-station-reservations-app",
+                    "table": "phases",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "phase_code": "phase_code",
+                        "booking_id": "booking_id",
+                        "tenant_id": "tenant_id",
+                        "station_id": "station_id",
+                        "buffer_id": "buffer_id",
+                        "sequence_order": "sequence_order",
+                        "stage_type": "stage_type",
+                        "phase_label": "phase_label",
+                        "booking_date": "booking_date",
+                        "start_time": "start_time",
+                        "end_time": "end_time",
+                        "setup_minutes": "setup_minutes",
+                        "cleanup_minutes": "cleanup_minutes",
+                        "blocked_start_time": "blocked_start_time",
+                        "blocked_end_time": "blocked_end_time",
+                        "duration_minutes": "duration_minutes",
+                        "fee_cents": "fee_cents",
+                        "status": "status",
+                        "notes": "notes",
+                        "bay_ref": "bay_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Commercial Kitchen Station Reservations application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#9a3412",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Phases",
+                    "description": "Read-only reporting view bound to SQLite table \"phases\" in Commercial Kitchen Station Reservations. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "phase_code",
+                    "type": "short_text",
+                    "label": "Phase Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "booking_id",
+                    "type": "linked_record",
+                    "label": "Booking",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:bookings",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "tenant_id",
+                    "type": "linked_record",
+                    "label": "Tenant",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:tenants",
+                        "displayFieldIds": [
+                            "status",
+                            "email"
+                        ]
+                    }
+                },
+                {
+                    "id": "station_id",
+                    "type": "linked_record",
+                    "label": "Station",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:stations",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "buffer_id",
+                    "type": "linked_record",
+                    "label": "Buffer",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:buffers",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "sequence_order",
+                    "type": "number",
+                    "label": "Sequence Order",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "stage_type",
+                    "type": "short_text",
+                    "label": "Stage Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "phase_label",
+                    "type": "short_text",
+                    "label": "Phase Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "booking_date",
+                    "type": "date",
+                    "label": "Booking Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_time",
+                    "type": "time",
+                    "label": "Start Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_time",
+                    "type": "time",
+                    "label": "End Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "setup_minutes",
+                    "type": "number",
+                    "label": "Setup Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cleanup_minutes",
+                    "type": "number",
+                    "label": "Cleanup Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "blocked_start_time",
+                    "type": "time",
+                    "label": "Blocked Start Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "blocked_end_time",
+                    "type": "time",
+                    "label": "Blocked End Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "duration_minutes",
+                    "type": "number",
+                    "label": "Duration Minutes",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "fee_cents",
+                    "type": "number",
+                    "label": "Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bay_ref",
+                    "type": "short_text",
+                    "label": "Bay Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Phases",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:phases",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Phases by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:phases",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Phases",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:phases",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-318-commercial-kitchen-station-reservations-app",
+            "name": "Commercial Kitchen Station Reservations",
+            "description": "Reserve shared commercial kitchen preparation benches, ovens, and packing areas as an atomic timed sequence with setup and cleanup buffers. Print a private plan for each tenant and a master kitchen room schedule.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#9a3412",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-318-commercial-kitchen-station-reservations-forms",
+            "name": "Commercial Kitchen Station Reservations Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Commercial Kitchen Station Reservations's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-318-commercial-kitchen-station-reservations-app",
+                "linkedSoftnAppId": "@packApp:fl-318-commercial-kitchen-station-reservations-app"
+            },
+            "theme": {
+                "primaryColor": "#9a3412",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "tenants",
+                    "displayName": "Tenants",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "stations",
+                    "displayName": "Stations",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "buffers",
+                    "displayName": "Buffers",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "closures",
+                    "displayName": "Closures",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "bookings",
+                    "displayName": "Bookings",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "phases",
+                    "displayName": "Phases",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_tenants",
+                    "kind": "chart",
+                    "name": "Total Tenants",
+                    "spec": {
+                        "formId": "@pack:tenants",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_stations",
+                    "kind": "chart",
+                    "name": "Total Stations",
+                    "spec": {
+                        "formId": "@pack:stations",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_stations",
+                    "kind": "chart",
+                    "name": "Stations by Status",
+                    "spec": {
+                        "formId": "@pack:stations",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_buffers",
+                    "kind": "chart",
+                    "name": "Total Buffers",
+                    "spec": {
+                        "formId": "@pack:buffers",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_closures",
+                    "kind": "chart",
+                    "name": "Total Closures",
+                    "spec": {
+                        "formId": "@pack:closures",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Tenants",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:tenants",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Stations",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:stations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Stations by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:stations",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Buffers",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:buffers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Closures",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:closures",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "tenants",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "tenants",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "tenants",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "tenants",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "stations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "stations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "buffers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "buffers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "closures",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "closures",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "bookings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "bookings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "phases",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "phases",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "tenants",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "tenants",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "stations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "stations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "buffers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "buffers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "closures",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "closures",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "bookings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "bookings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "phases",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "phases",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

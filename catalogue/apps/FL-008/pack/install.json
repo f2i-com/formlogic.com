@@ -1,0 +1,2182 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-008-community-toy-library",
+        "name": "FL-008 · Community Toy & Game Library (SoftN + Reports)",
+        "description": "Community toy and board-game library system with family memberships, itemised box piece checklists and contents photos, piece-by-piece return check-in, missing-piece quarantine holds requiring volunteer clearance, reservation queues, and manual fee tracking. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-008",
+            "FL-008",
+            "toy lending",
+            "board game loans",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "households",
+            "title": "Households",
+            "icon": "ToyBrick",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"households\" in FL-008 · Community Toy & Game Library.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Households",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-008-community-toy-library-app",
+                    "table": "households",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "member_number": "member_number",
+                        "external_barcode_id": "external_barcode_id",
+                        "family_name": "family_name",
+                        "primary_contact_name": "primary_contact_name",
+                        "contact_phone_or_email": "contact_phone_or_email",
+                        "member_user_id": "member_user_id",
+                        "membership_tier": "membership_tier",
+                        "max_active_loans": "max_active_loans",
+                        "duty_shifts_completed": "duty_shifts_completed",
+                        "duty_shifts_required": "duty_shifts_required",
+                        "membership_expires_on": "membership_expires_on",
+                        "status": "status",
+                        "notes": "notes",
+                        "roster_notes": "roster_notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-008 · Community Toy & Game Library application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Households",
+                    "description": "Read-only reporting view bound to SQLite table \"households\" in FL-008 · Community Toy & Game Library. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "member_number",
+                    "type": "short_text",
+                    "label": "Member Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "external_barcode_id",
+                    "type": "short_text",
+                    "label": "External Barcode",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "family_name",
+                    "type": "short_text",
+                    "label": "Family Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "primary_contact_name",
+                    "type": "short_text",
+                    "label": "Primary Contact Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_phone_or_email",
+                    "type": "email",
+                    "label": "Contact Phone Or Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "member_user_id",
+                    "type": "short_text",
+                    "label": "Member User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "membership_tier",
+                    "type": "short_text",
+                    "label": "Membership Tier",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_active_loans",
+                    "type": "number",
+                    "label": "Max Active Loans",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "duty_shifts_completed",
+                    "type": "number",
+                    "label": "Duty Shifts Completed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "duty_shifts_required",
+                    "type": "number",
+                    "label": "Duty Shifts Required",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "membership_expires_on",
+                    "type": "short_text",
+                    "label": "Membership Expires On",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "roster_notes",
+                    "type": "long_text",
+                    "label": "Roster Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Households",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:households",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Households by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:households",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Households",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:households",
+                                "titleField": "member_number",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "boxes",
+            "title": "Boxes",
+            "icon": "ToyBrick",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"boxes\" in FL-008 · Community Toy & Game Library.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Boxes",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-008-community-toy-library-app",
+                    "table": "boxes",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "box_code": "box_code",
+                        "external_barcode_id": "external_barcode_id",
+                        "title": "title",
+                        "category": "category",
+                        "age_band": "age_band",
+                        "shelf_location": "shelf_location",
+                        "photo_url": "photo_url",
+                        "photo_caption": "photo_caption",
+                        "bag_type": "bag_type",
+                        "replacement_value_cents": "replacement_value_cents",
+                        "status": "status",
+                        "notes": "notes",
+                        "quarantine_reason": "quarantine_reason",
+                        "quarantined_at": "quarantined_at",
+                        "last_cleared_by": "last_cleared_by",
+                        "last_cleared_at": "last_cleared_at"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-008 · Community Toy & Game Library application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Boxes",
+                    "description": "Read-only reporting view bound to SQLite table \"boxes\" in FL-008 · Community Toy & Game Library. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "box_code",
+                    "type": "short_text",
+                    "label": "Box Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "external_barcode_id",
+                    "type": "short_text",
+                    "label": "External Barcode",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "age_band",
+                    "type": "short_text",
+                    "label": "Age Band",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shelf_location",
+                    "type": "short_text",
+                    "label": "Shelf Location",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "photo_url",
+                    "type": "url",
+                    "label": "Photo URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "photo_caption",
+                    "type": "short_text",
+                    "label": "Photo Caption",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bag_type",
+                    "type": "short_text",
+                    "label": "Bag Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "replacement_value_cents",
+                    "type": "number",
+                    "label": "Replacement Value (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quarantine_reason",
+                    "type": "long_text",
+                    "label": "Quarantine Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quarantined_at",
+                    "type": "short_text",
+                    "label": "Quarantined At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "last_cleared_by",
+                    "type": "short_text",
+                    "label": "Last Cleared By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "last_cleared_at",
+                    "type": "short_text",
+                    "label": "Last Cleared At",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Boxes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:boxes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Boxes by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:boxes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Boxes",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:boxes",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "pieces",
+            "title": "Pieces",
+            "icon": "ToyBrick",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"pieces\" in FL-008 · Community Toy & Game Library.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Pieces",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-008-community-toy-library-app",
+                    "table": "pieces",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "box_id": "box_id",
+                        "piece_name": "piece_name",
+                        "expected_qty": "expected_qty",
+                        "qty_unit": "qty_unit",
+                        "missing_qty": "missing_qty",
+                        "damaged_qty": "damaged_qty",
+                        "is_critical": "is_critical",
+                        "replacement_cost_cents": "replacement_cost_cents",
+                        "notes": "notes",
+                        "sort_order": "sort_order"
+                    },
+                    "createdAtColumn": null,
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-008 · Community Toy & Game Library application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Pieces",
+                    "description": "Read-only reporting view bound to SQLite table \"pieces\" in FL-008 · Community Toy & Game Library. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "box_id",
+                    "type": "linked_record",
+                    "label": "Box",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:boxes",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "piece_name",
+                    "type": "short_text",
+                    "label": "Piece Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_qty",
+                    "type": "number",
+                    "label": "Expected Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "qty_unit",
+                    "type": "short_text",
+                    "label": "Qty Unit",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "missing_qty",
+                    "type": "number",
+                    "label": "Missing Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "damaged_qty",
+                    "type": "number",
+                    "label": "Damaged Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_critical",
+                    "type": "number",
+                    "label": "Is Critical",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "replacement_cost_cents",
+                    "type": "number",
+                    "label": "Replacement Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sort_order",
+                    "type": "number",
+                    "label": "Sort Order",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Pieces",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pieces",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Pieces",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:pieces",
+                                "titleField": "piece_name",
+                                "limit": 10,
+                                "subtitleField": "expected_qty"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "loans",
+            "title": "Loans",
+            "icon": "ToyBrick",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"loans\" in FL-008 · Community Toy & Game Library.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Loans",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-008-community-toy-library-app",
+                    "table": "loans",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "loan_code": "loan_code",
+                        "household_id": "household_id",
+                        "box_id": "box_id",
+                        "checked_out_on": "checked_out_on",
+                        "due_on": "due_on",
+                        "returned_on": "returned_on",
+                        "status": "status",
+                        "checkout_volunteer": "checkout_volunteer",
+                        "return_volunteer": "return_volunteer",
+                        "return_notes": "return_notes",
+                        "pieces_checked_out_count": "pieces_checked_out_count",
+                        "pieces_returned_count": "pieces_returned_count",
+                        "missing_pieces_count": "missing_pieces_count",
+                        "created_by_user_id": "created_by_user_id"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-008 · Community Toy & Game Library application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Loans",
+                    "description": "Read-only reporting view bound to SQLite table \"loans\" in FL-008 · Community Toy & Game Library. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "loan_code",
+                    "type": "short_text",
+                    "label": "Loan Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "household_id",
+                    "type": "linked_record",
+                    "label": "Household",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:households",
+                        "displayFieldIds": [
+                            "member_number",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "box_id",
+                    "type": "linked_record",
+                    "label": "Box",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:boxes",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "checked_out_on",
+                    "type": "short_text",
+                    "label": "Checked Out On",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "due_on",
+                    "type": "short_text",
+                    "label": "Due On",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "returned_on",
+                    "type": "short_text",
+                    "label": "Returned On",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "checkout_volunteer",
+                    "type": "short_text",
+                    "label": "Checkout Volunteer",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "return_volunteer",
+                    "type": "short_text",
+                    "label": "Return Volunteer",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "return_notes",
+                    "type": "long_text",
+                    "label": "Return Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pieces_checked_out_count",
+                    "type": "number",
+                    "label": "Pieces Checked Out Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pieces_returned_count",
+                    "type": "number",
+                    "label": "Pieces Returned Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "missing_pieces_count",
+                    "type": "number",
+                    "label": "Missing Pieces Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by_user_id",
+                    "type": "short_text",
+                    "label": "Created By User",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Loans",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:loans",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Loans by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:loans",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Loans",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:loans",
+                                "titleField": "loan_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "loan-return-items",
+            "title": "Loan Return Items",
+            "icon": "ToyBrick",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"loan_return_items\" in FL-008 · Community Toy & Game Library.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Loan Return Items",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-008-community-toy-library-app",
+                    "table": "loan_return_items",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "loan_id": "loan_id",
+                        "piece_id": "piece_id",
+                        "piece_name": "piece_name",
+                        "expected_qty": "expected_qty",
+                        "returned_qty": "returned_qty",
+                        "missing_qty": "missing_qty",
+                        "condition_note": "condition_note"
+                    },
+                    "createdAtColumn": null,
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-008 · Community Toy & Game Library application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Loan Return Items",
+                    "description": "Read-only reporting view bound to SQLite table \"loan_return_items\" in FL-008 · Community Toy & Game Library. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "loan_id",
+                    "type": "linked_record",
+                    "label": "Loan",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:loans",
+                        "displayFieldIds": [
+                            "loan_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "piece_id",
+                    "type": "linked_record",
+                    "label": "Piece",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:pieces",
+                        "displayFieldIds": [
+                            "piece_name",
+                            "expected_qty"
+                        ]
+                    }
+                },
+                {
+                    "id": "piece_name",
+                    "type": "short_text",
+                    "label": "Piece Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_qty",
+                    "type": "number",
+                    "label": "Expected Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "returned_qty",
+                    "type": "number",
+                    "label": "Returned Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "missing_qty",
+                    "type": "number",
+                    "label": "Missing Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "condition_note",
+                    "type": "short_text",
+                    "label": "Condition Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Loan Return Items",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:loan-return-items",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Loan Return Items",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:loan-return-items",
+                                "titleField": "piece_name",
+                                "limit": 10,
+                                "subtitleField": "expected_qty"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "holds",
+            "title": "Holds",
+            "icon": "ToyBrick",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"holds\" in FL-008 · Community Toy & Game Library.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Holds",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-008-community-toy-library-app",
+                    "table": "holds",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "hold_code": "hold_code",
+                        "box_id": "box_id",
+                        "household_id": "household_id",
+                        "queue_position": "queue_position",
+                        "status": "status",
+                        "requested_on": "requested_on",
+                        "ready_on": "ready_on",
+                        "expires_on": "expires_on",
+                        "fulfilled_loan_id": "fulfilled_loan_id",
+                        "notes": "notes",
+                        "created_by_user_id": "created_by_user_id"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-008 · Community Toy & Game Library application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Holds",
+                    "description": "Read-only reporting view bound to SQLite table \"holds\" in FL-008 · Community Toy & Game Library. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hold_code",
+                    "type": "short_text",
+                    "label": "Hold Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "box_id",
+                    "type": "linked_record",
+                    "label": "Box",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:boxes",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "household_id",
+                    "type": "linked_record",
+                    "label": "Household",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:households",
+                        "displayFieldIds": [
+                            "member_number",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "queue_position",
+                    "type": "number",
+                    "label": "Queue Position",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "requested_on",
+                    "type": "short_text",
+                    "label": "Requested On",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "ready_on",
+                    "type": "short_text",
+                    "label": "Ready On",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expires_on",
+                    "type": "short_text",
+                    "label": "Expires On",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fulfilled_loan_id",
+                    "type": "number",
+                    "label": "Fulfilled Loan",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by_user_id",
+                    "type": "short_text",
+                    "label": "Created By User",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Holds",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:holds",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Holds by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:holds",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Holds",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:holds",
+                                "titleField": "hold_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "piece-incidents",
+            "title": "Piece Incidents",
+            "icon": "ToyBrick",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"piece_incidents\" in FL-008 · Community Toy & Game Library.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Piece Incidents",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-008-community-toy-library-app",
+                    "table": "piece_incidents",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "box_id": "box_id",
+                        "piece_id": "piece_id",
+                        "loan_id": "loan_id",
+                        "household_id": "household_id",
+                        "piece_name": "piece_name",
+                        "missing_qty": "missing_qty",
+                        "resolved_qty": "resolved_qty",
+                        "status": "status",
+                        "reported_by": "reported_by",
+                        "reported_at": "reported_at",
+                        "resolution_type": "resolution_type",
+                        "cleared_by": "cleared_by",
+                        "cleared_at": "cleared_at",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": null,
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-008 · Community Toy & Game Library application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Piece Incidents",
+                    "description": "Read-only reporting view bound to SQLite table \"piece_incidents\" in FL-008 · Community Toy & Game Library. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "box_id",
+                    "type": "linked_record",
+                    "label": "Box",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:boxes",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "piece_id",
+                    "type": "linked_record",
+                    "label": "Piece",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:pieces",
+                        "displayFieldIds": [
+                            "piece_name",
+                            "expected_qty"
+                        ]
+                    }
+                },
+                {
+                    "id": "loan_id",
+                    "type": "linked_record",
+                    "label": "Loan",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:loans",
+                        "displayFieldIds": [
+                            "loan_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "household_id",
+                    "type": "linked_record",
+                    "label": "Household",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:households",
+                        "displayFieldIds": [
+                            "member_number",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "piece_name",
+                    "type": "short_text",
+                    "label": "Piece Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "missing_qty",
+                    "type": "number",
+                    "label": "Missing Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_qty",
+                    "type": "number",
+                    "label": "Resolved Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reported_by",
+                    "type": "short_text",
+                    "label": "Reported By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reported_at",
+                    "type": "short_text",
+                    "label": "Reported At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolution_type",
+                    "type": "short_text",
+                    "label": "Resolution Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cleared_by",
+                    "type": "short_text",
+                    "label": "Cleared By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cleared_at",
+                    "type": "short_text",
+                    "label": "Cleared At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Piece Incidents",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:piece-incidents",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Piece Incidents by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:piece-incidents",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Piece Incidents",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:piece-incidents",
+                                "titleField": "reported_at",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "fee-ledger",
+            "title": "Fee Ledger",
+            "icon": "ToyBrick",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"fee_ledger\" in FL-008 · Community Toy & Game Library.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Fee Ledger",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-008-community-toy-library-app",
+                    "table": "fee_ledger",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "household_id": "household_id",
+                        "loan_id": "loan_id",
+                        "box_id": "box_id",
+                        "entry_type": "entry_type",
+                        "description": "description",
+                        "amount_cents": "amount_cents",
+                        "payment_method": "payment_method",
+                        "reference": "reference",
+                        "voided": "voided",
+                        "void_reason": "void_reason",
+                        "recorded_by": "recorded_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-008 · Community Toy & Game Library application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Fee Ledger",
+                    "description": "Read-only reporting view bound to SQLite table \"fee_ledger\" in FL-008 · Community Toy & Game Library. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "household_id",
+                    "type": "linked_record",
+                    "label": "Household",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:households",
+                        "displayFieldIds": [
+                            "member_number",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "loan_id",
+                    "type": "linked_record",
+                    "label": "Loan",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:loans",
+                        "displayFieldIds": [
+                            "loan_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "box_id",
+                    "type": "linked_record",
+                    "label": "Box",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:boxes",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "entry_type",
+                    "type": "short_text",
+                    "label": "Entry Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "description",
+                    "type": "long_text",
+                    "label": "Description",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_method",
+                    "type": "short_text",
+                    "label": "Payment Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reference",
+                    "type": "short_text",
+                    "label": "Reference",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided",
+                    "type": "number",
+                    "label": "Voided",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Fee Ledger",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:fee-ledger",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Fee Ledger",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:fee-ledger",
+                                "titleField": "reference",
+                                "limit": 10,
+                                "subtitleField": "description"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-008-community-toy-library-app",
+            "name": "FL-008 · Community Toy & Game Library",
+            "description": "Community toy and board-game library system with family memberships, itemised box piece checklists and contents photos, piece-by-piece return check-in, missing-piece quarantine holds requiring volunteer clearance, reservation queues, and manual fee tracking.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-008-community-toy-library-forms",
+            "name": "FL-008 · Community Toy & Game Library Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-008 · Community Toy & Game Library's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-008-community-toy-library-app",
+                "linkedSoftnAppId": "@packApp:fl-008-community-toy-library-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "households",
+                    "displayName": "Households",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "boxes",
+                    "displayName": "Boxes",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "pieces",
+                    "displayName": "Pieces",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "loans",
+                    "displayName": "Loans",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "loan-return-items",
+                    "displayName": "Loan Return Items",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "holds",
+                    "displayName": "Holds",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "piece-incidents",
+                    "displayName": "Piece Incidents",
+                    "sortOrder": 6,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "fee-ledger",
+                    "displayName": "Fee Ledger",
+                    "sortOrder": 7,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_households",
+                    "kind": "chart",
+                    "name": "Total Households",
+                    "spec": {
+                        "formId": "@pack:households",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_households",
+                    "kind": "chart",
+                    "name": "Households by Status",
+                    "spec": {
+                        "formId": "@pack:households",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_boxes",
+                    "kind": "chart",
+                    "name": "Total Boxes",
+                    "spec": {
+                        "formId": "@pack:boxes",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_boxes",
+                    "kind": "chart",
+                    "name": "Boxes by Category",
+                    "spec": {
+                        "formId": "@pack:boxes",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "category",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_pieces",
+                    "kind": "chart",
+                    "name": "Total Pieces",
+                    "spec": {
+                        "formId": "@pack:pieces",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_loans",
+                    "kind": "chart",
+                    "name": "Total Loans",
+                    "spec": {
+                        "formId": "@pack:loans",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Households",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:households",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Households by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:households",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Boxes",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:boxes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Boxes by Category",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:boxes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Pieces",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:pieces",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Loans",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:loans",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "households",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "households",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "boxes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "boxes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "pieces",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pieces",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "loans",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "loans",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "loan-return-items",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "loan-return-items",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "holds",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "holds",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "piece-incidents",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "piece-incidents",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "fee-ledger",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "fee-ledger",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "households",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "households",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "boxes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "boxes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "pieces",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pieces",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "loans",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "loans",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "loan-return-items",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "loan-return-items",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "holds",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "holds",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "piece-incidents",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "piece-incidents",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "fee-ledger",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "fee-ledger",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

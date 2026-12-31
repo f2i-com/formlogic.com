@@ -1,0 +1,43 @@
+{
+  "id": "fl-173-golf-competition-tee-sheets",
+  "slug": "fl-173-golf-competition-tee-sheets",
+  "catalogueId": "FL-173",
+  "name": "Golf Competition Tee Sheets & Results",
+  "shortName": "Golf Competition Tee Sheets & Results",
+  "description": "Golf club competition tee sheet, group allocation, and hole-by-hole scorecard manager enforcing strictly blank (NULL) unentered holes so missing holes never improve a player's gross, net, or Stableford total, blocking incomplete card finalisation and publication, tracking preferred partners, withdrawals, score corrections, manual entry payments, and formula-safe CSV exports.",
+  "icon": "Flag",
+  "category": "Sport & recreation",
+  "tags": [
+    "golf day",
+    "tee time bookings",
+    "tee sheets",
+    "scorecard",
+    "stableford"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-173-golf-competition-tee-sheets.softn",
+  "softnArchiveSha256": "4b4e46faf96772a5f9ae8dc5695b2d8be090ecf4dda99ad9990f41b94ec0a59a",
+  "softnPackAppId": "fl-173-golf-competition-tee-sheets-app",
+  "formsPackAppId": "fl-173-golf-competition-tee-sheets-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "competitions",
+    "course_holes",
+    "players",
+    "tee_groups",
+    "starts",
+    "cards",
+    "scores",
+    "score_corrections",
+    "entry_payments"
+  ],
+  "formCount": 9,
+  "appCount": 2,
+  "screenshots": []
+}

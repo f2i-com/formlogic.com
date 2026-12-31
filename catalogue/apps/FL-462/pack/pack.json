@@ -1,0 +1,66 @@
+{
+    "id": "fl-462-equipment-hire-rate-comparison",
+    "slug": "fl-462-equipment-hire-rate-comparison",
+    "catalogueId": "FL-462",
+    "name": "Equipment Hire Rate Comparison",
+    "shortName": "Equipment Hire Rate Comparison",
+    "description": "Compare permitted hourly, daily, weekly, and monthly equipment hire billing combinations on a visual timeline and explain the lowest valid price using the chosen tariff version. Flag asset classes with minimum hire periods or excluded billing combinations, and lock saved and issued quotes with immutable SHA-256 rate snapshots.",
+    "icon": "Calculator",
+    "category": "Equipment hire and rental yards",
+    "tags": [
+        "fl-462",
+        "equipment-hire",
+        "rental-rates",
+        "tariff-comparison",
+        "hire-quotes",
+        "minimum-periods",
+        "billing-combinations"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-462-equipment-hire-rate-comparison.softn",
+    "softnArchiveSha256": "742d111823160f29fc018c62d3fdeb26e4152a16f7d56bf25ab3a6c86a42f26e",
+    "softnPackAppId": "fl-462-equipment-hire-rate-comparison-app",
+    "formsPackAppId": "fl-462-equipment-hire-rate-comparison-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Melbourne",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "asset_classes": 4,
+            "tariffs": 5,
+            "minimum_rules": 5,
+            "duration_scenarios": 4,
+            "combination_evaluations": 10,
+            "quotes": 4
+        }
+    },
+    "tables": [
+        "asset_classes",
+        "tariffs",
+        "minimum_rules",
+        "duration_scenarios",
+        "combination_evaluations",
+        "quotes"
+    ],
+    "writableTables": [
+        "asset_classes"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

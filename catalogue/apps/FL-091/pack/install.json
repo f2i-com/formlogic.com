@@ -1,0 +1,2512 @@
+{
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-091-factory-work-orders-routing",
+    "name": "FL-091 · Small Factory Work Orders & Production Routing (SoftN + Reports)",
+    "description": "Production planners define operation routing sequences and work centres, operators log completed, rejected and rework quantities, and supervisors trace bottlenecks and print job traveller sheets while strictly excluding rejected units from finished stock. Includes the standalone SoftN v2 application plus 9 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.0.2",
+    "author": "FormLogic",
+    "tags": [
+      "fl-091",
+      "FL-091",
+      "job shop",
+      "manufacturing schedule",
+      "work orders",
+      "production routing",
+      "softn",
+      "sqlite",
+      "shared-database"
+    ]
+  },
+  "forms": [
+    {
+      "packFormId": "work-centres",
+      "title": "Work Centres",
+      "icon": "Factory",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"work_centres\" in FL-091 · Small Factory Work Orders & Production Routing.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Work Centres",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-091-factory-work-orders-routing-app",
+          "table": "work_centres",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "centre_code": "centre_code",
+            "name": "name",
+            "department": "department",
+            "daily_capacity_mins": "daily_capacity_mins",
+            "notes": "notes",
+            "status": "status",
+            "hourly_labour_cost_cents": "hourly_labour_cost_cents"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-091 · Small Factory Work Orders & Production Routing application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Work Centres",
+          "description": "Read-only reporting view bound to SQLite table \"work_centres\" in FL-091 · Small Factory Work Orders & Production Routing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "centre_code",
+          "type": "short_text",
+          "label": "Centre Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "department",
+          "type": "short_text",
+          "label": "Department",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "daily_capacity_mins",
+          "type": "number",
+          "label": "Daily Capacity Mins",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "hourly_labour_cost_cents",
+          "type": "number",
+          "label": "Hourly Labour Cost (Cents)",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Work Centres",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:work-centres",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Work Centres by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:work-centres",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Work Centres",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:work-centres",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "products",
+      "title": "Products",
+      "icon": "Factory",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"products\" in FL-091 · Small Factory Work Orders & Production Routing.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Products",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-091-factory-work-orders-routing-app",
+          "table": "products",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "sku": "sku",
+            "name": "name",
+            "category": "category",
+            "unit_label": "unit_label",
+            "sale_price_cents": "sale_price_cents",
+            "finished_stock_qty": "finished_stock_qty",
+            "total_scrapped_qty": "total_scrapped_qty",
+            "gst_applicable": "gst_applicable",
+            "spec_url": "spec_url",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "unit_material_cost_cents": "unit_material_cost_cents"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-091 · Small Factory Work Orders & Production Routing application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Products",
+          "description": "Read-only reporting view bound to SQLite table \"products\" in FL-091 · Small Factory Work Orders & Production Routing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "sku",
+          "type": "short_text",
+          "label": "SKU",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_label",
+          "type": "short_text",
+          "label": "Unit Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "sale_price_cents",
+          "type": "number",
+          "label": "Sale Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "finished_stock_qty",
+          "type": "number",
+          "label": "Finished Stock Qty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_scrapped_qty",
+          "type": "number",
+          "label": "Total Scrapped Qty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gst_applicable",
+          "type": "number",
+          "label": "GST Applicable",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "spec_url",
+          "type": "url",
+          "label": "Spec URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_material_cost_cents",
+          "type": "number",
+          "label": "Unit Material Cost (Cents)",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Products",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:products",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Products by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:products",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Products",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:products",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "sku"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "operations",
+      "title": "Operations",
+      "icon": "Factory",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"operations\" in FL-091 · Small Factory Work Orders & Production Routing.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Operations",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-091-factory-work-orders-routing-app",
+          "table": "operations",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "product_id": "product_id",
+            "work_centre_id": "work_centre_id",
+            "seq_no": "seq_no",
+            "operation_name": "operation_name",
+            "setup_mins": "setup_mins",
+            "run_mins_per_unit": "run_mins_per_unit",
+            "instructions": "instructions",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-091 · Small Factory Work Orders & Production Routing application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Operations",
+          "description": "Read-only reporting view bound to SQLite table \"operations\" in FL-091 · Small Factory Work Orders & Production Routing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "product_id",
+          "type": "linked_record",
+          "label": "Product",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:products",
+            "displayFieldIds": [
+              "name",
+              "sku"
+            ]
+          }
+        },
+        {
+          "id": "work_centre_id",
+          "type": "linked_record",
+          "label": "Work Centre",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:work-centres",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "seq_no",
+          "type": "number",
+          "label": "Seq No",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "operation_name",
+          "type": "short_text",
+          "label": "Operation Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "setup_mins",
+          "type": "number",
+          "label": "Setup Mins",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "run_mins_per_unit",
+          "type": "number",
+          "label": "Run Mins Per Unit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "instructions",
+          "type": "short_text",
+          "label": "Instructions",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Operations",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:operations",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Operations by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:operations",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Operations",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:operations",
+                "titleField": "seq_no",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "customers",
+      "title": "Customers",
+      "icon": "Factory",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"customers\" in FL-091 · Small Factory Work Orders & Production Routing.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Customers",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-091-factory-work-orders-routing-app",
+          "table": "customers",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "customer_code": "customer_code",
+            "company_name": "company_name",
+            "contact_name": "contact_name",
+            "email": "email",
+            "phone": "phone",
+            "internal_notes": "internal_notes",
+            "owner_user_id": "owner_user_id",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-091 · Small Factory Work Orders & Production Routing application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Customers",
+          "description": "Read-only reporting view bound to SQLite table \"customers\" in FL-091 · Small Factory Work Orders & Production Routing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "customer_code",
+          "type": "short_text",
+          "label": "Customer Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "company_name",
+          "type": "short_text",
+          "label": "Company Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "contact_name",
+          "type": "short_text",
+          "label": "Contact Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "email",
+          "type": "email",
+          "label": "Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "phone",
+          "type": "phone",
+          "label": "Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Customers",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:customers",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Customers by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:customers",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Customers",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:customers",
+                "titleField": "customer_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "orders",
+      "title": "Orders",
+      "icon": "Factory",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"orders\" in FL-091 · Small Factory Work Orders & Production Routing.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Orders",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-091-factory-work-orders-routing-app",
+          "table": "orders",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "order_code": "order_code",
+            "customer_id": "customer_id",
+            "product_id": "product_id",
+            "product_sku_snapshot": "product_sku_snapshot",
+            "product_name_snapshot": "product_name_snapshot",
+            "unit_label_snapshot": "unit_label_snapshot",
+            "unit_sale_price_cents": "unit_sale_price_cents",
+            "gst_applicable": "gst_applicable",
+            "gst_rate_bps": "gst_rate_bps",
+            "planned_qty": "planned_qty",
+            "completed_good_qty": "completed_good_qty",
+            "total_rejected_qty": "total_rejected_qty",
+            "total_rework_open_qty": "total_rework_open_qty",
+            "finished_stock_qty": "finished_stock_qty",
+            "subtotal_cents": "subtotal_cents",
+            "gst_cents": "gst_cents",
+            "total_cents": "total_cents",
+            "paid_cents": "paid_cents",
+            "currency": "currency",
+            "order_date": "order_date",
+            "due_date": "due_date",
+            "priority": "priority",
+            "customer_po_ref": "customer_po_ref",
+            "traveller_notes": "traveller_notes",
+            "internal_notes": "internal_notes",
+            "reference_url": "reference_url",
+            "status": "status",
+            "completed_at": "completed_at",
+            "locked_material_cost_cents": "locked_material_cost_cents",
+            "scrap_cost_cents": "scrap_cost_cents"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-091 · Small Factory Work Orders & Production Routing application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Orders",
+          "description": "Read-only reporting view bound to SQLite table \"orders\" in FL-091 · Small Factory Work Orders & Production Routing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "order_code",
+          "type": "short_text",
+          "label": "Order Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "customer_id",
+          "type": "linked_record",
+          "label": "Customer",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:customers",
+            "displayFieldIds": [
+              "customer_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "product_id",
+          "type": "linked_record",
+          "label": "Product",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:products",
+            "displayFieldIds": [
+              "name",
+              "sku"
+            ]
+          }
+        },
+        {
+          "id": "product_sku_snapshot",
+          "type": "short_text",
+          "label": "Product SKU Snapshot",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "product_name_snapshot",
+          "type": "short_text",
+          "label": "Product Name Snapshot",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "unit_label_snapshot",
+          "type": "short_text",
+          "label": "Unit Label Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_sale_price_cents",
+          "type": "number",
+          "label": "Unit Sale Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gst_applicable",
+          "type": "number",
+          "label": "GST Applicable",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gst_rate_bps",
+          "type": "number",
+          "label": "GST Rate Bps",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "planned_qty",
+          "type": "number",
+          "label": "Planned Qty",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "completed_good_qty",
+          "type": "number",
+          "label": "Completed Good Qty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_rejected_qty",
+          "type": "number",
+          "label": "Total Rejected Qty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_rework_open_qty",
+          "type": "number",
+          "label": "Total Rework Open Qty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "finished_stock_qty",
+          "type": "number",
+          "label": "Finished Stock Qty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "subtotal_cents",
+          "type": "number",
+          "label": "Subtotal (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gst_cents",
+          "type": "number",
+          "label": "GST (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_cents",
+          "type": "number",
+          "label": "Total (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_cents",
+          "type": "number",
+          "label": "Paid (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "currency",
+          "type": "short_text",
+          "label": "Currency",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "order_date",
+          "type": "date",
+          "label": "Order Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "due_date",
+          "type": "date",
+          "label": "Due Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "priority",
+          "type": "short_text",
+          "label": "Priority",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "customer_po_ref",
+          "type": "short_text",
+          "label": "Customer PO Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "traveller_notes",
+          "type": "long_text",
+          "label": "Traveller Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reference_url",
+          "type": "url",
+          "label": "Reference URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "completed_at",
+          "type": "short_text",
+          "label": "Completed At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "locked_material_cost_cents",
+          "type": "number",
+          "label": "Locked Material Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "scrap_cost_cents",
+          "type": "number",
+          "label": "Scrap Cost (Cents)",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Orders",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:orders",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Orders by Priority",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:orders",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "priority",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Orders",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:orders",
+                "titleField": "order_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "batches",
+      "title": "Batches",
+      "icon": "Factory",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"batches\" in FL-091 · Small Factory Work Orders & Production Routing.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Batches",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-091-factory-work-orders-routing-app",
+          "table": "batches",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "order_id": "order_id",
+            "operation_id": "operation_id",
+            "work_centre_id": "work_centre_id",
+            "work_centre_name_snapshot": "work_centre_name_snapshot",
+            "seq_no": "seq_no",
+            "operation_name_snapshot": "operation_name_snapshot",
+            "planned_mins": "planned_mins",
+            "actual_mins": "actual_mins",
+            "good_qty": "good_qty",
+            "rejected_qty": "rejected_qty",
+            "rework_open_qty": "rework_open_qty",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-091 · Small Factory Work Orders & Production Routing application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Batches",
+          "description": "Read-only reporting view bound to SQLite table \"batches\" in FL-091 · Small Factory Work Orders & Production Routing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "order_id",
+          "type": "linked_record",
+          "label": "Order",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:orders",
+            "displayFieldIds": [
+              "order_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "operation_id",
+          "type": "linked_record",
+          "label": "Operation",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:operations",
+            "displayFieldIds": [
+              "seq_no",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "work_centre_id",
+          "type": "linked_record",
+          "label": "Work Centre",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:work-centres",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "work_centre_name_snapshot",
+          "type": "short_text",
+          "label": "Work Centre Name Snapshot",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "seq_no",
+          "type": "number",
+          "label": "Seq No",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "operation_name_snapshot",
+          "type": "short_text",
+          "label": "Operation Name Snapshot",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "planned_mins",
+          "type": "number",
+          "label": "Planned Mins",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "actual_mins",
+          "type": "number",
+          "label": "Actual Mins",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "good_qty",
+          "type": "number",
+          "label": "Good Qty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rejected_qty",
+          "type": "number",
+          "label": "Rejected Qty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rework_open_qty",
+          "type": "number",
+          "label": "Rework Open Qty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Batches",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:batches",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Batches by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:batches",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Batches",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:batches",
+                "titleField": "seq_no",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "work-logs",
+      "title": "Work Logs",
+      "icon": "Factory",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"work_logs\" in FL-091 · Small Factory Work Orders & Production Routing.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Work Logs",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-091-factory-work-orders-routing-app",
+          "table": "work_logs",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "order_id": "order_id",
+            "batch_id": "batch_id",
+            "work_centre_id": "work_centre_id",
+            "operator_name": "operator_name",
+            "good_qty": "good_qty",
+            "rejected_qty": "rejected_qty",
+            "rework_qty": "rework_qty",
+            "reject_reason": "reject_reason",
+            "minutes_spent": "minutes_spent",
+            "log_date": "log_date",
+            "notes": "notes",
+            "recorded_by": "recorded_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-091 · Small Factory Work Orders & Production Routing application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Work Logs",
+          "description": "Read-only reporting view bound to SQLite table \"work_logs\" in FL-091 · Small Factory Work Orders & Production Routing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "order_id",
+          "type": "linked_record",
+          "label": "Order",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:orders",
+            "displayFieldIds": [
+              "order_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "batch_id",
+          "type": "linked_record",
+          "label": "Batch",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:batches",
+            "displayFieldIds": [
+              "seq_no",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "work_centre_id",
+          "type": "linked_record",
+          "label": "Work Centre",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:work-centres",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "operator_name",
+          "type": "short_text",
+          "label": "Operator Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "good_qty",
+          "type": "number",
+          "label": "Good Qty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rejected_qty",
+          "type": "number",
+          "label": "Rejected Qty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rework_qty",
+          "type": "number",
+          "label": "Rework Qty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reject_reason",
+          "type": "long_text",
+          "label": "Reject Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "minutes_spent",
+          "type": "number",
+          "label": "Minutes Spent",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "log_date",
+          "type": "date",
+          "label": "Log Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Work Logs",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:work-logs",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Work Logs",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:work-logs",
+                "titleField": "operator_name",
+                "limit": 10,
+                "subtitleField": "good_qty"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "rework",
+      "title": "Rework",
+      "icon": "Factory",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"rework\" in FL-091 · Small Factory Work Orders & Production Routing.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Rework",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-091-factory-work-orders-routing-app",
+          "table": "rework",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "rework_code": "rework_code",
+            "order_id": "order_id",
+            "batch_id": "batch_id",
+            "work_log_id": "work_log_id",
+            "qty": "qty",
+            "passed_qty": "passed_qty",
+            "scrapped_qty": "scrapped_qty",
+            "defect_reason": "defect_reason",
+            "resolution_notes": "resolution_notes",
+            "status": "status",
+            "resolved_by": "resolved_by",
+            "resolved_at": "resolved_at"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-091 · Small Factory Work Orders & Production Routing application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Rework",
+          "description": "Read-only reporting view bound to SQLite table \"rework\" in FL-091 · Small Factory Work Orders & Production Routing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rework_code",
+          "type": "short_text",
+          "label": "Rework Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "order_id",
+          "type": "linked_record",
+          "label": "Order",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:orders",
+            "displayFieldIds": [
+              "order_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "batch_id",
+          "type": "linked_record",
+          "label": "Batch",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:batches",
+            "displayFieldIds": [
+              "seq_no",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "work_log_id",
+          "type": "linked_record",
+          "label": "Work Log",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:work-logs",
+            "displayFieldIds": [
+              "operator_name",
+              "good_qty"
+            ]
+          }
+        },
+        {
+          "id": "qty",
+          "type": "number",
+          "label": "Qty",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "passed_qty",
+          "type": "number",
+          "label": "Passed Qty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "scrapped_qty",
+          "type": "number",
+          "label": "Scrapped Qty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "defect_reason",
+          "type": "long_text",
+          "label": "Defect Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "resolution_notes",
+          "type": "long_text",
+          "label": "Resolution Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "resolved_by",
+          "type": "short_text",
+          "label": "Resolved By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "resolved_at",
+          "type": "short_text",
+          "label": "Resolved At",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Rework",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:rework",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Rework by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:rework",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Rework",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:rework",
+                "titleField": "rework_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "payments",
+      "title": "Payments",
+      "icon": "Factory",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-091 · Small Factory Work Orders & Production Routing.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Payments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-091-factory-work-orders-routing-app",
+          "table": "payments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "payment_code": "payment_code",
+            "order_id": "order_id",
+            "customer_id": "customer_id",
+            "amount_cents": "amount_cents",
+            "method": "method",
+            "reference": "reference",
+            "paid_date": "paid_date",
+            "notes": "notes",
+            "status": "status",
+            "void_reason": "void_reason",
+            "recorded_by": "recorded_by",
+            "voided_by": "voided_by",
+            "voided_at": "voided_at"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-091 · Small Factory Work Orders & Production Routing application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Payments",
+          "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-091 · Small Factory Work Orders & Production Routing. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_code",
+          "type": "short_text",
+          "label": "Payment Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "order_id",
+          "type": "linked_record",
+          "label": "Order",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:orders",
+            "displayFieldIds": [
+              "order_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "customer_id",
+          "type": "linked_record",
+          "label": "Customer",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:customers",
+            "displayFieldIds": [
+              "customer_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "method",
+          "type": "short_text",
+          "label": "Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reference",
+          "type": "short_text",
+          "label": "Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_date",
+          "type": "date",
+          "label": "Paid Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_by",
+          "type": "short_text",
+          "label": "Voided By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_at",
+          "type": "short_text",
+          "label": "Voided At",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Payments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Payments by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Payments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:payments",
+                "titleField": "reference",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-091-factory-work-orders-routing-app",
+      "name": "FL-091 · Small Factory Work Orders & Production Routing",
+      "description": "Production planners define operation routing sequences and work centres, operators log completed, rejected and rework quantities, and supervisors trace bottlenecks and print job traveller sheets while strictly excluding rejected units from finished stock.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-091-factory-work-orders-routing-forms",
+      "name": "FL-091 · Small Factory Work Orders & Production Routing Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-091 · Small Factory Work Orders & Production Routing's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-091-factory-work-orders-routing-app",
+        "linkedSoftnAppId": "@packApp:fl-091-factory-work-orders-routing-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "work-centres",
+          "displayName": "Work Centres",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "products",
+          "displayName": "Products",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "operations",
+          "displayName": "Operations",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "customers",
+          "displayName": "Customers",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "orders",
+          "displayName": "Orders",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "batches",
+          "displayName": "Batches",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "work-logs",
+          "displayName": "Work Logs",
+          "sortOrder": 6,
+          "isVisible": true
+        },
+        {
+          "packFormId": "rework",
+          "displayName": "Rework",
+          "sortOrder": 7,
+          "isVisible": true
+        },
+        {
+          "packFormId": "payments",
+          "displayName": "Payments",
+          "sortOrder": 8,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_work_centres",
+          "kind": "chart",
+          "name": "Total Work Centres",
+          "spec": {
+            "formId": "@pack:work-centres",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_work_centres",
+          "kind": "chart",
+          "name": "Work Centres by Status",
+          "spec": {
+            "formId": "@pack:work-centres",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_products",
+          "kind": "chart",
+          "name": "Total Products",
+          "spec": {
+            "formId": "@pack:products",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_products",
+          "kind": "chart",
+          "name": "Products by Category",
+          "spec": {
+            "formId": "@pack:products",
+            "viz": "bar",
+            "groupBy": {
+              "field": "category",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_operations",
+          "kind": "chart",
+          "name": "Total Operations",
+          "spec": {
+            "formId": "@pack:operations",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_customers",
+          "kind": "chart",
+          "name": "Total Customers",
+          "spec": {
+            "formId": "@pack:customers",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Work Centres",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:work-centres",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Work Centres by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:work-centres",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Products",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:products",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Products by Category",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:products",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Operations",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:operations",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Customers",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:customers",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "work-centres",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "work-centres",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "products",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "products",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "operations",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "operations",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "customers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "customers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "orders",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "orders",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "batches",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "batches",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "work-logs",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "work-logs",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "rework",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "rework",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "work-centres",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "work-centres",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "products",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "products",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "operations",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "operations",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "customers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "customers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "orders",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "orders",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "batches",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "batches",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "work-logs",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "work-logs",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "rework",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "rework",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2169 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-257-marketplace-payout-reconciliation",
+        "name": "Marketplace Payout Reconciliation (SoftN + Forms)",
+        "description": "Import marketplace order and payout files, break down every net bank deposit by gross sales, platform fees, refunds, and adjustments, isolate orders split across payout dates, and route deposit shortfalls for review.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-257",
+            "marketplace-payouts",
+            "ecommerce-accounting",
+            "settlements",
+            "reconciliation"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "channels",
+            "title": "Channels",
+            "icon": "Landmark",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"channels\" in Marketplace Payout Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Channels",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-257-marketplace-payout-reconciliation-app",
+                    "table": "channels",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "channel_code": "channel_code",
+                        "name": "name",
+                        "platform_type": "platform_type",
+                        "seller_account_ref": "seller_account_ref",
+                        "payout_schedule": "payout_schedule",
+                        "bank_account_label": "bank_account_label",
+                        "status": "status",
+                        "default_fee_bps": "default_fee_bps"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#4338ca",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Channels",
+                    "description": "Synced live to SQLite table \"channels\" in Marketplace Payout Reconciliation. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "channel_code",
+                    "type": "short_text",
+                    "label": "Channel Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "platform_type",
+                    "type": "short_text",
+                    "label": "Platform Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "seller_account_ref",
+                    "type": "short_text",
+                    "label": "Seller Account Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payout_schedule",
+                    "type": "short_text",
+                    "label": "Payout Schedule",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bank_account_label",
+                    "type": "short_text",
+                    "label": "Bank Account Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_fee_bps",
+                    "type": "number",
+                    "label": "Default Fee Bps",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Channels",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:channels",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Channels by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:channels",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Channels",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:channels",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "orders",
+            "title": "Orders",
+            "icon": "Landmark",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"orders\" in Marketplace Payout Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Orders",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-257-marketplace-payout-reconciliation-app",
+                    "table": "orders",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "channel_id": "channel_id",
+                        "order_ref": "order_ref",
+                        "till_ref": "till_ref",
+                        "order_date": "order_date",
+                        "customer_ref": "customer_ref",
+                        "description": "description",
+                        "gross_sales_cents": "gross_sales_cents",
+                        "allocated_sales_cents": "allocated_sales_cents",
+                        "remaining_sales_cents": "remaining_sales_cents",
+                        "allocated_fees_cents": "allocated_fees_cents",
+                        "allocated_refunds_cents": "allocated_refunds_cents",
+                        "allocated_adjustments_cents": "allocated_adjustments_cents",
+                        "expected_net_cents": "expected_net_cents",
+                        "payout_batch_count": "payout_batch_count",
+                        "is_split_payout": "is_split_payout",
+                        "status": "status",
+                        "revision_number": "revision_number",
+                        "revision_reason": "revision_reason",
+                        "import_batch_ref": "import_batch_ref",
+                        "gst_cents": "gst_cents"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Marketplace Payout Reconciliation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#4338ca",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Orders",
+                    "description": "Read-only reporting view bound to SQLite table \"orders\" in Marketplace Payout Reconciliation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "channel_id",
+                    "type": "linked_record",
+                    "label": "Channel",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:channels",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "order_ref",
+                    "type": "short_text",
+                    "label": "Order Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "till_ref",
+                    "type": "short_text",
+                    "label": "Till Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "order_date",
+                    "type": "date",
+                    "label": "Order Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_ref",
+                    "type": "short_text",
+                    "label": "Customer Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "description",
+                    "type": "long_text",
+                    "label": "Description",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gross_sales_cents",
+                    "type": "number",
+                    "label": "Gross Sales (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "allocated_sales_cents",
+                    "type": "number",
+                    "label": "Allocated Sales (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "remaining_sales_cents",
+                    "type": "number",
+                    "label": "Remaining Sales (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allocated_fees_cents",
+                    "type": "number",
+                    "label": "Allocated Fees (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allocated_refunds_cents",
+                    "type": "number",
+                    "label": "Allocated Refunds (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allocated_adjustments_cents",
+                    "type": "number",
+                    "label": "Allocated Adjustments (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_net_cents",
+                    "type": "number",
+                    "label": "Expected Net (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payout_batch_count",
+                    "type": "number",
+                    "label": "Payout Batch Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_split_payout",
+                    "type": "number",
+                    "label": "Is Split Payout",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_number",
+                    "type": "number",
+                    "label": "Revision Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_reason",
+                    "type": "long_text",
+                    "label": "Revision Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "import_batch_ref",
+                    "type": "short_text",
+                    "label": "Import Batch Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gst_cents",
+                    "type": "number",
+                    "label": "GST (Cents)",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Orders",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:orders",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Orders by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:orders",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Orders",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:orders",
+                                "titleField": "status",
+                                "limit": 10,
+                                "subtitleField": "description"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "settlements",
+            "title": "Settlements",
+            "icon": "Landmark",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"settlements\" in Marketplace Payout Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Settlements",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-257-marketplace-payout-reconciliation-app",
+                    "table": "settlements",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "channel_id": "channel_id",
+                        "settlement_ref": "settlement_ref",
+                        "bank_deposit_ref": "bank_deposit_ref",
+                        "period_start": "period_start",
+                        "period_end": "period_end",
+                        "payout_date": "payout_date",
+                        "deposited_cents": "deposited_cents",
+                        "gross_sales_cents": "gross_sales_cents",
+                        "fees_cents": "fees_cents",
+                        "refunds_cents": "refunds_cents",
+                        "adjustments_cents": "adjustments_cents",
+                        "expected_net_cents": "expected_net_cents",
+                        "variance_cents": "variance_cents",
+                        "split_order_count": "split_order_count",
+                        "open_exceptions_count": "open_exceptions_count",
+                        "status": "status",
+                        "signoff_status": "signoff_status",
+                        "notes": "notes",
+                        "import_batch_ref": "import_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Marketplace Payout Reconciliation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#4338ca",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Settlements",
+                    "description": "Read-only reporting view bound to SQLite table \"settlements\" in Marketplace Payout Reconciliation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "channel_id",
+                    "type": "linked_record",
+                    "label": "Channel",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:channels",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "settlement_ref",
+                    "type": "short_text",
+                    "label": "Settlement Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "bank_deposit_ref",
+                    "type": "short_text",
+                    "label": "Bank Deposit Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "period_start",
+                    "type": "short_text",
+                    "label": "Period Start",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "period_end",
+                    "type": "short_text",
+                    "label": "Period End",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "payout_date",
+                    "type": "date",
+                    "label": "Payout Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "deposited_cents",
+                    "type": "number",
+                    "label": "Deposited (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gross_sales_cents",
+                    "type": "number",
+                    "label": "Gross Sales (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fees_cents",
+                    "type": "number",
+                    "label": "Fees (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "refunds_cents",
+                    "type": "number",
+                    "label": "Refunds (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "adjustments_cents",
+                    "type": "number",
+                    "label": "Adjustments (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_net_cents",
+                    "type": "number",
+                    "label": "Expected Net (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "variance_cents",
+                    "type": "number",
+                    "label": "Variance (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "split_order_count",
+                    "type": "number",
+                    "label": "Split Order Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "open_exceptions_count",
+                    "type": "number",
+                    "label": "Open Exceptions Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "signoff_status",
+                    "type": "short_text",
+                    "label": "Signoff Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "import_batch_ref",
+                    "type": "short_text",
+                    "label": "Import Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Settlements",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:settlements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Settlements by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:settlements",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Settlements",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:settlements",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "allocations",
+            "title": "Allocations",
+            "icon": "Landmark",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"allocations\" in Marketplace Payout Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Allocations",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-257-marketplace-payout-reconciliation-app",
+                    "table": "allocations",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "settlement_id": "settlement_id",
+                        "channel_id": "channel_id",
+                        "order_id": "order_id",
+                        "allocation_ref": "allocation_ref",
+                        "gross_allocated_cents": "gross_allocated_cents",
+                        "status": "status",
+                        "note": "note",
+                        "void_reason": "void_reason",
+                        "created_by": "created_by",
+                        "voided_by": "voided_by",
+                        "voided_at": "voided_at"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Marketplace Payout Reconciliation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#4338ca",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Allocations",
+                    "description": "Read-only reporting view bound to SQLite table \"allocations\" in Marketplace Payout Reconciliation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "settlement_id",
+                    "type": "linked_record",
+                    "label": "Settlement",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:settlements",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "channel_id",
+                    "type": "linked_record",
+                    "label": "Channel",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:channels",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "order_id",
+                    "type": "linked_record",
+                    "label": "Order",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:orders",
+                        "displayFieldIds": [
+                            "status",
+                            "description"
+                        ]
+                    }
+                },
+                {
+                    "id": "allocation_ref",
+                    "type": "short_text",
+                    "label": "Allocation Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gross_allocated_cents",
+                    "type": "number",
+                    "label": "Gross Allocated (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "note",
+                    "type": "short_text",
+                    "label": "Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_by",
+                    "type": "short_text",
+                    "label": "Voided By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Allocations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:allocations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Allocations by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:allocations",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Allocations",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:allocations",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "deductions",
+            "title": "Deductions",
+            "icon": "Landmark",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"deductions\" in Marketplace Payout Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Deductions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-257-marketplace-payout-reconciliation-app",
+                    "table": "deductions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "settlement_id": "settlement_id",
+                        "channel_id": "channel_id",
+                        "order_id": "order_id",
+                        "deduction_type": "deduction_type",
+                        "category": "category",
+                        "reference": "reference",
+                        "entry_date": "entry_date",
+                        "description": "description",
+                        "amount_cents": "amount_cents",
+                        "signed_impact_cents": "signed_impact_cents",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "import_batch_ref": "import_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Marketplace Payout Reconciliation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#4338ca",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Deductions",
+                    "description": "Read-only reporting view bound to SQLite table \"deductions\" in Marketplace Payout Reconciliation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "settlement_id",
+                    "type": "linked_record",
+                    "label": "Settlement",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:settlements",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "channel_id",
+                    "type": "linked_record",
+                    "label": "Channel",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:channels",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "order_id",
+                    "type": "linked_record",
+                    "label": "Order",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:orders",
+                        "displayFieldIds": [
+                            "status",
+                            "description"
+                        ]
+                    }
+                },
+                {
+                    "id": "deduction_type",
+                    "type": "short_text",
+                    "label": "Deduction Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reference",
+                    "type": "short_text",
+                    "label": "Reference",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "entry_date",
+                    "type": "date",
+                    "label": "Entry Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "description",
+                    "type": "long_text",
+                    "label": "Description",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "signed_impact_cents",
+                    "type": "number",
+                    "label": "Signed Impact (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "import_batch_ref",
+                    "type": "short_text",
+                    "label": "Import Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Deductions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:deductions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Deductions by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:deductions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Deductions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:deductions",
+                                "titleField": "reference",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "payout-exceptions",
+            "title": "Payout Exceptions",
+            "icon": "Landmark",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"payout_exceptions\" in Marketplace Payout Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Payout Exceptions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-257-marketplace-payout-reconciliation-app",
+                    "table": "payout_exceptions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "settlement_id": "settlement_id",
+                        "channel_id": "channel_id",
+                        "order_id": "order_id",
+                        "exception_type": "exception_type",
+                        "exception_key": "exception_key",
+                        "variance_cents": "variance_cents",
+                        "summary": "summary",
+                        "status": "status",
+                        "resolution_type": "resolution_type",
+                        "resolution_note": "resolution_note",
+                        "opened_by": "opened_by",
+                        "resolved_by": "resolved_by",
+                        "resolved_at": "resolved_at"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Marketplace Payout Reconciliation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#4338ca",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Payout Exceptions",
+                    "description": "Read-only reporting view bound to SQLite table \"payout_exceptions\" in Marketplace Payout Reconciliation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "settlement_id",
+                    "type": "linked_record",
+                    "label": "Settlement",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:settlements",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "channel_id",
+                    "type": "linked_record",
+                    "label": "Channel",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:channels",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "order_id",
+                    "type": "linked_record",
+                    "label": "Order",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:orders",
+                        "displayFieldIds": [
+                            "status",
+                            "description"
+                        ]
+                    }
+                },
+                {
+                    "id": "exception_type",
+                    "type": "short_text",
+                    "label": "Exception Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "exception_key",
+                    "type": "short_text",
+                    "label": "Exception Key",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "variance_cents",
+                    "type": "number",
+                    "label": "Variance (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "summary",
+                    "type": "long_text",
+                    "label": "Summary",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolution_type",
+                    "type": "short_text",
+                    "label": "Resolution Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolution_note",
+                    "type": "short_text",
+                    "label": "Resolution Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "opened_by",
+                    "type": "short_text",
+                    "label": "Opened By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_by",
+                    "type": "short_text",
+                    "label": "Resolved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_at",
+                    "type": "short_text",
+                    "label": "Resolved At",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Payout Exceptions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:payout-exceptions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Payout Exceptions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:payout-exceptions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Payout Exceptions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:payout-exceptions",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "settlement-signoffs",
+            "title": "Settlement Signoffs",
+            "icon": "Landmark",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"settlement_signoffs\" in Marketplace Payout Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Settlement Signoffs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-257-marketplace-payout-reconciliation-app",
+                    "table": "settlement_signoffs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "settlement_id": "settlement_id",
+                        "channel_id": "channel_id",
+                        "decision": "decision",
+                        "reviewer_id": "reviewer_id",
+                        "reviewer_name": "reviewer_name",
+                        "reviewer_role": "reviewer_role",
+                        "reason": "reason",
+                        "expected_net_snapshot": "expected_net_snapshot",
+                        "deposited_snapshot": "deposited_snapshot",
+                        "variance_snapshot": "variance_snapshot",
+                        "open_exceptions_snapshot": "open_exceptions_snapshot",
+                        "is_current": "is_current",
+                        "superseded_by_signoff_id": "superseded_by_signoff_id"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Marketplace Payout Reconciliation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#4338ca",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Settlement Signoffs",
+                    "description": "Read-only reporting view bound to SQLite table \"settlement_signoffs\" in Marketplace Payout Reconciliation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "settlement_id",
+                    "type": "linked_record",
+                    "label": "Settlement",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:settlements",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "channel_id",
+                    "type": "linked_record",
+                    "label": "Channel",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:channels",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "decision",
+                    "type": "short_text",
+                    "label": "Decision",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewer_id",
+                    "type": "short_text",
+                    "label": "Reviewer",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewer_name",
+                    "type": "short_text",
+                    "label": "Reviewer Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewer_role",
+                    "type": "short_text",
+                    "label": "Reviewer Role",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reason",
+                    "type": "long_text",
+                    "label": "Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_net_snapshot",
+                    "type": "number",
+                    "label": "Expected Net Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "deposited_snapshot",
+                    "type": "number",
+                    "label": "Deposited Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "variance_snapshot",
+                    "type": "number",
+                    "label": "Variance Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "open_exceptions_snapshot",
+                    "type": "number",
+                    "label": "Open Exceptions Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_current",
+                    "type": "number",
+                    "label": "Is Current",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "superseded_by_signoff_id",
+                    "type": "number",
+                    "label": "Superseded By Signoff",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Settlement Signoffs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:settlement-signoffs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Settlement Signoffs by Decision",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:settlement-signoffs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "decision",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Settlement Signoffs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:settlement-signoffs",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "decision"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-257-marketplace-payout-reconciliation-app",
+            "name": "Marketplace Payout Reconciliation",
+            "description": "Import marketplace order and payout files, break down every net bank deposit by gross sales, platform fees, refunds, and adjustments, isolate orders split across payout dates, and route deposit shortfalls for review.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#4338ca",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-257-marketplace-payout-reconciliation-forms",
+            "name": "Marketplace Payout Reconciliation Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Marketplace Payout Reconciliation's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-257-marketplace-payout-reconciliation-app",
+                "linkedSoftnAppId": "@packApp:fl-257-marketplace-payout-reconciliation-app"
+            },
+            "theme": {
+                "primaryColor": "#4338ca",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "channels",
+                    "displayName": "Channels",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "orders",
+                    "displayName": "Orders",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "settlements",
+                    "displayName": "Settlements",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "allocations",
+                    "displayName": "Allocations",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "deductions",
+                    "displayName": "Deductions",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "payout-exceptions",
+                    "displayName": "Payout Exceptions",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "settlement-signoffs",
+                    "displayName": "Settlement Signoffs",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_channels",
+                    "kind": "chart",
+                    "name": "Total Channels",
+                    "spec": {
+                        "formId": "@pack:channels",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_channels",
+                    "kind": "chart",
+                    "name": "Channels by Status",
+                    "spec": {
+                        "formId": "@pack:channels",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_orders",
+                    "kind": "chart",
+                    "name": "Total Orders",
+                    "spec": {
+                        "formId": "@pack:orders",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_orders",
+                    "kind": "chart",
+                    "name": "Orders by Status",
+                    "spec": {
+                        "formId": "@pack:orders",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_settlements",
+                    "kind": "chart",
+                    "name": "Total Settlements",
+                    "spec": {
+                        "formId": "@pack:settlements",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_allocations",
+                    "kind": "chart",
+                    "name": "Total Allocations",
+                    "spec": {
+                        "formId": "@pack:allocations",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Channels",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:channels",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Channels by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:channels",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Orders",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:orders",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Orders by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:orders",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Settlements",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:settlements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Allocations",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:allocations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "channels",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "channels",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "channels",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "channels",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "orders",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "orders",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "settlements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "settlements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "allocations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "allocations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "deductions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "deductions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "payout-exceptions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "payout-exceptions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "settlement-signoffs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "settlement-signoffs",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "channels",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "channels",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "orders",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "orders",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "settlements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "settlements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "allocations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "allocations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "deductions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "deductions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "payout-exceptions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "payout-exceptions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "settlement-signoffs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "settlement-signoffs",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

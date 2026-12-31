@@ -1,0 +1,38 @@
+{
+  "id": "fl-096-packaging-label-version-control",
+  "slug": "fl-096-packaging-label-version-control",
+  "catalogueId": "FL-096",
+  "name": "Packaging Label Version Control",
+  "shortName": "Packaging Label Version Control",
+  "description": "Packaging label artwork version control by product, size variant, language, and print run. Reviewers compare artwork revisions through configured approval stages, release only approved language-and-size combinations into the print queue, and track remaining superseded warehouse label stock for manager disposition before the next print run.",
+  "icon": "Tag",
+  "category": "Manufacturing & supply",
+  "tags": [
+    "label proofs",
+    "packaging artwork"
+  ],
+  "version": "1.0.1",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-096-packaging-label-version-control.softn",
+  "softnArchiveSha256": "24eabb66167a31c200531f440b77bff6c2288dc12a8c08bdc0d0ea75fffae068",
+  "softnPackAppId": "fl-096-packaging-label-version-control-app",
+  "formsPackAppId": "fl-096-packaging-label-version-control-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "products",
+    "variants",
+    "labels",
+    "revisions",
+    "releases",
+    "stock_counts",
+    "revision_reviews"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

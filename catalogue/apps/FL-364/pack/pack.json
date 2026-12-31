@@ -1,0 +1,69 @@
+{
+    "id": "fl-364-commercial-bin-store-allocation",
+    "slug": "fl-364-commercial-bin-store-allocation",
+    "catalogueId": "FL-364",
+    "name": "Commercial Bin Store Allocation",
+    "shortName": "Commercial Bin Store Allocation",
+    "description": "Assign shared commercial bins across building bin rooms and tenant groups, enforce bay and litre capacity limits, record collection counts and weigh-ins, split agreed service charges by share ratios or entered weights with automatic hold on missing weights, explain disputed usage on immutable tenant statements.",
+    "icon": "Trash2",
+    "category": "Cleaning and building services",
+    "tags": [
+        "fl-364",
+        "bin-store-allocation",
+        "commercial-waste",
+        "shopping-centre",
+        "tenant-cost-split",
+        "cleaning-and-building-services"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-364-commercial-bin-store-allocation.softn",
+    "softnArchiveSha256": "126413a90174e29761209c627b674420e26a6b4dc0f85a0e1be2bbee50c979f4",
+    "softnPackAppId": "fl-364-commercial-bin-store-allocation-app",
+    "formsPackAppId": "fl-364-commercial-bin-store-allocation-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "bin_stores": 2,
+            "tenants": 4,
+            "shared_bins": 3,
+            "allocation_shares": 8,
+            "billing_periods": 3,
+            "weight_entries": 5,
+            "usage_incidents": 2,
+            "tenant_statements": 3
+        }
+    },
+    "tables": [
+        "bin_stores",
+        "tenants",
+        "shared_bins",
+        "allocation_shares",
+        "billing_periods",
+        "weight_entries",
+        "usage_incidents",
+        "tenant_statements"
+    ],
+    "writableTables": [
+        "bin_stores"
+    ],
+    "formCount": 8,
+    "appCount": 2,
+    "screenshots": []
+}

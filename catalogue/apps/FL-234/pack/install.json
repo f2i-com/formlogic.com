@@ -1,0 +1,2601 @@
+{
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-234-timesheet-project-allocation",
+    "name": "FL-234 · Timesheet Approval & Project Cost Allocation (SoftN + Reports)",
+    "description": "Weekly timesheet entry, row-level supervisor approval and rejection with reasons, rate retention at the time of approval, exact integer-cent project cost allocation, locked finance export batches, strict 3-tier Owner / Project-Ops Staff / Employee Portal separation, and formula-safe CSV exports. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.0.2",
+    "author": "FormLogic",
+    "tags": [
+      "fl-234",
+      "FL-234",
+      "time tracking",
+      "job costing",
+      "timesheets",
+      "project allocation",
+      "softn",
+      "sqlite",
+      "shared-database"
+    ]
+  },
+  "forms": [
+    {
+      "packFormId": "staff",
+      "title": "Staff",
+      "icon": "Clock",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"staff\" in FL-234 · Timesheet Approval & Project Cost Allocation.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Staff",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-234-timesheet-project-allocation-app",
+          "table": "staff",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "staff_code": "staff_code",
+            "full_name": "full_name",
+            "job_title": "job_title",
+            "department": "department",
+            "employment_type": "employment_type",
+            "work_email": "work_email",
+            "base_pay_rate_cents": "base_pay_rate_cents",
+            "default_bill_rate_cents": "default_bill_rate_cents",
+            "payroll_bank_ref": "payroll_bank_ref",
+            "payroll_tax_ref": "payroll_tax_ref",
+            "status": "status",
+            "pre_archive_status": "pre_archive_status",
+            "archived_by_role": "archived_by_role",
+            "is_internal": "is_internal",
+            "owner_user_id": "owner_user_id",
+            "internal_notes": "internal_notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-234 · Timesheet Approval & Project Cost Allocation application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Staff",
+          "description": "Read-only reporting view bound to SQLite table \"staff\" in FL-234 · Timesheet Approval & Project Cost Allocation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "staff_code",
+          "type": "short_text",
+          "label": "Staff Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "full_name",
+          "type": "short_text",
+          "label": "Full Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "job_title",
+          "type": "short_text",
+          "label": "Job Title",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "department",
+          "type": "short_text",
+          "label": "Department",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "employment_type",
+          "type": "short_text",
+          "label": "Employment Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "work_email",
+          "type": "email",
+          "label": "Work Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "base_pay_rate_cents",
+          "type": "number",
+          "label": "Base Pay Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "default_bill_rate_cents",
+          "type": "number",
+          "label": "Default Bill Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payroll_bank_ref",
+          "type": "short_text",
+          "label": "Payroll Bank Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payroll_tax_ref",
+          "type": "short_text",
+          "label": "Payroll Tax Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pre_archive_status",
+          "type": "short_text",
+          "label": "Pre Archive Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "archived_by_role",
+          "type": "short_text",
+          "label": "Archived By Role",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Staff",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:staff",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Staff by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:staff",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Staff",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:staff",
+                "titleField": "full_name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "jobs",
+      "title": "Jobs",
+      "icon": "Clock",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"jobs\" in FL-234 · Timesheet Approval & Project Cost Allocation.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Jobs",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-234-timesheet-project-allocation-app",
+          "table": "jobs",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "job_code": "job_code",
+            "name": "name",
+            "client_name": "client_name",
+            "project_manager": "project_manager",
+            "cost_centre": "cost_centre",
+            "reference_url": "reference_url",
+            "budget_hours_hundredths": "budget_hours_hundredths",
+            "budget_cents": "budget_cents",
+            "default_cost_rate_cents": "default_cost_rate_cents",
+            "default_bill_rate_cents": "default_bill_rate_cents",
+            "billable_default": "billable_default",
+            "status": "status",
+            "pre_archive_status": "pre_archive_status",
+            "archived_by_role": "archived_by_role",
+            "closed_at": "closed_at",
+            "is_internal": "is_internal",
+            "owner_user_id": "owner_user_id",
+            "internal_notes": "internal_notes",
+            "client_po_number": "client_po_number"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-234 · Timesheet Approval & Project Cost Allocation application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Jobs",
+          "description": "Read-only reporting view bound to SQLite table \"jobs\" in FL-234 · Timesheet Approval & Project Cost Allocation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "job_code",
+          "type": "short_text",
+          "label": "Job Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "client_name",
+          "type": "short_text",
+          "label": "Client Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "project_manager",
+          "type": "short_text",
+          "label": "Project Manager",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cost_centre",
+          "type": "short_text",
+          "label": "Cost Centre",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reference_url",
+          "type": "url",
+          "label": "Reference URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "budget_hours_hundredths",
+          "type": "number",
+          "label": "Budget Hours Hundredths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "budget_cents",
+          "type": "number",
+          "label": "Budget (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "default_cost_rate_cents",
+          "type": "number",
+          "label": "Default Cost Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "default_bill_rate_cents",
+          "type": "number",
+          "label": "Default Bill Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "billable_default",
+          "type": "number",
+          "label": "Billable Default",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pre_archive_status",
+          "type": "short_text",
+          "label": "Pre Archive Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "archived_by_role",
+          "type": "short_text",
+          "label": "Archived By Role",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "closed_at",
+          "type": "short_text",
+          "label": "Closed At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "client_po_number",
+          "type": "short_text",
+          "label": "Client PO Number",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Jobs",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:jobs",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Jobs by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:jobs",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Jobs",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:jobs",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "codes",
+      "title": "Codes",
+      "icon": "Clock",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"codes\" in FL-234 · Timesheet Approval & Project Cost Allocation.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Codes",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-234-timesheet-project-allocation-app",
+          "table": "codes",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "code": "code",
+            "label": "label",
+            "category": "category",
+            "billable": "billable",
+            "default_cost_rate_cents": "default_cost_rate_cents",
+            "default_bill_rate_cents": "default_bill_rate_cents",
+            "gl_account_code": "gl_account_code",
+            "status": "status",
+            "pre_archive_status": "pre_archive_status",
+            "archived_by_role": "archived_by_role",
+            "is_internal": "is_internal",
+            "internal_notes": "internal_notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-234 · Timesheet Approval & Project Cost Allocation application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Codes",
+          "description": "Read-only reporting view bound to SQLite table \"codes\" in FL-234 · Timesheet Approval & Project Cost Allocation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "code",
+          "type": "short_text",
+          "label": "Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "label",
+          "type": "short_text",
+          "label": "Label",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "billable",
+          "type": "number",
+          "label": "Billable",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "default_cost_rate_cents",
+          "type": "number",
+          "label": "Default Cost Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "default_bill_rate_cents",
+          "type": "number",
+          "label": "Default Bill Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gl_account_code",
+          "type": "short_text",
+          "label": "Gl Account Code",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pre_archive_status",
+          "type": "short_text",
+          "label": "Pre Archive Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "archived_by_role",
+          "type": "short_text",
+          "label": "Archived By Role",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Codes",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:codes",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Codes by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:codes",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Codes",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:codes",
+                "titleField": "code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "rates",
+      "title": "Rates",
+      "icon": "Clock",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"rates\" in FL-234 · Timesheet Approval & Project Cost Allocation.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Rates",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-234-timesheet-project-allocation-app",
+          "table": "rates",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "rate_code": "rate_code",
+            "job_id": "job_id",
+            "code_id": "code_id",
+            "staff_id": "staff_id",
+            "effective_from": "effective_from",
+            "effective_to": "effective_to",
+            "cost_rate_cents": "cost_rate_cents",
+            "bill_rate_cents": "bill_rate_cents",
+            "currency": "currency",
+            "status": "status",
+            "pre_archive_status": "pre_archive_status",
+            "archived_by_role": "archived_by_role",
+            "is_internal": "is_internal",
+            "internal_notes": "internal_notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-234 · Timesheet Approval & Project Cost Allocation application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Rates",
+          "description": "Read-only reporting view bound to SQLite table \"rates\" in FL-234 · Timesheet Approval & Project Cost Allocation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rate_code",
+          "type": "short_text",
+          "label": "Rate Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "job_id",
+          "type": "linked_record",
+          "label": "Job",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:jobs",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "code_id",
+          "type": "linked_record",
+          "label": "Code",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:codes",
+            "displayFieldIds": [
+              "code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "staff_id",
+          "type": "linked_record",
+          "label": "Staff",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:staff",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "effective_from",
+          "type": "short_text",
+          "label": "Effective From",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "effective_to",
+          "type": "short_text",
+          "label": "Effective To",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cost_rate_cents",
+          "type": "number",
+          "label": "Cost Rate (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "bill_rate_cents",
+          "type": "number",
+          "label": "Bill Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "currency",
+          "type": "short_text",
+          "label": "Currency",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pre_archive_status",
+          "type": "short_text",
+          "label": "Pre Archive Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "archived_by_role",
+          "type": "short_text",
+          "label": "Archived By Role",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Rates",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:rates",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Rates by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:rates",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Rates",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:rates",
+                "titleField": "rate_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "timesheets",
+      "title": "Timesheets",
+      "icon": "Clock",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"timesheets\" in FL-234 · Timesheet Approval & Project Cost Allocation.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Timesheets",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-234-timesheet-project-allocation-app",
+          "table": "timesheets",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "timesheet_code": "timesheet_code",
+            "staff_id": "staff_id",
+            "week_start_date": "week_start_date",
+            "week_end_date": "week_end_date",
+            "status": "status",
+            "pre_archive_status": "pre_archive_status",
+            "archived_by_role": "archived_by_role",
+            "submitted_at": "submitted_at",
+            "submitted_by": "submitted_by",
+            "exported_at": "exported_at",
+            "exported_by": "exported_by",
+            "payout_status": "payout_status",
+            "paid_at": "paid_at",
+            "payment_reference": "payment_reference",
+            "payment_method": "payment_method",
+            "paid_by_name": "paid_by_name",
+            "voided_at": "voided_at",
+            "void_reason": "void_reason",
+            "notes": "notes",
+            "is_internal": "is_internal",
+            "owner_user_id": "owner_user_id",
+            "internal_notes": "internal_notes",
+            "finance_batch_ref": "finance_batch_ref"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-234 · Timesheet Approval & Project Cost Allocation application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Timesheets",
+          "description": "Read-only reporting view bound to SQLite table \"timesheets\" in FL-234 · Timesheet Approval & Project Cost Allocation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "timesheet_code",
+          "type": "short_text",
+          "label": "Timesheet Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "staff_id",
+          "type": "linked_record",
+          "label": "Staff",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:staff",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "week_start_date",
+          "type": "date",
+          "label": "Week Start Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "week_end_date",
+          "type": "date",
+          "label": "Week End Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pre_archive_status",
+          "type": "short_text",
+          "label": "Pre Archive Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "archived_by_role",
+          "type": "short_text",
+          "label": "Archived By Role",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "submitted_at",
+          "type": "short_text",
+          "label": "Submitted At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "submitted_by",
+          "type": "short_text",
+          "label": "Submitted By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "exported_at",
+          "type": "short_text",
+          "label": "Exported At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "exported_by",
+          "type": "short_text",
+          "label": "Exported By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payout_status",
+          "type": "short_text",
+          "label": "Payout Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_at",
+          "type": "short_text",
+          "label": "Paid At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_reference",
+          "type": "short_text",
+          "label": "Payment Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_by_name",
+          "type": "short_text",
+          "label": "Paid By Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_at",
+          "type": "short_text",
+          "label": "Voided At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "finance_batch_ref",
+          "type": "short_text",
+          "label": "Finance Batch Ref",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Timesheets",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:timesheets",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Timesheets by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:timesheets",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Timesheets",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:timesheets",
+                "titleField": "timesheet_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "entries",
+      "title": "Entries",
+      "icon": "Clock",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"entries\" in FL-234 · Timesheet Approval & Project Cost Allocation.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Entries",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-234-timesheet-project-allocation-app",
+          "table": "entries",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "entry_code": "entry_code",
+            "timesheet_id": "timesheet_id",
+            "staff_id": "staff_id",
+            "job_id": "job_id",
+            "code_id": "code_id",
+            "work_date": "work_date",
+            "hours_hundredths": "hours_hundredths",
+            "unit": "unit",
+            "billable": "billable",
+            "description": "description",
+            "reference_url": "reference_url",
+            "status": "status",
+            "pre_archive_status": "pre_archive_status",
+            "archived_by_role": "archived_by_role",
+            "rejection_reason": "rejection_reason",
+            "rejected_at": "rejected_at",
+            "rejected_by": "rejected_by",
+            "resubmitted_at": "resubmitted_at",
+            "approved_at": "approved_at",
+            "approved_by": "approved_by",
+            "approved_rate_id": "approved_rate_id",
+            "approved_cost_rate_cents": "approved_cost_rate_cents",
+            "approved_bill_rate_cents": "approved_bill_rate_cents",
+            "approved_cost_cents": "approved_cost_cents",
+            "approved_bill_cents": "approved_bill_cents",
+            "approved_currency": "approved_currency",
+            "exported_at": "exported_at",
+            "export_batch_id": "export_batch_id",
+            "is_internal": "is_internal",
+            "owner_user_id": "owner_user_id",
+            "internal_notes": "internal_notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-234 · Timesheet Approval & Project Cost Allocation application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Entries",
+          "description": "Read-only reporting view bound to SQLite table \"entries\" in FL-234 · Timesheet Approval & Project Cost Allocation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "entry_code",
+          "type": "short_text",
+          "label": "Entry Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "timesheet_id",
+          "type": "linked_record",
+          "label": "Timesheet",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:timesheets",
+            "displayFieldIds": [
+              "timesheet_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "staff_id",
+          "type": "linked_record",
+          "label": "Staff",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:staff",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "job_id",
+          "type": "linked_record",
+          "label": "Job",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:jobs",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "code_id",
+          "type": "linked_record",
+          "label": "Code",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:codes",
+            "displayFieldIds": [
+              "code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "work_date",
+          "type": "date",
+          "label": "Work Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "hours_hundredths",
+          "type": "number",
+          "label": "Hours Hundredths",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "unit",
+          "type": "short_text",
+          "label": "Unit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "billable",
+          "type": "number",
+          "label": "Billable",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "description",
+          "type": "long_text",
+          "label": "Description",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reference_url",
+          "type": "url",
+          "label": "Reference URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pre_archive_status",
+          "type": "short_text",
+          "label": "Pre Archive Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "archived_by_role",
+          "type": "short_text",
+          "label": "Archived By Role",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rejection_reason",
+          "type": "long_text",
+          "label": "Rejection Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rejected_at",
+          "type": "short_text",
+          "label": "Rejected At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rejected_by",
+          "type": "short_text",
+          "label": "Rejected By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "resubmitted_at",
+          "type": "short_text",
+          "label": "Resubmitted At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "approved_at",
+          "type": "short_text",
+          "label": "Approved At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "approved_by",
+          "type": "short_text",
+          "label": "Approved By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "approved_rate_id",
+          "type": "short_text",
+          "label": "Approved Rate",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "approved_cost_rate_cents",
+          "type": "number",
+          "label": "Approved Cost Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "approved_bill_rate_cents",
+          "type": "number",
+          "label": "Approved Bill Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "approved_cost_cents",
+          "type": "number",
+          "label": "Approved Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "approved_bill_cents",
+          "type": "number",
+          "label": "Approved Bill (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "approved_currency",
+          "type": "short_text",
+          "label": "Approved Currency",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "exported_at",
+          "type": "short_text",
+          "label": "Exported At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "export_batch_id",
+          "type": "linked_record",
+          "label": "Export Batch",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:export-batches",
+            "displayFieldIds": [
+              "batch_code",
+              "period_label"
+            ]
+          }
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Entries",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:entries",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Entries by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:entries",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Entries",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:entries",
+                "titleField": "work_date",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "approvals",
+      "title": "Approvals",
+      "icon": "Clock",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"approvals\" in FL-234 · Timesheet Approval & Project Cost Allocation.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Approvals",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-234-timesheet-project-allocation-app",
+          "table": "approvals",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "approval_code": "approval_code",
+            "timesheet_id": "timesheet_id",
+            "entry_id": "entry_id",
+            "staff_id": "staff_id",
+            "job_id": "job_id",
+            "code_id": "code_id",
+            "decision": "decision",
+            "reason": "reason",
+            "actor_id": "actor_id",
+            "actor_name": "actor_name",
+            "actor_role": "actor_role",
+            "hours_hundredths_snapshot": "hours_hundredths_snapshot",
+            "cost_rate_cents_snapshot": "cost_rate_cents_snapshot",
+            "bill_rate_cents_snapshot": "bill_rate_cents_snapshot",
+            "cost_cents_snapshot": "cost_cents_snapshot",
+            "bill_cents_snapshot": "bill_cents_snapshot",
+            "currency_snapshot": "currency_snapshot",
+            "is_internal": "is_internal",
+            "owner_user_id": "owner_user_id"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-234 · Timesheet Approval & Project Cost Allocation application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Approvals",
+          "description": "Read-only reporting view bound to SQLite table \"approvals\" in FL-234 · Timesheet Approval & Project Cost Allocation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "approval_code",
+          "type": "short_text",
+          "label": "Approval Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "timesheet_id",
+          "type": "linked_record",
+          "label": "Timesheet",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:timesheets",
+            "displayFieldIds": [
+              "timesheet_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "entry_id",
+          "type": "linked_record",
+          "label": "Entry",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:entries",
+            "displayFieldIds": [
+              "work_date",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "staff_id",
+          "type": "linked_record",
+          "label": "Staff",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:staff",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "job_id",
+          "type": "linked_record",
+          "label": "Job",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:jobs",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "code_id",
+          "type": "linked_record",
+          "label": "Code",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:codes",
+            "displayFieldIds": [
+              "code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "decision",
+          "type": "short_text",
+          "label": "Decision",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "reason",
+          "type": "long_text",
+          "label": "Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "actor_id",
+          "type": "short_text",
+          "label": "Actor",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "actor_name",
+          "type": "short_text",
+          "label": "Actor Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "actor_role",
+          "type": "short_text",
+          "label": "Actor Role",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "hours_hundredths_snapshot",
+          "type": "number",
+          "label": "Hours Hundredths Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cost_rate_cents_snapshot",
+          "type": "number",
+          "label": "Cost Rate (Cents) Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bill_rate_cents_snapshot",
+          "type": "number",
+          "label": "Bill Rate (Cents) Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cost_cents_snapshot",
+          "type": "number",
+          "label": "Cost (Cents) Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bill_cents_snapshot",
+          "type": "number",
+          "label": "Bill (Cents) Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "currency_snapshot",
+          "type": "short_text",
+          "label": "Currency Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Approvals",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:approvals",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Approvals",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:approvals",
+                "titleField": "approval_code",
+                "limit": 10,
+                "subtitleField": "decision"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "export-batches",
+      "title": "Export Batches",
+      "icon": "Clock",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"export_batches\" in FL-234 · Timesheet Approval & Project Cost Allocation.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Export Batches",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-234-timesheet-project-allocation-app",
+          "table": "export_batches",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "batch_code": "batch_code",
+            "period_label": "period_label",
+            "week_start_date": "week_start_date",
+            "exported_entries_count": "exported_entries_count",
+            "excluded_rejected_count": "excluded_rejected_count",
+            "total_approved_hours_hundredths": "total_approved_hours_hundredths",
+            "total_approved_cost_cents": "total_approved_cost_cents",
+            "total_approved_bill_cents": "total_approved_bill_cents",
+            "currency": "currency",
+            "exported_by": "exported_by",
+            "exported_by_role": "exported_by_role",
+            "notes": "notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-234 · Timesheet Approval & Project Cost Allocation application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Export Batches",
+          "description": "Read-only reporting view bound to SQLite table \"export_batches\" in FL-234 · Timesheet Approval & Project Cost Allocation. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "batch_code",
+          "type": "short_text",
+          "label": "Batch Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "period_label",
+          "type": "short_text",
+          "label": "Period Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "week_start_date",
+          "type": "date",
+          "label": "Week Start Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "exported_entries_count",
+          "type": "number",
+          "label": "Exported Entries Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "excluded_rejected_count",
+          "type": "number",
+          "label": "Excluded Rejected Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_approved_hours_hundredths",
+          "type": "number",
+          "label": "Total Approved Hours Hundredths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_approved_cost_cents",
+          "type": "number",
+          "label": "Total Approved Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_approved_bill_cents",
+          "type": "number",
+          "label": "Total Approved Bill (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "currency",
+          "type": "short_text",
+          "label": "Currency",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "exported_by",
+          "type": "short_text",
+          "label": "Exported By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "exported_by_role",
+          "type": "short_text",
+          "label": "Exported By Role",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Export Batches",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:export-batches",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Export Batches",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:export-batches",
+                "titleField": "batch_code",
+                "limit": 10,
+                "subtitleField": "period_label"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-234-timesheet-project-allocation-app",
+      "name": "FL-234 · Timesheet Approval & Project Cost Allocation",
+      "description": "Weekly timesheet entry, row-level supervisor approval and rejection with reasons, rate retention at the time of approval, exact integer-cent project cost allocation, locked finance export batches, strict 3-tier Owner / Project-Ops Staff / Employee Portal separation, and formula-safe CSV exports.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-234-timesheet-project-allocation-forms",
+      "name": "FL-234 · Timesheet Approval & Project Cost Allocation Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-234 · Timesheet Approval & Project Cost Allocation's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-234-timesheet-project-allocation-app",
+        "linkedSoftnAppId": "@packApp:fl-234-timesheet-project-allocation-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "staff",
+          "displayName": "Staff",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "jobs",
+          "displayName": "Jobs",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "codes",
+          "displayName": "Codes",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "rates",
+          "displayName": "Rates",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "timesheets",
+          "displayName": "Timesheets",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "entries",
+          "displayName": "Entries",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "approvals",
+          "displayName": "Approvals",
+          "sortOrder": 6,
+          "isVisible": true
+        },
+        {
+          "packFormId": "export-batches",
+          "displayName": "Export Batches",
+          "sortOrder": 7,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_staff",
+          "kind": "chart",
+          "name": "Total Staff",
+          "spec": {
+            "formId": "@pack:staff",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_staff",
+          "kind": "chart",
+          "name": "Staff by Status",
+          "spec": {
+            "formId": "@pack:staff",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_jobs",
+          "kind": "chart",
+          "name": "Total Jobs",
+          "spec": {
+            "formId": "@pack:jobs",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_jobs",
+          "kind": "chart",
+          "name": "Jobs by Status",
+          "spec": {
+            "formId": "@pack:jobs",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_codes",
+          "kind": "chart",
+          "name": "Total Codes",
+          "spec": {
+            "formId": "@pack:codes",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_rates",
+          "kind": "chart",
+          "name": "Total Rates",
+          "spec": {
+            "formId": "@pack:rates",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Staff",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:staff",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Staff by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:staff",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Jobs",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:jobs",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Jobs by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:jobs",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Codes",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:codes",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Rates",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:rates",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "staff",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "staff",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "jobs",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "jobs",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "codes",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "codes",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "rates",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "rates",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "timesheets",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "timesheets",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "entries",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "entries",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "approvals",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "approvals",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "export-batches",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "export-batches",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "staff",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "staff",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "jobs",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "jobs",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "codes",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "codes",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "rates",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "rates",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "timesheets",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "timesheets",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "entries",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "entries",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "approvals",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "approvals",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "export-batches",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "export-batches",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

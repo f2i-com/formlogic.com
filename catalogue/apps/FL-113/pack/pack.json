@@ -1,0 +1,43 @@
+{
+  "id": "fl-113-mining-component-rebuilds",
+  "slug": "fl-113-mining-component-rebuilds",
+  "catalogueId": "FL-113",
+  "name": "FL-113 · Mining Equipment Component Rebuilds — SoftN v2 App & Reporting Views",
+  "shortName": "FL-113 · Mining Equipment Component Rebuilds",
+  "description": "Serialised mining component lifecycle tracking: engines and transmissions follow their hours across machines through removal, strip-down, rebuild and refit, with an exchange pool view of spares, cores and outside-workshop units. A component can never be fitted to two machines at once.",
+  "icon": "Wrench",
+  "category": "Mining, quarrying & heavy industry",
+  "tags": [
+    "fl-113",
+    "FL-113",
+    "component life",
+    "exchange pool",
+    "softn",
+    "sqlite",
+    "shared-database"
+  ],
+  "version": "1.0.2",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-113-mining-component-rebuilds.softn",
+  "softnArchiveSha256": "c4c42b34b5d10ec3d9968969ace840e25efa41b1ae40870c84fc9a78350fa7a5",
+  "softnPackAppId": "fl-113-mining-component-rebuilds-app",
+  "formsPackAppId": "fl-113-mining-component-rebuilds-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "machines",
+    "vendors",
+    "components",
+    "fitments",
+    "readings",
+    "rebuilds",
+    "rebuild_stage_events"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

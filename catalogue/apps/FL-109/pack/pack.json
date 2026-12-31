@@ -1,0 +1,40 @@
+{
+  "id": "fl-109-irrigation-water-usage",
+  "slug": "fl-109-irrigation-water-usage",
+  "catalogueId": "FL-109",
+  "name": "Irrigation Equipment & Water Usage Log",
+  "shortName": "Irrigation Equipment & Water Usage Log",
+  "description": "Growers link flow meters to irrigation zones, record readings before and after watering events, compare seasonal water use across blocks, flag unexpected usage spikes, and annotate meter replacements without negative usage spikes.",
+  "icon": "Droplets",
+  "category": "Agriculture & horticulture",
+  "tags": [
+    "meter readings",
+    "farm water",
+    "irrigation",
+    "water usage"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-109-irrigation-water-usage.softn",
+  "softnArchiveSha256": "3aab8500398d81ccd7807290bf7a57632ea8b44f2679dda1ab8d91f3d2a018ac",
+  "softnPackAppId": "fl-109-irrigation-water-usage-app",
+  "formsPackAppId": "fl-109-irrigation-water-usage-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "zones",
+    "meters",
+    "events",
+    "replacements",
+    "readings",
+    "notes",
+    "maintenance_expenses"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

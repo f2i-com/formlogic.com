@@ -1,0 +1,39 @@
+{
+  "id": "fl-162-driving-lesson-packages",
+  "slug": "fl-162-driving-lesson-packages",
+  "catalogueId": "FL-162",
+  "name": "Driving Instructor Lesson Packages",
+  "shortName": "Driving Instructor Lesson Packages",
+  "description": "Driving instructor lesson package manager featuring a Daily Run List and Minutes Ledger screen, exact integer-minute deductions ensuring a 90-minute lesson deducts strictly 90 minutes from a five-hour package, pickup location scheduling with configurable travel buffers and dual-control vehicle non-overlap, shared learner practice notes, low-balance reorder alerts, manual payment tracking, and formula-safe CSV exports.",
+  "icon": "Layers",
+  "category": "Education & training",
+  "tags": [
+    "driving school",
+    "learner lessons"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-162-driving-lesson-packages.softn",
+  "softnArchiveSha256": "7e632ac1509c580f4c584ee071491b2cea729b289e2a86bc9d55d17dbdf7918f",
+  "softnPackAppId": "fl-162-driving-lesson-packages-app",
+  "formsPackAppId": "fl-162-driving-lesson-packages-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "locations",
+    "vehicles",
+    "learners",
+    "packages",
+    "lessons",
+    "entries",
+    "notes",
+    "payments"
+  ],
+  "formCount": 8,
+  "appCount": 2,
+  "screenshots": []
+}

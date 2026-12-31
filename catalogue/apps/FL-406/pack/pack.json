@@ -1,0 +1,61 @@
+{
+    "id": "fl-406-airport-shuttle-flight-change-board",
+    "slug": "fl-406-airport-shuttle-flight-change-board",
+    "catalogueId": "FL-406",
+    "name": "Airport Shuttle Flight Change Board",
+    "shortName": "Airport Shuttle Flight Change Board",
+    "description": "Link manually updated flight arrival times to passenger groups, collection buffers, and shared shuttle runs. Highlight connections that need a new vehicle without silently moving any party while leaving other flights unchanged.",
+    "icon": "Plane",
+    "category": "Passenger transport and depots",
+    "tags": [
+        "fl-406"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-406-airport-shuttle-flight-change-board.softn",
+    "softnArchiveSha256": "fc0d75a22b08f41683d44def45116b096caab03643fa9fd41c6962e6f65baef9",
+    "softnPackAppId": "fl-406-airport-shuttle-flight-change-board-app",
+    "formsPackAppId": "fl-406-airport-shuttle-flight-change-board-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "seed": "required",
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney"
+        },
+        "loadEndpoint": "/api/demo/load",
+        "resetEndpoint": "/api/demo/reset",
+        "expectedRows": {
+            "shuttle_vehicles": 2,
+            "flights": 2,
+            "flight_updates": 1,
+            "shuttle_pickups": 2,
+            "passenger_parties": 4,
+            "pickup_conflicts": 3
+        }
+    },
+    "tables": [
+        "shuttle_vehicles",
+        "flights",
+        "flight_updates",
+        "shuttle_pickups",
+        "passenger_parties",
+        "pickup_conflicts"
+    ],
+    "writableTables": [
+        "shuttle_vehicles"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

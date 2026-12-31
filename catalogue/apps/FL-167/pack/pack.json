@@ -1,0 +1,41 @@
+{
+  "id": "fl-167-apprenticeship-work-log",
+  "slug": "fl-167-apprenticeship-work-log",
+  "catalogueId": "FL-167",
+  "name": "Apprenticeship Work Log & Supervisor Sign-Off",
+  "shortName": "Apprenticeship Work Log & Supervisor Sign-Off",
+  "description": "Apprentices enter work activities, hours and evidence against learning areas. Workplace supervisors return incomplete entries with comments or approve a dated copy. The training coordinator sees approved experience by category alongside entries still awaiting review.",
+  "icon": "ClipboardCheck",
+  "category": "Education & training",
+  "tags": [
+    "apprentice logbook",
+    "trade training",
+    "supervisor sign-off",
+    "workplace hours"
+  ],
+  "version": "1.0.2",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-167-apprenticeship-work-log.softn",
+  "softnArchiveSha256": "c96ec814f466b77a0d93e8d006cf6a2c3135fa70f0f9a102ed525a7406f2adf9",
+  "softnPackAppId": "fl-167-apprenticeship-work-log-app",
+  "formsPackAppId": "fl-167-apprenticeship-work-log-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "supervisors",
+    "categories",
+    "apprentices",
+    "entries",
+    "evidence",
+    "decisions",
+    "signoff_batches",
+    "milestone_payments"
+  ],
+  "formCount": 8,
+  "appCount": 2,
+  "screenshots": []
+}

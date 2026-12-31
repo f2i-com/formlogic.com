@@ -1,0 +1,38 @@
+{
+  "id": "fl-166-exam-invigilation-seating",
+  "slug": "fl-166-exam-invigilation-seating",
+  "catalogueId": "FL-166",
+  "name": "Exam Invigilation & Room Seating",
+  "shortName": "Exam Invigilation & Room Seating",
+  "description": "Place examination candidates into rooms with configured seat layouts, allocate invigilators to non-overlapping shifts, surface concurrent paper clashes on an authoritative exception list, and regenerate room seating plans and attendance rolls after late changes.",
+  "icon": "ClipboardCheck",
+  "category": "Education & training",
+  "tags": [
+    "exam proctor",
+    "examination timetable"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-166-exam-invigilation-seating.softn",
+  "softnArchiveSha256": "0237f1aea61b68335d68232143b99903f9d47f93b492812ce4216da0c82f7535",
+  "softnPackAppId": "fl-166-exam-invigilation-seating-app",
+  "formsPackAppId": "fl-166-exam-invigilation-seating-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "sessions",
+    "papers",
+    "rooms",
+    "seats",
+    "candidates",
+    "assignments",
+    "duties"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

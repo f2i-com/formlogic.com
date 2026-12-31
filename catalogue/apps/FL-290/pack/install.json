@@ -1,0 +1,1913 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-290-theatre-wardrobe-quick-changes",
+        "name": "Theatre Wardrobe & Quick Changes (SoftN + Forms)",
+        "description": "Lay costume quick changes against scene times by performer, plot dresser availability, resolve overlapping backstage schedules, and track which garment pieces must be moved before the next entrance.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-290",
+            "theatre-wardrobe",
+            "quick-changes",
+            "backstage-plot",
+            "stage-management"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "shows",
+            "title": "Shows",
+            "icon": "Scissors",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"shows\" in Theatre Wardrobe & Quick Changes.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Shows",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-290-theatre-wardrobe-quick-changes-app",
+                    "table": "shows",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "show_code": "show_code",
+                        "title": "title",
+                        "production_name": "production_name",
+                        "venue_name": "venue_name",
+                        "performance_date": "performance_date",
+                        "curtain_time": "curtain_time",
+                        "stage_manager_name": "stage_manager_name",
+                        "cue_sheet_ref": "cue_sheet_ref",
+                        "wardrobe_budget_cents": "wardrobe_budget_cents",
+                        "notes": "notes",
+                        "call_sheet_url": "call_sheet_url"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#9f1239",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Shows",
+                    "description": "Synced live to SQLite table \"shows\" in Theatre Wardrobe & Quick Changes. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "show_code",
+                    "type": "short_text",
+                    "label": "Show Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "production_name",
+                    "type": "short_text",
+                    "label": "Production Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "venue_name",
+                    "type": "short_text",
+                    "label": "Venue Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "performance_date",
+                    "type": "date",
+                    "label": "Performance Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "curtain_time",
+                    "type": "time",
+                    "label": "Curtain Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "stage_manager_name",
+                    "type": "short_text",
+                    "label": "Stage Manager Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cue_sheet_ref",
+                    "type": "short_text",
+                    "label": "Cue Sheet Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "wardrobe_budget_cents",
+                    "type": "number",
+                    "label": "Wardrobe Budget (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "call_sheet_url",
+                    "type": "url",
+                    "label": "Call Sheet URL",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Shows",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:shows",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Shows",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:shows",
+                                "titleField": "title",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "scenes",
+            "title": "Scenes",
+            "icon": "Scissors",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"scenes\" in Theatre Wardrobe & Quick Changes.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Scenes",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-290-theatre-wardrobe-quick-changes-app",
+                    "table": "scenes",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "show_id": "show_id",
+                        "scene_code": "scene_code",
+                        "act_number": "act_number",
+                        "scene_order": "scene_order",
+                        "title": "title",
+                        "cue_ref": "cue_ref",
+                        "start_time": "start_time",
+                        "end_time": "end_time",
+                        "start_minute": "start_minute",
+                        "end_minute": "end_minute",
+                        "stage_side": "stage_side",
+                        "status": "status",
+                        "notes": "notes",
+                        "lighting_cue_ref": "lighting_cue_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Theatre Wardrobe & Quick Changes application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#9f1239",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Scenes",
+                    "description": "Read-only reporting view bound to SQLite table \"scenes\" in Theatre Wardrobe & Quick Changes. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "show_id",
+                    "type": "linked_record",
+                    "label": "Show",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:shows",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "scene_code",
+                    "type": "short_text",
+                    "label": "Scene Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "act_number",
+                    "type": "number",
+                    "label": "Act Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "scene_order",
+                    "type": "number",
+                    "label": "Scene Order",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cue_ref",
+                    "type": "short_text",
+                    "label": "Cue Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "start_time",
+                    "type": "time",
+                    "label": "Start Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_time",
+                    "type": "time",
+                    "label": "End Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_minute",
+                    "type": "number",
+                    "label": "Start Minute",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_minute",
+                    "type": "number",
+                    "label": "End Minute",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "stage_side",
+                    "type": "short_text",
+                    "label": "Stage Side",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lighting_cue_ref",
+                    "type": "short_text",
+                    "label": "Lighting Cue Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Scenes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:scenes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Scenes by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:scenes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Scenes",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:scenes",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "performers",
+            "title": "Performers",
+            "icon": "Scissors",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"performers\" in Theatre Wardrobe & Quick Changes.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Performers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-290-theatre-wardrobe-quick-changes-app",
+                    "table": "performers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "performer_code": "performer_code",
+                        "full_name": "full_name",
+                        "character_role": "character_role",
+                        "dressing_room": "dressing_room",
+                        "sizing_ref": "sizing_ref",
+                        "contact_phone": "contact_phone",
+                        "status": "status",
+                        "active_changes_count": "active_changes_count",
+                        "notes": "notes",
+                        "understudy_name": "understudy_name"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Theatre Wardrobe & Quick Changes application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#9f1239",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Performers",
+                    "description": "Read-only reporting view bound to SQLite table \"performers\" in Theatre Wardrobe & Quick Changes. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "performer_code",
+                    "type": "short_text",
+                    "label": "Performer Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "full_name",
+                    "type": "short_text",
+                    "label": "Full Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "character_role",
+                    "type": "short_text",
+                    "label": "Character Role",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dressing_room",
+                    "type": "short_text",
+                    "label": "Dressing Room",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sizing_ref",
+                    "type": "short_text",
+                    "label": "Sizing Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_phone",
+                    "type": "phone",
+                    "label": "Contact Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "active_changes_count",
+                    "type": "number",
+                    "label": "Active Changes Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "understudy_name",
+                    "type": "short_text",
+                    "label": "Understudy Name",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Performers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:performers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Performers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:performers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Performers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:performers",
+                                "titleField": "full_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "garments",
+            "title": "Garments",
+            "icon": "Scissors",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"garments\" in Theatre Wardrobe & Quick Changes.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Garments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-290-theatre-wardrobe-quick-changes-app",
+                    "table": "garments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "costume_id": "costume_id",
+                        "name": "name",
+                        "category": "category",
+                        "quick_rig_type": "quick_rig_type",
+                        "home_location": "home_location",
+                        "current_location": "current_location",
+                        "readiness_status": "readiness_status",
+                        "turnaround_minutes": "turnaround_minutes",
+                        "replacement_value_cents": "replacement_value_cents",
+                        "status": "status",
+                        "active_changes_count": "active_changes_count",
+                        "notes": "notes",
+                        "hire_source_ref": "hire_source_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Theatre Wardrobe & Quick Changes application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#9f1239",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Garments",
+                    "description": "Read-only reporting view bound to SQLite table \"garments\" in Theatre Wardrobe & Quick Changes. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "costume_id",
+                    "type": "short_text",
+                    "label": "Costume",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quick_rig_type",
+                    "type": "short_text",
+                    "label": "Quick Rig Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "home_location",
+                    "type": "short_text",
+                    "label": "Home Location",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_location",
+                    "type": "short_text",
+                    "label": "Current Location",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "readiness_status",
+                    "type": "short_text",
+                    "label": "Readiness Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "turnaround_minutes",
+                    "type": "number",
+                    "label": "Turnaround Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "replacement_value_cents",
+                    "type": "number",
+                    "label": "Replacement Value (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "active_changes_count",
+                    "type": "number",
+                    "label": "Active Changes Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hire_source_ref",
+                    "type": "short_text",
+                    "label": "Hire Source Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Garments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:garments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Garments by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:garments",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Garments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:garments",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "dressers",
+            "title": "Dressers",
+            "icon": "Scissors",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"dressers\" in Theatre Wardrobe & Quick Changes.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Dressers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-290-theatre-wardrobe-quick-changes-app",
+                    "table": "dressers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "dresser_code": "dresser_code",
+                        "full_name": "full_name",
+                        "primary_station": "primary_station",
+                        "available_from": "available_from",
+                        "available_until": "available_until",
+                        "available_from_minute": "available_from_minute",
+                        "available_until_minute": "available_until_minute",
+                        "specialties": "specialties",
+                        "shift_allowance_cents": "shift_allowance_cents",
+                        "status": "status",
+                        "active_changes_count": "active_changes_count",
+                        "conflict_changes_count": "conflict_changes_count",
+                        "notes": "notes",
+                        "radio_channel": "radio_channel"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Theatre Wardrobe & Quick Changes application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#9f1239",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Dressers",
+                    "description": "Read-only reporting view bound to SQLite table \"dressers\" in Theatre Wardrobe & Quick Changes. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dresser_code",
+                    "type": "short_text",
+                    "label": "Dresser Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "full_name",
+                    "type": "short_text",
+                    "label": "Full Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "primary_station",
+                    "type": "short_text",
+                    "label": "Primary Station",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "available_from",
+                    "type": "short_text",
+                    "label": "Available From",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "available_until",
+                    "type": "short_text",
+                    "label": "Available Until",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "available_from_minute",
+                    "type": "number",
+                    "label": "Available From Minute",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "available_until_minute",
+                    "type": "number",
+                    "label": "Available Until Minute",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "specialties",
+                    "type": "short_text",
+                    "label": "Specialties",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shift_allowance_cents",
+                    "type": "number",
+                    "label": "Shift Allowance (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "active_changes_count",
+                    "type": "number",
+                    "label": "Active Changes Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "conflict_changes_count",
+                    "type": "number",
+                    "label": "Conflict Changes Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "radio_channel",
+                    "type": "short_text",
+                    "label": "Radio Channel",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Dressers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:dressers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Dressers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:dressers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Dressers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:dressers",
+                                "titleField": "full_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "changes",
+            "title": "Changes",
+            "icon": "Scissors",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"changes\" in Theatre Wardrobe & Quick Changes.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Changes",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-290-theatre-wardrobe-quick-changes-app",
+                    "table": "changes",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "show_id": "show_id",
+                        "scene_id": "scene_id",
+                        "from_scene_id": "from_scene_id",
+                        "performer_id": "performer_id",
+                        "garment_id": "garment_id",
+                        "dresser_id": "dresser_id",
+                        "change_code": "change_code",
+                        "cue_ref": "cue_ref",
+                        "start_time": "start_time",
+                        "end_time": "end_time",
+                        "start_minute": "start_minute",
+                        "end_minute": "end_minute",
+                        "duration_minutes": "duration_minutes",
+                        "entrance_time": "entrance_time",
+                        "entrance_minute": "entrance_minute",
+                        "target_station": "target_station",
+                        "requires_dresser": "requires_dresser",
+                        "move_from_location": "move_from_location",
+                        "move_required": "move_required",
+                        "piece_staged": "piece_staged",
+                        "staged_by": "staged_by",
+                        "staged_at": "staged_at",
+                        "has_dresser_conflict": "has_dresser_conflict",
+                        "has_performer_conflict": "has_performer_conflict",
+                        "has_garment_conflict": "has_garment_conflict",
+                        "has_scene_conflict": "has_scene_conflict",
+                        "conflict_status": "conflict_status",
+                        "conflict_reasons_json": "conflict_reasons_json",
+                        "status": "status",
+                        "completed_by": "completed_by",
+                        "completed_at": "completed_at",
+                        "notes": "notes",
+                        "preset_rack_slot": "preset_rack_slot",
+                        "import_batch_ref": "import_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Theatre Wardrobe & Quick Changes application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#9f1239",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Changes",
+                    "description": "Read-only reporting view bound to SQLite table \"changes\" in Theatre Wardrobe & Quick Changes. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "show_id",
+                    "type": "linked_record",
+                    "label": "Show",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:shows",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "scene_id",
+                    "type": "linked_record",
+                    "label": "Scene",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:scenes",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "from_scene_id",
+                    "type": "number",
+                    "label": "From Scene",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "performer_id",
+                    "type": "linked_record",
+                    "label": "Performer",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:performers",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "garment_id",
+                    "type": "linked_record",
+                    "label": "Garment",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:garments",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "dresser_id",
+                    "type": "linked_record",
+                    "label": "Dresser",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:dressers",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "change_code",
+                    "type": "short_text",
+                    "label": "Change Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cue_ref",
+                    "type": "short_text",
+                    "label": "Cue Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "start_time",
+                    "type": "time",
+                    "label": "Start Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_time",
+                    "type": "time",
+                    "label": "End Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_minute",
+                    "type": "number",
+                    "label": "Start Minute",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_minute",
+                    "type": "number",
+                    "label": "End Minute",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "duration_minutes",
+                    "type": "number",
+                    "label": "Duration Minutes",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "entrance_time",
+                    "type": "time",
+                    "label": "Entrance Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "entrance_minute",
+                    "type": "number",
+                    "label": "Entrance Minute",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "target_station",
+                    "type": "short_text",
+                    "label": "Target Station",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "requires_dresser",
+                    "type": "number",
+                    "label": "Requires Dresser",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "move_from_location",
+                    "type": "short_text",
+                    "label": "Move From Location",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "move_required",
+                    "type": "number",
+                    "label": "Move Required",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "piece_staged",
+                    "type": "number",
+                    "label": "Piece Staged",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "staged_by",
+                    "type": "short_text",
+                    "label": "Staged By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "staged_at",
+                    "type": "short_text",
+                    "label": "Staged At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "has_dresser_conflict",
+                    "type": "number",
+                    "label": "Has Dresser Conflict",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "has_performer_conflict",
+                    "type": "number",
+                    "label": "Has Performer Conflict",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "has_garment_conflict",
+                    "type": "number",
+                    "label": "Has Garment Conflict",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "has_scene_conflict",
+                    "type": "number",
+                    "label": "Has Scene Conflict",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "conflict_status",
+                    "type": "short_text",
+                    "label": "Conflict Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "conflict_reasons_json",
+                    "type": "long_text",
+                    "label": "Conflict Reasons Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_by",
+                    "type": "short_text",
+                    "label": "Completed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_at",
+                    "type": "short_text",
+                    "label": "Completed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "preset_rack_slot",
+                    "type": "short_text",
+                    "label": "Preset Rack Slot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "import_batch_ref",
+                    "type": "short_text",
+                    "label": "Import Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Changes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:changes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Changes by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:changes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Changes",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:changes",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-290-theatre-wardrobe-quick-changes-app",
+            "name": "Theatre Wardrobe & Quick Changes",
+            "description": "Lay costume quick changes against scene times by performer, plot dresser availability, resolve overlapping backstage schedules, and track which garment pieces must be moved before the next entrance.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#9f1239",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-290-theatre-wardrobe-quick-changes-forms",
+            "name": "Theatre Wardrobe & Quick Changes Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Theatre Wardrobe & Quick Changes's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-290-theatre-wardrobe-quick-changes-app",
+                "linkedSoftnAppId": "@packApp:fl-290-theatre-wardrobe-quick-changes-app"
+            },
+            "theme": {
+                "primaryColor": "#9f1239",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "shows",
+                    "displayName": "Shows",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "scenes",
+                    "displayName": "Scenes",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "performers",
+                    "displayName": "Performers",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "garments",
+                    "displayName": "Garments",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "dressers",
+                    "displayName": "Dressers",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "changes",
+                    "displayName": "Changes",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_shows",
+                    "kind": "chart",
+                    "name": "Total Shows",
+                    "spec": {
+                        "formId": "@pack:shows",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_scenes",
+                    "kind": "chart",
+                    "name": "Total Scenes",
+                    "spec": {
+                        "formId": "@pack:scenes",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_scenes",
+                    "kind": "chart",
+                    "name": "Scenes by Status",
+                    "spec": {
+                        "formId": "@pack:scenes",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_performers",
+                    "kind": "chart",
+                    "name": "Total Performers",
+                    "spec": {
+                        "formId": "@pack:performers",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_garments",
+                    "kind": "chart",
+                    "name": "Total Garments",
+                    "spec": {
+                        "formId": "@pack:garments",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Shows",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:shows",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Scenes",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:scenes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Scenes by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:scenes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Performers",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:performers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Garments",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:garments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "shows",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "shows",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "shows",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "shows",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "scenes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "scenes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "performers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "performers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "garments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "garments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "dressers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "dressers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "changes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "changes",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "shows",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "shows",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "scenes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "scenes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "performers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "performers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "garments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "garments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "dressers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "dressers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "changes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "changes",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

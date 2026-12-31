@@ -1,0 +1,1859 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-350-rail-consist-wagon-load-reconciliation",
+        "name": "Rail Consist & Wagon Load Reconciliation (SoftN + Forms)",
+        "description": "Reconcile bulk mine rail consists as ordered groups of individual wagons across origin weighbridge departure weights and destination terminal receipts. Retain every consist revision, separate missing wagons, added wagons, matched shortfalls/overages, and overload exceptions, and freeze immutable release sign-off snapshots.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-350",
+            "rail-consist",
+            "wagon-reconciliation",
+            "mine-dispatch",
+            "bulk-terminal",
+            "weighbridge",
+            "freight-reconciliation"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "wagons",
+            "title": "Wagons",
+            "icon": "Truck",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"wagons\" in Rail Consist & Wagon Load Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Wagons",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-350-rail-consist-wagon-load-reconciliation-app",
+                    "table": "wagons",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "wagon_code": "wagon_code",
+                        "wagon_class": "wagon_class",
+                        "fleet_owner": "fleet_owner",
+                        "tare_kg": "tare_kg",
+                        "max_gross_kg": "max_gross_kg",
+                        "axle_count": "axle_count",
+                        "spec_sheet_url": "spec_sheet_url",
+                        "notes": "notes",
+                        "coupler_type": "coupler_type"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#0c4a6e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Wagons",
+                    "description": "Synced live to SQLite table \"wagons\" in Rail Consist & Wagon Load Reconciliation. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "wagon_code",
+                    "type": "short_text",
+                    "label": "Wagon Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "wagon_class",
+                    "type": "short_text",
+                    "label": "Wagon Class",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fleet_owner",
+                    "type": "short_text",
+                    "label": "Fleet Owner",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "tare_kg",
+                    "type": "number",
+                    "label": "Tare Kg",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "max_gross_kg",
+                    "type": "number",
+                    "label": "Max Gross Kg",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "axle_count",
+                    "type": "number",
+                    "label": "Axle Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "spec_sheet_url",
+                    "type": "url",
+                    "label": "Spec Sheet URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "coupler_type",
+                    "type": "short_text",
+                    "label": "Coupler Type",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Wagons",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:wagons",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Wagons",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:wagons",
+                                "titleField": "wagon_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "consists",
+            "title": "Consists",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"consists\" in Rail Consist & Wagon Load Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Consists",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-350-rail-consist-wagon-load-reconciliation-app",
+                    "table": "consists",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "consist_code": "consist_code",
+                        "train_number": "train_number",
+                        "origin_terminal": "origin_terminal",
+                        "destination_terminal": "destination_terminal",
+                        "commodity": "commodity",
+                        "dispatch_date": "dispatch_date",
+                        "arrival_date": "arrival_date",
+                        "current_revision_no": "current_revision_no",
+                        "weight_tolerance_kg": "weight_tolerance_kg",
+                        "freight_rate_cents_per_t": "freight_rate_cents_per_t",
+                        "terminal_user_id": "terminal_user_id",
+                        "status": "status",
+                        "released_date": "released_date",
+                        "released_by_name": "released_by_name",
+                        "release_snapshot_json": "release_snapshot_json",
+                        "active_positions_count": "active_positions_count",
+                        "planned_net_kg": "planned_net_kg",
+                        "dispatched_wagons_count": "dispatched_wagons_count",
+                        "dispatched_net_kg": "dispatched_net_kg",
+                        "arrived_wagons_count": "arrived_wagons_count",
+                        "arrived_net_kg": "arrived_net_kg",
+                        "matched_wagons_count": "matched_wagons_count",
+                        "missing_wagons_count": "missing_wagons_count",
+                        "missing_wagons_kg": "missing_wagons_kg",
+                        "added_wagons_count": "added_wagons_count",
+                        "added_wagons_kg": "added_wagons_kg",
+                        "matched_shortfall_kg": "matched_shortfall_kg",
+                        "matched_overage_kg": "matched_overage_kg",
+                        "overload_wagons_count": "overload_wagons_count",
+                        "open_exceptions_count": "open_exceptions_count",
+                        "reconciled_freight_cents": "reconciled_freight_cents",
+                        "shortfall_value_cents": "shortfall_value_cents",
+                        "notes": "notes",
+                        "locomotive_set_ref": "locomotive_set_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Rail Consist & Wagon Load Reconciliation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0c4a6e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Consists",
+                    "description": "Read-only reporting view bound to SQLite table \"consists\" in Rail Consist & Wagon Load Reconciliation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "consist_code",
+                    "type": "short_text",
+                    "label": "Consist Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "train_number",
+                    "type": "short_text",
+                    "label": "Train Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "origin_terminal",
+                    "type": "short_text",
+                    "label": "Origin Terminal",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "destination_terminal",
+                    "type": "short_text",
+                    "label": "Destination Terminal",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "commodity",
+                    "type": "short_text",
+                    "label": "Commodity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatch_date",
+                    "type": "date",
+                    "label": "Dispatch Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "arrival_date",
+                    "type": "date",
+                    "label": "Arrival Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_revision_no",
+                    "type": "number",
+                    "label": "Current Revision No",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weight_tolerance_kg",
+                    "type": "number",
+                    "label": "Weight Tolerance Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "freight_rate_cents_per_t",
+                    "type": "number",
+                    "label": "Freight Rate (Cents) Per T",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "terminal_user_id",
+                    "type": "short_text",
+                    "label": "Terminal User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "released_date",
+                    "type": "date",
+                    "label": "Released Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "released_by_name",
+                    "type": "short_text",
+                    "label": "Released By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "release_snapshot_json",
+                    "type": "long_text",
+                    "label": "Release Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "active_positions_count",
+                    "type": "number",
+                    "label": "Active Positions Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "planned_net_kg",
+                    "type": "number",
+                    "label": "Planned Net Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatched_wagons_count",
+                    "type": "number",
+                    "label": "Dispatched Wagons Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatched_net_kg",
+                    "type": "number",
+                    "label": "Dispatched Net Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "arrived_wagons_count",
+                    "type": "number",
+                    "label": "Arrived Wagons Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "arrived_net_kg",
+                    "type": "number",
+                    "label": "Arrived Net Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "matched_wagons_count",
+                    "type": "number",
+                    "label": "Matched Wagons Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "missing_wagons_count",
+                    "type": "number",
+                    "label": "Missing Wagons Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "missing_wagons_kg",
+                    "type": "number",
+                    "label": "Missing Wagons Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "added_wagons_count",
+                    "type": "number",
+                    "label": "Added Wagons Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "added_wagons_kg",
+                    "type": "number",
+                    "label": "Added Wagons Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "matched_shortfall_kg",
+                    "type": "number",
+                    "label": "Matched Shortfall Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "matched_overage_kg",
+                    "type": "number",
+                    "label": "Matched Overage Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "overload_wagons_count",
+                    "type": "number",
+                    "label": "Overload Wagons Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "open_exceptions_count",
+                    "type": "number",
+                    "label": "Open Exceptions Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reconciled_freight_cents",
+                    "type": "number",
+                    "label": "Reconciled Freight (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shortfall_value_cents",
+                    "type": "number",
+                    "label": "Shortfall Value (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "locomotive_set_ref",
+                    "type": "short_text",
+                    "label": "Locomotive Set Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Consists",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:consists",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Consists by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:consists",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Consists",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:consists",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "positions",
+            "title": "Positions",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"positions\" in Rail Consist & Wagon Load Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Positions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-350-rail-consist-wagon-load-reconciliation-app",
+                    "table": "positions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "position_code": "position_code",
+                        "consist_id": "consist_id",
+                        "revision_no": "revision_no",
+                        "position_no": "position_no",
+                        "wagon_id": "wagon_id",
+                        "planned_net_kg": "planned_net_kg",
+                        "revision_reason": "revision_reason",
+                        "is_current_revision": "is_current_revision",
+                        "record_status": "record_status",
+                        "notes": "notes",
+                        "marshal_tag": "marshal_tag"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Rail Consist & Wagon Load Reconciliation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0c4a6e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Positions",
+                    "description": "Read-only reporting view bound to SQLite table \"positions\" in Rail Consist & Wagon Load Reconciliation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "position_code",
+                    "type": "short_text",
+                    "label": "Position Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "consist_id",
+                    "type": "linked_record",
+                    "label": "Consist",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:consists",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "revision_no",
+                    "type": "number",
+                    "label": "Revision No",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "position_no",
+                    "type": "number",
+                    "label": "Position No",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "wagon_id",
+                    "type": "linked_record",
+                    "label": "Wagon",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:wagons",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "planned_net_kg",
+                    "type": "number",
+                    "label": "Planned Net Kg",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_reason",
+                    "type": "long_text",
+                    "label": "Revision Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_current_revision",
+                    "type": "number",
+                    "label": "Is Current Revision",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "record_status",
+                    "type": "short_text",
+                    "label": "Record Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "marshal_tag",
+                    "type": "short_text",
+                    "label": "Marshal Tag",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Positions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:positions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Positions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:positions",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "position_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "dispatch-weights",
+            "title": "Dispatch Weights",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"dispatch_weights\" in Rail Consist & Wagon Load Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Dispatch Weights",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-350-rail-consist-wagon-load-reconciliation-app",
+                    "table": "dispatch_weights",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "dispatch_code": "dispatch_code",
+                        "consist_id": "consist_id",
+                        "wagon_id": "wagon_id",
+                        "observed_position_no": "observed_position_no",
+                        "weighed_date": "weighed_date",
+                        "weighbridge_ref": "weighbridge_ref",
+                        "gross_kg": "gross_kg",
+                        "tare_kg": "tare_kg",
+                        "net_kg": "net_kg",
+                        "is_overloaded": "is_overloaded",
+                        "record_status": "record_status",
+                        "void_reason": "void_reason",
+                        "notes": "notes",
+                        "scale_ticket_ref": "scale_ticket_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Rail Consist & Wagon Load Reconciliation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0c4a6e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Dispatch Weights",
+                    "description": "Read-only reporting view bound to SQLite table \"dispatch_weights\" in Rail Consist & Wagon Load Reconciliation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatch_code",
+                    "type": "short_text",
+                    "label": "Dispatch Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "consist_id",
+                    "type": "linked_record",
+                    "label": "Consist",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:consists",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "wagon_id",
+                    "type": "linked_record",
+                    "label": "Wagon",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:wagons",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "observed_position_no",
+                    "type": "number",
+                    "label": "Observed Position No",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weighed_date",
+                    "type": "date",
+                    "label": "Weighed Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "weighbridge_ref",
+                    "type": "short_text",
+                    "label": "Weighbridge Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gross_kg",
+                    "type": "number",
+                    "label": "Gross Kg",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "tare_kg",
+                    "type": "number",
+                    "label": "Tare Kg",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "net_kg",
+                    "type": "number",
+                    "label": "Net Kg",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "is_overloaded",
+                    "type": "number",
+                    "label": "Is Overloaded",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "record_status",
+                    "type": "short_text",
+                    "label": "Record Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "scale_ticket_ref",
+                    "type": "short_text",
+                    "label": "Scale Ticket Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Dispatch Weights",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:dispatch-weights",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Dispatch Weights",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:dispatch-weights",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "dispatch_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "arrival-weights",
+            "title": "Arrival Weights",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"arrival_weights\" in Rail Consist & Wagon Load Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Arrival Weights",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-350-rail-consist-wagon-load-reconciliation-app",
+                    "table": "arrival_weights",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "arrival_code": "arrival_code",
+                        "consist_id": "consist_id",
+                        "wagon_id": "wagon_id",
+                        "observed_position_no": "observed_position_no",
+                        "received_date": "received_date",
+                        "terminal_scale_ref": "terminal_scale_ref",
+                        "gross_kg": "gross_kg",
+                        "tare_kg": "tare_kg",
+                        "net_kg": "net_kg",
+                        "is_overloaded": "is_overloaded",
+                        "record_status": "record_status",
+                        "void_reason": "void_reason",
+                        "notes": "notes",
+                        "receipt_docket_ref": "receipt_docket_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Rail Consist & Wagon Load Reconciliation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0c4a6e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Arrival Weights",
+                    "description": "Read-only reporting view bound to SQLite table \"arrival_weights\" in Rail Consist & Wagon Load Reconciliation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "arrival_code",
+                    "type": "short_text",
+                    "label": "Arrival Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "consist_id",
+                    "type": "linked_record",
+                    "label": "Consist",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:consists",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "wagon_id",
+                    "type": "linked_record",
+                    "label": "Wagon",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:wagons",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "observed_position_no",
+                    "type": "number",
+                    "label": "Observed Position No",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "received_date",
+                    "type": "date",
+                    "label": "Received Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "terminal_scale_ref",
+                    "type": "short_text",
+                    "label": "Terminal Scale Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gross_kg",
+                    "type": "number",
+                    "label": "Gross Kg",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "tare_kg",
+                    "type": "number",
+                    "label": "Tare Kg",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "net_kg",
+                    "type": "number",
+                    "label": "Net Kg",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "is_overloaded",
+                    "type": "number",
+                    "label": "Is Overloaded",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "record_status",
+                    "type": "short_text",
+                    "label": "Record Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "receipt_docket_ref",
+                    "type": "short_text",
+                    "label": "Receipt Docket Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Arrival Weights",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:arrival-weights",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Arrival Weights",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:arrival-weights",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "arrival_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "exceptions",
+            "title": "Exceptions",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"exceptions\" in Rail Consist & Wagon Load Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Exceptions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-350-rail-consist-wagon-load-reconciliation-app",
+                    "table": "exceptions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "exception_code": "exception_code",
+                        "consist_id": "consist_id",
+                        "wagon_id": "wagon_id",
+                        "revision_no": "revision_no",
+                        "exception_type": "exception_type",
+                        "expected_kg": "expected_kg",
+                        "actual_kg": "actual_kg",
+                        "variance_kg": "variance_kg",
+                        "severity": "severity",
+                        "variance_reason": "variance_reason",
+                        "resolution_notes": "resolution_notes",
+                        "status": "status",
+                        "resolved_date": "resolved_date",
+                        "resolved_by_name": "resolved_by_name",
+                        "auto_generated": "auto_generated",
+                        "notes": "notes",
+                        "claim_ref": "claim_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Rail Consist & Wagon Load Reconciliation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0c4a6e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Exceptions",
+                    "description": "Read-only reporting view bound to SQLite table \"exceptions\" in Rail Consist & Wagon Load Reconciliation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "exception_code",
+                    "type": "short_text",
+                    "label": "Exception Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "consist_id",
+                    "type": "linked_record",
+                    "label": "Consist",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:consists",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "wagon_id",
+                    "type": "linked_record",
+                    "label": "Wagon",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:wagons",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "revision_no",
+                    "type": "number",
+                    "label": "Revision No",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "exception_type",
+                    "type": "short_text",
+                    "label": "Exception Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_kg",
+                    "type": "number",
+                    "label": "Expected Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "actual_kg",
+                    "type": "number",
+                    "label": "Actual Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "variance_kg",
+                    "type": "number",
+                    "label": "Variance Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "severity",
+                    "type": "short_text",
+                    "label": "Severity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "variance_reason",
+                    "type": "long_text",
+                    "label": "Variance Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolution_notes",
+                    "type": "long_text",
+                    "label": "Resolution Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_date",
+                    "type": "date",
+                    "label": "Resolved Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_by_name",
+                    "type": "short_text",
+                    "label": "Resolved By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "auto_generated",
+                    "type": "number",
+                    "label": "Auto Generated",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "claim_ref",
+                    "type": "short_text",
+                    "label": "Claim Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Exceptions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:exceptions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Exceptions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:exceptions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Exceptions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:exceptions",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-350-rail-consist-wagon-load-reconciliation-app",
+            "name": "Rail Consist & Wagon Load Reconciliation",
+            "description": "Reconcile bulk mine rail consists as ordered groups of individual wagons across origin weighbridge departure weights and destination terminal receipts. Retain every consist revision, separate missing wagons, added wagons, matched shortfalls/overages, and overload exceptions, and freeze immutable release sign-off snapshots.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#0c4a6e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-350-rail-consist-wagon-load-reconciliation-forms",
+            "name": "Rail Consist & Wagon Load Reconciliation Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Rail Consist & Wagon Load Reconciliation's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-350-rail-consist-wagon-load-reconciliation-app",
+                "linkedSoftnAppId": "@packApp:fl-350-rail-consist-wagon-load-reconciliation-app"
+            },
+            "theme": {
+                "primaryColor": "#0c4a6e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "wagons",
+                    "displayName": "Wagons",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "consists",
+                    "displayName": "Consists",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "positions",
+                    "displayName": "Positions",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "dispatch-weights",
+                    "displayName": "Dispatch Weights",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "arrival-weights",
+                    "displayName": "Arrival Weights",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "exceptions",
+                    "displayName": "Exceptions",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_wagons",
+                    "kind": "chart",
+                    "name": "Total Wagons",
+                    "spec": {
+                        "formId": "@pack:wagons",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_consists",
+                    "kind": "chart",
+                    "name": "Total Consists",
+                    "spec": {
+                        "formId": "@pack:consists",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_consists",
+                    "kind": "chart",
+                    "name": "Consists by Status",
+                    "spec": {
+                        "formId": "@pack:consists",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_positions",
+                    "kind": "chart",
+                    "name": "Total Positions",
+                    "spec": {
+                        "formId": "@pack:positions",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_dispatch_weights",
+                    "kind": "chart",
+                    "name": "Total Dispatch Weights",
+                    "spec": {
+                        "formId": "@pack:dispatch-weights",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Wagons",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:wagons",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Consists",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:consists",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Consists by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:consists",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Positions",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:positions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Dispatch Weights",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:dispatch-weights",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "wagons",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "wagons",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "wagons",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "wagons",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "consists",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "consists",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "positions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "positions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "dispatch-weights",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "dispatch-weights",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "arrival-weights",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "arrival-weights",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "exceptions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "exceptions",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "wagons",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "wagons",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "consists",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "consists",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "positions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "positions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "dispatch-weights",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "dispatch-weights",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "arrival-weights",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "arrival-weights",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "exceptions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "exceptions",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

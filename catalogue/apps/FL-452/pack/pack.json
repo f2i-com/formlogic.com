@@ -1,0 +1,68 @@
+{
+    "id": "fl-452-retail-loyalty-stamps-rewards",
+    "slug": "fl-452-retail-loyalty-stamps-rewards",
+    "catalogueId": "FL-452",
+    "name": "Loyalty Stamps",
+    "shortName": "Loyalty Stamps",
+    "description": "Issue loyalty stamps from eligible completed receipts under dated earning rules, enforce one entry per business and receipt with atomic cross-branch reward redemptions, flag supervisor exceptions when reversed receipts funded used rewards, seal branch-by-branch reconciliations, and serve private customer statements without staff notes.",
+    "icon": "Award",
+    "category": "Retail and hospitality",
+    "tags": [
+        "fl-452",
+        "retail",
+        "cafe",
+        "loyalty",
+        "stamps",
+        "rewards",
+        "multi-branch"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-452-retail-loyalty-stamps-rewards.softn",
+    "softnArchiveSha256": "a3078a0290e988fc8b76caf17094c2c039f8fa105f486f2f80e06bde417182bc",
+    "softnPackAppId": "fl-452-retail-loyalty-stamps-rewards-app",
+    "formsPackAppId": "fl-452-retail-loyalty-stamps-rewards-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Melbourne",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "loyalty_members": 3,
+            "rule_versions": 2,
+            "eligible_receipts": 4,
+            "stamp_entries": 7,
+            "reward_redemptions": 2,
+            "receipt_reversals": 1,
+            "branch_reconciliations": 1
+        }
+    },
+    "tables": [
+        "loyalty_members",
+        "rule_versions",
+        "eligible_receipts",
+        "reward_redemptions",
+        "receipt_reversals",
+        "stamp_entries",
+        "branch_reconciliations"
+    ],
+    "writableTables": [
+        "loyalty_members"
+    ],
+    "formCount": 7,
+    "appCount": 2,
+    "screenshots": []
+}

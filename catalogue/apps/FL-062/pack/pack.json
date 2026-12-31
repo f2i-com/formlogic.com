@@ -1,0 +1,38 @@
+{
+  "id": "fl-062-hostel-bed-allocation",
+  "slug": "fl-062-hostel-bed-allocation",
+  "catalogueId": "FL-062",
+  "name": "Hostel Bed Allocation & Room Turnover",
+  "shortName": "Hostel Bed Allocation & Room Turnover",
+  "description": "Sell individual bunks inside shared dormitories, coordinate private-room group blocks that atomically remove every bed for blocked nights, keep backpacker groups together across multi-night bed calendars, and run a housekeeping bed-turnover release queue with manual overage/stay payments.",
+  "icon": "BedDouble",
+  "category": "Accommodation, tourism & travel",
+  "tags": [
+    "backpackers",
+    "dormitory management"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-062-hostel-bed-allocation.softn",
+  "softnArchiveSha256": "27bebee99e8b3b2937d6f7f6d1ed6f4fa13750542259e92495a3358bdc83b116",
+  "softnPackAppId": "fl-062-hostel-bed-allocation-app",
+  "formsPackAppId": "fl-062-hostel-bed-allocation-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "rooms",
+    "beds",
+    "room_blocks",
+    "stays",
+    "allocations",
+    "cleaning_tasks",
+    "payments"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

@@ -1,0 +1,1892 @@
+{
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-250-job-profitability-review",
+    "name": "FL-250 · Small Business Job Profitability Review (SoftN + Reports)",
+    "description": "Compare accepted estimates against recorded labour, materials, subcontractors, and customer-accepted extras with variance reviews and actual-quantity estimate reuse. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.0.2",
+    "author": "FormLogic",
+    "tags": [
+      "fl-250",
+      "FL-250",
+      "project margin",
+      "cost overrun",
+      "job profitability",
+      "softn",
+      "sqlite",
+      "shared-database"
+    ]
+  },
+  "forms": [
+    {
+      "packFormId": "jobs",
+      "title": "Jobs",
+      "icon": "TrendingUp",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"jobs\" in FL-250 · Small Business Job Profitability Review.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Jobs",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-250-job-profitability-review-app",
+          "table": "jobs",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "job_code": "job_code",
+            "title": "title",
+            "customer_name": "customer_name",
+            "customer_email": "customer_email",
+            "customer_phone": "customer_phone",
+            "site_address": "site_address",
+            "owner_user_id": "owner_user_id",
+            "status": "status",
+            "accepted_estimate_cents": "accepted_estimate_cents",
+            "approved_extras_cents": "approved_extras_cents",
+            "invoice_status": "invoice_status",
+            "invoice_paid_date": "invoice_paid_date",
+            "invoice_payment_method": "invoice_payment_method",
+            "invoice_reference": "invoice_reference",
+            "start_date": "start_date",
+            "target_end_date": "target_end_date",
+            "reused_from_job_id": "reused_from_job_id",
+            "is_internal": "is_internal",
+            "internal_notes": "internal_notes",
+            "profit_benchmark_tag": "profit_benchmark_tag"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-250 · Small Business Job Profitability Review application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Jobs",
+          "description": "Read-only reporting view bound to SQLite table \"jobs\" in FL-250 · Small Business Job Profitability Review. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "job_code",
+          "type": "short_text",
+          "label": "Job Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "customer_name",
+          "type": "short_text",
+          "label": "Customer Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "customer_email",
+          "type": "email",
+          "label": "Customer Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "customer_phone",
+          "type": "phone",
+          "label": "Customer Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "site_address",
+          "type": "long_text",
+          "label": "Site Address",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "accepted_estimate_cents",
+          "type": "number",
+          "label": "Accepted Estimate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "approved_extras_cents",
+          "type": "number",
+          "label": "Approved Extras (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "invoice_status",
+          "type": "short_text",
+          "label": "Invoice Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "invoice_paid_date",
+          "type": "date",
+          "label": "Invoice Paid Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "invoice_payment_method",
+          "type": "short_text",
+          "label": "Invoice Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "invoice_reference",
+          "type": "short_text",
+          "label": "Invoice Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "start_date",
+          "type": "date",
+          "label": "Start Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "target_end_date",
+          "type": "date",
+          "label": "Target End Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reused_from_job_id",
+          "type": "short_text",
+          "label": "Reused From Job",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "profit_benchmark_tag",
+          "type": "short_text",
+          "label": "Profit Benchmark Tag",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Jobs",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:jobs",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Jobs by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:jobs",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Jobs",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:jobs",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "customer_name"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "estimates",
+      "title": "Estimates",
+      "icon": "TrendingUp",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"estimates\" in FL-250 · Small Business Job Profitability Review.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Estimates",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-250-job-profitability-review-app",
+          "table": "estimates",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "job_id": "job_id",
+            "estimate_code": "estimate_code",
+            "category": "category",
+            "description": "description",
+            "estimated_qty": "estimated_qty",
+            "unit": "unit",
+            "estimated_unit_cost_cents": "estimated_unit_cost_cents",
+            "estimated_total_cents": "estimated_total_cents",
+            "assumption_note": "assumption_note",
+            "status": "status",
+            "is_internal": "is_internal",
+            "internal_notes": "internal_notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-250 · Small Business Job Profitability Review application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Estimates",
+          "description": "Read-only reporting view bound to SQLite table \"estimates\" in FL-250 · Small Business Job Profitability Review. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "job_id",
+          "type": "linked_record",
+          "label": "Job",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:jobs",
+            "displayFieldIds": [
+              "title",
+              "customer_name"
+            ]
+          }
+        },
+        {
+          "id": "estimate_code",
+          "type": "short_text",
+          "label": "Estimate Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "description",
+          "type": "long_text",
+          "label": "Description",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "estimated_qty",
+          "type": "number",
+          "label": "Estimated Qty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit",
+          "type": "short_text",
+          "label": "Unit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "estimated_unit_cost_cents",
+          "type": "number",
+          "label": "Estimated Unit Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "estimated_total_cents",
+          "type": "number",
+          "label": "Estimated Total (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "assumption_note",
+          "type": "short_text",
+          "label": "Assumption Note",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Estimates",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:estimates",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Estimates by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:estimates",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Estimates",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:estimates",
+                "titleField": "estimate_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "cost-lines",
+      "title": "Cost Lines",
+      "icon": "TrendingUp",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"cost_lines\" in FL-250 · Small Business Job Profitability Review.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Cost Lines",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-250-job-profitability-review-app",
+          "table": "cost_lines",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "job_id": "job_id",
+            "line_code": "line_code",
+            "category": "category",
+            "supplier_name": "supplier_name",
+            "description": "description",
+            "incurred_date": "incurred_date",
+            "actual_qty": "actual_qty",
+            "unit": "unit",
+            "unit_cost_cents": "unit_cost_cents",
+            "total_cost_cents": "total_cost_cents",
+            "receipt_url": "receipt_url",
+            "status": "status",
+            "is_internal": "is_internal",
+            "internal_notes": "internal_notes",
+            "invoice_ref": "invoice_ref"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-250 · Small Business Job Profitability Review application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Cost Lines",
+          "description": "Read-only reporting view bound to SQLite table \"cost_lines\" in FL-250 · Small Business Job Profitability Review. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "job_id",
+          "type": "linked_record",
+          "label": "Job",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:jobs",
+            "displayFieldIds": [
+              "title",
+              "customer_name"
+            ]
+          }
+        },
+        {
+          "id": "line_code",
+          "type": "short_text",
+          "label": "Line Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "supplier_name",
+          "type": "short_text",
+          "label": "Supplier Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "description",
+          "type": "long_text",
+          "label": "Description",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "incurred_date",
+          "type": "date",
+          "label": "Incurred Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "actual_qty",
+          "type": "number",
+          "label": "Actual Qty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit",
+          "type": "short_text",
+          "label": "Unit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_cost_cents",
+          "type": "number",
+          "label": "Unit Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_cost_cents",
+          "type": "number",
+          "label": "Total Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "receipt_url",
+          "type": "url",
+          "label": "Receipt URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "invoice_ref",
+          "type": "short_text",
+          "label": "Invoice Ref",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Cost Lines",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:cost-lines",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Cost Lines by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:cost-lines",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Cost Lines",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:cost-lines",
+                "titleField": "line_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "time-entries",
+      "title": "Time Entries",
+      "icon": "TrendingUp",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"time_entries\" in FL-250 · Small Business Job Profitability Review.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Time Entries",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-250-job-profitability-review-app",
+          "table": "time_entries",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "job_id": "job_id",
+            "entry_code": "entry_code",
+            "worker_name": "worker_name",
+            "labour_role": "labour_role",
+            "work_date": "work_date",
+            "hours_worked": "hours_worked",
+            "unit": "unit",
+            "hourly_rate_cents": "hourly_rate_cents",
+            "labour_cost_cents": "labour_cost_cents",
+            "notes": "notes",
+            "status": "status",
+            "is_internal": "is_internal",
+            "internal_notes": "internal_notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-250 · Small Business Job Profitability Review application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Time Entries",
+          "description": "Read-only reporting view bound to SQLite table \"time_entries\" in FL-250 · Small Business Job Profitability Review. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "job_id",
+          "type": "linked_record",
+          "label": "Job",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:jobs",
+            "displayFieldIds": [
+              "title",
+              "customer_name"
+            ]
+          }
+        },
+        {
+          "id": "entry_code",
+          "type": "short_text",
+          "label": "Entry Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "worker_name",
+          "type": "short_text",
+          "label": "Worker Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "labour_role",
+          "type": "short_text",
+          "label": "Labour Role",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "work_date",
+          "type": "date",
+          "label": "Work Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "hours_worked",
+          "type": "number",
+          "label": "Hours Worked",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit",
+          "type": "short_text",
+          "label": "Unit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "hourly_rate_cents",
+          "type": "number",
+          "label": "Hourly Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "labour_cost_cents",
+          "type": "number",
+          "label": "Labour Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Time Entries",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:time-entries",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Time Entries by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:time-entries",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Time Entries",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:time-entries",
+                "titleField": "work_date",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "extras",
+      "title": "Extras",
+      "icon": "TrendingUp",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"extras\" in FL-250 · Small Business Job Profitability Review.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Extras",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-250-job-profitability-review-app",
+          "table": "extras",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "job_id": "job_id",
+            "extra_code": "extra_code",
+            "title": "title",
+            "description": "description",
+            "qty": "qty",
+            "unit": "unit",
+            "amount_cents": "amount_cents",
+            "estimated_extra_cost_cents": "estimated_extra_cost_cents",
+            "status": "status",
+            "proposed_date": "proposed_date",
+            "decided_at": "decided_at",
+            "decided_by_label": "decided_by_label",
+            "decision_note": "decision_note",
+            "is_mandatory": "is_mandatory",
+            "is_internal": "is_internal",
+            "internal_notes": "internal_notes",
+            "customer_approval_ref": "customer_approval_ref"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-250 · Small Business Job Profitability Review application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Extras",
+          "description": "Read-only reporting view bound to SQLite table \"extras\" in FL-250 · Small Business Job Profitability Review. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "job_id",
+          "type": "linked_record",
+          "label": "Job",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:jobs",
+            "displayFieldIds": [
+              "title",
+              "customer_name"
+            ]
+          }
+        },
+        {
+          "id": "extra_code",
+          "type": "short_text",
+          "label": "Extra Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "description",
+          "type": "long_text",
+          "label": "Description",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "qty",
+          "type": "number",
+          "label": "Qty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit",
+          "type": "short_text",
+          "label": "Unit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "estimated_extra_cost_cents",
+          "type": "number",
+          "label": "Estimated Extra Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "proposed_date",
+          "type": "date",
+          "label": "Proposed Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "decided_at",
+          "type": "short_text",
+          "label": "Decided At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "decided_by_label",
+          "type": "short_text",
+          "label": "Decided By Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "decision_note",
+          "type": "short_text",
+          "label": "Decision Note",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_mandatory",
+          "type": "number",
+          "label": "Is Mandatory",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "customer_approval_ref",
+          "type": "short_text",
+          "label": "Customer Approval Ref",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Extras",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:extras",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Extras by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:extras",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Extras",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:extras",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "reviews",
+      "title": "Reviews",
+      "icon": "TrendingUp",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"reviews\" in FL-250 · Small Business Job Profitability Review.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Reviews",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-250-job-profitability-review-app",
+          "table": "reviews",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "job_id": "job_id",
+            "review_code": "review_code",
+            "review_date": "review_date",
+            "largest_variance_category": "largest_variance_category",
+            "largest_variance_cents": "largest_variance_cents",
+            "variance_summary": "variance_summary",
+            "assumption_findings": "assumption_findings",
+            "reuse_recommendation": "reuse_recommendation",
+            "snapshot_approved_revenue_cents": "snapshot_approved_revenue_cents",
+            "snapshot_proposed_extras_cents": "snapshot_proposed_extras_cents",
+            "snapshot_actual_cost_cents": "snapshot_actual_cost_cents",
+            "snapshot_gross_profit_cents": "snapshot_gross_profit_cents",
+            "status": "status",
+            "is_internal": "is_internal",
+            "internal_notes": "internal_notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-250 · Small Business Job Profitability Review application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Reviews",
+          "description": "Read-only reporting view bound to SQLite table \"reviews\" in FL-250 · Small Business Job Profitability Review. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "job_id",
+          "type": "linked_record",
+          "label": "Job",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:jobs",
+            "displayFieldIds": [
+              "title",
+              "customer_name"
+            ]
+          }
+        },
+        {
+          "id": "review_code",
+          "type": "short_text",
+          "label": "Review Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "review_date",
+          "type": "date",
+          "label": "Review Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "largest_variance_category",
+          "type": "short_text",
+          "label": "Largest Variance Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "largest_variance_cents",
+          "type": "number",
+          "label": "Largest Variance (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "variance_summary",
+          "type": "long_text",
+          "label": "Variance Summary",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "assumption_findings",
+          "type": "short_text",
+          "label": "Assumption Findings",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reuse_recommendation",
+          "type": "short_text",
+          "label": "Reuse Recommendation",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "snapshot_approved_revenue_cents",
+          "type": "number",
+          "label": "Snapshot Approved Revenue (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "snapshot_proposed_extras_cents",
+          "type": "number",
+          "label": "Snapshot Proposed Extras (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "snapshot_actual_cost_cents",
+          "type": "number",
+          "label": "Snapshot Actual Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "snapshot_gross_profit_cents",
+          "type": "number",
+          "label": "Snapshot Gross Profit (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Reviews",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:reviews",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Reviews by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:reviews",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Reviews",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:reviews",
+                "titleField": "review_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-250-job-profitability-review-app",
+      "name": "FL-250 · Small Business Job Profitability Review",
+      "description": "Compare accepted estimates against recorded labour, materials, subcontractors, and customer-accepted extras with variance reviews and actual-quantity estimate reuse.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-250-job-profitability-review-forms",
+      "name": "FL-250 · Small Business Job Profitability Review Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-250 · Small Business Job Profitability Review's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-250-job-profitability-review-app",
+        "linkedSoftnAppId": "@packApp:fl-250-job-profitability-review-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "jobs",
+          "displayName": "Jobs",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "estimates",
+          "displayName": "Estimates",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "cost-lines",
+          "displayName": "Cost Lines",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "time-entries",
+          "displayName": "Time Entries",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "extras",
+          "displayName": "Extras",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "reviews",
+          "displayName": "Reviews",
+          "sortOrder": 5,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_jobs",
+          "kind": "chart",
+          "name": "Total Jobs",
+          "spec": {
+            "formId": "@pack:jobs",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_jobs",
+          "kind": "chart",
+          "name": "Jobs by Status",
+          "spec": {
+            "formId": "@pack:jobs",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_estimates",
+          "kind": "chart",
+          "name": "Total Estimates",
+          "spec": {
+            "formId": "@pack:estimates",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_estimates",
+          "kind": "chart",
+          "name": "Estimates by Category",
+          "spec": {
+            "formId": "@pack:estimates",
+            "viz": "bar",
+            "groupBy": {
+              "field": "category",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_cost_lines",
+          "kind": "chart",
+          "name": "Total Cost Lines",
+          "spec": {
+            "formId": "@pack:cost-lines",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_time_entries",
+          "kind": "chart",
+          "name": "Total Time Entries",
+          "spec": {
+            "formId": "@pack:time-entries",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Jobs",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:jobs",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Jobs by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:jobs",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Estimates",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:estimates",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Estimates by Category",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:estimates",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Cost Lines",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:cost-lines",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Time Entries",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:time-entries",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "jobs",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "jobs",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "estimates",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "estimates",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "cost-lines",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "cost-lines",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "time-entries",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "time-entries",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "extras",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "extras",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "reviews",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "reviews",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "jobs",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "jobs",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "estimates",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "estimates",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "cost-lines",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "cost-lines",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "time-entries",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "time-entries",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "extras",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "extras",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "reviews",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "reviews",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

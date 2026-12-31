@@ -1,0 +1,65 @@
+{
+    "id": "fl-292-website-redirect-migration-checks",
+    "slug": "fl-292-website-redirect-migration-checks",
+    "catalogueId": "FL-292",
+    "name": "Website Redirect & Migration Checks",
+    "shortName": "Website Redirect & Migration Checks",
+    "description": "Import old and new URL inventories with client-provided check results (no active crawling). Pair redirects to intended target pages, detect chains, loops, and intentional many-to-one targets, and issue a launch exception list with approvals.",
+    "icon": "ArrowRightLeft",
+    "category": "Technology and agencies",
+    "tags": [
+        "fl-292",
+        "website-migration",
+        "redirects",
+        "seo-continuity",
+        "url-inventory",
+        "launch-qa"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-292-website-redirect-migration-checks.softn",
+    "softnArchiveSha256": "1a3ab31cb921ef2162c363ead75885978636e502ff3abe8f6b478d9533176fcb",
+    "softnPackAppId": "fl-292-website-redirect-migration-checks-app",
+    "formsPackAppId": "fl-292-website-redirect-migration-checks-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "migrations": 2,
+            "targets": 7,
+            "old_urls": 11,
+            "observed_results": 10,
+            "exceptions": 5,
+            "approvals": 1
+        }
+    },
+    "tables": [
+        "migrations",
+        "targets",
+        "old_urls",
+        "observed_results",
+        "exceptions",
+        "approvals"
+    ],
+    "writableTables": [
+        "migrations"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

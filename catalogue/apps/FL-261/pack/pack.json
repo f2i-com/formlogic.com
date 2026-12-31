@@ -1,0 +1,66 @@
+{
+    "id": "fl-261-mine-fuel-tank-bowser-reconciliation",
+    "slug": "fl-261-mine-fuel-tank-bowser-reconciliation",
+    "catalogueId": "FL-261",
+    "name": "Mine Fuel Tank & Bowser Reconciliation",
+    "shortName": "Mine Fuel Tank & Bowser Reconciliation",
+    "description": "Balance opening dip, tanker deliveries, pump meters, equipment issues, and closing dip per shift. Trace shortfalls and meter-vs-ticket gaps to the exact shift and dispenser without altering original readings.",
+    "icon": "Fuel",
+    "category": "Quarries and fleet",
+    "tags": [
+        "fl-261",
+        "fuel-reconciliation",
+        "mining",
+        "bulk-storage",
+        "bowser-meters"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-261-mine-fuel-tank-bowser-reconciliation.softn",
+    "softnArchiveSha256": "19f4bc1cacfd4f6993420f30793b105b8f4775aa5ae8b8358106d16cf006c02f",
+    "softnPackAppId": "fl-261-mine-fuel-tank-bowser-reconciliation-app",
+    "formsPackAppId": "fl-261-mine-fuel-tank-bowser-reconciliation-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Perth",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "tanks": 3,
+            "shifts": 4,
+            "dips": 7,
+            "deliveries": 3,
+            "meters": 10,
+            "issues": 6,
+            "variances": 2
+        }
+    },
+    "tables": [
+        "tanks",
+        "shifts",
+        "dips",
+        "deliveries",
+        "meters",
+        "issues",
+        "variances"
+    ],
+    "writableTables": [
+        "tanks"
+    ],
+    "formCount": 7,
+    "appCount": 2,
+    "screenshots": []
+}

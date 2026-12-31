@@ -1,0 +1,62 @@
+{
+    "id": "fl-331-sports-referee-appointments-match-fees",
+    "slug": "fl-331-sports-referee-appointments-match-fees",
+    "catalogueId": "FL-331",
+    "name": "Sports Referee Appointments & Match Fees",
+    "shortName": "Sports Referee Appointments & Match Fees",
+    "description": "Fill referee and assistant positions from availability, record club and date exclusions, check travel gaps between grounds, reconcile played versus unplayed appearances, and produce versioned match fee sheets.",
+    "icon": "ClipboardCheck",
+    "category": "Clubs & Recreation",
+    "tags": [
+        "fl-331"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-331-sports-referee-appointments-match-fees.softn",
+    "softnArchiveSha256": "0d790684d68537157601b70beb8c0bf5aad469703b067fba43335893d624009c",
+    "softnPackAppId": "fl-331-sports-referee-appointments-match-fees-app",
+    "formsPackAppId": "fl-331-sports-referee-appointments-match-fees-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "seed": "required",
+        "loadEndpoint": "/api/sample/load",
+        "resetEndpoint": "/api/sample/reset",
+        "expectedRows": {
+            "venues": 3,
+            "venue_travel_times": 3,
+            "officiating_roles": 3,
+            "officials": 4,
+            "official_exclusions": 2,
+            "fixtures": 4,
+            "assignments": 6,
+            "appearances": 6,
+            "fee_sheets": 3
+        }
+    },
+    "tables": [
+        "venues",
+        "venue_travel_times",
+        "officiating_roles",
+        "officials",
+        "official_exclusions",
+        "fixtures",
+        "assignments",
+        "appearances",
+        "fee_sheets"
+    ],
+    "writableTables": [
+        "venues"
+    ],
+    "formCount": 9,
+    "appCount": 2,
+    "screenshots": []
+}

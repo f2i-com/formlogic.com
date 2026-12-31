@@ -1,0 +1,2496 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-412-construction-daywork-dockets",
+        "name": "Construction Daywork Dockets (SoftN + Forms)",
+        "description": "Log labour, plant and materials against a field instruction. Capture who witnessed each quantity, hold disputed lines and draft a priced summary for the office while keeping internal markups concealed from field copies.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-412"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "field-instructions",
+            "title": "Field Instructions",
+            "icon": "ClipboardCheck",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"field_instructions\" in Construction Daywork Dockets.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Field Instructions",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-412-construction-daywork-dockets-app",
+                    "table": "field_instructions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "instruction_code": "instruction_code",
+                        "project_name": "project_name",
+                        "instruction_title": "instruction_title",
+                        "work_area": "work_area",
+                        "issued_by_name": "issued_by_name",
+                        "issued_date": "issued_date",
+                        "contact_email": "contact_email",
+                        "spec_url": "spec_url",
+                        "scope_summary": "scope_summary",
+                        "public_notes": "public_notes",
+                        "contract_variation_ref": "contract_variation_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Field Instructions",
+                    "description": "Synced live to SQLite table \"field_instructions\" in Construction Daywork Dockets. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "instruction_code",
+                    "type": "short_text",
+                    "label": "Instruction Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "project_name",
+                    "type": "short_text",
+                    "label": "Project Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "instruction_title",
+                    "type": "short_text",
+                    "label": "Instruction Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "work_area",
+                    "type": "short_text",
+                    "label": "Work Area",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_by_name",
+                    "type": "short_text",
+                    "label": "Issued By Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_date",
+                    "type": "date",
+                    "label": "Issued Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "spec_url",
+                    "type": "url",
+                    "label": "Spec URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "scope_summary",
+                    "type": "long_text",
+                    "label": "Scope Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contract_variation_ref",
+                    "type": "short_text",
+                    "label": "Contract Variation Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Field Instructions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:field-instructions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Field Instructions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:field-instructions",
+                                "titleField": "instruction_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "daywork-rates",
+            "title": "Daywork Rates",
+            "icon": "ClipboardCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"daywork_rates\" in Construction Daywork Dockets.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Daywork Rates",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-412-construction-daywork-dockets-app",
+                    "table": "daywork_rates",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "rate_code": "rate_code",
+                        "resource_category": "resource_category",
+                        "resource_name": "resource_name",
+                        "unit_label": "unit_label",
+                        "unit_rate_cents": "unit_rate_cents",
+                        "currency_code": "currency_code",
+                        "internal_markup_bps": "internal_markup_bps",
+                        "private_rate_notes": "private_rate_notes",
+                        "effective_from": "effective_from",
+                        "status": "status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "schedule_clause_ref": "schedule_clause_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Construction Daywork Dockets application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Daywork Rates",
+                    "description": "Read-only reporting view bound to SQLite table \"daywork_rates\" in Construction Daywork Dockets. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "rate_code",
+                    "type": "short_text",
+                    "label": "Rate Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "resource_category",
+                    "type": "short_text",
+                    "label": "Resource Category",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "resource_name",
+                    "type": "short_text",
+                    "label": "Resource Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_label",
+                    "type": "short_text",
+                    "label": "Unit Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_rate_cents",
+                    "type": "number",
+                    "label": "Unit Rate (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "currency_code",
+                    "type": "short_text",
+                    "label": "Currency Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_markup_bps",
+                    "type": "number",
+                    "label": "Internal Markup Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "private_rate_notes",
+                    "type": "long_text",
+                    "label": "Private Rate Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_from",
+                    "type": "short_text",
+                    "label": "Effective From",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "schedule_clause_ref",
+                    "type": "short_text",
+                    "label": "Schedule Clause Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Daywork Rates",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:daywork-rates",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Daywork Rates by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:daywork-rates",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Daywork Rates",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:daywork-rates",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "daywork-dockets",
+            "title": "Daywork Dockets",
+            "icon": "ClipboardCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"daywork_dockets\" in Construction Daywork Dockets.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Daywork Dockets",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-412-construction-daywork-dockets-app",
+                    "table": "daywork_dockets",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "docket_code": "docket_code",
+                        "instruction_id": "instruction_id",
+                        "work_date": "work_date",
+                        "shift_label": "shift_label",
+                        "supervisor_name": "supervisor_name",
+                        "work_location": "work_location",
+                        "work_description": "work_description",
+                        "weather_conditions": "weather_conditions",
+                        "currency_code": "currency_code",
+                        "line_count": "line_count",
+                        "open_disputes_count": "open_disputes_count",
+                        "recorded_base_cents": "recorded_base_cents",
+                        "acknowledged_base_cents": "acknowledged_base_cents",
+                        "pending_base_cents": "pending_base_cents",
+                        "disputed_base_cents": "disputed_base_cents",
+                        "acknowledged_markup_cents": "acknowledged_markup_cents",
+                        "pending_markup_cents": "pending_markup_cents",
+                        "acknowledged_office_cents": "acknowledged_office_cents",
+                        "pending_office_cents": "pending_office_cents",
+                        "commercial_disclaimer": "commercial_disclaimer",
+                        "private_docket_notes": "private_docket_notes",
+                        "was_locked": "was_locked",
+                        "was_completed": "was_completed",
+                        "was_cancelled": "was_cancelled",
+                        "status": "status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "site_diary_ref": "site_diary_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Construction Daywork Dockets application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Daywork Dockets",
+                    "description": "Read-only reporting view bound to SQLite table \"daywork_dockets\" in Construction Daywork Dockets. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "docket_code",
+                    "type": "short_text",
+                    "label": "Docket Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "instruction_id",
+                    "type": "linked_record",
+                    "label": "Instruction",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:field-instructions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "work_date",
+                    "type": "date",
+                    "label": "Work Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shift_label",
+                    "type": "short_text",
+                    "label": "Shift Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supervisor_name",
+                    "type": "short_text",
+                    "label": "Supervisor Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "work_location",
+                    "type": "short_text",
+                    "label": "Work Location",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "work_description",
+                    "type": "long_text",
+                    "label": "Work Description",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "weather_conditions",
+                    "type": "short_text",
+                    "label": "Weather Conditions",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency_code",
+                    "type": "short_text",
+                    "label": "Currency Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "line_count",
+                    "type": "number",
+                    "label": "Line Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "open_disputes_count",
+                    "type": "number",
+                    "label": "Open Disputes Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_base_cents",
+                    "type": "number",
+                    "label": "Recorded Base (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "acknowledged_base_cents",
+                    "type": "number",
+                    "label": "Acknowledged Base (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pending_base_cents",
+                    "type": "number",
+                    "label": "Pending Base (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "disputed_base_cents",
+                    "type": "number",
+                    "label": "Disputed Base (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "acknowledged_markup_cents",
+                    "type": "number",
+                    "label": "Acknowledged Markup (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pending_markup_cents",
+                    "type": "number",
+                    "label": "Pending Markup (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "acknowledged_office_cents",
+                    "type": "number",
+                    "label": "Acknowledged Office (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pending_office_cents",
+                    "type": "number",
+                    "label": "Pending Office (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "commercial_disclaimer",
+                    "type": "short_text",
+                    "label": "Commercial Disclaimer",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "private_docket_notes",
+                    "type": "long_text",
+                    "label": "Private Docket Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_completed",
+                    "type": "number",
+                    "label": "Was Completed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_cancelled",
+                    "type": "number",
+                    "label": "Was Cancelled",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "site_diary_ref",
+                    "type": "short_text",
+                    "label": "Site Diary Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Daywork Dockets",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:daywork-dockets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Daywork Dockets by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:daywork-dockets",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Daywork Dockets",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:daywork-dockets",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "resource-lines",
+            "title": "Resource Lines",
+            "icon": "ClipboardCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"resource_lines\" in Construction Daywork Dockets.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Resource Lines",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-412-construction-daywork-dockets-app",
+                    "table": "resource_lines",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "line_code": "line_code",
+                        "docket_id": "docket_id",
+                        "instruction_id": "instruction_id",
+                        "rate_id": "rate_id",
+                        "rate_code_snap": "rate_code_snap",
+                        "resource_category": "resource_category",
+                        "resource_description": "resource_description",
+                        "unit_label": "unit_label",
+                        "recorded_qty_hundredths": "recorded_qty_hundredths",
+                        "acknowledged_qty_hundredths": "acknowledged_qty_hundredths",
+                        "pending_qty_hundredths": "pending_qty_hundredths",
+                        "disputed_qty_hundredths": "disputed_qty_hundredths",
+                        "unit_rate_cents": "unit_rate_cents",
+                        "recorded_base_cents": "recorded_base_cents",
+                        "acknowledged_base_cents": "acknowledged_base_cents",
+                        "pending_base_cents": "pending_base_cents",
+                        "disputed_base_cents": "disputed_base_cents",
+                        "internal_markup_bps": "internal_markup_bps",
+                        "recorded_markup_cents": "recorded_markup_cents",
+                        "acknowledged_markup_cents": "acknowledged_markup_cents",
+                        "pending_markup_cents": "pending_markup_cents",
+                        "recorded_office_cents": "recorded_office_cents",
+                        "acknowledged_office_cents": "acknowledged_office_cents",
+                        "pending_office_cents": "pending_office_cents",
+                        "field_notes": "field_notes",
+                        "private_line_notes": "private_line_notes",
+                        "was_voided": "was_voided",
+                        "status": "status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "plant_asset_ref": "plant_asset_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Construction Daywork Dockets application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Resource Lines",
+                    "description": "Read-only reporting view bound to SQLite table \"resource_lines\" in Construction Daywork Dockets. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "line_code",
+                    "type": "short_text",
+                    "label": "Line Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "docket_id",
+                    "type": "linked_record",
+                    "label": "Docket",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:daywork-dockets",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "instruction_id",
+                    "type": "linked_record",
+                    "label": "Instruction",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:field-instructions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "rate_id",
+                    "type": "linked_record",
+                    "label": "Rate",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:daywork-rates",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "rate_code_snap",
+                    "type": "short_text",
+                    "label": "Rate Code Snap",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "resource_category",
+                    "type": "short_text",
+                    "label": "Resource Category",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "resource_description",
+                    "type": "long_text",
+                    "label": "Resource Description",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_label",
+                    "type": "short_text",
+                    "label": "Unit Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_qty_hundredths",
+                    "type": "number",
+                    "label": "Recorded Qty Hundredths",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "acknowledged_qty_hundredths",
+                    "type": "number",
+                    "label": "Acknowledged Qty Hundredths",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pending_qty_hundredths",
+                    "type": "number",
+                    "label": "Pending Qty Hundredths",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "disputed_qty_hundredths",
+                    "type": "number",
+                    "label": "Disputed Qty Hundredths",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_rate_cents",
+                    "type": "number",
+                    "label": "Unit Rate (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_base_cents",
+                    "type": "number",
+                    "label": "Recorded Base (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "acknowledged_base_cents",
+                    "type": "number",
+                    "label": "Acknowledged Base (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pending_base_cents",
+                    "type": "number",
+                    "label": "Pending Base (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "disputed_base_cents",
+                    "type": "number",
+                    "label": "Disputed Base (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_markup_bps",
+                    "type": "number",
+                    "label": "Internal Markup Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_markup_cents",
+                    "type": "number",
+                    "label": "Recorded Markup (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "acknowledged_markup_cents",
+                    "type": "number",
+                    "label": "Acknowledged Markup (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pending_markup_cents",
+                    "type": "number",
+                    "label": "Pending Markup (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_office_cents",
+                    "type": "number",
+                    "label": "Recorded Office (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "acknowledged_office_cents",
+                    "type": "number",
+                    "label": "Acknowledged Office (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pending_office_cents",
+                    "type": "number",
+                    "label": "Pending Office (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "field_notes",
+                    "type": "long_text",
+                    "label": "Field Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "private_line_notes",
+                    "type": "long_text",
+                    "label": "Private Line Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_voided",
+                    "type": "number",
+                    "label": "Was Voided",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "plant_asset_ref",
+                    "type": "short_text",
+                    "label": "Plant Asset Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Resource Lines",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:resource-lines",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Resource Lines by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:resource-lines",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Resource Lines",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:resource-lines",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "witness-records",
+            "title": "Witness Records",
+            "icon": "ClipboardCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"witness_records\" in Construction Daywork Dockets.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Witness Records",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-412-construction-daywork-dockets-app",
+                    "table": "witness_records",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "witness_code": "witness_code",
+                        "line_id": "line_id",
+                        "docket_id": "docket_id",
+                        "instruction_id": "instruction_id",
+                        "witness_name": "witness_name",
+                        "witness_organisation": "witness_organisation",
+                        "witness_role_title": "witness_role_title",
+                        "witnessed_date": "witnessed_date",
+                        "acknowledged_qty_hundredths": "acknowledged_qty_hundredths",
+                        "implies_commercial_approval": "implies_commercial_approval",
+                        "evidence_ref": "evidence_ref",
+                        "witness_notes": "witness_notes",
+                        "retracted_reason": "retracted_reason",
+                        "status": "status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "witness_badge_ref": "witness_badge_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Construction Daywork Dockets application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Witness Records",
+                    "description": "Read-only reporting view bound to SQLite table \"witness_records\" in Construction Daywork Dockets. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "witness_code",
+                    "type": "short_text",
+                    "label": "Witness Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "line_id",
+                    "type": "linked_record",
+                    "label": "Line",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:resource-lines",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "docket_id",
+                    "type": "linked_record",
+                    "label": "Docket",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:daywork-dockets",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "instruction_id",
+                    "type": "linked_record",
+                    "label": "Instruction",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:field-instructions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "witness_name",
+                    "type": "short_text",
+                    "label": "Witness Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "witness_organisation",
+                    "type": "short_text",
+                    "label": "Witness Organisation",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "witness_role_title",
+                    "type": "short_text",
+                    "label": "Witness Role Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "witnessed_date",
+                    "type": "date",
+                    "label": "Witnessed Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "acknowledged_qty_hundredths",
+                    "type": "number",
+                    "label": "Acknowledged Qty Hundredths",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "implies_commercial_approval",
+                    "type": "number",
+                    "label": "Implies Commercial Approval",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "evidence_ref",
+                    "type": "long_text",
+                    "label": "Evidence Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "witness_notes",
+                    "type": "long_text",
+                    "label": "Witness Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "retracted_reason",
+                    "type": "long_text",
+                    "label": "Retracted Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "witness_badge_ref",
+                    "type": "short_text",
+                    "label": "Witness Badge Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Witness Records",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:witness-records",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Witness Records by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:witness-records",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Witness Records",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:witness-records",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "line-disputes",
+            "title": "Line Disputes",
+            "icon": "ClipboardCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"line_disputes\" in Construction Daywork Dockets.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Line Disputes",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-412-construction-daywork-dockets-app",
+                    "table": "line_disputes",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "dispute_code": "dispute_code",
+                        "line_id": "line_id",
+                        "docket_id": "docket_id",
+                        "instruction_id": "instruction_id",
+                        "disputed_qty_hundredths": "disputed_qty_hundredths",
+                        "disputed_base_cents": "disputed_base_cents",
+                        "reason_category": "reason_category",
+                        "raised_by_name": "raised_by_name",
+                        "raised_date": "raised_date",
+                        "dispute_summary": "dispute_summary",
+                        "private_dispute_notes": "private_dispute_notes",
+                        "resolution_outcome": "resolution_outcome",
+                        "resolved_qty_hundredths": "resolved_qty_hundredths",
+                        "resolution_note": "resolution_note",
+                        "resolved_by": "resolved_by",
+                        "resolved_at": "resolved_at",
+                        "was_resolved": "was_resolved",
+                        "was_dismissed": "was_dismissed",
+                        "status": "status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "rfi_notice_ref": "rfi_notice_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Construction Daywork Dockets application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Line Disputes",
+                    "description": "Read-only reporting view bound to SQLite table \"line_disputes\" in Construction Daywork Dockets. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "dispute_code",
+                    "type": "short_text",
+                    "label": "Dispute Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "line_id",
+                    "type": "linked_record",
+                    "label": "Line",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:resource-lines",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "docket_id",
+                    "type": "linked_record",
+                    "label": "Docket",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:daywork-dockets",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "instruction_id",
+                    "type": "linked_record",
+                    "label": "Instruction",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:field-instructions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "disputed_qty_hundredths",
+                    "type": "number",
+                    "label": "Disputed Qty Hundredths",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "disputed_base_cents",
+                    "type": "number",
+                    "label": "Disputed Base (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reason_category",
+                    "type": "long_text",
+                    "label": "Reason Category",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "raised_by_name",
+                    "type": "short_text",
+                    "label": "Raised By Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "raised_date",
+                    "type": "date",
+                    "label": "Raised Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "dispute_summary",
+                    "type": "long_text",
+                    "label": "Dispute Summary",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "private_dispute_notes",
+                    "type": "long_text",
+                    "label": "Private Dispute Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolution_outcome",
+                    "type": "short_text",
+                    "label": "Resolution Outcome",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_qty_hundredths",
+                    "type": "number",
+                    "label": "Resolved Qty Hundredths",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolution_note",
+                    "type": "short_text",
+                    "label": "Resolution Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_by",
+                    "type": "short_text",
+                    "label": "Resolved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_at",
+                    "type": "short_text",
+                    "label": "Resolved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_resolved",
+                    "type": "number",
+                    "label": "Was Resolved",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_dismissed",
+                    "type": "number",
+                    "label": "Was Dismissed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rfi_notice_ref",
+                    "type": "short_text",
+                    "label": "Rfi Notice Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Line Disputes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:line-disputes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Line Disputes by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:line-disputes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Line Disputes",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:line-disputes",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "priced-summaries",
+            "title": "Priced Summaries",
+            "icon": "ClipboardCheck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"priced_summaries\" in Construction Daywork Dockets.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Priced Summaries",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-412-construction-daywork-dockets-app",
+                    "table": "priced_summaries",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "summary_code": "summary_code",
+                        "docket_id": "docket_id",
+                        "instruction_id": "instruction_id",
+                        "currency_code": "currency_code",
+                        "line_count": "line_count",
+                        "open_disputes_count": "open_disputes_count",
+                        "recorded_base_cents": "recorded_base_cents",
+                        "acknowledged_base_cents": "acknowledged_base_cents",
+                        "pending_base_cents": "pending_base_cents",
+                        "disputed_base_cents": "disputed_base_cents",
+                        "acknowledged_markup_cents": "acknowledged_markup_cents",
+                        "pending_markup_cents": "pending_markup_cents",
+                        "recorded_markup_cents": "recorded_markup_cents",
+                        "acknowledged_office_cents": "acknowledged_office_cents",
+                        "pending_office_cents": "pending_office_cents",
+                        "recorded_office_cents": "recorded_office_cents",
+                        "commercial_disclaimer": "commercial_disclaimer",
+                        "private_summary_notes": "private_summary_notes",
+                        "snapshot_json": "snapshot_json",
+                        "snapshot_sha256": "snapshot_sha256",
+                        "sealed_by": "sealed_by",
+                        "sealed_at": "sealed_at",
+                        "was_sealed": "was_sealed",
+                        "was_superseded": "was_superseded",
+                        "status": "status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "cost_code_ref": "cost_code_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Construction Daywork Dockets application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Priced Summaries",
+                    "description": "Read-only reporting view bound to SQLite table \"priced_summaries\" in Construction Daywork Dockets. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "summary_code",
+                    "type": "long_text",
+                    "label": "Summary Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "docket_id",
+                    "type": "linked_record",
+                    "label": "Docket",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:daywork-dockets",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "instruction_id",
+                    "type": "linked_record",
+                    "label": "Instruction",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:field-instructions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "currency_code",
+                    "type": "short_text",
+                    "label": "Currency Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "line_count",
+                    "type": "number",
+                    "label": "Line Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "open_disputes_count",
+                    "type": "number",
+                    "label": "Open Disputes Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_base_cents",
+                    "type": "number",
+                    "label": "Recorded Base (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "acknowledged_base_cents",
+                    "type": "number",
+                    "label": "Acknowledged Base (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pending_base_cents",
+                    "type": "number",
+                    "label": "Pending Base (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "disputed_base_cents",
+                    "type": "number",
+                    "label": "Disputed Base (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "acknowledged_markup_cents",
+                    "type": "number",
+                    "label": "Acknowledged Markup (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pending_markup_cents",
+                    "type": "number",
+                    "label": "Pending Markup (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_markup_cents",
+                    "type": "number",
+                    "label": "Recorded Markup (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "acknowledged_office_cents",
+                    "type": "number",
+                    "label": "Acknowledged Office (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pending_office_cents",
+                    "type": "number",
+                    "label": "Pending Office (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_office_cents",
+                    "type": "number",
+                    "label": "Recorded Office (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "commercial_disclaimer",
+                    "type": "short_text",
+                    "label": "Commercial Disclaimer",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "private_summary_notes",
+                    "type": "long_text",
+                    "label": "Private Summary Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_json",
+                    "type": "long_text",
+                    "label": "Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_sha256",
+                    "type": "short_text",
+                    "label": "Snapshot Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_by",
+                    "type": "short_text",
+                    "label": "Sealed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_at",
+                    "type": "short_text",
+                    "label": "Sealed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_sealed",
+                    "type": "number",
+                    "label": "Was Sealed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_superseded",
+                    "type": "number",
+                    "label": "Was Superseded",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cost_code_ref",
+                    "type": "short_text",
+                    "label": "Cost Code Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Priced Summaries",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:priced-summaries",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Priced Summaries by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:priced-summaries",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Priced Summaries",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:priced-summaries",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-412-construction-daywork-dockets-app",
+            "name": "Construction Daywork Dockets",
+            "description": "Log labour, plant and materials against a field instruction. Capture who witnessed each quantity, hold disputed lines and draft a priced summary for the office while keeping internal markups concealed from field copies.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-412-construction-daywork-dockets-forms",
+            "name": "Construction Daywork Dockets Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Construction Daywork Dockets's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-412-construction-daywork-dockets-app",
+                "linkedSoftnAppId": "@packApp:fl-412-construction-daywork-dockets-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "field-instructions",
+                    "displayName": "Field Instructions",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "daywork-rates",
+                    "displayName": "Daywork Rates",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "daywork-dockets",
+                    "displayName": "Daywork Dockets",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "resource-lines",
+                    "displayName": "Resource Lines",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "witness-records",
+                    "displayName": "Witness Records",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "line-disputes",
+                    "displayName": "Line Disputes",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "priced-summaries",
+                    "displayName": "Priced Summaries",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_field_instructions",
+                    "kind": "chart",
+                    "name": "Total Field Instructions",
+                    "spec": {
+                        "formId": "@pack:field-instructions",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_daywork_rates",
+                    "kind": "chart",
+                    "name": "Total Daywork Rates",
+                    "spec": {
+                        "formId": "@pack:daywork-rates",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_daywork_rates",
+                    "kind": "chart",
+                    "name": "Daywork Rates by Status",
+                    "spec": {
+                        "formId": "@pack:daywork-rates",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_daywork_dockets",
+                    "kind": "chart",
+                    "name": "Total Daywork Dockets",
+                    "spec": {
+                        "formId": "@pack:daywork-dockets",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_resource_lines",
+                    "kind": "chart",
+                    "name": "Total Resource Lines",
+                    "spec": {
+                        "formId": "@pack:resource-lines",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Field Instructions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:field-instructions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Daywork Rates",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:daywork-rates",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Daywork Rates by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:daywork-rates",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Daywork Dockets",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:daywork-dockets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Resource Lines",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:resource-lines",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "field-instructions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "field-instructions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "field-instructions",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "field-instructions",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "daywork-rates",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "daywork-rates",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "daywork-dockets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "daywork-dockets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "resource-lines",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "resource-lines",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "witness-records",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "witness-records",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "line-disputes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "line-disputes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "priced-summaries",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "priced-summaries",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "field-instructions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "field-instructions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "daywork-rates",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "daywork-rates",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "daywork-dockets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "daywork-dockets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "resource-lines",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "resource-lines",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "witness-records",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "witness-records",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "line-disputes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "line-disputes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "priced-summaries",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "priced-summaries",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

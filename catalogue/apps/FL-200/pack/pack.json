@@ -1,0 +1,42 @@
+{
+  "id": "fl-200-escape-room-sessions",
+  "slug": "fl-200-escape-room-sessions",
+  "catalogueId": "FL-200",
+  "name": "Escape Room Sessions & Puzzle Resets",
+  "shortName": "Escape Room Sessions & Puzzle Resets",
+  "description": "Escape room venue session board, game master assignments, live clue tracking, and mandatory prop-verified puzzle reset checklists preventing walk-in readiness when any required prop is missing.",
+  "icon": "KeyRound",
+  "category": "Events & entertainment",
+  "tags": [
+    "escape game",
+    "room turnaround",
+    "escape room",
+    "puzzle reset",
+    "walk-in"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-200-escape-room-sessions.softn",
+  "softnArchiveSha256": "4b256293621dc9ef89ce33a546083c8991edac769b52829d1f86e13c247b611f",
+  "softnPackAppId": "fl-200-escape-room-sessions-app",
+  "formsPackAppId": "fl-200-escape-room-sessions-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "rooms",
+    "room_props",
+    "hosts",
+    "parties",
+    "sessions",
+    "clues",
+    "resets",
+    "reset_items"
+  ],
+  "formCount": 8,
+  "appCount": 2,
+  "screenshots": []
+}

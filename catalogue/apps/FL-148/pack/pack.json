@@ -1,0 +1,39 @@
+{
+  "id": "fl-148-community-equipment-delivery",
+  "slug": "fl-148-community-equipment-delivery",
+  "catalogueId": "FL-148",
+  "name": "Community Equipment Delivery & Installation",
+  "shortName": "Community Equipment Delivery & Installation",
+  "description": "Home-adaptation equipment dispatch and installation tracker managing client sites, kit staging, mandatory fittings and substitution review, multi-visit installer routes, and completion sign-off sheets where a missing mandatory fitting leaves the installation open after delivery.",
+  "icon": "Truck",
+  "category": "Health & support service administration",
+  "tags": [
+    "home adaptations",
+    "equipment dispatch",
+    "community equipment",
+    "installations"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-148-community-equipment-delivery.softn",
+  "softnArchiveSha256": "1b35016fc588272ea3ae905b4c80632b48ac1c61bc8b7f704a173b84c2b9a220",
+  "softnPackAppId": "fl-148-community-equipment-delivery-app",
+  "formsPackAppId": "fl-148-community-equipment-delivery-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "sites",
+    "requests",
+    "kits",
+    "parts",
+    "visits",
+    "signoffs"
+  ],
+  "formCount": 6,
+  "appCount": 2,
+  "screenshots": []
+}

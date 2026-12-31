@@ -1,0 +1,66 @@
+{
+    "id": "fl-431-electronics-trade-in-grading-offers",
+    "slug": "fl-431-electronics-trade-in-grading-offers",
+    "catalogueId": "FL-431",
+    "name": "Electronics Trade-In Grading & Offers",
+    "shortName": "Electronics Trade-In Grading & Offers",
+    "description": "Apply versioned inspection rubrics to incoming second-hand electronics, calculate transparent deduplicated deductions against a staff-entered base price, assign device grades, and freeze time-limited acquisition offers until accepted or expired without accessing personal device contents.",
+    "icon": "Smartphone",
+    "category": "Electronics repair and reuse",
+    "tags": [
+        "fl-431",
+        "electronics-trade-in",
+        "device-grading",
+        "inspection-rubric",
+        "deductions",
+        "trade-in-offers",
+        "offer-expiry"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-431-electronics-trade-in-grading-offers.softn",
+    "softnArchiveSha256": "f6b8cf6f4b151d000017f15251c5bd45372cf47da29382a1315a4197602bacf0",
+    "softnPackAppId": "fl-431-electronics-trade-in-grading-offers-app",
+    "formsPackAppId": "fl-431-electronics-trade-in-grading-offers-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "grading_rubrics": 3,
+            "rubric_deductions": 8,
+            "trade_in_devices": 3,
+            "inspection_findings": 6,
+            "trade_in_offers": 3,
+            "offer_expiries": 4
+        }
+    },
+    "tables": [
+        "grading_rubrics",
+        "rubric_deductions",
+        "trade_in_devices",
+        "inspection_findings",
+        "trade_in_offers",
+        "offer_expiries"
+    ],
+    "writableTables": [
+        "trade_in_devices"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

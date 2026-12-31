@@ -1,0 +1,41 @@
+{
+  "id": "fl-222-legal-intake-conflict-review",
+  "slug": "fl-222-legal-intake-conflict-review",
+  "catalogueId": "FL-222",
+  "name": "Legal Matter Intake & Conflict Review",
+  "shortName": "Legal Matter Intake & Conflict Review",
+  "description": "Legal matter intake and conflict review console featuring restricted prospective party and alias capture, automated name/alias/ACN conflict screening that keeps every potential match unresolved until a reviewer records a decision, ethical wall and waiver governance, cleared matter opening with working-team assignment, manual trust retainers, restricted client portal, and pure-PHP formula-safe CSV exports.",
+  "icon": "Scale",
+  "category": "Professional & advisory services",
+  "tags": [
+    "law firm",
+    "matter opening",
+    "conflict check",
+    "legal intake",
+    "ethical wall"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-222-legal-intake-conflict-review.softn",
+  "softnArchiveSha256": "bab2fddd63bf267f9b68685f8f539aea0a09545c55e3753029f81bb0e11785c5",
+  "softnPackAppId": "fl-222-legal-intake-conflict-review-app",
+  "formsPackAppId": "fl-222-legal-intake-conflict-review-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "enquiries",
+    "matters",
+    "parties",
+    "aliases",
+    "matches",
+    "decisions",
+    "trust_retainers"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

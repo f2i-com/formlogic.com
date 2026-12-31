@@ -1,0 +1,40 @@
+{
+  "id": "fl-014-pest-control-visits",
+  "slug": "fl-014-pest-control-visits",
+  "catalogueId": "FL-014",
+  "name": "Pest Control Visit & Treatment History",
+  "shortName": "Pest Control Visit & Treatment History",
+  "description": "Pest management property floor-plan sketches, inspection point observations, chemical treatment logs, automatic carry-forward of inaccessible zones onto the next visit sheet, and room-and-date customer treatment history.",
+  "icon": "Shield",
+  "category": "Trades & home services",
+  "tags": [
+    "exterminator",
+    "pest inspection"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-014-pest-control-visits.softn",
+  "softnArchiveSha256": "a0cda4e3bf66e2c8dda4b52b564edd1be868c47242fe7653ce5d63891c468cbb",
+  "softnPackAppId": "fl-014-pest-control-visits-app",
+  "formsPackAppId": "fl-014-pest-control-visits-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "sites",
+    "zones",
+    "points",
+    "visits",
+    "visit_zones",
+    "observations",
+    "actions",
+    "charges",
+    "payments"
+  ],
+  "formCount": 9,
+  "appCount": 2,
+  "screenshots": []
+}

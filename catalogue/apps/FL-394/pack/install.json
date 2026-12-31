@@ -1,0 +1,2379 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-394-mural-wall-survey-colour-takeoff",
+        "name": "Mural Wall Survey & Colour Takeoff (SoftN + Forms)",
+        "description": "Survey mural walls, subtract doors and openings, divide surfaces into coloured regions, calculate paint quantities by colour and coat from entered coverage figures and waste factors, seal immutable takeoffs, and compare estimates against actual site usage.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-394",
+            "mural",
+            "wall-survey",
+            "colour-takeoff",
+            "sign-painting",
+            "paint-coverage",
+            "art-studio"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "paint-colours",
+            "title": "Paint Colours",
+            "icon": "Paintbrush",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"paint_colours\" in Mural Wall Survey & Colour Takeoff.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Paint Colours",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-394-mural-wall-survey-colour-takeoff-app",
+                    "table": "paint_colours",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "colour_code": "colour_code",
+                        "colour_name": "colour_name",
+                        "brand_name": "brand_name",
+                        "product_line": "product_line",
+                        "finish_type": "finish_type",
+                        "colour_hex": "colour_hex",
+                        "coverage_hundredths": "coverage_hundredths",
+                        "tin_size_ml": "tin_size_ml",
+                        "unit_price_per_litre_cents": "unit_price_per_litre_cents",
+                        "supplier_name": "supplier_name",
+                        "supplier_email": "supplier_email",
+                        "colour_notes": "colour_notes",
+                        "tds_url": "tds_url",
+                        "import_batch_ref": "import_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#9a462b",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Paint Colours",
+                    "description": "Synced live to SQLite table \"paint_colours\" in Mural Wall Survey & Colour Takeoff. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "colour_code",
+                    "type": "short_text",
+                    "label": "Colour Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "colour_name",
+                    "type": "short_text",
+                    "label": "Colour Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "brand_name",
+                    "type": "short_text",
+                    "label": "Brand Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "product_line",
+                    "type": "short_text",
+                    "label": "Product Line",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "finish_type",
+                    "type": "short_text",
+                    "label": "Finish Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "colour_hex",
+                    "type": "short_text",
+                    "label": "Colour Hex",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "coverage_hundredths",
+                    "type": "number",
+                    "label": "Coverage Hundredths",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tin_size_ml",
+                    "type": "number",
+                    "label": "Tin Size Ml",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_price_per_litre_cents",
+                    "type": "number",
+                    "label": "Unit Price Per Litre (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_name",
+                    "type": "short_text",
+                    "label": "Supplier Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_email",
+                    "type": "email",
+                    "label": "Supplier Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "colour_notes",
+                    "type": "long_text",
+                    "label": "Colour Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tds_url",
+                    "type": "url",
+                    "label": "Tds URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "import_batch_ref",
+                    "type": "short_text",
+                    "label": "Import Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Paint Colours",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:paint-colours",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Paint Colours",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:paint-colours",
+                                "titleField": "supplier_name",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "wall-surveys",
+            "title": "Wall Surveys",
+            "icon": "Paintbrush",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"wall_surveys\" in Mural Wall Survey & Colour Takeoff.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Wall Surveys",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-394-mural-wall-survey-colour-takeoff-app",
+                    "table": "wall_surveys",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "survey_code": "survey_code",
+                        "title": "title",
+                        "site_address": "site_address",
+                        "client_name": "client_name",
+                        "client_email": "client_email",
+                        "client_user_id": "client_user_id",
+                        "substrate_type": "substrate_type",
+                        "survey_date": "survey_date",
+                        "width_cm": "width_cm",
+                        "height_cm": "height_cm",
+                        "gross_area_cm2": "gross_area_cm2",
+                        "total_opening_area_cm2": "total_opening_area_cm2",
+                        "net_area_cm2": "net_area_cm2",
+                        "waste_factor_pct": "waste_factor_pct",
+                        "total_regions": "total_regions",
+                        "total_coats_area_cm2": "total_coats_area_cm2",
+                        "total_base_ml": "total_base_ml",
+                        "total_waste_ml": "total_waste_ml",
+                        "total_estimated_ml": "total_estimated_ml",
+                        "total_actual_ml": "total_actual_ml",
+                        "total_variance_ml": "total_variance_ml",
+                        "estimated_cost_cents": "estimated_cost_cents",
+                        "actual_cost_cents": "actual_cost_cents",
+                        "currency": "currency",
+                        "status": "status",
+                        "was_locked": "was_locked",
+                        "active_snapshot_id": "active_snapshot_id",
+                        "needs_reseal": "needs_reseal",
+                        "survey_notes": "survey_notes",
+                        "snapshot_json": "snapshot_json",
+                        "completed_at": "completed_at",
+                        "completed_by": "completed_by",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "external_ref": "external_ref",
+                        "primer_required": "primer_required"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Mural Wall Survey & Colour Takeoff application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#9a462b",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Wall Surveys",
+                    "description": "Read-only reporting view bound to SQLite table \"wall_surveys\" in Mural Wall Survey & Colour Takeoff. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "survey_code",
+                    "type": "short_text",
+                    "label": "Survey Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "site_address",
+                    "type": "long_text",
+                    "label": "Site Address",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "client_name",
+                    "type": "short_text",
+                    "label": "Client Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "client_email",
+                    "type": "email",
+                    "label": "Client Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "client_user_id",
+                    "type": "short_text",
+                    "label": "Client User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "substrate_type",
+                    "type": "short_text",
+                    "label": "Substrate Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "survey_date",
+                    "type": "date",
+                    "label": "Survey Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "width_cm",
+                    "type": "number",
+                    "label": "Width Cm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "height_cm",
+                    "type": "number",
+                    "label": "Height Cm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gross_area_cm2",
+                    "type": "number",
+                    "label": "Gross Area Cm2",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_opening_area_cm2",
+                    "type": "number",
+                    "label": "Total Opening Area Cm2",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "net_area_cm2",
+                    "type": "number",
+                    "label": "Net Area Cm2",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "waste_factor_pct",
+                    "type": "number",
+                    "label": "Waste Factor Pct",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_regions",
+                    "type": "number",
+                    "label": "Total Regions",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_coats_area_cm2",
+                    "type": "number",
+                    "label": "Total Coats Area Cm2",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_base_ml",
+                    "type": "number",
+                    "label": "Total Base Ml",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_waste_ml",
+                    "type": "number",
+                    "label": "Total Waste Ml",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_estimated_ml",
+                    "type": "number",
+                    "label": "Total Estimated Ml",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_actual_ml",
+                    "type": "number",
+                    "label": "Total Actual Ml",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_variance_ml",
+                    "type": "number",
+                    "label": "Total Variance Ml",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_cost_cents",
+                    "type": "number",
+                    "label": "Estimated Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "actual_cost_cents",
+                    "type": "number",
+                    "label": "Actual Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "active_snapshot_id",
+                    "type": "number",
+                    "label": "Active Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "needs_reseal",
+                    "type": "number",
+                    "label": "Needs Reseal",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "survey_notes",
+                    "type": "long_text",
+                    "label": "Survey Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_json",
+                    "type": "long_text",
+                    "label": "Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_at",
+                    "type": "short_text",
+                    "label": "Completed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_by",
+                    "type": "short_text",
+                    "label": "Completed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "external_ref",
+                    "type": "short_text",
+                    "label": "External Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "primer_required",
+                    "type": "number",
+                    "label": "Primer Required",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Wall Surveys",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:wall-surveys",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Wall Surveys by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:wall-surveys",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Wall Surveys",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:wall-surveys",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "wall-openings",
+            "title": "Wall Openings",
+            "icon": "Paintbrush",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"wall_openings\" in Mural Wall Survey & Colour Takeoff.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Wall Openings",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-394-mural-wall-survey-colour-takeoff-app",
+                    "table": "wall_openings",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "opening_code": "opening_code",
+                        "survey_id": "survey_id",
+                        "label": "label",
+                        "opening_type": "opening_type",
+                        "measurement_mode": "measurement_mode",
+                        "x_cm": "x_cm",
+                        "y_cm": "y_cm",
+                        "width_cm": "width_cm",
+                        "height_cm": "height_cm",
+                        "area_cm2": "area_cm2",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Mural Wall Survey & Colour Takeoff application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#9a462b",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Wall Openings",
+                    "description": "Read-only reporting view bound to SQLite table \"wall_openings\" in Mural Wall Survey & Colour Takeoff. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "opening_code",
+                    "type": "short_text",
+                    "label": "Opening Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "survey_id",
+                    "type": "linked_record",
+                    "label": "Survey",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:wall-surveys",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "label",
+                    "type": "short_text",
+                    "label": "Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "opening_type",
+                    "type": "short_text",
+                    "label": "Opening Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "measurement_mode",
+                    "type": "short_text",
+                    "label": "Measurement Mode",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "x_cm",
+                    "type": "number",
+                    "label": "X Cm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "y_cm",
+                    "type": "number",
+                    "label": "Y Cm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "width_cm",
+                    "type": "number",
+                    "label": "Width Cm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "height_cm",
+                    "type": "number",
+                    "label": "Height Cm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "area_cm2",
+                    "type": "number",
+                    "label": "Area Cm2",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Wall Openings",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:wall-openings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Wall Openings",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:wall-openings",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "opening_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "colour-regions",
+            "title": "Colour Regions",
+            "icon": "Paintbrush",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"colour_regions\" in Mural Wall Survey & Colour Takeoff.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Colour Regions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-394-mural-wall-survey-colour-takeoff-app",
+                    "table": "colour_regions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "region_code": "region_code",
+                        "survey_id": "survey_id",
+                        "colour_id": "colour_id",
+                        "region_name": "region_name",
+                        "measurement_mode": "measurement_mode",
+                        "x_cm": "x_cm",
+                        "y_cm": "y_cm",
+                        "width_cm": "width_cm",
+                        "height_cm": "height_cm",
+                        "gross_area_cm2": "gross_area_cm2",
+                        "manual_opening_deduction_cm2": "manual_opening_deduction_cm2",
+                        "opening_deduction_cm2": "opening_deduction_cm2",
+                        "net_area_cm2": "net_area_cm2",
+                        "coats": "coats",
+                        "coat_area_cm2": "coat_area_cm2",
+                        "coverage_override_hundredths": "coverage_override_hundredths",
+                        "applied_coverage_hundredths": "applied_coverage_hundredths",
+                        "base_ml": "base_ml",
+                        "waste_ml": "waste_ml",
+                        "total_estimated_ml": "total_estimated_ml",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Mural Wall Survey & Colour Takeoff application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#9a462b",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Colour Regions",
+                    "description": "Read-only reporting view bound to SQLite table \"colour_regions\" in Mural Wall Survey & Colour Takeoff. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "region_code",
+                    "type": "short_text",
+                    "label": "Region Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "survey_id",
+                    "type": "linked_record",
+                    "label": "Survey",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:wall-surveys",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "colour_id",
+                    "type": "linked_record",
+                    "label": "Colour",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:paint-colours",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "region_name",
+                    "type": "short_text",
+                    "label": "Region Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "measurement_mode",
+                    "type": "short_text",
+                    "label": "Measurement Mode",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "x_cm",
+                    "type": "number",
+                    "label": "X Cm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "y_cm",
+                    "type": "number",
+                    "label": "Y Cm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "width_cm",
+                    "type": "number",
+                    "label": "Width Cm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "height_cm",
+                    "type": "number",
+                    "label": "Height Cm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gross_area_cm2",
+                    "type": "number",
+                    "label": "Gross Area Cm2",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "manual_opening_deduction_cm2",
+                    "type": "number",
+                    "label": "Manual Opening Deduction Cm2",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "opening_deduction_cm2",
+                    "type": "number",
+                    "label": "Opening Deduction Cm2",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "net_area_cm2",
+                    "type": "number",
+                    "label": "Net Area Cm2",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "coats",
+                    "type": "number",
+                    "label": "Coats",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "coat_area_cm2",
+                    "type": "number",
+                    "label": "Coat Area Cm2",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "coverage_override_hundredths",
+                    "type": "number",
+                    "label": "Coverage Override Hundredths",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "applied_coverage_hundredths",
+                    "type": "number",
+                    "label": "Applied Coverage Hundredths",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "base_ml",
+                    "type": "number",
+                    "label": "Base Ml",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "waste_ml",
+                    "type": "number",
+                    "label": "Waste Ml",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_estimated_ml",
+                    "type": "number",
+                    "label": "Total Estimated Ml",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Colour Regions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:colour-regions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Colour Regions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:colour-regions",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "region_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "colour-takeoffs",
+            "title": "Colour Takeoffs",
+            "icon": "Paintbrush",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"colour_takeoffs\" in Mural Wall Survey & Colour Takeoff.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Colour Takeoffs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-394-mural-wall-survey-colour-takeoff-app",
+                    "table": "colour_takeoffs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "survey_id": "survey_id",
+                        "colour_id": "colour_id",
+                        "colour_code": "colour_code",
+                        "colour_name": "colour_name",
+                        "colour_hex": "colour_hex",
+                        "finish_type": "finish_type",
+                        "region_count": "region_count",
+                        "net_area_cm2": "net_area_cm2",
+                        "max_coats": "max_coats",
+                        "coat_area_cm2": "coat_area_cm2",
+                        "applied_coverage_hundredths": "applied_coverage_hundredths",
+                        "coat_breakdown_json": "coat_breakdown_json",
+                        "base_ml": "base_ml",
+                        "waste_ml": "waste_ml",
+                        "total_estimated_ml": "total_estimated_ml",
+                        "tin_size_ml": "tin_size_ml",
+                        "tins_needed": "tins_needed",
+                        "order_volume_ml": "order_volume_ml",
+                        "unit_price_per_litre_cents": "unit_price_per_litre_cents",
+                        "estimated_cost_cents": "estimated_cost_cents",
+                        "actual_used_ml": "actual_used_ml",
+                        "variance_ml": "variance_ml",
+                        "variance_vs_base_ml": "variance_vs_base_ml",
+                        "actual_coverage_hundredths": "actual_coverage_hundredths",
+                        "actual_cost_cents": "actual_cost_cents",
+                        "usage_status": "usage_status",
+                        "currency": "currency"
+                    },
+                    "createdAtColumn": null,
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Mural Wall Survey & Colour Takeoff application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#9a462b",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Colour Takeoffs",
+                    "description": "Read-only reporting view bound to SQLite table \"colour_takeoffs\" in Mural Wall Survey & Colour Takeoff. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "survey_id",
+                    "type": "linked_record",
+                    "label": "Survey",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:wall-surveys",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "colour_id",
+                    "type": "linked_record",
+                    "label": "Colour",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:paint-colours",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "colour_code",
+                    "type": "short_text",
+                    "label": "Colour Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "colour_name",
+                    "type": "short_text",
+                    "label": "Colour Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "colour_hex",
+                    "type": "short_text",
+                    "label": "Colour Hex",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "finish_type",
+                    "type": "short_text",
+                    "label": "Finish Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "region_count",
+                    "type": "number",
+                    "label": "Region Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "net_area_cm2",
+                    "type": "number",
+                    "label": "Net Area Cm2",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_coats",
+                    "type": "number",
+                    "label": "Max Coats",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "coat_area_cm2",
+                    "type": "number",
+                    "label": "Coat Area Cm2",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "applied_coverage_hundredths",
+                    "type": "number",
+                    "label": "Applied Coverage Hundredths",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "coat_breakdown_json",
+                    "type": "long_text",
+                    "label": "Coat Breakdown Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "base_ml",
+                    "type": "number",
+                    "label": "Base Ml",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "waste_ml",
+                    "type": "number",
+                    "label": "Waste Ml",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_estimated_ml",
+                    "type": "number",
+                    "label": "Total Estimated Ml",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tin_size_ml",
+                    "type": "number",
+                    "label": "Tin Size Ml",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tins_needed",
+                    "type": "number",
+                    "label": "Tins Needed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "order_volume_ml",
+                    "type": "number",
+                    "label": "Order Volume Ml",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_price_per_litre_cents",
+                    "type": "number",
+                    "label": "Unit Price Per Litre (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_cost_cents",
+                    "type": "number",
+                    "label": "Estimated Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "actual_used_ml",
+                    "type": "number",
+                    "label": "Actual Used Ml",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "variance_ml",
+                    "type": "number",
+                    "label": "Variance Ml",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "variance_vs_base_ml",
+                    "type": "number",
+                    "label": "Variance Vs Base Ml",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "actual_coverage_hundredths",
+                    "type": "number",
+                    "label": "Actual Coverage Hundredths",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "actual_cost_cents",
+                    "type": "number",
+                    "label": "Actual Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "usage_status",
+                    "type": "short_text",
+                    "label": "Usage Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Colour Takeoffs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:colour-takeoffs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Colour Takeoffs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:colour-takeoffs",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "colour_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "takeoff-snapshots",
+            "title": "Takeoff Snapshots",
+            "icon": "Paintbrush",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"takeoff_snapshots\" in Mural Wall Survey & Colour Takeoff.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Takeoff Snapshots",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-394-mural-wall-survey-colour-takeoff-app",
+                    "table": "takeoff_snapshots",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "snapshot_code": "snapshot_code",
+                        "survey_id": "survey_id",
+                        "revision": "revision",
+                        "width_cm": "width_cm",
+                        "height_cm": "height_cm",
+                        "gross_area_cm2": "gross_area_cm2",
+                        "total_opening_area_cm2": "total_opening_area_cm2",
+                        "net_area_cm2": "net_area_cm2",
+                        "waste_factor_pct": "waste_factor_pct",
+                        "total_regions": "total_regions",
+                        "total_base_ml": "total_base_ml",
+                        "total_waste_ml": "total_waste_ml",
+                        "total_estimated_ml": "total_estimated_ml",
+                        "estimated_cost_cents": "estimated_cost_cents",
+                        "currency": "currency",
+                        "estimator_note": "estimator_note",
+                        "sealed_by_name": "sealed_by_name",
+                        "snapshot_json": "snapshot_json",
+                        "status": "status",
+                        "sealed_by": "sealed_by",
+                        "sealed_at": "sealed_at"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Mural Wall Survey & Colour Takeoff application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#9a462b",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Takeoff Snapshots",
+                    "description": "Read-only reporting view bound to SQLite table \"takeoff_snapshots\" in Mural Wall Survey & Colour Takeoff. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_code",
+                    "type": "short_text",
+                    "label": "Snapshot Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "survey_id",
+                    "type": "linked_record",
+                    "label": "Survey",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:wall-surveys",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "revision",
+                    "type": "number",
+                    "label": "Revision",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "width_cm",
+                    "type": "number",
+                    "label": "Width Cm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "height_cm",
+                    "type": "number",
+                    "label": "Height Cm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "gross_area_cm2",
+                    "type": "number",
+                    "label": "Gross Area Cm2",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "total_opening_area_cm2",
+                    "type": "number",
+                    "label": "Total Opening Area Cm2",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "net_area_cm2",
+                    "type": "number",
+                    "label": "Net Area Cm2",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "waste_factor_pct",
+                    "type": "number",
+                    "label": "Waste Factor Pct",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "total_regions",
+                    "type": "number",
+                    "label": "Total Regions",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "total_base_ml",
+                    "type": "number",
+                    "label": "Total Base Ml",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "total_waste_ml",
+                    "type": "number",
+                    "label": "Total Waste Ml",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "total_estimated_ml",
+                    "type": "number",
+                    "label": "Total Estimated Ml",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_cost_cents",
+                    "type": "number",
+                    "label": "Estimated Cost (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimator_note",
+                    "type": "short_text",
+                    "label": "Estimator Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_by_name",
+                    "type": "short_text",
+                    "label": "Sealed By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_json",
+                    "type": "long_text",
+                    "label": "Snapshot Json",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_by",
+                    "type": "short_text",
+                    "label": "Sealed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_at",
+                    "type": "short_text",
+                    "label": "Sealed At",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Takeoff Snapshots",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:takeoff-snapshots",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Takeoff Snapshots by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:takeoff-snapshots",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Takeoff Snapshots",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:takeoff-snapshots",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "actual-usage-logs",
+            "title": "Actual Usage Logs",
+            "icon": "Paintbrush",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"actual_usage_logs\" in Mural Wall Survey & Colour Takeoff.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Actual Usage Logs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-394-mural-wall-survey-colour-takeoff-app",
+                    "table": "actual_usage_logs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "log_code": "log_code",
+                        "survey_id": "survey_id",
+                        "colour_id": "colour_id",
+                        "coat_number": "coat_number",
+                        "usage_date": "usage_date",
+                        "used_ml": "used_ml",
+                        "batch_lot_code": "batch_lot_code",
+                        "usage_note": "usage_note",
+                        "status": "status",
+                        "cancelled_reason": "cancelled_reason",
+                        "recorded_by": "recorded_by",
+                        "cancelled_by": "cancelled_by",
+                        "cancelled_at": "cancelled_at",
+                        "application_method": "application_method"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Mural Wall Survey & Colour Takeoff application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#9a462b",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Actual Usage Logs",
+                    "description": "Read-only reporting view bound to SQLite table \"actual_usage_logs\" in Mural Wall Survey & Colour Takeoff. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "log_code",
+                    "type": "short_text",
+                    "label": "Log Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "survey_id",
+                    "type": "linked_record",
+                    "label": "Survey",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:wall-surveys",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "colour_id",
+                    "type": "linked_record",
+                    "label": "Colour",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:paint-colours",
+                        "displayFieldIds": [
+                            "supplier_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "coat_number",
+                    "type": "number",
+                    "label": "Coat Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "usage_date",
+                    "type": "date",
+                    "label": "Usage Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "used_ml",
+                    "type": "number",
+                    "label": "Used Ml",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "batch_lot_code",
+                    "type": "short_text",
+                    "label": "Batch Lot Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "usage_note",
+                    "type": "short_text",
+                    "label": "Usage Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancelled_reason",
+                    "type": "long_text",
+                    "label": "Cancelled Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancelled_by",
+                    "type": "short_text",
+                    "label": "Cancelled By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancelled_at",
+                    "type": "short_text",
+                    "label": "Cancelled At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "application_method",
+                    "type": "short_text",
+                    "label": "Application Method",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Actual Usage Logs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:actual-usage-logs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Actual Usage Logs by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:actual-usage-logs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Actual Usage Logs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:actual-usage-logs",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-394-mural-wall-survey-colour-takeoff-app",
+            "name": "Mural Wall Survey & Colour Takeoff",
+            "description": "Survey mural walls, subtract doors and openings, divide surfaces into coloured regions, calculate paint quantities by colour and coat from entered coverage figures and waste factors, seal immutable takeoffs, and compare estimates against actual site usage.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#9a462b",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-394-mural-wall-survey-colour-takeoff-forms",
+            "name": "Mural Wall Survey & Colour Takeoff Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Mural Wall Survey & Colour Takeoff's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-394-mural-wall-survey-colour-takeoff-app",
+                "linkedSoftnAppId": "@packApp:fl-394-mural-wall-survey-colour-takeoff-app"
+            },
+            "theme": {
+                "primaryColor": "#9a462b",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "paint-colours",
+                    "displayName": "Paint Colours",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "wall-surveys",
+                    "displayName": "Wall Surveys",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "wall-openings",
+                    "displayName": "Wall Openings",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "colour-regions",
+                    "displayName": "Colour Regions",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "colour-takeoffs",
+                    "displayName": "Colour Takeoffs",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "takeoff-snapshots",
+                    "displayName": "Takeoff Snapshots",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "actual-usage-logs",
+                    "displayName": "Actual Usage Logs",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_paint_colours",
+                    "kind": "chart",
+                    "name": "Total Paint Colours",
+                    "spec": {
+                        "formId": "@pack:paint-colours",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_wall_surveys",
+                    "kind": "chart",
+                    "name": "Total Wall Surveys",
+                    "spec": {
+                        "formId": "@pack:wall-surveys",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_wall_surveys",
+                    "kind": "chart",
+                    "name": "Wall Surveys by Status",
+                    "spec": {
+                        "formId": "@pack:wall-surveys",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_wall_openings",
+                    "kind": "chart",
+                    "name": "Total Wall Openings",
+                    "spec": {
+                        "formId": "@pack:wall-openings",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_colour_regions",
+                    "kind": "chart",
+                    "name": "Total Colour Regions",
+                    "spec": {
+                        "formId": "@pack:colour-regions",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Paint Colours",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:paint-colours",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Wall Surveys",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:wall-surveys",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Wall Surveys by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:wall-surveys",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Wall Openings",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:wall-openings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Colour Regions",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:colour-regions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "paint-colours",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "paint-colours",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "paint-colours",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "paint-colours",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "wall-surveys",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "wall-surveys",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "wall-openings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "wall-openings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "colour-regions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "colour-regions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "colour-takeoffs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "colour-takeoffs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "takeoff-snapshots",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "takeoff-snapshots",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "actual-usage-logs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "actual-usage-logs",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "paint-colours",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "paint-colours",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "wall-surveys",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "wall-surveys",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "wall-openings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "wall-openings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "colour-regions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "colour-regions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "colour-takeoffs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "colour-takeoffs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "takeoff-snapshots",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "takeoff-snapshots",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "actual-usage-logs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "actual-usage-logs",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

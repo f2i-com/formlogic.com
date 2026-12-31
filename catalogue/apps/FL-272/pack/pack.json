@@ -1,0 +1,64 @@
+{
+    "id": "fl-272-building-materials-take-back-restocking-credits",
+    "slug": "fl-272-building-materials-take-back-restocking-credits",
+    "catalogueId": "FL-272",
+    "name": "Building Materials Take-Back & Restocking Credits",
+    "shortName": "Building Materials Take-Back & Restocking Credits",
+    "description": "Request supplier return permission by purchase line, consolidate site pickups, record percentage or fixed restocking deductions in integer cents, and chase supplier credit notes against expected balances.",
+    "icon": "PackageCheck",
+    "category": "Building and property",
+    "tags": [
+        "fl-272",
+        "building-materials",
+        "take-back",
+        "restocking-credits",
+        "construction-procurement"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-272-building-materials-take-back-restocking-credits.softn",
+    "softnArchiveSha256": "417ec8486b0746828bd3ffe16b46278fe67e078e86aeed9e63a5c4d88a291baf",
+    "softnPackAppId": "fl-272-building-materials-take-back-restocking-credits-app",
+    "formsPackAppId": "fl-272-building-materials-take-back-restocking-credits-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "purchase_lines": 4,
+            "returns": 4,
+            "pickups": 3,
+            "fees": 4,
+            "credits": 2,
+            "balances": 4
+        }
+    },
+    "tables": [
+        "purchase_lines",
+        "pickups",
+        "returns",
+        "fees",
+        "credits",
+        "balances"
+    ],
+    "writableTables": [
+        "purchase_lines"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

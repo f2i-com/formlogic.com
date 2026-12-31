@@ -1,0 +1,56 @@
+{
+    "id": "fl-333-pool-lane-hire-public-capacity",
+    "slug": "fl-333-pool-lane-hire-public-capacity",
+    "catalogueId": "FL-333",
+    "name": "Pool Lane Hire & Capacity",
+    "shortName": "Pool Lane Hire & Capacity",
+    "description": "Draw aquatic centre pool schedules by lane and time. Allocate simultaneous club sessions, maintenance closures, and public swimming lanes, then invoice actual lane-hours.",
+    "icon": "Waves",
+    "category": "Aquatic centre managers leasing space to clubs",
+    "tags": [
+        "fl-333"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-333-pool-lane-hire-public-capacity.softn",
+    "softnArchiveSha256": "003a3ab82d6a8d027dde530c7a1b24fb28bae7595ddea5d5955a283e83983048",
+    "softnPackAppId": "fl-333-pool-lane-hire-public-capacity-app",
+    "formsPackAppId": "fl-333-pool-lane-hire-public-capacity-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "seed": "required",
+        "endpoint": "/api/demo/load",
+        "resetEndpoint": "/api/demo/reset",
+        "expectedRows": {
+            "clubs": 3,
+            "pools": 2,
+            "lanes": 14,
+            "sessions": 3,
+            "closures": 1,
+            "lane_hour_invoices": 1
+        }
+    },
+    "tables": [
+        "clubs",
+        "pools",
+        "lanes",
+        "lane_hour_invoices",
+        "sessions",
+        "closures"
+    ],
+    "writableTables": [
+        "clubs"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

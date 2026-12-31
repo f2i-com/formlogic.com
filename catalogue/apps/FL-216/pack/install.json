@@ -1,0 +1,2223 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-216-uat-release-decisions",
+        "name": "FL-216 · User Acceptance Testing & Release Decisions (SoftN + Reports)",
+        "description": "Coordinate business-tester UAT scenarios across named software builds where a passing test on an earlier build can never satisfy a required retest, capture execution evidence, and issue auditable release decision records with unresolved exceptions clearly listed. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-216",
+            "FL-216",
+            "UAT",
+            "software sign-off",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "builds",
+            "title": "Builds",
+            "icon": "CheckCircle2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"builds\" in FL-216 · User Acceptance Testing & Release Decisions.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Builds",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-216-uat-release-decisions-app",
+                    "table": "builds",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "build_code": "build_code",
+                        "build_seq": "build_seq",
+                        "release_name": "release_name",
+                        "environment": "environment",
+                        "git_ref": "git_ref",
+                        "release_owner": "release_owner",
+                        "client_name": "client_name",
+                        "client_contact_email": "client_contact_email",
+                        "client_contact_phone": "client_contact_phone",
+                        "owner_user_id": "owner_user_id",
+                        "target_release_date": "target_release_date",
+                        "uat_start_date": "uat_start_date",
+                        "uat_fee_cents": "uat_fee_cents",
+                        "paid_cents": "paid_cents",
+                        "payment_status": "payment_status",
+                        "payment_method": "payment_method",
+                        "payment_ref": "payment_ref",
+                        "paid_date": "paid_date",
+                        "status": "status",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "release_notes_url": "release_notes_url"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-216 · User Acceptance Testing & Release Decisions application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Builds",
+                    "description": "Read-only reporting view bound to SQLite table \"builds\" in FL-216 · User Acceptance Testing & Release Decisions. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "build_code",
+                    "type": "short_text",
+                    "label": "Build Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "build_seq",
+                    "type": "number",
+                    "label": "Build Seq",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "release_name",
+                    "type": "short_text",
+                    "label": "Release Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "environment",
+                    "type": "short_text",
+                    "label": "Environment",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "git_ref",
+                    "type": "short_text",
+                    "label": "Git Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "release_owner",
+                    "type": "short_text",
+                    "label": "Release Owner",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "client_name",
+                    "type": "short_text",
+                    "label": "Client Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "client_contact_email",
+                    "type": "email",
+                    "label": "Client Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "client_contact_phone",
+                    "type": "phone",
+                    "label": "Client Contact Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "target_release_date",
+                    "type": "date",
+                    "label": "Target Release Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "uat_start_date",
+                    "type": "date",
+                    "label": "Uat Start Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "uat_fee_cents",
+                    "type": "number",
+                    "label": "Uat Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_cents",
+                    "type": "number",
+                    "label": "Paid (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_status",
+                    "type": "short_text",
+                    "label": "Payment Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_method",
+                    "type": "short_text",
+                    "label": "Payment Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_ref",
+                    "type": "short_text",
+                    "label": "Payment Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_date",
+                    "type": "date",
+                    "label": "Paid Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "release_notes_url",
+                    "type": "url",
+                    "label": "Release Notes URL",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Builds",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:builds",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Builds by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:builds",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Builds",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:builds",
+                                "titleField": "build_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "scenarios",
+            "title": "Scenarios",
+            "icon": "CheckCircle2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"scenarios\" in FL-216 · User Acceptance Testing & Release Decisions.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Scenarios",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-216-uat-release-decisions-app",
+                    "table": "scenarios",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "scenario_code": "scenario_code",
+                        "title": "title",
+                        "module_area": "module_area",
+                        "priority": "priority",
+                        "preconditions": "preconditions",
+                        "test_steps": "test_steps",
+                        "expected_result": "expected_result",
+                        "reviewer_role": "reviewer_role",
+                        "estimated_mins": "estimated_mins",
+                        "is_mandatory": "is_mandatory",
+                        "is_internal": "is_internal",
+                        "status": "status",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "acceptance_criteria_ref": "acceptance_criteria_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-216 · User Acceptance Testing & Release Decisions application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Scenarios",
+                    "description": "Read-only reporting view bound to SQLite table \"scenarios\" in FL-216 · User Acceptance Testing & Release Decisions. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "scenario_code",
+                    "type": "short_text",
+                    "label": "Scenario Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "module_area",
+                    "type": "short_text",
+                    "label": "Module Area",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "priority",
+                    "type": "short_text",
+                    "label": "Priority",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "preconditions",
+                    "type": "short_text",
+                    "label": "Preconditions",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "test_steps",
+                    "type": "short_text",
+                    "label": "Test Steps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_result",
+                    "type": "short_text",
+                    "label": "Expected Result",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reviewer_role",
+                    "type": "short_text",
+                    "label": "Reviewer Role",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_mins",
+                    "type": "number",
+                    "label": "Estimated Mins",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_mandatory",
+                    "type": "number",
+                    "label": "Is Mandatory",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_internal",
+                    "type": "number",
+                    "label": "Is Internal",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "acceptance_criteria_ref",
+                    "type": "short_text",
+                    "label": "Acceptance Criteria Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Scenarios",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:scenarios",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Scenarios by Priority",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:scenarios",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "priority",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Scenarios",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:scenarios",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "runs",
+            "title": "Runs",
+            "icon": "CheckCircle2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"runs\" in FL-216 · User Acceptance Testing & Release Decisions.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Runs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-216-uat-release-decisions-app",
+                    "table": "runs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "run_code": "run_code",
+                        "build_id": "build_id",
+                        "scenario_id": "scenario_id",
+                        "build_seq_snapshot": "build_seq_snapshot",
+                        "run_kind": "run_kind",
+                        "supersedes_run_id": "supersedes_run_id",
+                        "retest_reason": "retest_reason",
+                        "assigned_tester_name": "assigned_tester_name",
+                        "tester_role": "tester_role",
+                        "owner_user_id_snapshot": "owner_user_id_snapshot",
+                        "due_date": "due_date",
+                        "latest_outcome_id": "latest_outcome_id",
+                        "latest_outcome_build_id": "latest_outcome_build_id",
+                        "passed_on_build_id": "passed_on_build_id",
+                        "is_mandatory": "is_mandatory",
+                        "is_internal": "is_internal",
+                        "status": "status",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-216 · User Acceptance Testing & Release Decisions application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Runs",
+                    "description": "Read-only reporting view bound to SQLite table \"runs\" in FL-216 · User Acceptance Testing & Release Decisions. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "run_code",
+                    "type": "short_text",
+                    "label": "Run Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "build_id",
+                    "type": "linked_record",
+                    "label": "Build",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:builds",
+                        "displayFieldIds": [
+                            "build_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "scenario_id",
+                    "type": "linked_record",
+                    "label": "Scenario",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:scenarios",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "build_seq_snapshot",
+                    "type": "number",
+                    "label": "Build Seq Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "run_kind",
+                    "type": "short_text",
+                    "label": "Run Kind",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supersedes_run_id",
+                    "type": "short_text",
+                    "label": "Supersedes Run",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "retest_reason",
+                    "type": "long_text",
+                    "label": "Retest Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "assigned_tester_name",
+                    "type": "short_text",
+                    "label": "Assigned Tester Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tester_role",
+                    "type": "short_text",
+                    "label": "Tester Role",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id_snapshot",
+                    "type": "short_text",
+                    "label": "Owner User Id Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "due_date",
+                    "type": "date",
+                    "label": "Due Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "latest_outcome_id",
+                    "type": "short_text",
+                    "label": "Latest Outcome",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "latest_outcome_build_id",
+                    "type": "short_text",
+                    "label": "Latest Outcome Build",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "passed_on_build_id",
+                    "type": "short_text",
+                    "label": "Passed On Build",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_mandatory",
+                    "type": "number",
+                    "label": "Is Mandatory",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_internal",
+                    "type": "number",
+                    "label": "Is Internal",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Runs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:runs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Runs by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:runs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Runs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:runs",
+                                "titleField": "run_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "outcomes",
+            "title": "Outcomes",
+            "icon": "CheckCircle2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"outcomes\" in FL-216 · User Acceptance Testing & Release Decisions.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Outcomes",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-216-uat-release-decisions-app",
+                    "table": "outcomes",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "outcome_code": "outcome_code",
+                        "build_id": "build_id",
+                        "executed_build_id": "executed_build_id",
+                        "run_id": "run_id",
+                        "scenario_id": "scenario_id",
+                        "result": "result",
+                        "actual_outcome": "actual_outcome",
+                        "defect_ref": "defect_ref",
+                        "duration_mins": "duration_mins",
+                        "executed_by_name": "executed_by_name",
+                        "executed_by_role": "executed_by_role",
+                        "executed_at": "executed_at",
+                        "owner_user_id_snapshot": "owner_user_id_snapshot",
+                        "is_internal": "is_internal",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-216 · User Acceptance Testing & Release Decisions application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Outcomes",
+                    "description": "Read-only reporting view bound to SQLite table \"outcomes\" in FL-216 · User Acceptance Testing & Release Decisions. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "outcome_code",
+                    "type": "short_text",
+                    "label": "Outcome Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "build_id",
+                    "type": "linked_record",
+                    "label": "Build",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:builds",
+                        "displayFieldIds": [
+                            "build_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "executed_build_id",
+                    "type": "short_text",
+                    "label": "Executed Build",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "run_id",
+                    "type": "linked_record",
+                    "label": "Run",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:runs",
+                        "displayFieldIds": [
+                            "run_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "scenario_id",
+                    "type": "linked_record",
+                    "label": "Scenario",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:scenarios",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "result",
+                    "type": "short_text",
+                    "label": "Result",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "actual_outcome",
+                    "type": "short_text",
+                    "label": "Actual Outcome",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "defect_ref",
+                    "type": "short_text",
+                    "label": "Defect Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "duration_mins",
+                    "type": "number",
+                    "label": "Duration Mins",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "executed_by_name",
+                    "type": "short_text",
+                    "label": "Executed By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "executed_by_role",
+                    "type": "short_text",
+                    "label": "Executed By Role",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "executed_at",
+                    "type": "short_text",
+                    "label": "Executed At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id_snapshot",
+                    "type": "short_text",
+                    "label": "Owner User Id Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_internal",
+                    "type": "number",
+                    "label": "Is Internal",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Outcomes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:outcomes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Outcomes by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:outcomes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Outcomes",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:outcomes",
+                                "titleField": "outcome_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "evidence",
+            "title": "Evidence",
+            "icon": "CheckCircle2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"evidence\" in FL-216 · User Acceptance Testing & Release Decisions.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Evidence",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-216-uat-release-decisions-app",
+                    "table": "evidence",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "evidence_code": "evidence_code",
+                        "build_id": "build_id",
+                        "run_id": "run_id",
+                        "outcome_id": "outcome_id",
+                        "title": "title",
+                        "evidence_type": "evidence_type",
+                        "file_name": "file_name",
+                        "artifact_url": "artifact_url",
+                        "file_sha256": "file_sha256",
+                        "captured_by": "captured_by",
+                        "notes": "notes",
+                        "owner_user_id_snapshot": "owner_user_id_snapshot",
+                        "is_internal": "is_internal",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-216 · User Acceptance Testing & Release Decisions application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Evidence",
+                    "description": "Read-only reporting view bound to SQLite table \"evidence\" in FL-216 · User Acceptance Testing & Release Decisions. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "evidence_code",
+                    "type": "long_text",
+                    "label": "Evidence Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "build_id",
+                    "type": "linked_record",
+                    "label": "Build",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:builds",
+                        "displayFieldIds": [
+                            "build_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "run_id",
+                    "type": "linked_record",
+                    "label": "Run",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:runs",
+                        "displayFieldIds": [
+                            "run_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "outcome_id",
+                    "type": "linked_record",
+                    "label": "Outcome",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:outcomes",
+                        "displayFieldIds": [
+                            "outcome_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "evidence_type",
+                    "type": "long_text",
+                    "label": "Evidence Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "file_name",
+                    "type": "short_text",
+                    "label": "File Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "artifact_url",
+                    "type": "url",
+                    "label": "Artifact URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "file_sha256",
+                    "type": "short_text",
+                    "label": "File Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "captured_by",
+                    "type": "short_text",
+                    "label": "Captured By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id_snapshot",
+                    "type": "short_text",
+                    "label": "Owner User Id Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_internal",
+                    "type": "number",
+                    "label": "Is Internal",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Evidence",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:evidence",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Evidence by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:evidence",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Evidence",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:evidence",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "decisions",
+            "title": "Decisions",
+            "icon": "CheckCircle2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"decisions\" in FL-216 · User Acceptance Testing & Release Decisions.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Decisions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-216-uat-release-decisions-app",
+                    "table": "decisions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "decision_code": "decision_code",
+                        "build_id": "build_id",
+                        "decision": "decision",
+                        "decided_by_name": "decided_by_name",
+                        "decided_by_role": "decided_by_role",
+                        "summary_notes": "summary_notes",
+                        "unresolved_exceptions_json": "unresolved_exceptions_json",
+                        "unresolved_exceptions_count": "unresolved_exceptions_count",
+                        "passed_runs_count": "passed_runs_count",
+                        "failed_runs_count": "failed_runs_count",
+                        "pending_retests_count": "pending_retests_count",
+                        "waived_runs_count": "waived_runs_count",
+                        "decision_manifest_sha256": "decision_manifest_sha256",
+                        "decided_at": "decided_at",
+                        "owner_user_id_snapshot": "owner_user_id_snapshot",
+                        "status": "status",
+                        "rollback_plan_note": "rollback_plan_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-216 · User Acceptance Testing & Release Decisions application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Decisions",
+                    "description": "Read-only reporting view bound to SQLite table \"decisions\" in FL-216 · User Acceptance Testing & Release Decisions. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_code",
+                    "type": "short_text",
+                    "label": "Decision Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "build_id",
+                    "type": "linked_record",
+                    "label": "Build",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:builds",
+                        "displayFieldIds": [
+                            "build_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "decision",
+                    "type": "short_text",
+                    "label": "Decision",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "decided_by_name",
+                    "type": "short_text",
+                    "label": "Decided By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decided_by_role",
+                    "type": "short_text",
+                    "label": "Decided By Role",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "summary_notes",
+                    "type": "long_text",
+                    "label": "Summary Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unresolved_exceptions_json",
+                    "type": "long_text",
+                    "label": "Unresolved Exceptions Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unresolved_exceptions_count",
+                    "type": "number",
+                    "label": "Unresolved Exceptions Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "passed_runs_count",
+                    "type": "number",
+                    "label": "Passed Runs Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "failed_runs_count",
+                    "type": "number",
+                    "label": "Failed Runs Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pending_retests_count",
+                    "type": "number",
+                    "label": "Pending Retests Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "waived_runs_count",
+                    "type": "number",
+                    "label": "Waived Runs Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_manifest_sha256",
+                    "type": "short_text",
+                    "label": "Decision Manifest Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decided_at",
+                    "type": "short_text",
+                    "label": "Decided At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id_snapshot",
+                    "type": "short_text",
+                    "label": "Owner User Id Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rollback_plan_note",
+                    "type": "short_text",
+                    "label": "Rollback Plan Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Decisions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:decisions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Decisions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:decisions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Decisions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:decisions",
+                                "titleField": "decision_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "exception-waivers",
+            "title": "Exception Waivers",
+            "icon": "CheckCircle2",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"exception_waivers\" in FL-216 · User Acceptance Testing & Release Decisions.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Exception Waivers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-216-uat-release-decisions-app",
+                    "table": "exception_waivers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "waiver_code": "waiver_code",
+                        "build_id": "build_id",
+                        "run_id": "run_id",
+                        "risk_level": "risk_level",
+                        "justification": "justification",
+                        "mitigation_plan": "mitigation_plan",
+                        "approved_by": "approved_by",
+                        "expiry_date": "expiry_date",
+                        "owner_user_id_snapshot": "owner_user_id_snapshot",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-216 · User Acceptance Testing & Release Decisions application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Exception Waivers",
+                    "description": "Read-only reporting view bound to SQLite table \"exception_waivers\" in FL-216 · User Acceptance Testing & Release Decisions. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "waiver_code",
+                    "type": "short_text",
+                    "label": "Waiver Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "build_id",
+                    "type": "linked_record",
+                    "label": "Build",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:builds",
+                        "displayFieldIds": [
+                            "build_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "run_id",
+                    "type": "linked_record",
+                    "label": "Run",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:runs",
+                        "displayFieldIds": [
+                            "run_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "risk_level",
+                    "type": "short_text",
+                    "label": "Risk Level",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "justification",
+                    "type": "short_text",
+                    "label": "Justification",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "mitigation_plan",
+                    "type": "short_text",
+                    "label": "Mitigation Plan",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_by",
+                    "type": "short_text",
+                    "label": "Approved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expiry_date",
+                    "type": "date",
+                    "label": "Expiry Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id_snapshot",
+                    "type": "short_text",
+                    "label": "Owner User Id Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Exception Waivers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:exception-waivers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Exception Waivers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:exception-waivers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Exception Waivers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:exception-waivers",
+                                "titleField": "waiver_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-216-uat-release-decisions-app",
+            "name": "FL-216 · User Acceptance Testing & Release Decisions",
+            "description": "Coordinate business-tester UAT scenarios across named software builds where a passing test on an earlier build can never satisfy a required retest, capture execution evidence, and issue auditable release decision records with unresolved exceptions clearly listed.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-216-uat-release-decisions-forms",
+            "name": "FL-216 · User Acceptance Testing & Release Decisions Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-216 · User Acceptance Testing & Release Decisions's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-216-uat-release-decisions-app",
+                "linkedSoftnAppId": "@packApp:fl-216-uat-release-decisions-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "builds",
+                    "displayName": "Builds",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "scenarios",
+                    "displayName": "Scenarios",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "runs",
+                    "displayName": "Runs",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "outcomes",
+                    "displayName": "Outcomes",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "evidence",
+                    "displayName": "Evidence",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "decisions",
+                    "displayName": "Decisions",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "exception-waivers",
+                    "displayName": "Exception Waivers",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_builds",
+                    "kind": "chart",
+                    "name": "Total Builds",
+                    "spec": {
+                        "formId": "@pack:builds",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_builds",
+                    "kind": "chart",
+                    "name": "Builds by Status",
+                    "spec": {
+                        "formId": "@pack:builds",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_scenarios",
+                    "kind": "chart",
+                    "name": "Total Scenarios",
+                    "spec": {
+                        "formId": "@pack:scenarios",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_scenarios",
+                    "kind": "chart",
+                    "name": "Scenarios by Priority",
+                    "spec": {
+                        "formId": "@pack:scenarios",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "priority",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_runs",
+                    "kind": "chart",
+                    "name": "Total Runs",
+                    "spec": {
+                        "formId": "@pack:runs",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_outcomes",
+                    "kind": "chart",
+                    "name": "Total Outcomes",
+                    "spec": {
+                        "formId": "@pack:outcomes",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Builds",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:builds",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Builds by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:builds",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Scenarios",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:scenarios",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Scenarios by Priority",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:scenarios",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "priority",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Runs",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:runs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Outcomes",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:outcomes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "builds",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "builds",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "scenarios",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "scenarios",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "runs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "runs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "outcomes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "outcomes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "evidence",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "evidence",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "decisions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "decisions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "exception-waivers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "exception-waivers",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "builds",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "builds",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "scenarios",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "scenarios",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "runs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "runs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "outcomes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "outcomes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "evidence",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "evidence",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "decisions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "decisions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "exception-waivers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "exception-waivers",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

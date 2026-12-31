@@ -1,0 +1,38 @@
+{
+  "id": "fl-056-open-home-follow-up",
+  "slug": "fl-056-open-home-follow-up",
+  "catalogueId": "FL-056",
+  "name": "Real Estate Open Home Follow-Up",
+  "shortName": "Real Estate Open Home Follow-Up",
+  "description": "Property-specific open home check-in kiosk, strict buyer contact consent enforcement, post-open callback queue, and anonymised vendor inspection feedback summaries.",
+  "icon": "Home",
+  "category": "Property, strata & storage",
+  "tags": [
+    "open house",
+    "buyer inspections"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-056-open-home-follow-up.softn",
+  "softnArchiveSha256": "bc39efc62eff04464c62ed0f5f68997ca36f781dadc4990e67a90db9890cd76c",
+  "softnPackAppId": "fl-056-open-home-follow-up-app",
+  "formsPackAppId": "fl-056-open-home-follow-up-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "listings",
+    "inspections",
+    "visitors",
+    "attendances",
+    "feedback",
+    "callbacks",
+    "vendor_summaries"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

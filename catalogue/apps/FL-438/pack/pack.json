@@ -1,0 +1,66 @@
+{
+    "id": "fl-438-exhibitor-lead-routing-follow-up-consent",
+    "slug": "fl-438-exhibitor-lead-routing-follow-up-consent",
+    "catalogueId": "FL-438",
+    "name": "Exhibitor Lead Routing & Follow-Up Consent",
+    "shortName": "Exhibitor Lead Routing & Follow-Up Consent",
+    "description": "Capture consent for each trade show exhibitor separately, route requested follow-ups into private exhibitor queues, export eligible referrals, and give organisers aggregate booth interest counts while keeping withdrawals permanently audited.",
+    "icon": "ShieldCheck",
+    "category": "Venues and attractions",
+    "tags": [
+        "fl-438",
+        "trade-show",
+        "exhibitor-leads",
+        "consent-routing",
+        "lead-export",
+        "sponsor-queues",
+        "event-privacy"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-438-exhibitor-lead-routing-follow-up-consent.softn",
+    "softnArchiveSha256": "d042a7e065e8ea9759a6f501ff520d732f734d0c9ae1d18ffb896e429d396e9c",
+    "softnPackAppId": "fl-438-exhibitor-lead-routing-follow-up-consent-app",
+    "formsPackAppId": "fl-438-exhibitor-lead-routing-follow-up-consent-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "exhibitors": 3,
+            "attendees": 4,
+            "booth_interactions": 8,
+            "consent_permissions": 4,
+            "follow_up_requests": 4,
+            "lead_exports": 2
+        }
+    },
+    "tables": [
+        "exhibitors",
+        "attendees",
+        "booth_interactions",
+        "consent_permissions",
+        "lead_exports",
+        "follow_up_requests"
+    ],
+    "writableTables": [
+        "exhibitors"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

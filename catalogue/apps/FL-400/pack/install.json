@@ -1,0 +1,2408 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-400-sail-loft-repair-measurement-history",
+        "name": "Sail Loft Repair & Measurement History (SoftN + Forms)",
+        "description": "Identify individual sails across boats, log measured dimensions and marked damage panels, issue repair worksheets, retain panel condition history across replacements, and track successive sail measurements.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-400",
+            "sail-loft",
+            "sailmaking",
+            "racing-club",
+            "sail-measurement",
+            "panel-repair",
+            "marine-operations"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "vessels",
+            "title": "Vessels",
+            "icon": "Compass",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"vessels\" in Sail Loft Repair & Measurement History.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Vessels",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-400-sail-loft-repair-measurement-history-app",
+                    "table": "vessels",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "vessel_code": "vessel_code",
+                        "vessel_name": "vessel_name",
+                        "sail_number": "sail_number",
+                        "boat_class": "boat_class",
+                        "home_club": "home_club",
+                        "loa_mm": "loa_mm",
+                        "owner_name": "owner_name",
+                        "owner_email": "owner_email",
+                        "vessel_notes": "vessel_notes",
+                        "registry_url": "registry_url",
+                        "import_batch_ref": "import_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#154360",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Vessels",
+                    "description": "Synced live to SQLite table \"vessels\" in Sail Loft Repair & Measurement History. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vessel_code",
+                    "type": "short_text",
+                    "label": "Vessel Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "vessel_name",
+                    "type": "short_text",
+                    "label": "Vessel Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sail_number",
+                    "type": "short_text",
+                    "label": "Sail Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "boat_class",
+                    "type": "short_text",
+                    "label": "Boat Class",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "home_club",
+                    "type": "short_text",
+                    "label": "Home Club",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "loa_mm",
+                    "type": "number",
+                    "label": "Loa Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_name",
+                    "type": "short_text",
+                    "label": "Owner Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_email",
+                    "type": "email",
+                    "label": "Owner Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vessel_notes",
+                    "type": "long_text",
+                    "label": "Vessel Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "registry_url",
+                    "type": "url",
+                    "label": "Registry URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "import_batch_ref",
+                    "type": "short_text",
+                    "label": "Import Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Vessels",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:vessels",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Vessels",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:vessels",
+                                "titleField": "business_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "sails",
+            "title": "Sails",
+            "icon": "Compass",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"sails\" in Sail Loft Repair & Measurement History.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Sails",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-400-sail-loft-repair-measurement-history-app",
+                    "table": "sails",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "sail_code": "sail_code",
+                        "sail_name": "sail_name",
+                        "sail_type": "sail_type",
+                        "cloth_material": "cloth_material",
+                        "cloth_weight_gsm": "cloth_weight_gsm",
+                        "cut_style": "cut_style",
+                        "current_vessel_id": "current_vessel_id",
+                        "current_vessel_code": "current_vessel_code",
+                        "current_vessel_name": "current_vessel_name",
+                        "built_date": "built_date",
+                        "nominal_luff_mm": "nominal_luff_mm",
+                        "nominal_leech_mm": "nominal_leech_mm",
+                        "nominal_foot_mm": "nominal_foot_mm",
+                        "nominal_area_hundredths": "nominal_area_hundredths",
+                        "latest_luff_mm": "latest_luff_mm",
+                        "latest_leech_mm": "latest_leech_mm",
+                        "latest_foot_mm": "latest_foot_mm",
+                        "latest_area_hundredths": "latest_area_hundredths",
+                        "panel_count": "panel_count",
+                        "replaced_panel_count": "replaced_panel_count",
+                        "open_inspection_count": "open_inspection_count",
+                        "repair_count": "repair_count",
+                        "completed_repair_count": "completed_repair_count",
+                        "measurement_count": "measurement_count",
+                        "transfer_count": "transfer_count",
+                        "status": "status",
+                        "was_retired": "was_retired",
+                        "sail_notes": "sail_notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "world_sailing_button": "world_sailing_button",
+                        "batten_count": "batten_count"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Sail Loft Repair & Measurement History application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#154360",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Sails",
+                    "description": "Read-only reporting view bound to SQLite table \"sails\" in Sail Loft Repair & Measurement History. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sail_code",
+                    "type": "short_text",
+                    "label": "Sail Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sail_name",
+                    "type": "short_text",
+                    "label": "Sail Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sail_type",
+                    "type": "short_text",
+                    "label": "Sail Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cloth_material",
+                    "type": "short_text",
+                    "label": "Cloth Material",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cloth_weight_gsm",
+                    "type": "number",
+                    "label": "Cloth Weight Gsm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cut_style",
+                    "type": "short_text",
+                    "label": "Cut Style",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_vessel_id",
+                    "type": "number",
+                    "label": "Current Vessel",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_vessel_code",
+                    "type": "short_text",
+                    "label": "Current Vessel Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "current_vessel_name",
+                    "type": "short_text",
+                    "label": "Current Vessel Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "built_date",
+                    "type": "date",
+                    "label": "Built Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "nominal_luff_mm",
+                    "type": "number",
+                    "label": "Nominal Luff Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "nominal_leech_mm",
+                    "type": "number",
+                    "label": "Nominal Leech Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "nominal_foot_mm",
+                    "type": "number",
+                    "label": "Nominal Foot Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "nominal_area_hundredths",
+                    "type": "number",
+                    "label": "Nominal Area Hundredths",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "latest_luff_mm",
+                    "type": "number",
+                    "label": "Latest Luff Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "latest_leech_mm",
+                    "type": "number",
+                    "label": "Latest Leech Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "latest_foot_mm",
+                    "type": "number",
+                    "label": "Latest Foot Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "latest_area_hundredths",
+                    "type": "number",
+                    "label": "Latest Area Hundredths",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "panel_count",
+                    "type": "number",
+                    "label": "Panel Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "replaced_panel_count",
+                    "type": "number",
+                    "label": "Replaced Panel Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "open_inspection_count",
+                    "type": "number",
+                    "label": "Open Inspection Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "repair_count",
+                    "type": "number",
+                    "label": "Repair Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_repair_count",
+                    "type": "number",
+                    "label": "Completed Repair Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "measurement_count",
+                    "type": "number",
+                    "label": "Measurement Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "transfer_count",
+                    "type": "number",
+                    "label": "Transfer Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_retired",
+                    "type": "number",
+                    "label": "Was Retired",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sail_notes",
+                    "type": "long_text",
+                    "label": "Sail Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "world_sailing_button",
+                    "type": "short_text",
+                    "label": "World Sailing Button",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "batten_count",
+                    "type": "number",
+                    "label": "Batten Count",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Sails",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sails",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Sails by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sails",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Sails",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:sails",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "sail-transfers",
+            "title": "Sail Transfers",
+            "icon": "Compass",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"sail_transfers\" in Sail Loft Repair & Measurement History.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Sail Transfers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-400-sail-loft-repair-measurement-history-app",
+                    "table": "sail_transfers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "sail_id": "sail_id",
+                        "from_vessel_id": "from_vessel_id",
+                        "from_vessel_code": "from_vessel_code",
+                        "from_vessel_name": "from_vessel_name",
+                        "to_vessel_id": "to_vessel_id",
+                        "to_vessel_code": "to_vessel_code",
+                        "to_vessel_name": "to_vessel_name",
+                        "transfer_date": "transfer_date",
+                        "reason": "reason",
+                        "recorded_by": "recorded_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Sail Loft Repair & Measurement History application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#154360",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Sail Transfers",
+                    "description": "Read-only reporting view bound to SQLite table \"sail_transfers\" in Sail Loft Repair & Measurement History. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sail_id",
+                    "type": "linked_record",
+                    "label": "Sail",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:sails",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "from_vessel_id",
+                    "type": "number",
+                    "label": "From Vessel",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "from_vessel_code",
+                    "type": "short_text",
+                    "label": "From Vessel Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "from_vessel_name",
+                    "type": "short_text",
+                    "label": "From Vessel Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "to_vessel_id",
+                    "type": "number",
+                    "label": "To Vessel",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "to_vessel_code",
+                    "type": "short_text",
+                    "label": "To Vessel Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "to_vessel_name",
+                    "type": "short_text",
+                    "label": "To Vessel Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "transfer_date",
+                    "type": "date",
+                    "label": "Transfer Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reason",
+                    "type": "long_text",
+                    "label": "Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Sail Transfers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sail-transfers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Sail Transfers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:sail-transfers",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "from_vessel_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "sail-panels",
+            "title": "Sail Panels",
+            "icon": "Compass",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"sail_panels\" in Sail Loft Repair & Measurement History.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Sail Panels",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-400-sail-loft-repair-measurement-history-app",
+                    "table": "sail_panels",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "panel_code": "panel_code",
+                        "sail_id": "sail_id",
+                        "slot_code": "slot_code",
+                        "panel_name": "panel_name",
+                        "zone": "zone",
+                        "generation": "generation",
+                        "supersedes_panel_id": "supersedes_panel_id",
+                        "cloth_spec": "cloth_spec",
+                        "stitch_spec": "stitch_spec",
+                        "area_hundredths": "area_hundredths",
+                        "installed_date": "installed_date",
+                        "replaced_date": "replaced_date",
+                        "panel_status": "panel_status",
+                        "condition_notes": "condition_notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Sail Loft Repair & Measurement History application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#154360",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Sail Panels",
+                    "description": "Read-only reporting view bound to SQLite table \"sail_panels\" in Sail Loft Repair & Measurement History. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "panel_code",
+                    "type": "short_text",
+                    "label": "Panel Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sail_id",
+                    "type": "linked_record",
+                    "label": "Sail",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:sails",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "slot_code",
+                    "type": "short_text",
+                    "label": "Slot Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "panel_name",
+                    "type": "short_text",
+                    "label": "Panel Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "zone",
+                    "type": "short_text",
+                    "label": "Zone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "generation",
+                    "type": "number",
+                    "label": "Generation",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supersedes_panel_id",
+                    "type": "number",
+                    "label": "Supersedes Panel",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cloth_spec",
+                    "type": "short_text",
+                    "label": "Cloth Spec",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "stitch_spec",
+                    "type": "short_text",
+                    "label": "Stitch Spec",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "area_hundredths",
+                    "type": "number",
+                    "label": "Area Hundredths",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "installed_date",
+                    "type": "date",
+                    "label": "Installed Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "replaced_date",
+                    "type": "date",
+                    "label": "Replaced Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "panel_status",
+                    "type": "short_text",
+                    "label": "Panel Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "condition_notes",
+                    "type": "long_text",
+                    "label": "Condition Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Sail Panels",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sail-panels",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Sail Panels",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:sail-panels",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "panel_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "panel-inspections",
+            "title": "Panel Inspections",
+            "icon": "Compass",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"panel_inspections\" in Sail Loft Repair & Measurement History.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Panel Inspections",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-400-sail-loft-repair-measurement-history-app",
+                    "table": "panel_inspections",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "inspection_code": "inspection_code",
+                        "sail_id": "sail_id",
+                        "panel_id": "panel_id",
+                        "panel_code_snapshot": "panel_code_snapshot",
+                        "panel_slot_snapshot": "panel_slot_snapshot",
+                        "panel_generation_snapshot": "panel_generation_snapshot",
+                        "vessel_id": "vessel_id",
+                        "vessel_code_snapshot": "vessel_code_snapshot",
+                        "vessel_name_snapshot": "vessel_name_snapshot",
+                        "inspection_date": "inspection_date",
+                        "defect_type": "defect_type",
+                        "severity": "severity",
+                        "damage_length_mm": "damage_length_mm",
+                        "marked_for_repair": "marked_for_repair",
+                        "inspector_name": "inspector_name",
+                        "observation_notes": "observation_notes",
+                        "status": "status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Sail Loft Repair & Measurement History application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#154360",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Panel Inspections",
+                    "description": "Read-only reporting view bound to SQLite table \"panel_inspections\" in Sail Loft Repair & Measurement History. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "inspection_code",
+                    "type": "short_text",
+                    "label": "Inspection Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sail_id",
+                    "type": "linked_record",
+                    "label": "Sail",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:sails",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "panel_id",
+                    "type": "linked_record",
+                    "label": "Panel",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:sail-panels",
+                        "displayFieldIds": [
+                            "business_code",
+                            "panel_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "panel_code_snapshot",
+                    "type": "short_text",
+                    "label": "Panel Code Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "panel_slot_snapshot",
+                    "type": "short_text",
+                    "label": "Panel Slot Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "panel_generation_snapshot",
+                    "type": "number",
+                    "label": "Panel Generation Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vessel_id",
+                    "type": "linked_record",
+                    "label": "Vessel",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:vessels",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "vessel_code_snapshot",
+                    "type": "short_text",
+                    "label": "Vessel Code Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vessel_name_snapshot",
+                    "type": "short_text",
+                    "label": "Vessel Name Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "inspection_date",
+                    "type": "date",
+                    "label": "Inspection Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "defect_type",
+                    "type": "short_text",
+                    "label": "Defect Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "severity",
+                    "type": "short_text",
+                    "label": "Severity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "damage_length_mm",
+                    "type": "number",
+                    "label": "Damage Length Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "marked_for_repair",
+                    "type": "number",
+                    "label": "Marked For Repair",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "inspector_name",
+                    "type": "short_text",
+                    "label": "Inspector Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "observation_notes",
+                    "type": "long_text",
+                    "label": "Observation Notes",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Panel Inspections",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:panel-inspections",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Panel Inspections by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:panel-inspections",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Panel Inspections",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:panel-inspections",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "repair-worksheets",
+            "title": "Repair Worksheets",
+            "icon": "Compass",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"repair_worksheets\" in Sail Loft Repair & Measurement History.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Repair Worksheets",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-400-sail-loft-repair-measurement-history-app",
+                    "table": "repair_worksheets",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "worksheet_code": "worksheet_code",
+                        "sail_id": "sail_id",
+                        "sail_code_snapshot": "sail_code_snapshot",
+                        "sail_name_snapshot": "sail_name_snapshot",
+                        "vessel_id": "vessel_id",
+                        "vessel_code_snapshot": "vessel_code_snapshot",
+                        "vessel_name_snapshot": "vessel_name_snapshot",
+                        "sail_number_snapshot": "sail_number_snapshot",
+                        "received_date": "received_date",
+                        "issued_date": "issued_date",
+                        "completed_date": "completed_date",
+                        "work_title": "work_title",
+                        "work_instructions": "work_instructions",
+                        "panel_ids_json": "panel_ids_json",
+                        "inspection_ids_json": "inspection_ids_json",
+                        "panel_summary": "panel_summary",
+                        "labour_minutes": "labour_minutes",
+                        "labour_cost_cents": "labour_cost_cents",
+                        "materials_cost_cents": "materials_cost_cents",
+                        "total_cost_cents": "total_cost_cents",
+                        "currency": "currency",
+                        "assigned_sailmaker": "assigned_sailmaker",
+                        "status": "status",
+                        "was_locked": "was_locked",
+                        "was_completed": "was_completed",
+                        "snapshot_json": "snapshot_json",
+                        "issued_by": "issued_by",
+                        "completed_by": "completed_by",
+                        "cancelled_by": "cancelled_by",
+                        "cancelled_at": "cancelled_at",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "cloth_lot_ref": "cloth_lot_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Sail Loft Repair & Measurement History application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#154360",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Repair Worksheets",
+                    "description": "Read-only reporting view bound to SQLite table \"repair_worksheets\" in Sail Loft Repair & Measurement History. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "worksheet_code",
+                    "type": "short_text",
+                    "label": "Worksheet Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sail_id",
+                    "type": "linked_record",
+                    "label": "Sail",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:sails",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "sail_code_snapshot",
+                    "type": "short_text",
+                    "label": "Sail Code Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sail_name_snapshot",
+                    "type": "short_text",
+                    "label": "Sail Name Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "vessel_id",
+                    "type": "linked_record",
+                    "label": "Vessel",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:vessels",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "vessel_code_snapshot",
+                    "type": "short_text",
+                    "label": "Vessel Code Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vessel_name_snapshot",
+                    "type": "short_text",
+                    "label": "Vessel Name Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sail_number_snapshot",
+                    "type": "short_text",
+                    "label": "Sail Number Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "received_date",
+                    "type": "date",
+                    "label": "Received Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_date",
+                    "type": "date",
+                    "label": "Issued Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_date",
+                    "type": "date",
+                    "label": "Completed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "work_title",
+                    "type": "short_text",
+                    "label": "Work Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "work_instructions",
+                    "type": "short_text",
+                    "label": "Work Instructions",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "panel_ids_json",
+                    "type": "long_text",
+                    "label": "Panel Ids Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "inspection_ids_json",
+                    "type": "long_text",
+                    "label": "Inspection Ids Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "panel_summary",
+                    "type": "long_text",
+                    "label": "Panel Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "labour_minutes",
+                    "type": "number",
+                    "label": "Labour Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "labour_cost_cents",
+                    "type": "number",
+                    "label": "Labour Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "materials_cost_cents",
+                    "type": "number",
+                    "label": "Materials Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_cost_cents",
+                    "type": "number",
+                    "label": "Total Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "assigned_sailmaker",
+                    "type": "short_text",
+                    "label": "Assigned Sailmaker",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_completed",
+                    "type": "number",
+                    "label": "Was Completed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_json",
+                    "type": "long_text",
+                    "label": "Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_by",
+                    "type": "short_text",
+                    "label": "Issued By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_by",
+                    "type": "short_text",
+                    "label": "Completed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancelled_by",
+                    "type": "short_text",
+                    "label": "Cancelled By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancelled_at",
+                    "type": "short_text",
+                    "label": "Cancelled At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cloth_lot_ref",
+                    "type": "short_text",
+                    "label": "Cloth Lot Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Repair Worksheets",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:repair-worksheets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Repair Worksheets by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:repair-worksheets",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Repair Worksheets",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:repair-worksheets",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "sail-measurements",
+            "title": "Sail Measurements",
+            "icon": "Compass",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"sail_measurements\" in Sail Loft Repair & Measurement History.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Sail Measurements",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-400-sail-loft-repair-measurement-history-app",
+                    "table": "sail_measurements",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "measurement_code": "measurement_code",
+                        "sail_id": "sail_id",
+                        "sail_code_snapshot": "sail_code_snapshot",
+                        "vessel_id": "vessel_id",
+                        "vessel_code_snapshot": "vessel_code_snapshot",
+                        "vessel_name_snapshot": "vessel_name_snapshot",
+                        "repair_id": "repair_id",
+                        "measurement_seq": "measurement_seq",
+                        "measurement_date": "measurement_date",
+                        "luff_mm": "luff_mm",
+                        "leech_mm": "leech_mm",
+                        "foot_mm": "foot_mm",
+                        "half_width_mm": "half_width_mm",
+                        "quarter_width_mm": "quarter_width_mm",
+                        "three_quarter_width_mm": "three_quarter_width_mm",
+                        "top_width_mm": "top_width_mm",
+                        "measured_area_hundredths": "measured_area_hundredths",
+                        "delta_luff_mm": "delta_luff_mm",
+                        "delta_leech_mm": "delta_leech_mm",
+                        "delta_foot_mm": "delta_foot_mm",
+                        "delta_area_hundredths": "delta_area_hundredths",
+                        "measurer_name": "measurer_name",
+                        "club_or_class_ref": "club_or_class_ref",
+                        "observation_notes": "observation_notes",
+                        "snapshot_json": "snapshot_json",
+                        "created_by": "created_by",
+                        "measurement_certificate_ref": "measurement_certificate_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Sail Loft Repair & Measurement History application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#154360",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Sail Measurements",
+                    "description": "Read-only reporting view bound to SQLite table \"sail_measurements\" in Sail Loft Repair & Measurement History. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "measurement_code",
+                    "type": "short_text",
+                    "label": "Measurement Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sail_id",
+                    "type": "linked_record",
+                    "label": "Sail",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:sails",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "sail_code_snapshot",
+                    "type": "short_text",
+                    "label": "Sail Code Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "vessel_id",
+                    "type": "linked_record",
+                    "label": "Vessel",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:vessels",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "vessel_code_snapshot",
+                    "type": "short_text",
+                    "label": "Vessel Code Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vessel_name_snapshot",
+                    "type": "short_text",
+                    "label": "Vessel Name Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "repair_id",
+                    "type": "number",
+                    "label": "Repair",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "measurement_seq",
+                    "type": "number",
+                    "label": "Measurement Seq",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "measurement_date",
+                    "type": "date",
+                    "label": "Measurement Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "luff_mm",
+                    "type": "number",
+                    "label": "Luff Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "leech_mm",
+                    "type": "number",
+                    "label": "Leech Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "foot_mm",
+                    "type": "number",
+                    "label": "Foot Mm",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "half_width_mm",
+                    "type": "number",
+                    "label": "Half Width Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quarter_width_mm",
+                    "type": "number",
+                    "label": "Quarter Width Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "three_quarter_width_mm",
+                    "type": "number",
+                    "label": "Three Quarter Width Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "top_width_mm",
+                    "type": "number",
+                    "label": "Top Width Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "measured_area_hundredths",
+                    "type": "number",
+                    "label": "Measured Area Hundredths",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "delta_luff_mm",
+                    "type": "number",
+                    "label": "Delta Luff Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delta_leech_mm",
+                    "type": "number",
+                    "label": "Delta Leech Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delta_foot_mm",
+                    "type": "number",
+                    "label": "Delta Foot Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delta_area_hundredths",
+                    "type": "number",
+                    "label": "Delta Area Hundredths",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "measurer_name",
+                    "type": "short_text",
+                    "label": "Measurer Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "club_or_class_ref",
+                    "type": "short_text",
+                    "label": "Club Or Class Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "observation_notes",
+                    "type": "long_text",
+                    "label": "Observation Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_json",
+                    "type": "long_text",
+                    "label": "Snapshot Json",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "measurement_certificate_ref",
+                    "type": "short_text",
+                    "label": "Measurement Certificate Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Sail Measurements",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sail-measurements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Sail Measurements",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:sail-measurements",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "measurement_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-400-sail-loft-repair-measurement-history-app",
+            "name": "Sail Loft Repair & Measurement History",
+            "description": "Identify individual sails across boats, log measured dimensions and marked damage panels, issue repair worksheets, retain panel condition history across replacements, and track successive sail measurements.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#154360",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-400-sail-loft-repair-measurement-history-forms",
+            "name": "Sail Loft Repair & Measurement History Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Sail Loft Repair & Measurement History's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-400-sail-loft-repair-measurement-history-app",
+                "linkedSoftnAppId": "@packApp:fl-400-sail-loft-repair-measurement-history-app"
+            },
+            "theme": {
+                "primaryColor": "#154360",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "vessels",
+                    "displayName": "Vessels",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "sails",
+                    "displayName": "Sails",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "sail-transfers",
+                    "displayName": "Sail Transfers",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "sail-panels",
+                    "displayName": "Sail Panels",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "panel-inspections",
+                    "displayName": "Panel Inspections",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "repair-worksheets",
+                    "displayName": "Repair Worksheets",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "sail-measurements",
+                    "displayName": "Sail Measurements",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_vessels",
+                    "kind": "chart",
+                    "name": "Total Vessels",
+                    "spec": {
+                        "formId": "@pack:vessels",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_sails",
+                    "kind": "chart",
+                    "name": "Total Sails",
+                    "spec": {
+                        "formId": "@pack:sails",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_sails",
+                    "kind": "chart",
+                    "name": "Sails by Status",
+                    "spec": {
+                        "formId": "@pack:sails",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_sail_transfers",
+                    "kind": "chart",
+                    "name": "Total Sail Transfers",
+                    "spec": {
+                        "formId": "@pack:sail-transfers",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_sail_panels",
+                    "kind": "chart",
+                    "name": "Total Sail Panels",
+                    "spec": {
+                        "formId": "@pack:sail-panels",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Vessels",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:vessels",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Sails",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:sails",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Sails by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:sails",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Sail Transfers",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:sail-transfers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Sail Panels",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:sail-panels",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "vessels",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "vessels",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "vessels",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "vessels",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "sails",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sails",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "sail-transfers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sail-transfers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "sail-panels",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sail-panels",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "panel-inspections",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "panel-inspections",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "repair-worksheets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "repair-worksheets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "sail-measurements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sail-measurements",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "vessels",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "vessels",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "sails",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sails",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "sail-transfers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sail-transfers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "sail-panels",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sail-panels",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "panel-inspections",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "panel-inspections",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "repair-worksheets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "repair-worksheets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "sail-measurements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sail-measurements",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

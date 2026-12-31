@@ -1,0 +1,40 @@
+{
+  "id": "fl-003-camera-lens-rental",
+  "slug": "fl-003-camera-lens-rental",
+  "catalogueId": "FL-003",
+  "name": "Camera & Lens Rental Checkout",
+  "shortName": "Camera & Lens Rental Checkout",
+  "description": "Camera and lens rental house checkout with serialised gear scanning, mount and sensor compatibility checks, side-by-side handover vs return kit comparisons, mid-hire lens substitution preserving per-unit custody history, separate damage and missing-accessory charges, and manual payment tracking.",
+  "icon": "Camera",
+  "category": "Equipment hire & lending",
+  "tags": [
+    "film gear",
+    "lens hire"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-003-camera-lens-rental.softn",
+  "softnArchiveSha256": "88fe3de5ddf31d88537083a64581e32a0a5d6a04e023eac989e9be1c55764980",
+  "softnPackAppId": "fl-003-camera-lens-rental-app",
+  "formsPackAppId": "fl-003-camera-lens-rental-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "gear",
+    "productions",
+    "kits",
+    "kit_members",
+    "kit_accessories",
+    "handovers",
+    "gear_custody_events",
+    "charges",
+    "payments"
+  ],
+  "formCount": 9,
+  "appCount": 2,
+  "screenshots": []
+}

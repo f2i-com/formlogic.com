@@ -1,0 +1,1797 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-295-website-content-expiry-scheduled-removal",
+        "name": "Website Content Expiry & Scheduled Removal (SoftN + Forms)",
+        "description": "Built for teams managing promotional websites. Track every live placement of an offer or seasonal asset, store approved replacement copy, schedule expiry milestones, assign human page verification checks, and generate redacted remaining-placement removal checklists without editing a CMS.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-295"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "content-owners",
+            "title": "Content Owners",
+            "icon": "Layers",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"content_owners\" in Website Content Expiry & Scheduled Removal.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Content Owners",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-295-website-content-expiry-scheduled-removal-app",
+                    "table": "content_owners",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "owner_code": "owner_code",
+                        "display_name": "display_name",
+                        "team_name": "team_name",
+                        "email": "email",
+                        "channel_scope": "channel_scope",
+                        "notes": "notes",
+                        "slack_handle": "slack_handle"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Content Owners",
+                    "description": "Synced live to SQLite table \"content_owners\" in Website Content Expiry & Scheduled Removal. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_code",
+                    "type": "short_text",
+                    "label": "Owner Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "display_name",
+                    "type": "short_text",
+                    "label": "Display Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "team_name",
+                    "type": "short_text",
+                    "label": "Team Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "email",
+                    "type": "email",
+                    "label": "Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "channel_scope",
+                    "type": "short_text",
+                    "label": "Channel Scope",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "slack_handle",
+                    "type": "short_text",
+                    "label": "Slack Handle",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Content Owners",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:content-owners",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Content Owners",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:content-owners",
+                                "titleField": "email",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "campaigns",
+            "title": "Campaigns",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"campaigns\" in Website Content Expiry & Scheduled Removal.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Campaigns",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-295-website-content-expiry-scheduled-removal-app",
+                    "table": "campaigns",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "campaign_code": "campaign_code",
+                        "title": "title",
+                        "campaign_type": "campaign_type",
+                        "owner_id": "owner_id",
+                        "published_on": "published_on",
+                        "expires_on": "expires_on",
+                        "removal_deadline": "removal_deadline",
+                        "replacement_summary": "replacement_summary",
+                        "status": "status",
+                        "total_placements": "total_placements",
+                        "open_placements": "open_placements",
+                        "removed_placements": "removed_placements",
+                        "overdue_placements": "overdue_placements",
+                        "verified_checks_count": "verified_checks_count",
+                        "estimated_risk_cents": "estimated_risk_cents",
+                        "notes": "notes",
+                        "tracking_tag": "tracking_tag"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Website Content Expiry & Scheduled Removal application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Campaigns",
+                    "description": "Read-only reporting view bound to SQLite table \"campaigns\" in Website Content Expiry & Scheduled Removal. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "campaign_code",
+                    "type": "short_text",
+                    "label": "Campaign Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "campaign_type",
+                    "type": "short_text",
+                    "label": "Campaign Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_id",
+                    "type": "number",
+                    "label": "Owner",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "published_on",
+                    "type": "short_text",
+                    "label": "Published On",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "expires_on",
+                    "type": "short_text",
+                    "label": "Expires On",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "removal_deadline",
+                    "type": "short_text",
+                    "label": "Removal Deadline",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "replacement_summary",
+                    "type": "long_text",
+                    "label": "Replacement Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_placements",
+                    "type": "number",
+                    "label": "Total Placements",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "open_placements",
+                    "type": "number",
+                    "label": "Open Placements",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "removed_placements",
+                    "type": "number",
+                    "label": "Removed Placements",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "overdue_placements",
+                    "type": "number",
+                    "label": "Overdue Placements",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "verified_checks_count",
+                    "type": "number",
+                    "label": "Verified Checks Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_risk_cents",
+                    "type": "number",
+                    "label": "Estimated Risk (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tracking_tag",
+                    "type": "short_text",
+                    "label": "Tracking Tag",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Campaigns",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:campaigns",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Campaigns by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:campaigns",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Campaigns",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:campaigns",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "placements",
+            "title": "Placements",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"placements\" in Website Content Expiry & Scheduled Removal.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Placements",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-295-website-content-expiry-scheduled-removal-app",
+                    "table": "placements",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "placement_code": "placement_code",
+                        "campaign_id": "campaign_id",
+                        "owner_id": "owner_id",
+                        "page_url": "page_url",
+                        "normalized_url": "normalized_url",
+                        "page_title": "page_title",
+                        "slot_label": "slot_label",
+                        "asset_type": "asset_type",
+                        "published_on": "published_on",
+                        "expires_on": "expires_on",
+                        "removal_deadline": "removal_deadline",
+                        "status": "status",
+                        "confirmed_removed_at": "confirmed_removed_at",
+                        "confirmed_by": "confirmed_by",
+                        "evidence_note": "evidence_note",
+                        "notes": "notes",
+                        "region_locale": "region_locale"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Website Content Expiry & Scheduled Removal application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Placements",
+                    "description": "Read-only reporting view bound to SQLite table \"placements\" in Website Content Expiry & Scheduled Removal. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "placement_code",
+                    "type": "short_text",
+                    "label": "Placement Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "campaign_id",
+                    "type": "linked_record",
+                    "label": "Campaign",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:campaigns",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_id",
+                    "type": "number",
+                    "label": "Owner",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "page_url",
+                    "type": "url",
+                    "label": "Page URL",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "normalized_url",
+                    "type": "url",
+                    "label": "Normalized URL",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "page_title",
+                    "type": "short_text",
+                    "label": "Page Title",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "slot_label",
+                    "type": "short_text",
+                    "label": "Slot Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "asset_type",
+                    "type": "short_text",
+                    "label": "Asset Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "published_on",
+                    "type": "short_text",
+                    "label": "Published On",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "expires_on",
+                    "type": "short_text",
+                    "label": "Expires On",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "removal_deadline",
+                    "type": "short_text",
+                    "label": "Removal Deadline",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "confirmed_removed_at",
+                    "type": "short_text",
+                    "label": "Confirmed Removed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "confirmed_by",
+                    "type": "short_text",
+                    "label": "Confirmed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "evidence_note",
+                    "type": "long_text",
+                    "label": "Evidence Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "region_locale",
+                    "type": "short_text",
+                    "label": "Region Locale",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Placements",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:placements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Placements by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:placements",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Placements",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:placements",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "revisions",
+            "title": "Revisions",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"revisions\" in Website Content Expiry & Scheduled Removal.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Revisions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-295-website-content-expiry-scheduled-removal-app",
+                    "table": "revisions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "revision_code": "revision_code",
+                        "campaign_id": "campaign_id",
+                        "placement_id": "placement_id",
+                        "version_number": "version_number",
+                        "replacement_headline": "replacement_headline",
+                        "replacement_copy": "replacement_copy",
+                        "fallback_cta_label": "fallback_cta_label",
+                        "fallback_cta_url": "fallback_cta_url",
+                        "fallback_asset_ref": "fallback_asset_ref",
+                        "status": "status",
+                        "prepared_by": "prepared_by",
+                        "approved_by": "approved_by",
+                        "approved_at": "approved_at",
+                        "notes": "notes",
+                        "copy_brief_ref": "copy_brief_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Website Content Expiry & Scheduled Removal application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Revisions",
+                    "description": "Read-only reporting view bound to SQLite table \"revisions\" in Website Content Expiry & Scheduled Removal. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_code",
+                    "type": "short_text",
+                    "label": "Revision Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "campaign_id",
+                    "type": "linked_record",
+                    "label": "Campaign",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:campaigns",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "placement_id",
+                    "type": "linked_record",
+                    "label": "Placement",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:placements",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "version_number",
+                    "type": "number",
+                    "label": "Version Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "replacement_headline",
+                    "type": "short_text",
+                    "label": "Replacement Headline",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "replacement_copy",
+                    "type": "short_text",
+                    "label": "Replacement Copy",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fallback_cta_label",
+                    "type": "short_text",
+                    "label": "Fallback Cta Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fallback_cta_url",
+                    "type": "url",
+                    "label": "Fallback Cta URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fallback_asset_ref",
+                    "type": "short_text",
+                    "label": "Fallback Asset Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "prepared_by",
+                    "type": "short_text",
+                    "label": "Prepared By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_by",
+                    "type": "short_text",
+                    "label": "Approved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_at",
+                    "type": "short_text",
+                    "label": "Approved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "copy_brief_ref",
+                    "type": "short_text",
+                    "label": "Copy Brief Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Revisions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:revisions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Revisions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:revisions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Revisions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:revisions",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "expiry-schedules",
+            "title": "Expiry Schedules",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"expiry_schedules\" in Website Content Expiry & Scheduled Removal.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Expiry Schedules",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-295-website-content-expiry-scheduled-removal-app",
+                    "table": "expiry_schedules",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "expiry_code": "expiry_code",
+                        "campaign_id": "campaign_id",
+                        "placement_id": "placement_id",
+                        "owner_id": "owner_id",
+                        "trigger_date": "trigger_date",
+                        "removal_deadline": "removal_deadline",
+                        "lead_notice_days": "lead_notice_days",
+                        "status": "status",
+                        "completed_at": "completed_at",
+                        "notes": "notes",
+                        "escalation_tier": "escalation_tier"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Website Content Expiry & Scheduled Removal application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Expiry Schedules",
+                    "description": "Read-only reporting view bound to SQLite table \"expiry_schedules\" in Website Content Expiry & Scheduled Removal. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expiry_code",
+                    "type": "date",
+                    "label": "Expiry Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "campaign_id",
+                    "type": "linked_record",
+                    "label": "Campaign",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:campaigns",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "placement_id",
+                    "type": "linked_record",
+                    "label": "Placement",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:placements",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_id",
+                    "type": "number",
+                    "label": "Owner",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "trigger_date",
+                    "type": "date",
+                    "label": "Trigger Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "removal_deadline",
+                    "type": "short_text",
+                    "label": "Removal Deadline",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "lead_notice_days",
+                    "type": "number",
+                    "label": "Lead Notice Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_at",
+                    "type": "short_text",
+                    "label": "Completed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "escalation_tier",
+                    "type": "short_text",
+                    "label": "Escalation Tier",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Expiry Schedules",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:expiry-schedules",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Expiry Schedules by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:expiry-schedules",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Expiry Schedules",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:expiry-schedules",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "page-checks",
+            "title": "Page Checks",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"page_checks\" in Website Content Expiry & Scheduled Removal.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Page Checks",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-295-website-content-expiry-scheduled-removal-app",
+                    "table": "page_checks",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "check_code": "check_code",
+                        "campaign_id": "campaign_id",
+                        "placement_id": "placement_id",
+                        "assignee_owner_id": "assignee_owner_id",
+                        "assigned_on": "assigned_on",
+                        "due_on": "due_on",
+                        "status": "status",
+                        "checked_on": "checked_on",
+                        "checked_by": "checked_by",
+                        "observed_url": "observed_url",
+                        "replacement_revision_id": "replacement_revision_id",
+                        "evidence_note": "evidence_note",
+                        "void_reason": "void_reason",
+                        "notes": "notes",
+                        "verification_method": "verification_method"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Website Content Expiry & Scheduled Removal application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Page Checks",
+                    "description": "Read-only reporting view bound to SQLite table \"page_checks\" in Website Content Expiry & Scheduled Removal. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "check_code",
+                    "type": "short_text",
+                    "label": "Check Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "campaign_id",
+                    "type": "linked_record",
+                    "label": "Campaign",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:campaigns",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "placement_id",
+                    "type": "linked_record",
+                    "label": "Placement",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:placements",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "assignee_owner_id",
+                    "type": "number",
+                    "label": "Assignee Owner",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "assigned_on",
+                    "type": "short_text",
+                    "label": "Assigned On",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "due_on",
+                    "type": "short_text",
+                    "label": "Due On",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "checked_on",
+                    "type": "short_text",
+                    "label": "Checked On",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "checked_by",
+                    "type": "short_text",
+                    "label": "Checked By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "observed_url",
+                    "type": "url",
+                    "label": "Observed URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "replacement_revision_id",
+                    "type": "number",
+                    "label": "Replacement Revision",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "evidence_note",
+                    "type": "long_text",
+                    "label": "Evidence Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "verification_method",
+                    "type": "short_text",
+                    "label": "Verification Method",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Page Checks",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:page-checks",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Page Checks by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:page-checks",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Page Checks",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:page-checks",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-295-website-content-expiry-scheduled-removal-app",
+            "name": "Website Content Expiry & Scheduled Removal",
+            "description": "Built for teams managing promotional websites. Track every live placement of an offer or seasonal asset, store approved replacement copy, schedule expiry milestones, assign human page verification checks, and generate redacted remaining-placement removal checklists without editing a CMS.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-295-website-content-expiry-scheduled-removal-forms",
+            "name": "Website Content Expiry & Scheduled Removal Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Website Content Expiry & Scheduled Removal's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-295-website-content-expiry-scheduled-removal-app",
+                "linkedSoftnAppId": "@packApp:fl-295-website-content-expiry-scheduled-removal-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "content-owners",
+                    "displayName": "Content Owners",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "campaigns",
+                    "displayName": "Campaigns",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "placements",
+                    "displayName": "Placements",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "revisions",
+                    "displayName": "Revisions",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "expiry-schedules",
+                    "displayName": "Expiry Schedules",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "page-checks",
+                    "displayName": "Page Checks",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_content_owners",
+                    "kind": "chart",
+                    "name": "Total Content Owners",
+                    "spec": {
+                        "formId": "@pack:content-owners",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_campaigns",
+                    "kind": "chart",
+                    "name": "Total Campaigns",
+                    "spec": {
+                        "formId": "@pack:campaigns",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_campaigns",
+                    "kind": "chart",
+                    "name": "Campaigns by Status",
+                    "spec": {
+                        "formId": "@pack:campaigns",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_placements",
+                    "kind": "chart",
+                    "name": "Total Placements",
+                    "spec": {
+                        "formId": "@pack:placements",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_revisions",
+                    "kind": "chart",
+                    "name": "Total Revisions",
+                    "spec": {
+                        "formId": "@pack:revisions",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Content Owners",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:content-owners",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Campaigns",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:campaigns",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Campaigns by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:campaigns",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Placements",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:placements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Revisions",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:revisions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "content-owners",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "content-owners",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "content-owners",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "content-owners",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "campaigns",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "campaigns",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "placements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "placements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "revisions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "revisions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "expiry-schedules",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "expiry-schedules",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "page-checks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "page-checks",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "content-owners",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "content-owners",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "campaigns",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "campaigns",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "placements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "placements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "revisions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "revisions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "expiry-schedules",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "expiry-schedules",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "page-checks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "page-checks",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

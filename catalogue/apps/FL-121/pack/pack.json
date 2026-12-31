@@ -1,0 +1,39 @@
+{
+  "id": "fl-121-commercial-waste-exceptions",
+  "slug": "fl-121-commercial-waste-exceptions",
+  "catalogueId": "FL-121",
+  "name": "Commercial Waste Collection Exceptions",
+  "shortName": "Commercial Waste Collection Exceptions",
+  "description": "Drivers record blocked entrances, absent bins, and disputed pickups with photos and timestamps. The office schedules reattempts on missed collections, keeping original missed stops visibly uncompleted until resolved and explaining skipped collections on customer statements.",
+  "icon": "Truck",
+  "category": "Waste, utilities & environment",
+  "tags": [
+    "missed bins",
+    "waste rounds",
+    "commercial waste",
+    "reattempts"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-121-commercial-waste-exceptions.softn",
+  "softnArchiveSha256": "4e88d055d2ebb3918997ae4bbef667f456e1e29856bde544fba484ff58f53bd7",
+  "softnPackAppId": "fl-121-commercial-waste-exceptions-app",
+  "formsPackAppId": "fl-121-commercial-waste-exceptions-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "customers",
+    "containers",
+    "schedules",
+    "stops",
+    "exceptions",
+    "retries"
+  ],
+  "formCount": 6,
+  "appCount": 2,
+  "screenshots": []
+}

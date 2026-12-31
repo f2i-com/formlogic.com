@@ -1,0 +1,38 @@
+{
+  "id": "fl-069-visitor-centre-referrals",
+  "slug": "fl-069-visitor-centre-referrals",
+  "catalogueId": "FL-069",
+  "name": "Visitor Centre Local Booking Referrals",
+  "shortName": "Visitor Centre Local Booking Referrals",
+  "description": "Local tourism operator directory searchable by location, opening days, and facilities, numbered referral enquiry vouchers with operator response tracking, strict unconfirmed-to-completed booking enforcement, commission remittance reconciliation, and monthly conversion & visitor info freshness reporting.",
+  "icon": "MapPin",
+  "category": "Accommodation, tourism & travel",
+  "tags": [
+    "tourist information",
+    "referral vouchers"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-069-visitor-centre-referrals.softn",
+  "softnArchiveSha256": "62149775e93e148311924ef15a9a6c9ae7ec8ccbeea6f4bcaad8d88653d6f4ac",
+  "softnPackAppId": "fl-069-visitor-centre-referrals-app",
+  "formsPackAppId": "fl-069-visitor-centre-referrals-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "facilities",
+    "operators",
+    "listings",
+    "listing_facilities",
+    "vouchers",
+    "responses",
+    "remittances"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

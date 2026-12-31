@@ -1,0 +1,42 @@
+{
+  "id": "fl-243-business-asset-register",
+  "slug": "fl-243-business-asset-register",
+  "catalogueId": "FL-243",
+  "name": "Business Asset Register & QR Labels",
+  "shortName": "Business Asset Register & QR Labels",
+  "description": "Business equipment register, local printable SVG QR labels, custody and location assignments, deduplicated stocktake scanning, and owner reconciliation for missing assets, unexpected locations, and custody changes.",
+  "icon": "QrCode",
+  "category": "Small business & customer service",
+  "tags": [
+    "asset tracking",
+    "equipment inventory",
+    "qr labels",
+    "stocktake",
+    "custody register",
+    "reconciliation"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-243-business-asset-register.softn",
+  "softnArchiveSha256": "7c4eb3181773cb4c5beb87dbad6070e22e4380454cda66045bd0ea315367bb8c",
+  "softnPackAppId": "fl-243-business-asset-register-app",
+  "formsPackAppId": "fl-243-business-asset-register-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "locations",
+    "custodians",
+    "assets",
+    "labels",
+    "transfers",
+    "stocktakes",
+    "counts"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

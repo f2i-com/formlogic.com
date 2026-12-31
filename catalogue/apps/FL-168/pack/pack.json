@@ -1,0 +1,41 @@
+{
+  "id": "fl-168-school-uniform-orders",
+  "slug": "fl-168-school-uniform-orders",
+  "catalogueId": "FL-168",
+  "name": "School Uniform Ordering & Collection",
+  "shortName": "School Uniform Ordering & Collection",
+  "description": "Uniform shops publish sizes, bundles and second-hand items. Families place one order across several students and choose a pickup time. Volunteers allocate stock, record exchanges and print labelled bags while keeping backordered lines visible.",
+  "icon": "Shirt",
+  "category": "Education & training",
+  "tags": [
+    "uniform shop",
+    "school clothing"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-168-school-uniform-orders.softn",
+  "softnArchiveSha256": "76cffa3f1df46c34ce1921b46e0278cc6569ba6d8bbc78bc30ec8876ea351c12",
+  "softnPackAppId": "fl-168-school-uniform-orders-app",
+  "formsPackAppId": "fl-168-school-uniform-orders-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "families",
+    "pupils",
+    "products",
+    "variants",
+    "orders",
+    "lines",
+    "collections",
+    "stock_movements",
+    "exchanges",
+    "payments"
+  ],
+  "formCount": 10,
+  "appCount": 2,
+  "screenshots": []
+}

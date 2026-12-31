@@ -1,0 +1,67 @@
+{
+    "id": "fl-286-image-licensing-usage-expiry",
+    "slug": "fl-286-image-licensing-usage-expiry",
+    "catalogueId": "FL-286",
+    "name": "Image Licensing & Usage Expiry",
+    "shortName": "Image Licensing & Usage Expiry",
+    "description": "Record permitted channels, territories, and usage date windows per asset version. Highlight campaign placements not covered by recorded permissions, keep unknown terms visible for human review, and draft renewal tasks.",
+    "icon": "Image",
+    "category": "Creative work and venues",
+    "tags": [
+        "fl-286",
+        "image-licensing",
+        "usage-rights",
+        "creative-ops",
+        "campaigns",
+        "expiry"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-286-image-licensing-usage-expiry.softn",
+    "softnArchiveSha256": "512369013b8edee790fb2f1be5c2c83c721803c1075065e44ed1f7b092ea1609",
+    "softnPackAppId": "fl-286-image-licensing-usage-expiry-app",
+    "formsPackAppId": "fl-286-image-licensing-usage-expiry-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "channels": 5,
+            "territories": 4,
+            "assets": 3,
+            "editions": 4,
+            "permissions": 4,
+            "placements": 5,
+            "renewal_tasks": 2
+        }
+    },
+    "tables": [
+        "channels",
+        "territories",
+        "assets",
+        "editions",
+        "permissions",
+        "placements",
+        "renewal_tasks"
+    ],
+    "writableTables": [
+        "assets"
+    ],
+    "formCount": 7,
+    "appCount": 2,
+    "screenshots": []
+}

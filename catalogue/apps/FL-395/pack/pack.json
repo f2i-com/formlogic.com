@@ -1,0 +1,62 @@
+{
+    "id": "fl-395-art-fair-application-booth-portfolio",
+    "slug": "fl-395-art-fair-application-booth-portfolio",
+    "catalogueId": "FL-395",
+    "name": "Art Fair Application & Booth Portfolio",
+    "shortName": "Art Fair Application & Booth Portfolio",
+    "description": "Track application windows, curated jury image-set requirements, immutable decisions, and overlapping exhibition holds across organisers — checking artwork commitments before confirming a second show.",
+    "icon": "Palette",
+    "category": "Arts and creative studios",
+    "tags": [
+        "fl-395"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-395-art-fair-application-booth-portfolio.softn",
+    "softnArchiveSha256": "913f7780170c5efd62e4bbf02dfd165e84bdf7844839eda4ec98a899072a7d4a",
+    "softnPackAppId": "fl-395-art-fair-application-booth-portfolio-app",
+    "formsPackAppId": "fl-395-art-fair-application-booth-portfolio-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Melbourne",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "fairs": 3,
+            "artworks": 4,
+            "portfolio_versions": 2,
+            "submissions": 2,
+            "decisions": 2,
+            "artwork_holds": 5,
+            "conflicts": 1
+        }
+    },
+    "tables": [
+        "fairs",
+        "artworks",
+        "portfolio_versions",
+        "submissions",
+        "decisions",
+        "artwork_holds",
+        "conflicts"
+    ],
+    "writableTables": [
+        "fairs"
+    ],
+    "formCount": 7,
+    "appCount": 2,
+    "screenshots": []
+}

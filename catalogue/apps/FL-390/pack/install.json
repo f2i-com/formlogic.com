@@ -1,0 +1,2229 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-390-workwear-repair-replacement-history",
+        "name": "Workwear Repair & Replacement History (SoftN + Forms)",
+        "description": "Scan each tagged garment at inspection, log recurring faults across laundry service cycles, compare cumulative paid repairs and new repair estimates against a supplied replacement threshold, and send replacement suggestions for human approval. Tracks individual garment history after issue without automatic disposal or protective suitability rulings.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-390",
+            "industrial-laundry",
+            "workwear-tracking",
+            "garment-repairs",
+            "replacement-threshold",
+            "approval-workflow"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "client-accounts",
+            "title": "Client Accounts",
+            "icon": "Shirt",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"client_accounts\" in Workwear Repair & Replacement History.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Client Accounts",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-390-workwear-repair-replacement-history-app",
+                    "table": "client_accounts",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "account_code": "account_code",
+                        "account_name": "account_name",
+                        "site_name": "site_name",
+                        "contact_name": "contact_name",
+                        "contact_email": "contact_email",
+                        "contact_phone": "contact_phone",
+                        "portal_url": "portal_url",
+                        "notes": "notes",
+                        "pickup_bay_code": "pickup_bay_code"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#0f4c5c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Client Accounts",
+                    "description": "Synced live to SQLite table \"client_accounts\" in Workwear Repair & Replacement History. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "account_code",
+                    "type": "short_text",
+                    "label": "Account Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "account_name",
+                    "type": "short_text",
+                    "label": "Account Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "site_name",
+                    "type": "short_text",
+                    "label": "Site Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_name",
+                    "type": "short_text",
+                    "label": "Contact Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_phone",
+                    "type": "phone",
+                    "label": "Contact Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "portal_url",
+                    "type": "url",
+                    "label": "Portal URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pickup_bay_code",
+                    "type": "short_text",
+                    "label": "Pickup Bay Code",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Client Accounts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:client-accounts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Client Accounts",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:client-accounts",
+                                "titleField": "business_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "replacement-thresholds",
+            "title": "Replacement Thresholds",
+            "icon": "Shirt",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"replacement_thresholds\" in Workwear Repair & Replacement History.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Replacement Thresholds",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-390-workwear-repair-replacement-history-app",
+                    "table": "replacement_thresholds",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "threshold_code": "threshold_code",
+                        "client_account_id": "client_account_id",
+                        "garment_type": "garment_type",
+                        "threshold_label": "threshold_label",
+                        "replacement_threshold_cents": "replacement_threshold_cents",
+                        "replacement_unit_cost_cents": "replacement_unit_cost_cents",
+                        "max_recurring_faults": "max_recurring_faults",
+                        "effective_from": "effective_from",
+                        "status": "status",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Workwear Repair & Replacement History application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f4c5c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Replacement Thresholds",
+                    "description": "Read-only reporting view bound to SQLite table \"replacement_thresholds\" in Workwear Repair & Replacement History. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "threshold_code",
+                    "type": "short_text",
+                    "label": "Threshold Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "client_account_id",
+                    "type": "linked_record",
+                    "label": "Client Account",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:client-accounts",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "garment_type",
+                    "type": "short_text",
+                    "label": "Garment Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "threshold_label",
+                    "type": "short_text",
+                    "label": "Threshold Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "replacement_threshold_cents",
+                    "type": "number",
+                    "label": "Replacement Threshold (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "replacement_unit_cost_cents",
+                    "type": "number",
+                    "label": "Replacement Unit Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_recurring_faults",
+                    "type": "number",
+                    "label": "Max Recurring Faults",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_from",
+                    "type": "short_text",
+                    "label": "Effective From",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Replacement Thresholds",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:replacement-thresholds",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Replacement Thresholds by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:replacement-thresholds",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Replacement Thresholds",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:replacement-thresholds",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "garments",
+            "title": "Garments",
+            "icon": "Shirt",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"garments\" in Workwear Repair & Replacement History.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Garments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-390-workwear-repair-replacement-history-app",
+                    "table": "garments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "client_account_id": "client_account_id",
+                        "threshold_id": "threshold_id",
+                        "garment_tag": "garment_tag",
+                        "garment_type": "garment_type",
+                        "wearer_name": "wearer_name",
+                        "wearer_locker": "wearer_locker",
+                        "size_code": "size_code",
+                        "colour_label": "colour_label",
+                        "issued_date": "issued_date",
+                        "replacement_threshold_cents": "replacement_threshold_cents",
+                        "service_cycle_count": "service_cycle_count",
+                        "defect_count": "defect_count",
+                        "recurring_defect_count": "recurring_defect_count",
+                        "paid_repair_cents": "paid_repair_cents",
+                        "pending_estimate_cents": "pending_estimate_cents",
+                        "projected_total_cents": "projected_total_cents",
+                        "threshold_exceeded": "threshold_exceeded",
+                        "status": "status",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "rfid_epc_hex": "rfid_epc_hex"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Workwear Repair & Replacement History application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f4c5c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Garments",
+                    "description": "Read-only reporting view bound to SQLite table \"garments\" in Workwear Repair & Replacement History. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "client_account_id",
+                    "type": "linked_record",
+                    "label": "Client Account",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:client-accounts",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "threshold_id",
+                    "type": "linked_record",
+                    "label": "Threshold",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:replacement-thresholds",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "garment_tag",
+                    "type": "short_text",
+                    "label": "Garment Tag",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "garment_type",
+                    "type": "short_text",
+                    "label": "Garment Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "wearer_name",
+                    "type": "short_text",
+                    "label": "Wearer Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "wearer_locker",
+                    "type": "short_text",
+                    "label": "Wearer Locker",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "size_code",
+                    "type": "short_text",
+                    "label": "Size Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "colour_label",
+                    "type": "short_text",
+                    "label": "Colour Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_date",
+                    "type": "date",
+                    "label": "Issued Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "replacement_threshold_cents",
+                    "type": "number",
+                    "label": "Replacement Threshold (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "service_cycle_count",
+                    "type": "number",
+                    "label": "Service Cycle Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "defect_count",
+                    "type": "number",
+                    "label": "Defect Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recurring_defect_count",
+                    "type": "number",
+                    "label": "Recurring Defect Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_repair_cents",
+                    "type": "number",
+                    "label": "Paid Repair (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pending_estimate_cents",
+                    "type": "number",
+                    "label": "Pending Estimate (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "projected_total_cents",
+                    "type": "number",
+                    "label": "Projected Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "threshold_exceeded",
+                    "type": "number",
+                    "label": "Threshold Exceeded",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rfid_epc_hex",
+                    "type": "short_text",
+                    "label": "Rfid Epc Hex",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Garments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:garments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Garments by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:garments",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Garments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:garments",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "service-cycles",
+            "title": "Service Cycles",
+            "icon": "Shirt",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"service_cycles\" in Workwear Repair & Replacement History.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Service Cycles",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-390-workwear-repair-replacement-history-app",
+                    "table": "service_cycles",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "garment_id": "garment_id",
+                        "client_account_id": "client_account_id",
+                        "cycle_code": "cycle_code",
+                        "cycle_number": "cycle_number",
+                        "scanned_date": "scanned_date",
+                        "wash_program": "wash_program",
+                        "inspection_station": "inspection_station",
+                        "inspector_name": "inspector_name",
+                        "inspection_outcome": "inspection_outcome",
+                        "defect_found_count": "defect_found_count",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Workwear Repair & Replacement History application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f4c5c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Service Cycles",
+                    "description": "Read-only reporting view bound to SQLite table \"service_cycles\" in Workwear Repair & Replacement History. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "garment_id",
+                    "type": "linked_record",
+                    "label": "Garment",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:garments",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "client_account_id",
+                    "type": "linked_record",
+                    "label": "Client Account",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:client-accounts",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "cycle_code",
+                    "type": "short_text",
+                    "label": "Cycle Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cycle_number",
+                    "type": "number",
+                    "label": "Cycle Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "scanned_date",
+                    "type": "date",
+                    "label": "Scanned Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "wash_program",
+                    "type": "short_text",
+                    "label": "Wash Program",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "inspection_station",
+                    "type": "short_text",
+                    "label": "Inspection Station",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "inspector_name",
+                    "type": "short_text",
+                    "label": "Inspector Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "inspection_outcome",
+                    "type": "short_text",
+                    "label": "Inspection Outcome",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "defect_found_count",
+                    "type": "number",
+                    "label": "Defect Found Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Service Cycles",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:service-cycles",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Service Cycles",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:service-cycles",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "cycle_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "garment-defects",
+            "title": "Garment Defects",
+            "icon": "Shirt",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"garment_defects\" in Workwear Repair & Replacement History.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Garment Defects",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-390-workwear-repair-replacement-history-app",
+                    "table": "garment_defects",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "garment_id": "garment_id",
+                        "service_cycle_id": "service_cycle_id",
+                        "client_account_id": "client_account_id",
+                        "defect_code": "defect_code",
+                        "fault_type": "fault_type",
+                        "garment_zone": "garment_zone",
+                        "severity": "severity",
+                        "occurrence_number": "occurrence_number",
+                        "is_recurring": "is_recurring",
+                        "logged_date": "logged_date",
+                        "description": "description",
+                        "status": "status",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Workwear Repair & Replacement History application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f4c5c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Garment Defects",
+                    "description": "Read-only reporting view bound to SQLite table \"garment_defects\" in Workwear Repair & Replacement History. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "garment_id",
+                    "type": "linked_record",
+                    "label": "Garment",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:garments",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "service_cycle_id",
+                    "type": "linked_record",
+                    "label": "Service Cycle",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:service-cycles",
+                        "displayFieldIds": [
+                            "business_code",
+                            "cycle_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "client_account_id",
+                    "type": "linked_record",
+                    "label": "Client Account",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:client-accounts",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "defect_code",
+                    "type": "short_text",
+                    "label": "Defect Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "fault_type",
+                    "type": "short_text",
+                    "label": "Fault Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "garment_zone",
+                    "type": "short_text",
+                    "label": "Garment Zone",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "severity",
+                    "type": "short_text",
+                    "label": "Severity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "occurrence_number",
+                    "type": "number",
+                    "label": "Occurrence Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_recurring",
+                    "type": "number",
+                    "label": "Is Recurring",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "logged_date",
+                    "type": "date",
+                    "label": "Logged Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "description",
+                    "type": "long_text",
+                    "label": "Description",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Garment Defects",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:garment-defects",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Garment Defects by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:garment-defects",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Garment Defects",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:garment-defects",
+                                "titleField": "status",
+                                "limit": 10,
+                                "subtitleField": "description"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "repair-entries",
+            "title": "Repair Entries",
+            "icon": "Shirt",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"repair_entries\" in Workwear Repair & Replacement History.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Repair Entries",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-390-workwear-repair-replacement-history-app",
+                    "table": "repair_entries",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "garment_id": "garment_id",
+                        "service_cycle_id": "service_cycle_id",
+                        "defect_id": "defect_id",
+                        "client_account_id": "client_account_id",
+                        "repair_code": "repair_code",
+                        "entry_kind": "entry_kind",
+                        "repair_type": "repair_type",
+                        "work_description": "work_description",
+                        "cost_cents": "cost_cents",
+                        "currency": "currency",
+                        "logged_date": "logged_date",
+                        "completed_date": "completed_date",
+                        "technician_name": "technician_name",
+                        "status": "status",
+                        "decision_id": "decision_id",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "bench_ticket_ref": "bench_ticket_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Workwear Repair & Replacement History application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f4c5c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Repair Entries",
+                    "description": "Read-only reporting view bound to SQLite table \"repair_entries\" in Workwear Repair & Replacement History. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "garment_id",
+                    "type": "linked_record",
+                    "label": "Garment",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:garments",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "service_cycle_id",
+                    "type": "linked_record",
+                    "label": "Service Cycle",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:service-cycles",
+                        "displayFieldIds": [
+                            "business_code",
+                            "cycle_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "defect_id",
+                    "type": "linked_record",
+                    "label": "Defect",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:garment-defects",
+                        "displayFieldIds": [
+                            "status",
+                            "description"
+                        ]
+                    }
+                },
+                {
+                    "id": "client_account_id",
+                    "type": "linked_record",
+                    "label": "Client Account",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:client-accounts",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "repair_code",
+                    "type": "short_text",
+                    "label": "Repair Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "entry_kind",
+                    "type": "short_text",
+                    "label": "Entry Kind",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "repair_type",
+                    "type": "short_text",
+                    "label": "Repair Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "work_description",
+                    "type": "long_text",
+                    "label": "Work Description",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cost_cents",
+                    "type": "number",
+                    "label": "Cost (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "logged_date",
+                    "type": "date",
+                    "label": "Logged Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_date",
+                    "type": "date",
+                    "label": "Completed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "technician_name",
+                    "type": "short_text",
+                    "label": "Technician Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_id",
+                    "type": "linked_record",
+                    "label": "Decision",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:replacement-decisions",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bench_ticket_ref",
+                    "type": "short_text",
+                    "label": "Bench Ticket Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Repair Entries",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:repair-entries",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Repair Entries by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:repair-entries",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Repair Entries",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:repair-entries",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "replacement-decisions",
+            "title": "Replacement Decisions",
+            "icon": "Shirt",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"replacement_decisions\" in Workwear Repair & Replacement History.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Replacement Decisions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-390-workwear-repair-replacement-history-app",
+                    "table": "replacement_decisions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "garment_id": "garment_id",
+                        "client_account_id": "client_account_id",
+                        "threshold_id": "threshold_id",
+                        "trigger_repair_id": "trigger_repair_id",
+                        "supersedes_decision_id": "supersedes_decision_id",
+                        "decision_code": "decision_code",
+                        "opened_date": "opened_date",
+                        "paid_repairs_cents_at_open": "paid_repairs_cents_at_open",
+                        "proposed_estimate_cents_at_open": "proposed_estimate_cents_at_open",
+                        "cumulative_total_cents_at_open": "cumulative_total_cents_at_open",
+                        "threshold_cents_at_open": "threshold_cents_at_open",
+                        "over_threshold_cents": "over_threshold_cents",
+                        "recurring_defect_count_at_open": "recurring_defect_count_at_open",
+                        "recommendation": "recommendation",
+                        "status": "status",
+                        "decided_date": "decided_date",
+                        "decided_by_name": "decided_by_name",
+                        "decided_by_user_id": "decided_by_user_id",
+                        "decision_rationale": "decision_rationale",
+                        "invalidated_reason": "invalidated_reason",
+                        "invalidated_at": "invalidated_at",
+                        "sealed_snapshot_json": "sealed_snapshot_json",
+                        "sealed_snapshot_sha256": "sealed_snapshot_sha256",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Workwear Repair & Replacement History application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f4c5c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Replacement Decisions",
+                    "description": "Read-only reporting view bound to SQLite table \"replacement_decisions\" in Workwear Repair & Replacement History. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "garment_id",
+                    "type": "linked_record",
+                    "label": "Garment",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:garments",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "client_account_id",
+                    "type": "linked_record",
+                    "label": "Client Account",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:client-accounts",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "threshold_id",
+                    "type": "linked_record",
+                    "label": "Threshold",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:replacement-thresholds",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "trigger_repair_id",
+                    "type": "number",
+                    "label": "Trigger Repair",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supersedes_decision_id",
+                    "type": "number",
+                    "label": "Supersedes Decision",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_code",
+                    "type": "short_text",
+                    "label": "Decision Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "opened_date",
+                    "type": "date",
+                    "label": "Opened Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_repairs_cents_at_open",
+                    "type": "number",
+                    "label": "Paid Repairs (Cents) At Open",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "proposed_estimate_cents_at_open",
+                    "type": "number",
+                    "label": "Proposed Estimate (Cents) At Open",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cumulative_total_cents_at_open",
+                    "type": "number",
+                    "label": "Cumulative Total (Cents) At Open",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "threshold_cents_at_open",
+                    "type": "number",
+                    "label": "Threshold (Cents) At Open",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "over_threshold_cents",
+                    "type": "number",
+                    "label": "Over Threshold (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recurring_defect_count_at_open",
+                    "type": "number",
+                    "label": "Recurring Defect Count At Open",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recommendation",
+                    "type": "short_text",
+                    "label": "Recommendation",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decided_date",
+                    "type": "date",
+                    "label": "Decided Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decided_by_name",
+                    "type": "short_text",
+                    "label": "Decided By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decided_by_user_id",
+                    "type": "short_text",
+                    "label": "Decided By User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_rationale",
+                    "type": "short_text",
+                    "label": "Decision Rationale",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "invalidated_reason",
+                    "type": "long_text",
+                    "label": "Invalidated Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "invalidated_at",
+                    "type": "short_text",
+                    "label": "Invalidated At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_snapshot_json",
+                    "type": "long_text",
+                    "label": "Sealed Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_snapshot_sha256",
+                    "type": "short_text",
+                    "label": "Sealed Snapshot Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Replacement Decisions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:replacement-decisions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Replacement Decisions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:replacement-decisions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Replacement Decisions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:replacement-decisions",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-390-workwear-repair-replacement-history-app",
+            "name": "Workwear Repair & Replacement History",
+            "description": "Scan each tagged garment at inspection, log recurring faults across laundry service cycles, compare cumulative paid repairs and new repair estimates against a supplied replacement threshold, and send replacement suggestions for human approval. Tracks individual garment history after issue without automatic disposal or protective suitability rulings.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#0f4c5c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-390-workwear-repair-replacement-history-forms",
+            "name": "Workwear Repair & Replacement History Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Workwear Repair & Replacement History's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-390-workwear-repair-replacement-history-app",
+                "linkedSoftnAppId": "@packApp:fl-390-workwear-repair-replacement-history-app"
+            },
+            "theme": {
+                "primaryColor": "#0f4c5c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "client-accounts",
+                    "displayName": "Client Accounts",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "replacement-thresholds",
+                    "displayName": "Replacement Thresholds",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "garments",
+                    "displayName": "Garments",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "service-cycles",
+                    "displayName": "Service Cycles",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "garment-defects",
+                    "displayName": "Garment Defects",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "repair-entries",
+                    "displayName": "Repair Entries",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "replacement-decisions",
+                    "displayName": "Replacement Decisions",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_client_accounts",
+                    "kind": "chart",
+                    "name": "Total Client Accounts",
+                    "spec": {
+                        "formId": "@pack:client-accounts",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_replacement_thresholds",
+                    "kind": "chart",
+                    "name": "Total Replacement Thresholds",
+                    "spec": {
+                        "formId": "@pack:replacement-thresholds",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_replacement_thresholds",
+                    "kind": "chart",
+                    "name": "Replacement Thresholds by Status",
+                    "spec": {
+                        "formId": "@pack:replacement-thresholds",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_garments",
+                    "kind": "chart",
+                    "name": "Total Garments",
+                    "spec": {
+                        "formId": "@pack:garments",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_service_cycles",
+                    "kind": "chart",
+                    "name": "Total Service Cycles",
+                    "spec": {
+                        "formId": "@pack:service-cycles",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Client Accounts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:client-accounts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Replacement Thresholds",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:replacement-thresholds",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Replacement Thresholds by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:replacement-thresholds",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Garments",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:garments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Service Cycles",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:service-cycles",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "client-accounts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "client-accounts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "client-accounts",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "client-accounts",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "replacement-thresholds",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "replacement-thresholds",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "garments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "garments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "service-cycles",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "service-cycles",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "garment-defects",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "garment-defects",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "repair-entries",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "repair-entries",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "replacement-decisions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "replacement-decisions",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "client-accounts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "client-accounts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "replacement-thresholds",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "replacement-thresholds",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "garments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "garments",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "service-cycles",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "service-cycles",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "garment-defects",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "garment-defects",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "repair-entries",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "repair-entries",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "replacement-decisions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "replacement-decisions",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

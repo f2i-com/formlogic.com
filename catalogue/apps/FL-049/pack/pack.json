@@ -1,0 +1,38 @@
+{
+  "id": "fl-049-vehicle-auction-intake",
+  "slug": "fl-049-vehicle-auction-intake",
+  "catalogueId": "FL-049",
+  "name": "Vehicle Auction Intake & Lot Release",
+  "shortName": "Vehicle Auction Intake & Lot Release",
+  "description": "Australian motor auction house intake, numbered inspection sheets, reserve management, clerk bid capture, below-reserve vendor approval gate, manual settlement ledger, and verified collection gate pass release.",
+  "icon": "Layers",
+  "category": "Automotive & marine services",
+  "tags": [
+    "auction house",
+    "vehicle consignment"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-049-vehicle-auction-intake.softn",
+  "softnArchiveSha256": "7aa03e0b9e264b78a0eae326067b4dd16c44bebbbdbb4f029624351a5684583e",
+  "softnPackAppId": "fl-049-vehicle-auction-intake-app",
+  "formsPackAppId": "fl-049-vehicle-auction-intake-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "auction_sessions",
+    "vendors",
+    "lots",
+    "bids",
+    "approvals",
+    "settlements",
+    "passes"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

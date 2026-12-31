@@ -1,0 +1,2235 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-137-pet-transport-handover",
+        "name": "FL-137 · Pet Transport & Handover Tracking (SoftN + Reports)",
+        "description": "Transport teams plan multi-stop journeys with carrier allocations and named handover contacts. Each pickup records the animal, belongings and journey leg. Dispatch can see missed connections and give the owner a chronological record of completed transfers. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-137",
+            "FL-137",
+            "animal courier",
+            "pet relocation",
+            "pet transport",
+            "handover tracking",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "pets",
+            "title": "Pets",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"pets\" in FL-137 · Pet Transport & Handover Tracking.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Pets",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-137-pet-transport-handover-app",
+                    "table": "pets",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "pet_code": "pet_code",
+                        "name": "name",
+                        "species": "species",
+                        "breed": "breed",
+                        "weight_kg": "weight_kg",
+                        "microchip_no": "microchip_no",
+                        "owner_name": "owner_name",
+                        "owner_user_id": "owner_user_id",
+                        "dietary_medical_notes": "dietary_medical_notes",
+                        "vet_cert_url": "vet_cert_url",
+                        "internal_notes": "internal_notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-137 · Pet Transport & Handover Tracking application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Pets",
+                    "description": "Read-only reporting view bound to SQLite table \"pets\" in FL-137 · Pet Transport & Handover Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pet_code",
+                    "type": "short_text",
+                    "label": "Pet Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "species",
+                    "type": "short_text",
+                    "label": "Species",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "breed",
+                    "type": "short_text",
+                    "label": "Breed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weight_kg",
+                    "type": "number",
+                    "label": "Weight Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "microchip_no",
+                    "type": "short_text",
+                    "label": "Microchip No",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_name",
+                    "type": "short_text",
+                    "label": "Owner Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dietary_medical_notes",
+                    "type": "long_text",
+                    "label": "Dietary Medical Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "vet_cert_url",
+                    "type": "url",
+                    "label": "Vet Cert URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Pets",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Pets by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:pets",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Pets",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:pets",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "carriers",
+            "title": "Carriers",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"carriers\" in FL-137 · Pet Transport & Handover Tracking.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Carriers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-137-pet-transport-handover-app",
+                    "table": "carriers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "carrier_code": "carrier_code",
+                        "name": "name",
+                        "size_class": "size_class",
+                        "max_weight_kg": "max_weight_kg",
+                        "iata_compliant": "iata_compliant",
+                        "home_hub": "home_hub",
+                        "spec_url": "spec_url",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "daily_hire_cents": "daily_hire_cents"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-137 · Pet Transport & Handover Tracking application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Carriers",
+                    "description": "Read-only reporting view bound to SQLite table \"carriers\" in FL-137 · Pet Transport & Handover Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "carrier_code",
+                    "type": "short_text",
+                    "label": "Carrier Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "size_class",
+                    "type": "short_text",
+                    "label": "Size Class",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_weight_kg",
+                    "type": "number",
+                    "label": "Max Weight Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "iata_compliant",
+                    "type": "number",
+                    "label": "Iata Compliant",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "home_hub",
+                    "type": "short_text",
+                    "label": "Home Hub",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "spec_url",
+                    "type": "url",
+                    "label": "Spec URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "daily_hire_cents",
+                    "type": "number",
+                    "label": "Daily Hire (Cents)",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Carriers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:carriers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Carriers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:carriers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Carriers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:carriers",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "contacts",
+            "title": "Contacts",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"contacts\" in FL-137 · Pet Transport & Handover Tracking.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Contacts",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-137-pet-transport-handover-app",
+                    "table": "contacts",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "contact_code": "contact_code",
+                        "full_name": "full_name",
+                        "contact_role": "contact_role",
+                        "hub_name": "hub_name",
+                        "phone": "phone",
+                        "email": "email",
+                        "id_ref": "id_ref",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-137 · Pet Transport & Handover Tracking application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Contacts",
+                    "description": "Read-only reporting view bound to SQLite table \"contacts\" in FL-137 · Pet Transport & Handover Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_code",
+                    "type": "short_text",
+                    "label": "Contact Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "full_name",
+                    "type": "short_text",
+                    "label": "Full Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_role",
+                    "type": "short_text",
+                    "label": "Contact Role",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hub_name",
+                    "type": "short_text",
+                    "label": "Hub Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "phone",
+                    "type": "phone",
+                    "label": "Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "email",
+                    "type": "email",
+                    "label": "Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "id_ref",
+                    "type": "short_text",
+                    "label": "Id Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Contacts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:contacts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Contacts by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:contacts",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Contacts",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:contacts",
+                                "titleField": "full_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "journeys",
+            "title": "Journeys",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"journeys\" in FL-137 · Pet Transport & Handover Tracking.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Journeys",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-137-pet-transport-handover-app",
+                    "table": "journeys",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "journey_code": "journey_code",
+                        "pet_id": "pet_id",
+                        "owner_user_id_snapshot": "owner_user_id_snapshot",
+                        "origin_hub": "origin_hub",
+                        "destination_hub": "destination_hub",
+                        "planned_start_date": "planned_start_date",
+                        "pickup_contact_id": "pickup_contact_id",
+                        "delivery_contact_id": "delivery_contact_id",
+                        "belongings_manifest": "belongings_manifest",
+                        "special_instructions": "special_instructions",
+                        "owner_note": "owner_note",
+                        "owner_note_at": "owner_note_at",
+                        "completed_at": "completed_at",
+                        "cancel_reason": "cancel_reason",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "recorded_by": "recorded_by",
+                        "transport_fee_cents": "transport_fee_cents",
+                        "paid_cents": "paid_cents",
+                        "paid_date": "paid_date",
+                        "payment_method": "payment_method",
+                        "payment_ref": "payment_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-137 · Pet Transport & Handover Tracking application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Journeys",
+                    "description": "Read-only reporting view bound to SQLite table \"journeys\" in FL-137 · Pet Transport & Handover Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "journey_code",
+                    "type": "short_text",
+                    "label": "Journey Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pet_id",
+                    "type": "linked_record",
+                    "label": "Pet",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:pets",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id_snapshot",
+                    "type": "short_text",
+                    "label": "Owner User Id Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "origin_hub",
+                    "type": "short_text",
+                    "label": "Origin Hub",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "destination_hub",
+                    "type": "short_text",
+                    "label": "Destination Hub",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "planned_start_date",
+                    "type": "date",
+                    "label": "Planned Start Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pickup_contact_id",
+                    "type": "short_text",
+                    "label": "Pickup Contact",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_contact_id",
+                    "type": "short_text",
+                    "label": "Delivery Contact",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "belongings_manifest",
+                    "type": "short_text",
+                    "label": "Belongings Manifest",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "special_instructions",
+                    "type": "short_text",
+                    "label": "Special Instructions",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_note",
+                    "type": "short_text",
+                    "label": "Owner Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_note_at",
+                    "type": "short_text",
+                    "label": "Owner Note At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_at",
+                    "type": "short_text",
+                    "label": "Completed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "transport_fee_cents",
+                    "type": "number",
+                    "label": "Transport Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_cents",
+                    "type": "number",
+                    "label": "Paid (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_date",
+                    "type": "date",
+                    "label": "Paid Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_method",
+                    "type": "short_text",
+                    "label": "Payment Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_ref",
+                    "type": "short_text",
+                    "label": "Payment Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Journeys",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:journeys",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Journeys by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:journeys",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Journeys",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:journeys",
+                                "titleField": "journey_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "legs",
+            "title": "Legs",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"legs\" in FL-137 · Pet Transport & Handover Tracking.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Legs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-137-pet-transport-handover-app",
+                    "table": "legs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "leg_code": "leg_code",
+                        "journey_id": "journey_id",
+                        "pet_id": "pet_id",
+                        "owner_user_id_snapshot": "owner_user_id_snapshot",
+                        "leg_sequence": "leg_sequence",
+                        "carrier_id": "carrier_id",
+                        "from_hub": "from_hub",
+                        "to_hub": "to_hub",
+                        "driver_or_flight_ref": "driver_or_flight_ref",
+                        "scheduled_departure_at": "scheduled_departure_at",
+                        "scheduled_arrival_at": "scheduled_arrival_at",
+                        "departed_at": "departed_at",
+                        "arrived_at": "arrived_at",
+                        "from_contact_id": "from_contact_id",
+                        "to_contact_id": "to_contact_id",
+                        "belongings_verified": "belongings_verified",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "cancel_reason": "cancel_reason",
+                        "recorded_by": "recorded_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-137 · Pet Transport & Handover Tracking application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Legs",
+                    "description": "Read-only reporting view bound to SQLite table \"legs\" in FL-137 · Pet Transport & Handover Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "leg_code",
+                    "type": "short_text",
+                    "label": "Leg Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "journey_id",
+                    "type": "linked_record",
+                    "label": "Journey",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:journeys",
+                        "displayFieldIds": [
+                            "journey_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "pet_id",
+                    "type": "linked_record",
+                    "label": "Pet",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:pets",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id_snapshot",
+                    "type": "short_text",
+                    "label": "Owner User Id Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "leg_sequence",
+                    "type": "number",
+                    "label": "Leg Sequence",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "carrier_id",
+                    "type": "linked_record",
+                    "label": "Carrier",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:carriers",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "from_hub",
+                    "type": "short_text",
+                    "label": "From Hub",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "to_hub",
+                    "type": "short_text",
+                    "label": "To Hub",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "driver_or_flight_ref",
+                    "type": "short_text",
+                    "label": "Driver Or Flight Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "scheduled_departure_at",
+                    "type": "short_text",
+                    "label": "Scheduled Departure At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "scheduled_arrival_at",
+                    "type": "short_text",
+                    "label": "Scheduled Arrival At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "departed_at",
+                    "type": "short_text",
+                    "label": "Departed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "arrived_at",
+                    "type": "short_text",
+                    "label": "Arrived At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "from_contact_id",
+                    "type": "short_text",
+                    "label": "From Contact",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "to_contact_id",
+                    "type": "short_text",
+                    "label": "To Contact",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "belongings_verified",
+                    "type": "number",
+                    "label": "Belongings Verified",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Legs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:legs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Legs by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:legs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Legs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:legs",
+                                "titleField": "leg_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "handovers",
+            "title": "Handovers",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"handovers\" in FL-137 · Pet Transport & Handover Tracking.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Handovers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-137-pet-transport-handover-app",
+                    "table": "handovers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "handover_code": "handover_code",
+                        "journey_id": "journey_id",
+                        "pet_id": "pet_id",
+                        "owner_user_id_snapshot": "owner_user_id_snapshot",
+                        "handover_type": "handover_type",
+                        "from_leg_id": "from_leg_id",
+                        "to_leg_id": "to_leg_id",
+                        "hub_name": "hub_name",
+                        "handed_over_by": "handed_over_by",
+                        "received_by": "received_by",
+                        "contact_id": "contact_id",
+                        "belongings_checked": "belongings_checked",
+                        "belongings_notes": "belongings_notes",
+                        "pet_condition": "pet_condition",
+                        "seal_ref": "seal_ref",
+                        "photo_url": "photo_url",
+                        "status": "status",
+                        "acknowledged_at": "acknowledged_at",
+                        "acknowledged_by": "acknowledged_by",
+                        "void_reason": "void_reason",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "recorded_by": "recorded_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-137 · Pet Transport & Handover Tracking application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Handovers",
+                    "description": "Read-only reporting view bound to SQLite table \"handovers\" in FL-137 · Pet Transport & Handover Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "handover_code",
+                    "type": "short_text",
+                    "label": "Handover Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "journey_id",
+                    "type": "linked_record",
+                    "label": "Journey",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:journeys",
+                        "displayFieldIds": [
+                            "journey_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "pet_id",
+                    "type": "linked_record",
+                    "label": "Pet",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:pets",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id_snapshot",
+                    "type": "short_text",
+                    "label": "Owner User Id Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "handover_type",
+                    "type": "short_text",
+                    "label": "Handover Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "from_leg_id",
+                    "type": "short_text",
+                    "label": "From Leg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "to_leg_id",
+                    "type": "short_text",
+                    "label": "To Leg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hub_name",
+                    "type": "short_text",
+                    "label": "Hub Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "handed_over_by",
+                    "type": "short_text",
+                    "label": "Handed Over By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "received_by",
+                    "type": "short_text",
+                    "label": "Received By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_id",
+                    "type": "linked_record",
+                    "label": "Contact",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:contacts",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "belongings_checked",
+                    "type": "number",
+                    "label": "Belongings Checked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "belongings_notes",
+                    "type": "long_text",
+                    "label": "Belongings Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pet_condition",
+                    "type": "short_text",
+                    "label": "Pet Condition",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "seal_ref",
+                    "type": "short_text",
+                    "label": "Seal Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "photo_url",
+                    "type": "url",
+                    "label": "Photo URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "acknowledged_at",
+                    "type": "short_text",
+                    "label": "Acknowledged At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "acknowledged_by",
+                    "type": "short_text",
+                    "label": "Acknowledged By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Handovers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:handovers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Handovers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:handovers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Handovers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:handovers",
+                                "titleField": "handover_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "care-checks",
+            "title": "Care Checks",
+            "icon": "Truck",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"care_checks\" in FL-137 · Pet Transport & Handover Tracking.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Care Checks",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-137-pet-transport-handover-app",
+                    "table": "care_checks",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "check_code": "check_code",
+                        "journey_id": "journey_id",
+                        "leg_id": "leg_id",
+                        "pet_id": "pet_id",
+                        "owner_user_id_snapshot": "owner_user_id_snapshot",
+                        "checked_at": "checked_at",
+                        "check_type": "check_type",
+                        "water_offered": "water_offered",
+                        "food_offered": "food_offered",
+                        "crate_clean": "crate_clean",
+                        "temp_c": "temp_c",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "recorded_by": "recorded_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-137 · Pet Transport & Handover Tracking application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Care Checks",
+                    "description": "Read-only reporting view bound to SQLite table \"care_checks\" in FL-137 · Pet Transport & Handover Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "check_code",
+                    "type": "short_text",
+                    "label": "Check Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "journey_id",
+                    "type": "linked_record",
+                    "label": "Journey",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:journeys",
+                        "displayFieldIds": [
+                            "journey_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "leg_id",
+                    "type": "linked_record",
+                    "label": "Leg",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:legs",
+                        "displayFieldIds": [
+                            "leg_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "pet_id",
+                    "type": "linked_record",
+                    "label": "Pet",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:pets",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id_snapshot",
+                    "type": "short_text",
+                    "label": "Owner User Id Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "checked_at",
+                    "type": "short_text",
+                    "label": "Checked At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "check_type",
+                    "type": "short_text",
+                    "label": "Check Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "water_offered",
+                    "type": "number",
+                    "label": "Water Offered",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "food_offered",
+                    "type": "number",
+                    "label": "Food Offered",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "crate_clean",
+                    "type": "number",
+                    "label": "Crate Clean",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "temp_c",
+                    "type": "number",
+                    "label": "Temp C",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Care Checks",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:care-checks",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Care Checks by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:care-checks",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Care Checks",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:care-checks",
+                                "titleField": "check_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-137-pet-transport-handover-app",
+            "name": "FL-137 · Pet Transport & Handover Tracking",
+            "description": "Transport teams plan multi-stop journeys with carrier allocations and named handover contacts. Each pickup records the animal, belongings and journey leg. Dispatch can see missed connections and give the owner a chronological record of completed transfers.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-137-pet-transport-handover-forms",
+            "name": "FL-137 · Pet Transport & Handover Tracking Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-137 · Pet Transport & Handover Tracking's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-137-pet-transport-handover-app",
+                "linkedSoftnAppId": "@packApp:fl-137-pet-transport-handover-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "pets",
+                    "displayName": "Pets",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "carriers",
+                    "displayName": "Carriers",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "contacts",
+                    "displayName": "Contacts",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "journeys",
+                    "displayName": "Journeys",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "legs",
+                    "displayName": "Legs",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "handovers",
+                    "displayName": "Handovers",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "care-checks",
+                    "displayName": "Care Checks",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_pets",
+                    "kind": "chart",
+                    "name": "Total Pets",
+                    "spec": {
+                        "formId": "@pack:pets",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_pets",
+                    "kind": "chart",
+                    "name": "Pets by Status",
+                    "spec": {
+                        "formId": "@pack:pets",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_carriers",
+                    "kind": "chart",
+                    "name": "Total Carriers",
+                    "spec": {
+                        "formId": "@pack:carriers",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_carriers",
+                    "kind": "chart",
+                    "name": "Carriers by Status",
+                    "spec": {
+                        "formId": "@pack:carriers",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_contacts",
+                    "kind": "chart",
+                    "name": "Total Contacts",
+                    "spec": {
+                        "formId": "@pack:contacts",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_journeys",
+                    "kind": "chart",
+                    "name": "Total Journeys",
+                    "spec": {
+                        "formId": "@pack:journeys",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Pets",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:pets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Pets by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:pets",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Carriers",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:carriers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Carriers by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:carriers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Contacts",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:contacts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Journeys",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:journeys",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "pets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "carriers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "carriers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "contacts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "contacts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "journeys",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "journeys",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "legs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "legs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "handovers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "handovers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "care-checks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "care-checks",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "pets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "pets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "carriers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "carriers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "contacts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "contacts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "journeys",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "journeys",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "legs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "legs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "handovers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "handovers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "care-checks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "care-checks",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

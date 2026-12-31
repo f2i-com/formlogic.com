@@ -1,0 +1,1915 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-323-shop-markdown-shelf-label-verification",
+        "name": "Shop Markdown & Shelf Label Verification (SoftN + Forms)",
+        "description": "Plan dated retail price markdowns, assign shelf labels to physical store aisles, compare scanned shelf spot checks against approved price revisions by store, and export open discrepancies for the next shift.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-323"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "stores",
+            "title": "Stores",
+            "icon": "Layers",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"stores\" in Shop Markdown & Shelf Label Verification.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Stores",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-323-shop-markdown-shelf-label-verification-app",
+                    "table": "stores",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "store_code": "store_code",
+                        "store_name": "store_name",
+                        "region": "region",
+                        "street_address": "street_address",
+                        "suburb": "suburb",
+                        "state": "state",
+                        "postcode": "postcode",
+                        "manager_name": "manager_name",
+                        "manager_email": "manager_email",
+                        "manager_phone": "manager_phone",
+                        "store_portal_url": "store_portal_url",
+                        "notes": "notes",
+                        "store_format": "store_format"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "state"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Stores",
+                    "description": "Synced live to SQLite table \"stores\" in Shop Markdown & Shelf Label Verification. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "store_code",
+                    "type": "short_text",
+                    "label": "Store Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "store_name",
+                    "type": "short_text",
+                    "label": "Store Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "region",
+                    "type": "short_text",
+                    "label": "Region",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "street_address",
+                    "type": "long_text",
+                    "label": "Street Address",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "suburb",
+                    "type": "short_text",
+                    "label": "Suburb",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "state",
+                    "type": "short_text",
+                    "label": "State",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "postcode",
+                    "type": "short_text",
+                    "label": "Postcode",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "manager_name",
+                    "type": "short_text",
+                    "label": "Manager Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "manager_email",
+                    "type": "email",
+                    "label": "Manager Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "manager_phone",
+                    "type": "phone",
+                    "label": "Manager Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "store_portal_url",
+                    "type": "url",
+                    "label": "Store Portal URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "store_format",
+                    "type": "short_text",
+                    "label": "Store Format",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Stores",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:stores",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Stores by State",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:stores",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "state",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Stores",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:stores",
+                                "titleField": "store_code",
+                                "limit": 10,
+                                "subtitleField": "state"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "skus",
+            "title": "SKUs",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"skus\" in Shop Markdown & Shelf Label Verification.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save SKUs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-323-shop-markdown-shelf-label-verification-app",
+                    "table": "skus",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "sku_code": "sku_code",
+                        "barcode": "barcode",
+                        "product_name": "product_name",
+                        "department": "department",
+                        "unit_measure": "unit_measure",
+                        "base_price_cents": "base_price_cents",
+                        "status": "status",
+                        "active_revisions_count": "active_revisions_count",
+                        "active_labels_count": "active_labels_count",
+                        "open_discrepancies_count": "open_discrepancies_count",
+                        "notes": "notes",
+                        "brand_name": "brand_name"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Shop Markdown & Shelf Label Verification application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "SKUs",
+                    "description": "Read-only reporting view bound to SQLite table \"skus\" in Shop Markdown & Shelf Label Verification. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sku_code",
+                    "type": "short_text",
+                    "label": "SKU Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "barcode",
+                    "type": "short_text",
+                    "label": "Barcode",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "product_name",
+                    "type": "short_text",
+                    "label": "Product Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "department",
+                    "type": "short_text",
+                    "label": "Department",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_measure",
+                    "type": "short_text",
+                    "label": "Unit Measure",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "base_price_cents",
+                    "type": "number",
+                    "label": "Base Price (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "active_revisions_count",
+                    "type": "number",
+                    "label": "Active Revisions Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "active_labels_count",
+                    "type": "number",
+                    "label": "Active Labels Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "open_discrepancies_count",
+                    "type": "number",
+                    "label": "Open Discrepancies Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "brand_name",
+                    "type": "short_text",
+                    "label": "Brand Name",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total SKUs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:skus",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "SKUs by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:skus",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent SKUs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:skus",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "markdown-campaigns",
+            "title": "Markdown Campaigns",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"markdown_campaigns\" in Shop Markdown & Shelf Label Verification.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Markdown Campaigns",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-323-shop-markdown-shelf-label-verification-app",
+                    "table": "markdown_campaigns",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "campaign_code": "campaign_code",
+                        "campaign_name": "campaign_name",
+                        "campaign_type": "campaign_type",
+                        "effective_date": "effective_date",
+                        "end_date": "end_date",
+                        "status": "status",
+                        "approved_by": "approved_by",
+                        "approved_at": "approved_at",
+                        "revisions_count": "revisions_count",
+                        "total_labels_count": "total_labels_count",
+                        "verified_labels_count": "verified_labels_count",
+                        "pending_labels_count": "pending_labels_count",
+                        "open_discrepancies_count": "open_discrepancies_count",
+                        "total_markdown_delta_cents": "total_markdown_delta_cents",
+                        "notes": "notes",
+                        "merchandise_owner": "merchandise_owner"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Shop Markdown & Shelf Label Verification application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Markdown Campaigns",
+                    "description": "Read-only reporting view bound to SQLite table \"markdown_campaigns\" in Shop Markdown & Shelf Label Verification. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "campaign_code",
+                    "type": "short_text",
+                    "label": "Campaign Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "campaign_name",
+                    "type": "short_text",
+                    "label": "Campaign Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "campaign_type",
+                    "type": "short_text",
+                    "label": "Campaign Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_date",
+                    "type": "date",
+                    "label": "Effective Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_date",
+                    "type": "date",
+                    "label": "End Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_by",
+                    "type": "short_text",
+                    "label": "Approved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_at",
+                    "type": "short_text",
+                    "label": "Approved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "revisions_count",
+                    "type": "number",
+                    "label": "Revisions Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_labels_count",
+                    "type": "number",
+                    "label": "Total Labels Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "verified_labels_count",
+                    "type": "number",
+                    "label": "Verified Labels Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pending_labels_count",
+                    "type": "number",
+                    "label": "Pending Labels Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "open_discrepancies_count",
+                    "type": "number",
+                    "label": "Open Discrepancies Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_markdown_delta_cents",
+                    "type": "number",
+                    "label": "Total Markdown Delta (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "merchandise_owner",
+                    "type": "short_text",
+                    "label": "Merchandise Owner",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Markdown Campaigns",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:markdown-campaigns",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Markdown Campaigns by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:markdown-campaigns",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Markdown Campaigns",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:markdown-campaigns",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "price-revisions",
+            "title": "Price Revisions",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"price_revisions\" in Shop Markdown & Shelf Label Verification.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Price Revisions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-323-shop-markdown-shelf-label-verification-app",
+                    "table": "price_revisions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "revision_code": "revision_code",
+                        "campaign_id": "campaign_id",
+                        "sku_id": "sku_id",
+                        "revision_number": "revision_number",
+                        "previous_price_cents": "previous_price_cents",
+                        "approved_price_cents": "approved_price_cents",
+                        "price_delta_cents": "price_delta_cents",
+                        "effective_date": "effective_date",
+                        "approval_status": "approval_status",
+                        "approved_by": "approved_by",
+                        "approved_at": "approved_at",
+                        "labels_count": "labels_count",
+                        "verified_labels_count": "verified_labels_count",
+                        "open_discrepancies_count": "open_discrepancies_count",
+                        "notes": "notes",
+                        "ticket_template_code": "ticket_template_code"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Shop Markdown & Shelf Label Verification application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Price Revisions",
+                    "description": "Read-only reporting view bound to SQLite table \"price_revisions\" in Shop Markdown & Shelf Label Verification. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_code",
+                    "type": "short_text",
+                    "label": "Revision Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "campaign_id",
+                    "type": "linked_record",
+                    "label": "Campaign",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:markdown-campaigns",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "sku_id",
+                    "type": "linked_record",
+                    "label": "SKU",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:skus",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "revision_number",
+                    "type": "number",
+                    "label": "Revision Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "previous_price_cents",
+                    "type": "number",
+                    "label": "Previous Price (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_price_cents",
+                    "type": "number",
+                    "label": "Approved Price (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "price_delta_cents",
+                    "type": "number",
+                    "label": "Price Delta (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_date",
+                    "type": "date",
+                    "label": "Effective Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "approval_status",
+                    "type": "short_text",
+                    "label": "Approval Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_by",
+                    "type": "short_text",
+                    "label": "Approved By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_at",
+                    "type": "short_text",
+                    "label": "Approved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "labels_count",
+                    "type": "number",
+                    "label": "Labels Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "verified_labels_count",
+                    "type": "number",
+                    "label": "Verified Labels Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "open_discrepancies_count",
+                    "type": "number",
+                    "label": "Open Discrepancies Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ticket_template_code",
+                    "type": "short_text",
+                    "label": "Ticket Template Code",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Price Revisions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:price-revisions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Price Revisions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:price-revisions",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "revision_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "shelf-labels",
+            "title": "Shelf Labels",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"shelf_labels\" in Shop Markdown & Shelf Label Verification.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Shelf Labels",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-323-shop-markdown-shelf-label-verification-app",
+                    "table": "shelf_labels",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "label_code": "label_code",
+                        "campaign_id": "campaign_id",
+                        "price_revision_id": "price_revision_id",
+                        "store_id": "store_id",
+                        "sku_id": "sku_id",
+                        "aisle_code": "aisle_code",
+                        "bay_code": "bay_code",
+                        "shelf_tier": "shelf_tier",
+                        "label_format": "label_format",
+                        "expected_price_cents": "expected_price_cents",
+                        "expected_revision_number": "expected_revision_number",
+                        "verification_status": "verification_status",
+                        "last_checked_at": "last_checked_at",
+                        "last_checked_price_cents": "last_checked_price_cents",
+                        "last_variance_cents": "last_variance_cents",
+                        "checks_count": "checks_count",
+                        "open_discrepancy_flag": "open_discrepancy_flag",
+                        "notes": "notes",
+                        "print_batch_ref": "print_batch_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Shop Markdown & Shelf Label Verification application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Shelf Labels",
+                    "description": "Read-only reporting view bound to SQLite table \"shelf_labels\" in Shop Markdown & Shelf Label Verification. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "label_code",
+                    "type": "short_text",
+                    "label": "Label Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "campaign_id",
+                    "type": "linked_record",
+                    "label": "Campaign",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:markdown-campaigns",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "price_revision_id",
+                    "type": "linked_record",
+                    "label": "Price Revision",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:price-revisions",
+                        "displayFieldIds": [
+                            "business_code",
+                            "revision_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "store_id",
+                    "type": "linked_record",
+                    "label": "Store",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:stores",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "sku_id",
+                    "type": "linked_record",
+                    "label": "SKU",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:skus",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "aisle_code",
+                    "type": "short_text",
+                    "label": "Aisle Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "bay_code",
+                    "type": "short_text",
+                    "label": "Bay Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shelf_tier",
+                    "type": "short_text",
+                    "label": "Shelf Tier",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "label_format",
+                    "type": "short_text",
+                    "label": "Label Format",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_price_cents",
+                    "type": "number",
+                    "label": "Expected Price (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_revision_number",
+                    "type": "number",
+                    "label": "Expected Revision Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "verification_status",
+                    "type": "short_text",
+                    "label": "Verification Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "last_checked_at",
+                    "type": "short_text",
+                    "label": "Last Checked At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "last_checked_price_cents",
+                    "type": "number",
+                    "label": "Last Checked Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "last_variance_cents",
+                    "type": "number",
+                    "label": "Last Variance (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "checks_count",
+                    "type": "number",
+                    "label": "Checks Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "open_discrepancy_flag",
+                    "type": "number",
+                    "label": "Open Discrepancy Flag",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "print_batch_ref",
+                    "type": "short_text",
+                    "label": "Print Batch Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Shelf Labels",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:shelf-labels",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Shelf Labels",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:shelf-labels",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "label_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "spot-checks",
+            "title": "Spot Checks",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"spot_checks\" in Shop Markdown & Shelf Label Verification.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Spot Checks",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-323-shop-markdown-shelf-label-verification-app",
+                    "table": "spot_checks",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "check_code": "check_code",
+                        "campaign_id": "campaign_id",
+                        "price_revision_id": "price_revision_id",
+                        "shelf_label_id": "shelf_label_id",
+                        "store_id": "store_id",
+                        "sku_id": "sku_id",
+                        "checked_date": "checked_date",
+                        "shift_name": "shift_name",
+                        "scanned_barcode": "scanned_barcode",
+                        "observed_price_cents": "observed_price_cents",
+                        "expected_price_cents": "expected_price_cents",
+                        "variance_cents": "variance_cents",
+                        "observed_revision_number": "observed_revision_number",
+                        "outcome": "outcome",
+                        "discrepancy_state": "discrepancy_state",
+                        "resolved_by_check_id": "resolved_by_check_id",
+                        "checked_by": "checked_by",
+                        "void_reason": "void_reason",
+                        "notes": "notes",
+                        "scanner_device_ref": "scanner_device_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Shop Markdown & Shelf Label Verification application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Spot Checks",
+                    "description": "Read-only reporting view bound to SQLite table \"spot_checks\" in Shop Markdown & Shelf Label Verification. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "check_code",
+                    "type": "short_text",
+                    "label": "Check Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "campaign_id",
+                    "type": "linked_record",
+                    "label": "Campaign",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:markdown-campaigns",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "price_revision_id",
+                    "type": "linked_record",
+                    "label": "Price Revision",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:price-revisions",
+                        "displayFieldIds": [
+                            "business_code",
+                            "revision_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "shelf_label_id",
+                    "type": "linked_record",
+                    "label": "Shelf Label",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:shelf-labels",
+                        "displayFieldIds": [
+                            "business_code",
+                            "label_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "store_id",
+                    "type": "linked_record",
+                    "label": "Store",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:stores",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "sku_id",
+                    "type": "linked_record",
+                    "label": "SKU",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:skus",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "checked_date",
+                    "type": "date",
+                    "label": "Checked Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shift_name",
+                    "type": "short_text",
+                    "label": "Shift Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "scanned_barcode",
+                    "type": "short_text",
+                    "label": "Scanned Barcode",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "observed_price_cents",
+                    "type": "number",
+                    "label": "Observed Price (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_price_cents",
+                    "type": "number",
+                    "label": "Expected Price (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "variance_cents",
+                    "type": "number",
+                    "label": "Variance (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "observed_revision_number",
+                    "type": "number",
+                    "label": "Observed Revision Number",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "outcome",
+                    "type": "short_text",
+                    "label": "Outcome",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "discrepancy_state",
+                    "type": "short_text",
+                    "label": "Discrepancy State",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "resolved_by_check_id",
+                    "type": "number",
+                    "label": "Resolved By Check",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "checked_by",
+                    "type": "short_text",
+                    "label": "Checked By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "scanner_device_ref",
+                    "type": "short_text",
+                    "label": "Scanner Device Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Spot Checks",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:spot-checks",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Spot Checks",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:spot-checks",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "check_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-323-shop-markdown-shelf-label-verification-app",
+            "name": "Shop Markdown & Shelf Label Verification",
+            "description": "Plan dated retail price markdowns, assign shelf labels to physical store aisles, compare scanned shelf spot checks against approved price revisions by store, and export open discrepancies for the next shift.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-323-shop-markdown-shelf-label-verification-forms",
+            "name": "Shop Markdown & Shelf Label Verification Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Shop Markdown & Shelf Label Verification's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-323-shop-markdown-shelf-label-verification-app",
+                "linkedSoftnAppId": "@packApp:fl-323-shop-markdown-shelf-label-verification-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "stores",
+                    "displayName": "Stores",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "skus",
+                    "displayName": "SKUs",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "markdown-campaigns",
+                    "displayName": "Markdown Campaigns",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "price-revisions",
+                    "displayName": "Price Revisions",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "shelf-labels",
+                    "displayName": "Shelf Labels",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "spot-checks",
+                    "displayName": "Spot Checks",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_stores",
+                    "kind": "chart",
+                    "name": "Total Stores",
+                    "spec": {
+                        "formId": "@pack:stores",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_stores",
+                    "kind": "chart",
+                    "name": "Stores by State",
+                    "spec": {
+                        "formId": "@pack:stores",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "state",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_skus",
+                    "kind": "chart",
+                    "name": "Total SKUs",
+                    "spec": {
+                        "formId": "@pack:skus",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_skus",
+                    "kind": "chart",
+                    "name": "SKUs by Status",
+                    "spec": {
+                        "formId": "@pack:skus",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_markdown_campaigns",
+                    "kind": "chart",
+                    "name": "Total Markdown Campaigns",
+                    "spec": {
+                        "formId": "@pack:markdown-campaigns",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_price_revisions",
+                    "kind": "chart",
+                    "name": "Total Price Revisions",
+                    "spec": {
+                        "formId": "@pack:price-revisions",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Stores",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:stores",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Stores by State",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:stores",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "state",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total SKUs",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:skus",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "SKUs by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:skus",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Markdown Campaigns",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:markdown-campaigns",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Price Revisions",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:price-revisions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "stores",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "stores",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "stores",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "stores",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "skus",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "skus",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "markdown-campaigns",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "markdown-campaigns",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "price-revisions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "price-revisions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "shelf-labels",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "shelf-labels",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "spot-checks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "spot-checks",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "stores",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "stores",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "skus",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "skus",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "markdown-campaigns",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "markdown-campaigns",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "price-revisions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "price-revisions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "shelf-labels",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "shelf-labels",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "spot-checks",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "spot-checks",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

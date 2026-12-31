@@ -1,0 +1,64 @@
+{
+    "id": "fl-265-plant-hire-minimum-hours-rate-checks",
+    "slug": "fl-265-plant-hire-minimum-hours-rate-checks",
+    "catalogueId": "FL-265",
+    "name": "Plant Hire Minimum Hours & Rate Checks",
+    "shortName": "Plant Hire Minimum Hours & Rate Checks",
+    "description": "Rebuild expected wet-hire plant supplier charges per machine-shift from signed daily dockets, call-out minima, unpaid breaks, and contracted inclusions, then compare rate-by-rate against billed invoice lines.",
+    "icon": "HardHat",
+    "category": "Quarries and fleet",
+    "tags": [
+        "fl-265",
+        "plant-hire",
+        "minimum-hours",
+        "civil-contractors",
+        "rate-checks"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-265-plant-hire-minimum-hours-rate-checks.softn",
+    "softnArchiveSha256": "9ba7443be2a1f3586f645454ed4ace0fdf16cdefd8d50df48d8068f0c9cefd72",
+    "softnPackAppId": "fl-265-plant-hire-minimum-hours-rate-checks-app",
+    "formsPackAppId": "fl-265-plant-hire-minimum-hours-rate-checks-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "plants": 3,
+            "rate_cards": 3,
+            "shifts": 4,
+            "signed_dockets": 6,
+            "billed_lines": 6,
+            "variances": 4
+        }
+    },
+    "tables": [
+        "plants",
+        "rate_cards",
+        "shifts",
+        "signed_dockets",
+        "billed_lines",
+        "variances"
+    ],
+    "writableTables": [
+        "plants"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

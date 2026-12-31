@@ -1,0 +1,40 @@
+{
+  "id": "fl-146-interpreter-health-bookings",
+  "slug": "fl-146-interpreter-health-bookings",
+  "catalogueId": "FL-146",
+  "name": "Interpreter Bookings for Health Services",
+  "shortName": "Interpreter Bookings for Health Services",
+  "description": "Health service language interpreting manager featuring a Language Matching and Diary screen, strict overlap prevention ensuring a remote assignment can never overlap an on-site session (including configurable on-site travel buffer) for the same interpreter, logistical-only interpreter portal isolation hiding private clinical context and financials, actual duration time recording and officer approval for finance, manual payment tracking, and formula-safe CSV exports.",
+  "icon": "Languages",
+  "category": "Health & support service administration",
+  "tags": [
+    "language services",
+    "interpreter agency",
+    "health interpreting",
+    "naati"
+  ],
+  "version": "1.0.2",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-146-interpreter-health-bookings.softn",
+  "softnArchiveSha256": "162e24a98f0a18ccb15596cbd8e88a05914295d6f0da69b8707ddbfa1b7f09d3",
+  "softnPackAppId": "fl-146-interpreter-health-bookings-app",
+  "formsPackAppId": "fl-146-interpreter-health-bookings-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "languages",
+    "interpreters",
+    "skills",
+    "clinics",
+    "requests",
+    "bookings",
+    "times"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

@@ -1,0 +1,66 @@
+{
+    "id": "fl-324-customer-special-order-substitution-offers",
+    "slug": "fl-324-customer-special-order-substitution-offers",
+    "catalogueId": "FL-324",
+    "name": "Customer Special Order Substitution Offers",
+    "shortName": "Customer Special Order Substitution Offers",
+    "description": "Match supplier shortfalls and discontinued lines to affected customer special orders. Compare approved substitutes by size, delivery date, and integer-cent price difference, capture per-customer consent, and atomically reserve scarce replacement units.",
+    "icon": "Repeat",
+    "category": "Independent retail",
+    "tags": [
+        "fl-324",
+        "independent-retail",
+        "special-orders",
+        "substitution-offers",
+        "supplier-shortfalls",
+        "customer-consent",
+        "replacement-reservations"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-324-customer-special-order-substitution-offers.softn",
+    "softnArchiveSha256": "6eafb2025363440632eaaf9e157259e2a6251257051caaad45d7e1b45f925db1",
+    "softnPackAppId": "fl-324-customer-special-order-substitution-offers-app",
+    "formsPackAppId": "fl-324-customer-special-order-substitution-offers-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "shortfalls": 2,
+            "original_lines": 4,
+            "alternatives": 4,
+            "offers": 4,
+            "responses": 2,
+            "reservations": 1
+        }
+    },
+    "tables": [
+        "shortfalls",
+        "original_lines",
+        "alternatives",
+        "offers",
+        "responses",
+        "reservations"
+    ],
+    "writableTables": [
+        "shortfalls"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

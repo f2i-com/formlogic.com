@@ -1,0 +1,1812 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-416-product-variant-listing-completeness",
+        "name": "Variant Listing Readiness (SoftN + Forms)",
+        "description": "Audit product variants against per-channel required fields and images, highlight missing assets and holds, preview per-channel listing output, and export only ready rows without touching live stores or prices.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-416",
+            "catalogue",
+            "product-variants",
+            "channel-readiness",
+            "listing-qa",
+            "assets",
+            "exports"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "products",
+            "title": "Products",
+            "icon": "Grid",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"products\" in Variant Listing Readiness.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Products",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-416-product-variant-listing-completeness-app",
+                    "table": "products",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "product_code": "product_code",
+                        "product_title": "product_title",
+                        "brand_name": "brand_name",
+                        "category_name": "category_name",
+                        "material_summary": "material_summary",
+                        "spec_contact_email": "spec_contact_email",
+                        "spec_sheet_url": "spec_sheet_url",
+                        "public_notes": "public_notes",
+                        "merchandising_notes": "merchandising_notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#065f46",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Products",
+                    "description": "Synced live to SQLite table \"products\" in Variant Listing Readiness. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "product_code",
+                    "type": "short_text",
+                    "label": "Product Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "product_title",
+                    "type": "short_text",
+                    "label": "Product Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "brand_name",
+                    "type": "short_text",
+                    "label": "Brand Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "category_name",
+                    "type": "short_text",
+                    "label": "Category Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "material_summary",
+                    "type": "long_text",
+                    "label": "Material Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "spec_contact_email",
+                    "type": "email",
+                    "label": "Spec Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "spec_sheet_url",
+                    "type": "url",
+                    "label": "Spec Sheet URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "public_notes",
+                    "type": "long_text",
+                    "label": "Public Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "merchandising_notes",
+                    "type": "long_text",
+                    "label": "Merchandising Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Products",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:products",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Products",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:products",
+                                "titleField": "product_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "variants",
+            "title": "Variants",
+            "icon": "Grid",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"variants\" in Variant Listing Readiness.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Variants",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-416-product-variant-listing-completeness-app",
+                    "table": "variants",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "sku_code": "sku_code",
+                        "product_id": "product_id",
+                        "variant_title": "variant_title",
+                        "option_colour": "option_colour",
+                        "option_size": "option_size",
+                        "barcode_gtin": "barcode_gtin",
+                        "weight_grams": "weight_grams",
+                        "reference_price_cents": "reference_price_cents",
+                        "currency": "currency",
+                        "description_text": "description_text",
+                        "status": "status",
+                        "notes": "notes",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "catalogue_notes": "catalogue_notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Variant Listing Readiness application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#065f46",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Variants",
+                    "description": "Read-only reporting view bound to SQLite table \"variants\" in Variant Listing Readiness. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sku_code",
+                    "type": "short_text",
+                    "label": "SKU Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "product_id",
+                    "type": "linked_record",
+                    "label": "Product",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:products",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "variant_title",
+                    "type": "short_text",
+                    "label": "Variant Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "option_colour",
+                    "type": "short_text",
+                    "label": "Option Colour",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "option_size",
+                    "type": "short_text",
+                    "label": "Option Size",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "barcode_gtin",
+                    "type": "short_text",
+                    "label": "Barcode Gtin",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weight_grams",
+                    "type": "number",
+                    "label": "Weight Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reference_price_cents",
+                    "type": "number",
+                    "label": "Reference Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "description_text",
+                    "type": "long_text",
+                    "label": "Description Text",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "catalogue_notes",
+                    "type": "long_text",
+                    "label": "Catalogue Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Variants",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:variants",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Variants by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:variants",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Variants",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:variants",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "channels",
+            "title": "Channels",
+            "icon": "Grid",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"channels\" in Variant Listing Readiness.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Channels",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-416-product-variant-listing-completeness-app",
+                    "table": "channels",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "channel_code": "channel_code",
+                        "channel_name": "channel_name",
+                        "marketplace_type": "marketplace_type",
+                        "export_format": "export_format",
+                        "channel_manager_user_id": "channel_manager_user_id",
+                        "contact_email": "contact_email",
+                        "feed_guide_url": "feed_guide_url",
+                        "status": "status",
+                        "notes": "notes",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "publishing_notes": "publishing_notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Variant Listing Readiness application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#065f46",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Channels",
+                    "description": "Read-only reporting view bound to SQLite table \"channels\" in Variant Listing Readiness. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "channel_code",
+                    "type": "short_text",
+                    "label": "Channel Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "channel_name",
+                    "type": "short_text",
+                    "label": "Channel Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "marketplace_type",
+                    "type": "short_text",
+                    "label": "Marketplace Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "export_format",
+                    "type": "short_text",
+                    "label": "Export Format",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "channel_manager_user_id",
+                    "type": "short_text",
+                    "label": "Channel Manager User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "feed_guide_url",
+                    "type": "url",
+                    "label": "Feed Guide URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "publishing_notes",
+                    "type": "long_text",
+                    "label": "Publishing Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Channels",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:channels",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Channels by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:channels",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Channels",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:channels",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "requirements",
+            "title": "Requirements",
+            "icon": "Grid",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"requirements\" in Variant Listing Readiness.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Requirements",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-416-product-variant-listing-completeness-app",
+                    "table": "requirements",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "requirement_code": "requirement_code",
+                        "channel_id": "channel_id",
+                        "requirement_name": "requirement_name",
+                        "check_kind": "check_kind",
+                        "target_key": "target_key",
+                        "min_length": "min_length",
+                        "min_count": "min_count",
+                        "min_width_px": "min_width_px",
+                        "min_height_px": "min_height_px",
+                        "is_mandatory": "is_mandatory",
+                        "status": "status",
+                        "notes": "notes",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "rule_rationale": "rule_rationale"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Variant Listing Readiness application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#065f46",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Requirements",
+                    "description": "Read-only reporting view bound to SQLite table \"requirements\" in Variant Listing Readiness. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "requirement_code",
+                    "type": "short_text",
+                    "label": "Requirement Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "channel_id",
+                    "type": "linked_record",
+                    "label": "Channel",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:channels",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "requirement_name",
+                    "type": "short_text",
+                    "label": "Requirement Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "check_kind",
+                    "type": "short_text",
+                    "label": "Check Kind",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "target_key",
+                    "type": "short_text",
+                    "label": "Target Key",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "min_length",
+                    "type": "number",
+                    "label": "Min Length",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "min_count",
+                    "type": "number",
+                    "label": "Min Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "min_width_px",
+                    "type": "number",
+                    "label": "Min Width Px",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "min_height_px",
+                    "type": "number",
+                    "label": "Min Height Px",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_mandatory",
+                    "type": "number",
+                    "label": "Is Mandatory",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rule_rationale",
+                    "type": "short_text",
+                    "label": "Rule Rationale",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Requirements",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:requirements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Requirements by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:requirements",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Requirements",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:requirements",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "assets",
+            "title": "Assets",
+            "icon": "Grid",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"assets\" in Variant Listing Readiness.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Assets",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-416-product-variant-listing-completeness-app",
+                    "table": "assets",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "asset_code": "asset_code",
+                        "variant_id": "variant_id",
+                        "asset_role": "asset_role",
+                        "asset_title": "asset_title",
+                        "file_url": "file_url",
+                        "alt_text": "alt_text",
+                        "width_px": "width_px",
+                        "height_px": "height_px",
+                        "file_size_kb": "file_size_kb",
+                        "status": "status",
+                        "notes": "notes",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "photographer_note": "photographer_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Variant Listing Readiness application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#065f46",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Assets",
+                    "description": "Read-only reporting view bound to SQLite table \"assets\" in Variant Listing Readiness. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "asset_code",
+                    "type": "short_text",
+                    "label": "Asset Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "variant_id",
+                    "type": "linked_record",
+                    "label": "Variant",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:variants",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "asset_role",
+                    "type": "short_text",
+                    "label": "Asset Role",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "asset_title",
+                    "type": "short_text",
+                    "label": "Asset Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "file_url",
+                    "type": "url",
+                    "label": "File URL",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "alt_text",
+                    "type": "short_text",
+                    "label": "Alt Text",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "width_px",
+                    "type": "number",
+                    "label": "Width Px",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "height_px",
+                    "type": "number",
+                    "label": "Height Px",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "file_size_kb",
+                    "type": "number",
+                    "label": "File Size Kb",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "photographer_note",
+                    "type": "short_text",
+                    "label": "Photographer Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Assets",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:assets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Assets by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:assets",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Assets",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:assets",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "validations",
+            "title": "Validations",
+            "icon": "Grid",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"validations\" in Variant Listing Readiness.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Validations",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-416-product-variant-listing-completeness-app",
+                    "table": "validations",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "validation_code": "validation_code",
+                        "variant_id": "variant_id",
+                        "channel_id": "channel_id",
+                        "evaluated_date": "evaluated_date",
+                        "passed_count": "passed_count",
+                        "failed_mandatory_count": "failed_mandatory_count",
+                        "warning_count": "warning_count",
+                        "completeness_pct": "completeness_pct",
+                        "missing_items_json": "missing_items_json",
+                        "preview_payload_json": "preview_payload_json",
+                        "status": "status",
+                        "was_locked": "was_locked",
+                        "was_sealed": "was_sealed",
+                        "was_superseded": "was_superseded",
+                        "sealed_at": "sealed_at",
+                        "sealed_snapshot_json": "sealed_snapshot_json",
+                        "snapshot_sha256": "snapshot_sha256",
+                        "notes": "notes",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "export_batch_note": "export_batch_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Variant Listing Readiness application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#065f46",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Validations",
+                    "description": "Read-only reporting view bound to SQLite table \"validations\" in Variant Listing Readiness. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "validation_code",
+                    "type": "short_text",
+                    "label": "Validation Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "variant_id",
+                    "type": "linked_record",
+                    "label": "Variant",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:variants",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "channel_id",
+                    "type": "linked_record",
+                    "label": "Channel",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:channels",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "evaluated_date",
+                    "type": "date",
+                    "label": "Evaluated Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "passed_count",
+                    "type": "number",
+                    "label": "Passed Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "failed_mandatory_count",
+                    "type": "number",
+                    "label": "Failed Mandatory Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "warning_count",
+                    "type": "number",
+                    "label": "Warning Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completeness_pct",
+                    "type": "number",
+                    "label": "Completeness Pct",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "missing_items_json",
+                    "type": "long_text",
+                    "label": "Missing Items Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "preview_payload_json",
+                    "type": "long_text",
+                    "label": "Preview Payload Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_locked",
+                    "type": "number",
+                    "label": "Was Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_sealed",
+                    "type": "number",
+                    "label": "Was Sealed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "was_superseded",
+                    "type": "number",
+                    "label": "Was Superseded",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_at",
+                    "type": "short_text",
+                    "label": "Sealed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_snapshot_json",
+                    "type": "long_text",
+                    "label": "Sealed Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_sha256",
+                    "type": "short_text",
+                    "label": "Snapshot Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "export_batch_note",
+                    "type": "short_text",
+                    "label": "Export Batch Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Validations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:validations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Validations by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:validations",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Validations",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:validations",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-416-product-variant-listing-completeness-app",
+            "name": "Variant Listing Readiness",
+            "description": "Audit product variants against per-channel required fields and images, highlight missing assets and holds, preview per-channel listing output, and export only ready rows without touching live stores or prices.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#065f46",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-416-product-variant-listing-completeness-forms",
+            "name": "Variant Listing Readiness Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Variant Listing Readiness's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-416-product-variant-listing-completeness-app",
+                "linkedSoftnAppId": "@packApp:fl-416-product-variant-listing-completeness-app"
+            },
+            "theme": {
+                "primaryColor": "#065f46",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "products",
+                    "displayName": "Products",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "variants",
+                    "displayName": "Variants",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "channels",
+                    "displayName": "Channels",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "requirements",
+                    "displayName": "Requirements",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "assets",
+                    "displayName": "Assets",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "validations",
+                    "displayName": "Validations",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_products",
+                    "kind": "chart",
+                    "name": "Total Products",
+                    "spec": {
+                        "formId": "@pack:products",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_variants",
+                    "kind": "chart",
+                    "name": "Total Variants",
+                    "spec": {
+                        "formId": "@pack:variants",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_variants",
+                    "kind": "chart",
+                    "name": "Variants by Status",
+                    "spec": {
+                        "formId": "@pack:variants",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_channels",
+                    "kind": "chart",
+                    "name": "Total Channels",
+                    "spec": {
+                        "formId": "@pack:channels",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_requirements",
+                    "kind": "chart",
+                    "name": "Total Requirements",
+                    "spec": {
+                        "formId": "@pack:requirements",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Products",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:products",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Variants",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:variants",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Variants by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:variants",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Channels",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:channels",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Requirements",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:requirements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "products",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "products",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "products",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "products",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "variants",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "variants",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "channels",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "channels",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "requirements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "requirements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "assets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "assets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "validations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "validations",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "products",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "products",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "variants",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "variants",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "channels",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "channels",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "requirements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "requirements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "assets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "assets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "validations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "validations",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,60 @@
+{
+    "id": "fl-381-memorial-service-running-order",
+    "slug": "fl-381-memorial-service-running-order",
+    "catalogueId": "FL-381",
+    "name": "Memorial Service Running Order",
+    "shortName": "Memorial Service Running Order",
+    "description": "Coordinate memorial service speakers, readings, transitions, venue time slots, speaker substitutions, family approvals, and separate private coordinator and public printed running sheets.",
+    "icon": "ClipboardList",
+    "category": "Memorial and family services",
+    "tags": [
+        "fl-381"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-381-memorial-service-running-order.softn",
+    "softnArchiveSha256": "89fbcde3f8696293b9ec9c9f3825b5b5c76f8f45ecbca9f4bb02ebd333df3501",
+    "softnPackAppId": "fl-381-memorial-service-running-order-app",
+    "formsPackAppId": "fl-381-memorial-service-running-order-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "seed": "required",
+        "loadEndpoint": "/api/demo/load",
+        "resetEndpoint": "/api/demo/reset",
+        "expectedRows": {
+            "speakers": 6,
+            "memorial_services": 2,
+            "service_items": 10,
+            "speaker_substitutions": 1,
+            "duration_checks": 2,
+            "running_order_revisions": 2,
+            "family_approvals": 2,
+            "issued_sheets": 3
+        }
+    },
+    "tables": [
+        "speakers",
+        "memorial_services",
+        "service_items",
+        "speaker_substitutions",
+        "duration_checks",
+        "running_order_revisions",
+        "family_approvals",
+        "issued_sheets"
+    ],
+    "writableTables": [
+        "speakers"
+    ],
+    "formCount": 8,
+    "appCount": 2,
+    "screenshots": []
+}

@@ -1,0 +1,2311 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-075-butcher-cut-sheets",
+        "name": "FL-075 · Butcher Cut Sheets & Customer Collections (SoftN + Reports)",
+        "description": "Butchers record customer cut preferences, pack sizes and collection dates, weigh portions on the block-room scale, lock chiller and freezer bay labels, and calculate final pricing strictly from recorded scale weight even when the estimate differs. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-075",
+            "FL-075",
+            "meat orders",
+            "custom butchery",
+            "butcher cut sheets",
+            "weigh-out",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "customers",
+            "title": "Customers",
+            "icon": "Utensils",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"customers\" in FL-075 · Butcher Cut Sheets & Customer Collections.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Customers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-075-butcher-cut-sheets-app",
+                    "table": "customers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "customer_code": "customer_code",
+                        "full_name": "full_name",
+                        "email": "email",
+                        "phone": "phone",
+                        "default_pack_notes": "default_pack_notes",
+                        "internal_notes": "internal_notes",
+                        "owner_user_id": "owner_user_id",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-075 · Butcher Cut Sheets & Customer Collections application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Customers",
+                    "description": "Read-only reporting view bound to SQLite table \"customers\" in FL-075 · Butcher Cut Sheets & Customer Collections. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_code",
+                    "type": "short_text",
+                    "label": "Customer Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "full_name",
+                    "type": "short_text",
+                    "label": "Full Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "email",
+                    "type": "email",
+                    "label": "Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "phone",
+                    "type": "phone",
+                    "label": "Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_pack_notes",
+                    "type": "long_text",
+                    "label": "Default Pack Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Customers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:customers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Customers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:customers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Customers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:customers",
+                                "titleField": "full_name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "cuts",
+            "title": "Cuts",
+            "icon": "Utensils",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"cuts\" in FL-075 · Butcher Cut Sheets & Customer Collections.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Cuts",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-075-butcher-cut-sheets-app",
+                    "table": "cuts",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "cut_code": "cut_code",
+                        "name": "name",
+                        "species": "species",
+                        "pricing_mode": "pricing_mode",
+                        "unit_price_per_kg_cents": "unit_price_per_kg_cents",
+                        "flat_pack_price_cents": "flat_pack_price_cents",
+                        "default_estimate_grams": "default_estimate_grams",
+                        "default_pack_size_label": "default_pack_size_label",
+                        "default_thickness_label": "default_thickness_label",
+                        "gst_applicable": "gst_applicable",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "wholesale_cost_per_kg_cents": "wholesale_cost_per_kg_cents"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-075 · Butcher Cut Sheets & Customer Collections application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Cuts",
+                    "description": "Read-only reporting view bound to SQLite table \"cuts\" in FL-075 · Butcher Cut Sheets & Customer Collections. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cut_code",
+                    "type": "short_text",
+                    "label": "Cut Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "species",
+                    "type": "short_text",
+                    "label": "Species",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pricing_mode",
+                    "type": "short_text",
+                    "label": "Pricing Mode",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_price_per_kg_cents",
+                    "type": "number",
+                    "label": "Unit Price Per Kg (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "flat_pack_price_cents",
+                    "type": "number",
+                    "label": "Flat Pack Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_estimate_grams",
+                    "type": "number",
+                    "label": "Default Estimate Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_pack_size_label",
+                    "type": "short_text",
+                    "label": "Default Pack Size Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_thickness_label",
+                    "type": "short_text",
+                    "label": "Default Thickness Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gst_applicable",
+                    "type": "number",
+                    "label": "GST Applicable",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "wholesale_cost_per_kg_cents",
+                    "type": "number",
+                    "label": "Wholesale Cost Per Kg (Cents)",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Cuts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:cuts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Cuts by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:cuts",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Cuts",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:cuts",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "orders",
+            "title": "Orders",
+            "icon": "Utensils",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"orders\" in FL-075 · Butcher Cut Sheets & Customer Collections.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Orders",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-075-butcher-cut-sheets-app",
+                    "table": "orders",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "order_code": "order_code",
+                        "customer_id": "customer_id",
+                        "species_summary": "species_summary",
+                        "order_date": "order_date",
+                        "collection_date": "collection_date",
+                        "collection_window": "collection_window",
+                        "storage_location": "storage_location",
+                        "customer_notes": "customer_notes",
+                        "internal_notes": "internal_notes",
+                        "reference_url": "reference_url",
+                        "pricing_basis": "pricing_basis",
+                        "estimated_weight_grams": "estimated_weight_grams",
+                        "recorded_weight_grams": "recorded_weight_grams",
+                        "estimated_subtotal_cents": "estimated_subtotal_cents",
+                        "recorded_subtotal_cents": "recorded_subtotal_cents",
+                        "processing_fee_cents": "processing_fee_cents",
+                        "gst_rate_bps": "gst_rate_bps",
+                        "estimated_gst_cents": "estimated_gst_cents",
+                        "final_gst_cents": "final_gst_cents",
+                        "estimated_total_cents": "estimated_total_cents",
+                        "final_total_cents": "final_total_cents",
+                        "paid_cents": "paid_cents",
+                        "currency": "currency",
+                        "status": "status",
+                        "ready_at": "ready_at",
+                        "collected_at": "collected_at",
+                        "abattoir_lot_ref": "abattoir_lot_ref",
+                        "carcase_wholesale_cost_cents": "carcase_wholesale_cost_cents",
+                        "coolroom_notes": "coolroom_notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-075 · Butcher Cut Sheets & Customer Collections application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Orders",
+                    "description": "Read-only reporting view bound to SQLite table \"orders\" in FL-075 · Butcher Cut Sheets & Customer Collections. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "order_code",
+                    "type": "short_text",
+                    "label": "Order Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_id",
+                    "type": "linked_record",
+                    "label": "Customer",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:customers",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "species_summary",
+                    "type": "long_text",
+                    "label": "Species Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "order_date",
+                    "type": "date",
+                    "label": "Order Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "collection_date",
+                    "type": "date",
+                    "label": "Collection Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "collection_window",
+                    "type": "short_text",
+                    "label": "Collection Window",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "storage_location",
+                    "type": "short_text",
+                    "label": "Storage Location",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_notes",
+                    "type": "long_text",
+                    "label": "Customer Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reference_url",
+                    "type": "url",
+                    "label": "Reference URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pricing_basis",
+                    "type": "short_text",
+                    "label": "Pricing Basis",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_weight_grams",
+                    "type": "number",
+                    "label": "Estimated Weight Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_weight_grams",
+                    "type": "number",
+                    "label": "Recorded Weight Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_subtotal_cents",
+                    "type": "number",
+                    "label": "Estimated Subtotal (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_subtotal_cents",
+                    "type": "number",
+                    "label": "Recorded Subtotal (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "processing_fee_cents",
+                    "type": "number",
+                    "label": "Processing Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gst_rate_bps",
+                    "type": "number",
+                    "label": "GST Rate Bps",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_gst_cents",
+                    "type": "number",
+                    "label": "Estimated GST (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "final_gst_cents",
+                    "type": "number",
+                    "label": "Final GST (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_total_cents",
+                    "type": "number",
+                    "label": "Estimated Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "final_total_cents",
+                    "type": "number",
+                    "label": "Final Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_cents",
+                    "type": "number",
+                    "label": "Paid (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ready_at",
+                    "type": "short_text",
+                    "label": "Ready At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "collected_at",
+                    "type": "short_text",
+                    "label": "Collected At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "abattoir_lot_ref",
+                    "type": "short_text",
+                    "label": "Abattoir Lot Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "carcase_wholesale_cost_cents",
+                    "type": "number",
+                    "label": "Carcase Wholesale Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "coolroom_notes",
+                    "type": "long_text",
+                    "label": "Coolroom Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Orders",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:orders",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Orders by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:orders",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Orders",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:orders",
+                                "titleField": "order_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "preferences",
+            "title": "Preferences",
+            "icon": "Utensils",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"preferences\" in FL-075 · Butcher Cut Sheets & Customer Collections.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Preferences",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-075-butcher-cut-sheets-app",
+                    "table": "preferences",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "order_id": "order_id",
+                        "cut_id": "cut_id",
+                        "cut_name_snapshot": "cut_name_snapshot",
+                        "species_snapshot": "species_snapshot",
+                        "pricing_mode": "pricing_mode",
+                        "unit_price_per_kg_cents": "unit_price_per_kg_cents",
+                        "flat_pack_price_cents": "flat_pack_price_cents",
+                        "gst_applicable": "gst_applicable",
+                        "pack_size_label": "pack_size_label",
+                        "thickness_label": "thickness_label",
+                        "pack_count": "pack_count",
+                        "trim_preference": "trim_preference",
+                        "estimated_weight_grams": "estimated_weight_grams",
+                        "recorded_weight_grams": "recorded_weight_grams",
+                        "estimated_line_cents": "estimated_line_cents",
+                        "recorded_line_cents": "recorded_line_cents",
+                        "effective_line_cents": "effective_line_cents",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-075 · Butcher Cut Sheets & Customer Collections application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Preferences",
+                    "description": "Read-only reporting view bound to SQLite table \"preferences\" in FL-075 · Butcher Cut Sheets & Customer Collections. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "order_id",
+                    "type": "linked_record",
+                    "label": "Order",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:orders",
+                        "displayFieldIds": [
+                            "order_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "cut_id",
+                    "type": "linked_record",
+                    "label": "Cut",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:cuts",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "cut_name_snapshot",
+                    "type": "short_text",
+                    "label": "Cut Name Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "species_snapshot",
+                    "type": "short_text",
+                    "label": "Species Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pricing_mode",
+                    "type": "short_text",
+                    "label": "Pricing Mode",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_price_per_kg_cents",
+                    "type": "number",
+                    "label": "Unit Price Per Kg (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "flat_pack_price_cents",
+                    "type": "number",
+                    "label": "Flat Pack Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gst_applicable",
+                    "type": "number",
+                    "label": "GST Applicable",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pack_size_label",
+                    "type": "short_text",
+                    "label": "Pack Size Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "thickness_label",
+                    "type": "short_text",
+                    "label": "Thickness Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pack_count",
+                    "type": "number",
+                    "label": "Pack Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "trim_preference",
+                    "type": "short_text",
+                    "label": "Trim Preference",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_weight_grams",
+                    "type": "number",
+                    "label": "Estimated Weight Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_weight_grams",
+                    "type": "number",
+                    "label": "Recorded Weight Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_line_cents",
+                    "type": "number",
+                    "label": "Estimated Line (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_line_cents",
+                    "type": "number",
+                    "label": "Recorded Line (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_line_cents",
+                    "type": "number",
+                    "label": "Effective Line (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Preferences",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:preferences",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Preferences by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:preferences",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Preferences",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:preferences",
+                                "titleField": "pack_size_label",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "weights",
+            "title": "Weights",
+            "icon": "Utensils",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"weights\" in FL-075 · Butcher Cut Sheets & Customer Collections.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Weights",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-075-butcher-cut-sheets-app",
+                    "table": "weights",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "order_id": "order_id",
+                        "preference_id": "preference_id",
+                        "scale_ref": "scale_ref",
+                        "gross_grams": "gross_grams",
+                        "tare_grams": "tare_grams",
+                        "net_grams": "net_grams",
+                        "calculated_line_cents": "calculated_line_cents",
+                        "recorded_by": "recorded_by",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-075 · Butcher Cut Sheets & Customer Collections application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Weights",
+                    "description": "Read-only reporting view bound to SQLite table \"weights\" in FL-075 · Butcher Cut Sheets & Customer Collections. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "order_id",
+                    "type": "linked_record",
+                    "label": "Order",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:orders",
+                        "displayFieldIds": [
+                            "order_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "preference_id",
+                    "type": "linked_record",
+                    "label": "Preference",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:preferences",
+                        "displayFieldIds": [
+                            "pack_size_label",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "scale_ref",
+                    "type": "short_text",
+                    "label": "Scale Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gross_grams",
+                    "type": "number",
+                    "label": "Gross Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "tare_grams",
+                    "type": "number",
+                    "label": "Tare Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "net_grams",
+                    "type": "number",
+                    "label": "Net Grams",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "calculated_line_cents",
+                    "type": "number",
+                    "label": "Calculated Line (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Weights",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:weights",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Weights",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:weights",
+                                "titleField": "scale_ref",
+                                "limit": 10,
+                                "subtitleField": "gross_grams"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "packs",
+            "title": "Packs",
+            "icon": "Utensils",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"packs\" in FL-075 · Butcher Cut Sheets & Customer Collections.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Packs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-075-butcher-cut-sheets-app",
+                    "table": "packs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "pack_code": "pack_code",
+                        "order_id": "order_id",
+                        "preference_id": "preference_id",
+                        "label_text": "label_text",
+                        "storage_zone": "storage_zone",
+                        "storage_location": "storage_location",
+                        "pack_weight_grams": "pack_weight_grams",
+                        "pack_qty": "pack_qty",
+                        "packed_date": "packed_date",
+                        "use_by_date": "use_by_date",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-075 · Butcher Cut Sheets & Customer Collections application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Packs",
+                    "description": "Read-only reporting view bound to SQLite table \"packs\" in FL-075 · Butcher Cut Sheets & Customer Collections. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pack_code",
+                    "type": "short_text",
+                    "label": "Pack Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "order_id",
+                    "type": "linked_record",
+                    "label": "Order",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:orders",
+                        "displayFieldIds": [
+                            "order_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "preference_id",
+                    "type": "linked_record",
+                    "label": "Preference",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:preferences",
+                        "displayFieldIds": [
+                            "pack_size_label",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "label_text",
+                    "type": "short_text",
+                    "label": "Label Text",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "storage_zone",
+                    "type": "short_text",
+                    "label": "Storage Zone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "storage_location",
+                    "type": "short_text",
+                    "label": "Storage Location",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pack_weight_grams",
+                    "type": "number",
+                    "label": "Pack Weight Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pack_qty",
+                    "type": "number",
+                    "label": "Pack Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "packed_date",
+                    "type": "date",
+                    "label": "Packed Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "use_by_date",
+                    "type": "date",
+                    "label": "Use By Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Packs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:packs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Packs by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:packs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Packs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:packs",
+                                "titleField": "pack_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "collections",
+            "title": "Collections",
+            "icon": "Utensils",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"collections\" in FL-075 · Butcher Cut Sheets & Customer Collections.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Collections",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-075-butcher-cut-sheets-app",
+                    "table": "collections",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "collection_code": "collection_code",
+                        "order_id": "order_id",
+                        "customer_id": "customer_id",
+                        "collected_by_name": "collected_by_name",
+                        "collected_date": "collected_date",
+                        "storage_location_cleared": "storage_location_cleared",
+                        "packs_handed_over": "packs_handed_over",
+                        "final_weight_grams": "final_weight_grams",
+                        "final_total_cents": "final_total_cents",
+                        "notes": "notes",
+                        "handed_over_by": "handed_over_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-075 · Butcher Cut Sheets & Customer Collections application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Collections",
+                    "description": "Read-only reporting view bound to SQLite table \"collections\" in FL-075 · Butcher Cut Sheets & Customer Collections. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "collection_code",
+                    "type": "short_text",
+                    "label": "Collection Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "order_id",
+                    "type": "linked_record",
+                    "label": "Order",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:orders",
+                        "displayFieldIds": [
+                            "order_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "customer_id",
+                    "type": "linked_record",
+                    "label": "Customer",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:customers",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "collected_by_name",
+                    "type": "short_text",
+                    "label": "Collected By Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "collected_date",
+                    "type": "date",
+                    "label": "Collected Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "storage_location_cleared",
+                    "type": "short_text",
+                    "label": "Storage Location Cleared",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "packs_handed_over",
+                    "type": "number",
+                    "label": "Packs Handed Over",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "final_weight_grams",
+                    "type": "number",
+                    "label": "Final Weight Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "final_total_cents",
+                    "type": "number",
+                    "label": "Final Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "handed_over_by",
+                    "type": "short_text",
+                    "label": "Handed Over By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Collections",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:collections",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Collections",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:collections",
+                                "titleField": "collection_code",
+                                "limit": 10,
+                                "subtitleField": "collected_by_name"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "payments",
+            "title": "Payments",
+            "icon": "Utensils",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-075 · Butcher Cut Sheets & Customer Collections.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Payments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-075-butcher-cut-sheets-app",
+                    "table": "payments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "payment_code": "payment_code",
+                        "order_id": "order_id",
+                        "customer_id": "customer_id",
+                        "amount_cents": "amount_cents",
+                        "method": "method",
+                        "reference": "reference",
+                        "paid_date": "paid_date",
+                        "notes": "notes",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "recorded_by": "recorded_by",
+                        "voided_by": "voided_by",
+                        "voided_at": "voided_at"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-075 · Butcher Cut Sheets & Customer Collections application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Payments",
+                    "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-075 · Butcher Cut Sheets & Customer Collections. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_code",
+                    "type": "short_text",
+                    "label": "Payment Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "order_id",
+                    "type": "linked_record",
+                    "label": "Order",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:orders",
+                        "displayFieldIds": [
+                            "order_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "customer_id",
+                    "type": "linked_record",
+                    "label": "Customer",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:customers",
+                        "displayFieldIds": [
+                            "full_name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "method",
+                    "type": "short_text",
+                    "label": "Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reference",
+                    "type": "short_text",
+                    "label": "Reference",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_date",
+                    "type": "date",
+                    "label": "Paid Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_by",
+                    "type": "short_text",
+                    "label": "Voided By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:payments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Payments by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:payments",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:payments",
+                                "titleField": "reference",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-075-butcher-cut-sheets-app",
+            "name": "FL-075 · Butcher Cut Sheets & Customer Collections",
+            "description": "Butchers record customer cut preferences, pack sizes and collection dates, weigh portions on the block-room scale, lock chiller and freezer bay labels, and calculate final pricing strictly from recorded scale weight even when the estimate differs.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-075-butcher-cut-sheets-forms",
+            "name": "FL-075 · Butcher Cut Sheets & Customer Collections Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-075 · Butcher Cut Sheets & Customer Collections's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-075-butcher-cut-sheets-app",
+                "linkedSoftnAppId": "@packApp:fl-075-butcher-cut-sheets-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "customers",
+                    "displayName": "Customers",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "cuts",
+                    "displayName": "Cuts",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "orders",
+                    "displayName": "Orders",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "preferences",
+                    "displayName": "Preferences",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "weights",
+                    "displayName": "Weights",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "packs",
+                    "displayName": "Packs",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "collections",
+                    "displayName": "Collections",
+                    "sortOrder": 6,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "payments",
+                    "displayName": "Payments",
+                    "sortOrder": 7,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_customers",
+                    "kind": "chart",
+                    "name": "Total Customers",
+                    "spec": {
+                        "formId": "@pack:customers",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_customers",
+                    "kind": "chart",
+                    "name": "Customers by Status",
+                    "spec": {
+                        "formId": "@pack:customers",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_cuts",
+                    "kind": "chart",
+                    "name": "Total Cuts",
+                    "spec": {
+                        "formId": "@pack:cuts",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_cuts",
+                    "kind": "chart",
+                    "name": "Cuts by Status",
+                    "spec": {
+                        "formId": "@pack:cuts",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_orders",
+                    "kind": "chart",
+                    "name": "Total Orders",
+                    "spec": {
+                        "formId": "@pack:orders",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_preferences",
+                    "kind": "chart",
+                    "name": "Total Preferences",
+                    "spec": {
+                        "formId": "@pack:preferences",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Customers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:customers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Customers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:customers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Cuts",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:cuts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Cuts by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:cuts",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Orders",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:orders",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Preferences",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:preferences",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "customers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "customers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "cuts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "cuts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "orders",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "orders",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "preferences",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "preferences",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "weights",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "weights",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "packs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "packs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "collections",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "collections",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "customers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "customers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "cuts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "cuts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "orders",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "orders",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "preferences",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "preferences",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "weights",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "weights",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "packs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "packs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "collections",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "collections",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

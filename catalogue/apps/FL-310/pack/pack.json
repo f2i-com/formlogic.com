@@ -1,0 +1,56 @@
+{
+    "id": "fl-310-fleet-toll-charges-trip-allocation",
+    "slug": "fl-310-fleet-toll-charges-trip-allocation",
+    "catalogueId": "FL-310",
+    "name": "Fleet Toll Charges & Trip Allocation",
+    "shortName": "Fleet Toll Charges & Trip Allocation",
+    "description": "Import road toll statements, match registration plate history and timestamps against half-open signed-out vehicle custody trips, propose responsible project or rental cost centres with no automatic charging, and route overlaps, unassigned trips, and stale plates to a structured review queue.",
+    "icon": "Layers",
+    "category": "Automotive and parts",
+    "tags": [
+        "fl-310"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-310-fleet-toll-charges-trip-allocation.softn",
+    "softnArchiveSha256": "d53ae72d28e6ea763420ed3191542a6321ae310de42708d25a9b636abe79c153",
+    "softnPackAppId": "fl-310-fleet-toll-charges-trip-allocation-app",
+    "formsPackAppId": "fl-310-fleet-toll-charges-trip-allocation-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "seed": "required",
+        "endpoint": "/api/demo/load",
+        "resetEndpoint": "/api/demo/reset",
+        "expectedRows": {
+            "vehicles": 2,
+            "plate_histories": 3,
+            "trips": 4,
+            "toll_events": 6,
+            "assignments": 3,
+            "corrections": 1
+        }
+    },
+    "tables": [
+        "vehicles",
+        "plate_histories",
+        "trips",
+        "toll_events",
+        "assignments",
+        "corrections"
+    ],
+    "writableTables": [
+        "vehicles"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

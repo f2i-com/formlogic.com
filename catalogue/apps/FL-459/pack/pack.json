@@ -1,0 +1,67 @@
+{
+    "id": "fl-459-mystery-shopping-service-audits",
+    "slug": "fl-459-mystery-shopping-service-audits",
+    "catalogueId": "FL-459",
+    "name": "Service Audits",
+    "shortName": "Service Audits",
+    "description": "Plan anonymous branch mystery shopping visits against dated questionnaires, attach redacted evidence, compare branch results by service standard, resolve disputed observations, and schedule follow-up rechecks.",
+    "icon": "ClipboardCheck",
+    "category": "Franchises and branch operations",
+    "tags": [
+        "fl-459",
+        "mystery-shopping",
+        "service-audits",
+        "retail-operations",
+        "branch-scorecards",
+        "quality-assurance"
+    ],
+    "version": "2.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-459-mystery-shopping-service-audits.softn",
+    "softnArchiveSha256": "04808557532156147c39589c94682e1ac8fec3ede918a7129b99da079f871079",
+    "softnPackAppId": "fl-459-mystery-shopping-service-audits-app",
+    "formsPackAppId": "fl-459-mystery-shopping-service-audits-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "branches": 3,
+            "questionnaires": 2,
+            "questionnaire_criteria": 10,
+            "visits": 4,
+            "visit_observations": 20,
+            "observation_reviews": 2,
+            "rechecks": 2
+        }
+    },
+    "tables": [
+        "branches",
+        "questionnaires",
+        "questionnaire_criteria",
+        "visits",
+        "visit_observations",
+        "observation_reviews",
+        "rechecks"
+    ],
+    "writableTables": [
+        "branches"
+    ],
+    "formCount": 7,
+    "appCount": 2,
+    "screenshots": []
+}

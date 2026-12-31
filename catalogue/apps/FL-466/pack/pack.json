@@ -1,0 +1,60 @@
+{
+    "id": "fl-466-subscription-plan-change-preview",
+    "slug": "fl-466-subscription-plan-change-preview",
+    "catalogueId": "FL-466",
+    "name": "Subscription Plan Change Preview",
+    "shortName": "Subscription Plan Change Preview",
+    "description": "Display the unused portion of a fixed subscription plan and the cost of a replacement plan for the remaining billing period, comparing immediate and next-cycle changes using explicit integer day-count and rounding rules with immutable SHA-256 estimate snapshots while keeping metered usage, payment collection, tax, and live plan changes separate.",
+    "icon": "ArrowLeftRight",
+    "category": "Billing and subscriptions",
+    "tags": [
+        "fl-466"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-466-subscription-plan-change-preview.softn",
+    "softnArchiveSha256": "6a1d2b2d54db866b5a3e8bbcd62af7269816aaafa80122e1543bab0269dc9dbd",
+    "softnPackAppId": "fl-466-subscription-plan-change-preview-app",
+    "formsPackAppId": "fl-466-subscription-plan-change-preview-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "subscription_plans": 4,
+            "customer_subscriptions": 3,
+            "billing_periods": 3,
+            "plan_change_previews": 4,
+            "preview_line_items": 10,
+            "proration_rule_presets": 3
+        }
+    },
+    "tables": [
+        "subscription_plans",
+        "customer_subscriptions",
+        "billing_periods",
+        "proration_rule_presets",
+        "plan_change_previews",
+        "preview_line_items"
+    ],
+    "writableTables": [
+        "subscription_plans"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

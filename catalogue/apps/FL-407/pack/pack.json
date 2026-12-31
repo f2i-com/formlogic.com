@@ -1,0 +1,60 @@
+{
+    "id": "fl-407-coach-luggage-tag-bay-register",
+    "slug": "fl-407-coach-luggage-tag-bay-register",
+    "catalogueId": "FL-407",
+    "name": "Coach Luggage Tag & Bay Register",
+    "shortName": "Coach Luggage Tag & Bay Register",
+    "description": "Allocate numbered luggage tags to underfloor coach bays by stop, record inter-vehicle bag transfers with SHA-256 custody receipts, prevent duplicate check-in scans, and produce a missing-bag list at each departure point.",
+    "icon": "Luggage",
+    "category": "Passenger transport and depots",
+    "tags": [
+        "fl-407"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-407-coach-luggage-tag-bay-register.softn",
+    "softnArchiveSha256": "9cef2be088faa2e27134bec8c3191680ae1e6d388f08b944bcbec5780797832e",
+    "softnPackAppId": "fl-407-coach-luggage-tag-bay-register-app",
+    "formsPackAppId": "fl-407-coach-luggage-tag-bay-register-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Melbourne",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "coaches": 2,
+            "underfloor_bays": 4,
+            "journey_legs": 2,
+            "luggage_tags": 4,
+            "luggage_bags": 4,
+            "bag_transfers": 3
+        }
+    },
+    "tables": [
+        "coaches",
+        "underfloor_bays",
+        "journey_legs",
+        "luggage_tags",
+        "luggage_bags",
+        "bag_transfers"
+    ],
+    "writableTables": [
+        "coaches"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

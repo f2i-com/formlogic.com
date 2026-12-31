@@ -1,0 +1,38 @@
+{
+  "id": "fl-190-community-radio-roster",
+  "slug": "fl-190-community-radio-roster",
+  "catalogueId": "FL-190",
+  "name": "Community Radio Programme & Studio Roster",
+  "shortName": "Community Radio Programme & Studio Roster",
+  "description": "Reserve community radio studio time for presenters, repeat broadcasts, and guest interviews. Attach producer programme notes, record single-broadcast presenter substitutions without altering series ownership, publish a contact-free programme grid, and export weekly unfilled broadcast periods.",
+  "icon": "Radio",
+  "category": "Community organisations & membership",
+  "tags": [
+    "broadcast schedule",
+    "radio station"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-190-community-radio-roster.softn",
+  "softnArchiveSha256": "264dec135cee1e9a9dc58d12c2116805df821a64ce67b0844405b8894745ed0b",
+  "softnPackAppId": "fl-190-community-radio-roster-app",
+  "formsPackAppId": "fl-190-community-radio-roster-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "studios",
+    "presenters",
+    "shows",
+    "slots",
+    "guests",
+    "substitutions",
+    "sponsorships"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

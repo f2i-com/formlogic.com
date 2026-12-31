@@ -1,0 +1,2096 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-437-attraction-timed-entry-live-occupancy",
+        "name": "Attraction Timed Entry & Live Occupancy (SoftN + Forms)",
+        "description": "Balance timed arrival quotas with live entry and exit counts for museums, gardens, and ticketed attractions. Track pass holders, re-entry, earlier-session groups still inside, deduplicated gate scans, verified exits, and sealed occupancy snapshots while keeping admission control with staff.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-437",
+            "timed-entry",
+            "live-occupancy",
+            "gate-dashboard",
+            "attractions",
+            "museums",
+            "gardens"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "entry-windows",
+            "title": "Entry Windows",
+            "icon": "Ticket",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"entry_windows\" in Attraction Timed Entry & Live Occupancy.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Entry Windows",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-437-attraction-timed-entry-live-occupancy-app",
+                    "table": "entry_windows",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "window_code": "window_code",
+                        "session_date": "session_date",
+                        "start_time": "start_time",
+                        "end_time": "end_time",
+                        "label": "label",
+                        "zone_name": "zone_name",
+                        "gate_name": "gate_name",
+                        "arrival_quota": "arrival_quota",
+                        "pass_holder_allowance": "pass_holder_allowance",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "weather_advisory_ref": "weather_advisory_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Attraction Timed Entry & Live Occupancy application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Entry Windows",
+                    "description": "Read-only reporting view bound to SQLite table \"entry_windows\" in Attraction Timed Entry & Live Occupancy. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "window_code",
+                    "type": "short_text",
+                    "label": "Window Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "session_date",
+                    "type": "date",
+                    "label": "Session Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_time",
+                    "type": "time",
+                    "label": "Start Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_time",
+                    "type": "time",
+                    "label": "End Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "label",
+                    "type": "short_text",
+                    "label": "Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "zone_name",
+                    "type": "short_text",
+                    "label": "Zone Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gate_name",
+                    "type": "short_text",
+                    "label": "Gate Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "arrival_quota",
+                    "type": "number",
+                    "label": "Arrival Quota",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pass_holder_allowance",
+                    "type": "number",
+                    "label": "Pass Holder Allowance",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weather_advisory_ref",
+                    "type": "short_text",
+                    "label": "Weather Advisory Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Entry Windows",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:entry-windows",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Entry Windows by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:entry-windows",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Entry Windows",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:entry-windows",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "visitor-groups",
+            "title": "Visitor Groups",
+            "icon": "Ticket",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"visitor_groups\" in Attraction Timed Entry & Live Occupancy.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Visitor Groups",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-437-attraction-timed-entry-live-occupancy-app",
+                    "table": "visitor_groups",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "group_code": "group_code",
+                        "group_name": "group_name",
+                        "organisation_name": "organisation_name",
+                        "group_type": "group_type",
+                        "leader_name": "leader_name",
+                        "leader_email": "leader_email",
+                        "leader_phone": "leader_phone",
+                        "expected_headcount": "expected_headcount",
+                        "visit_date": "visit_date",
+                        "arrival_session_label": "arrival_session_label",
+                        "manifest_url": "manifest_url",
+                        "notes": "notes",
+                        "coach_bay_ref": "coach_bay_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Visitor Groups",
+                    "description": "Synced live to SQLite table \"visitor_groups\" in Attraction Timed Entry & Live Occupancy. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "group_code",
+                    "type": "short_text",
+                    "label": "Group Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "group_name",
+                    "type": "short_text",
+                    "label": "Group Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "organisation_name",
+                    "type": "short_text",
+                    "label": "Organisation Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "group_type",
+                    "type": "short_text",
+                    "label": "Group Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "leader_name",
+                    "type": "short_text",
+                    "label": "Leader Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "leader_email",
+                    "type": "email",
+                    "label": "Leader Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "leader_phone",
+                    "type": "phone",
+                    "label": "Leader Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_headcount",
+                    "type": "number",
+                    "label": "Expected Headcount",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "visit_date",
+                    "type": "date",
+                    "label": "Visit Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "arrival_session_label",
+                    "type": "short_text",
+                    "label": "Arrival Session Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "manifest_url",
+                    "type": "url",
+                    "label": "Manifest URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "coach_bay_ref",
+                    "type": "short_text",
+                    "label": "Coach Bay Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Visitor Groups",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:visitor-groups",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Visitor Groups",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:visitor-groups",
+                                "titleField": "business_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "admission-tickets",
+            "title": "Admission Tickets",
+            "icon": "Ticket",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"admission_tickets\" in Attraction Timed Entry & Live Occupancy.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Admission Tickets",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-437-attraction-timed-entry-live-occupancy-app",
+                    "table": "admission_tickets",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "ticket_code": "ticket_code",
+                        "entry_window_id": "entry_window_id",
+                        "group_id": "group_id",
+                        "ticket_type": "ticket_type",
+                        "holder_name": "holder_name",
+                        "holder_email": "holder_email",
+                        "visit_date": "visit_date",
+                        "party_size": "party_size",
+                        "admission_fee_cents": "admission_fee_cents",
+                        "currency": "currency",
+                        "reentry_allowed": "reentry_allowed",
+                        "total_entries_count": "total_entries_count",
+                        "total_exits_count": "total_exits_count",
+                        "currently_inside_count": "currently_inside_count",
+                        "reentry_count": "reentry_count",
+                        "last_scan_at": "last_scan_at",
+                        "last_exit_at": "last_exit_at",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "barcode_prefix_ref": "barcode_prefix_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Attraction Timed Entry & Live Occupancy application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Admission Tickets",
+                    "description": "Read-only reporting view bound to SQLite table \"admission_tickets\" in Attraction Timed Entry & Live Occupancy. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ticket_code",
+                    "type": "short_text",
+                    "label": "Ticket Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "entry_window_id",
+                    "type": "linked_record",
+                    "label": "Entry Window",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:entry-windows",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "group_id",
+                    "type": "linked_record",
+                    "label": "Group",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:visitor-groups",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "ticket_type",
+                    "type": "short_text",
+                    "label": "Ticket Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "holder_name",
+                    "type": "short_text",
+                    "label": "Holder Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "holder_email",
+                    "type": "email",
+                    "label": "Holder Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "visit_date",
+                    "type": "date",
+                    "label": "Visit Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "party_size",
+                    "type": "number",
+                    "label": "Party Size",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "admission_fee_cents",
+                    "type": "number",
+                    "label": "Admission Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currency",
+                    "type": "short_text",
+                    "label": "Currency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reentry_allowed",
+                    "type": "number",
+                    "label": "Reentry Allowed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_entries_count",
+                    "type": "number",
+                    "label": "Total Entries Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_exits_count",
+                    "type": "number",
+                    "label": "Total Exits Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currently_inside_count",
+                    "type": "number",
+                    "label": "Currently Inside Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reentry_count",
+                    "type": "number",
+                    "label": "Reentry Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "last_scan_at",
+                    "type": "short_text",
+                    "label": "Last Scan At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "last_exit_at",
+                    "type": "short_text",
+                    "label": "Last Exit At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "barcode_prefix_ref",
+                    "type": "short_text",
+                    "label": "Barcode Prefix Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Admission Tickets",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:admission-tickets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Admission Tickets by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:admission-tickets",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Admission Tickets",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:admission-tickets",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "gate-scans",
+            "title": "Gate Scans",
+            "icon": "Ticket",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"gate_scans\" in Attraction Timed Entry & Live Occupancy.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Gate Scans",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-437-attraction-timed-entry-live-occupancy-app",
+                    "table": "gate_scans",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "scan_code": "scan_code",
+                        "ticket_id": "ticket_id",
+                        "entry_window_id": "entry_window_id",
+                        "group_id": "group_id",
+                        "scan_direction": "scan_direction",
+                        "gate_name": "gate_name",
+                        "party_count": "party_count",
+                        "admitted_count": "admitted_count",
+                        "is_duplicate": "is_duplicate",
+                        "duplicate_of_scan_id": "duplicate_of_scan_id",
+                        "override_applied": "override_applied",
+                        "override_reason": "override_reason",
+                        "scanned_by": "scanned_by",
+                        "scanned_at": "scanned_at",
+                        "scan_date": "scan_date",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "scanner_handset_id": "scanner_handset_id"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Attraction Timed Entry & Live Occupancy application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Gate Scans",
+                    "description": "Read-only reporting view bound to SQLite table \"gate_scans\" in Attraction Timed Entry & Live Occupancy. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "scan_code",
+                    "type": "short_text",
+                    "label": "Scan Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "ticket_id",
+                    "type": "linked_record",
+                    "label": "Ticket",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:admission-tickets",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "entry_window_id",
+                    "type": "linked_record",
+                    "label": "Entry Window",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:entry-windows",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "group_id",
+                    "type": "linked_record",
+                    "label": "Group",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:visitor-groups",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "scan_direction",
+                    "type": "short_text",
+                    "label": "Scan Direction",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gate_name",
+                    "type": "short_text",
+                    "label": "Gate Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "party_count",
+                    "type": "number",
+                    "label": "Party Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "admitted_count",
+                    "type": "number",
+                    "label": "Admitted Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_duplicate",
+                    "type": "number",
+                    "label": "Is Duplicate",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "duplicate_of_scan_id",
+                    "type": "number",
+                    "label": "Duplicate Of Scan",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "override_applied",
+                    "type": "number",
+                    "label": "Override Applied",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "override_reason",
+                    "type": "long_text",
+                    "label": "Override Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "scanned_by",
+                    "type": "short_text",
+                    "label": "Scanned By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "scanned_at",
+                    "type": "short_text",
+                    "label": "Scanned At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "scan_date",
+                    "type": "date",
+                    "label": "Scan Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "scanner_handset_id",
+                    "type": "short_text",
+                    "label": "Scanner Handset",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Gate Scans",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:gate-scans",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Gate Scans by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:gate-scans",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Gate Scans",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:gate-scans",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "exit-records",
+            "title": "Exit Records",
+            "icon": "Ticket",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"exit_records\" in Attraction Timed Entry & Live Occupancy.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Exit Records",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-437-attraction-timed-entry-live-occupancy-app",
+                    "table": "exit_records",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "exit_code": "exit_code",
+                        "ticket_id": "ticket_id",
+                        "entry_window_id": "entry_window_id",
+                        "group_id": "group_id",
+                        "gate_name": "gate_name",
+                        "exit_count": "exit_count",
+                        "verification_status": "verification_status",
+                        "pre_archive_status": "pre_archive_status",
+                        "verified_by": "verified_by",
+                        "verified_at": "verified_at",
+                        "reentry_handstamp_issued": "reentry_handstamp_issued",
+                        "recorded_by": "recorded_by",
+                        "exited_at": "exited_at",
+                        "exit_date": "exit_date",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "turnstile_lane_ref": "turnstile_lane_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Attraction Timed Entry & Live Occupancy application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Exit Records",
+                    "description": "Read-only reporting view bound to SQLite table \"exit_records\" in Attraction Timed Entry & Live Occupancy. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "exit_code",
+                    "type": "short_text",
+                    "label": "Exit Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "ticket_id",
+                    "type": "linked_record",
+                    "label": "Ticket",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:admission-tickets",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "entry_window_id",
+                    "type": "linked_record",
+                    "label": "Entry Window",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:entry-windows",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "group_id",
+                    "type": "linked_record",
+                    "label": "Group",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:visitor-groups",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "gate_name",
+                    "type": "short_text",
+                    "label": "Gate Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "exit_count",
+                    "type": "number",
+                    "label": "Exit Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "verification_status",
+                    "type": "short_text",
+                    "label": "Verification Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "verified_by",
+                    "type": "short_text",
+                    "label": "Verified By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "verified_at",
+                    "type": "short_text",
+                    "label": "Verified At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reentry_handstamp_issued",
+                    "type": "number",
+                    "label": "Reentry Handstamp Issued",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "exited_at",
+                    "type": "short_text",
+                    "label": "Exited At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "exit_date",
+                    "type": "date",
+                    "label": "Exit Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "turnstile_lane_ref",
+                    "type": "short_text",
+                    "label": "Turnstile Lane Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Exit Records",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:exit-records",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Exit Records",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:exit-records",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "exit_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "occupancy-snapshots",
+            "title": "Occupancy Snapshots",
+            "icon": "Ticket",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"occupancy_snapshots\" in Attraction Timed Entry & Live Occupancy.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Occupancy Snapshots",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-437-attraction-timed-entry-live-occupancy-app",
+                    "table": "occupancy_snapshots",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "snapshot_code": "snapshot_code",
+                        "entry_window_id": "entry_window_id",
+                        "snapshot_date": "snapshot_date",
+                        "snapshot_at": "snapshot_at",
+                        "currency_snapshot": "currency_snapshot",
+                        "venue_capacity_limit": "venue_capacity_limit",
+                        "timed_sales_reserved": "timed_sales_reserved",
+                        "currently_inside_total": "currently_inside_total",
+                        "earlier_sessions_inside": "earlier_sessions_inside",
+                        "pass_holders_inside": "pass_holders_inside",
+                        "groups_inside_count": "groups_inside_count",
+                        "reentries_today": "reentries_today",
+                        "verified_exits_total": "verified_exits_total",
+                        "unverified_exits_pending": "unverified_exits_pending",
+                        "duplicate_scans_blocked": "duplicate_scans_blocked",
+                        "arrivals_waiting_count": "arrivals_waiting_count",
+                        "room_available": "room_available",
+                        "exits_needed_for_queue": "exits_needed_for_queue",
+                        "staff_override_admissions": "staff_override_admissions",
+                        "advisory_status": "advisory_status",
+                        "recorded_by": "recorded_by",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "sealed_by": "sealed_by",
+                        "sealed_at": "sealed_at",
+                        "sealed_snapshot_json": "sealed_snapshot_json",
+                        "sealed_snapshot_sha256": "sealed_snapshot_sha256",
+                        "notes": "notes",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "shift_handover_ref": "shift_handover_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Attraction Timed Entry & Live Occupancy application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Occupancy Snapshots",
+                    "description": "Read-only reporting view bound to SQLite table \"occupancy_snapshots\" in Attraction Timed Entry & Live Occupancy. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_code",
+                    "type": "short_text",
+                    "label": "Snapshot Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "entry_window_id",
+                    "type": "linked_record",
+                    "label": "Entry Window",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:entry-windows",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "snapshot_date",
+                    "type": "date",
+                    "label": "Snapshot Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_at",
+                    "type": "short_text",
+                    "label": "Snapshot At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "currency_snapshot",
+                    "type": "short_text",
+                    "label": "Currency Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "venue_capacity_limit",
+                    "type": "number",
+                    "label": "Venue Capacity Limit",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "timed_sales_reserved",
+                    "type": "number",
+                    "label": "Timed Sales Reserved",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "currently_inside_total",
+                    "type": "number",
+                    "label": "Currently Inside Total",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "earlier_sessions_inside",
+                    "type": "number",
+                    "label": "Earlier Sessions Inside",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pass_holders_inside",
+                    "type": "number",
+                    "label": "Pass Holders Inside",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "groups_inside_count",
+                    "type": "number",
+                    "label": "Groups Inside Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reentries_today",
+                    "type": "number",
+                    "label": "Reentries Today",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "verified_exits_total",
+                    "type": "number",
+                    "label": "Verified Exits Total",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unverified_exits_pending",
+                    "type": "number",
+                    "label": "Unverified Exits Pending",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "duplicate_scans_blocked",
+                    "type": "number",
+                    "label": "Duplicate Scans Blocked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "arrivals_waiting_count",
+                    "type": "number",
+                    "label": "Arrivals Waiting Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "room_available",
+                    "type": "number",
+                    "label": "Room Available",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "exits_needed_for_queue",
+                    "type": "number",
+                    "label": "Exits Needed For Queue",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "staff_override_admissions",
+                    "type": "number",
+                    "label": "Staff Override Admissions",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "advisory_status",
+                    "type": "short_text",
+                    "label": "Advisory Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_by",
+                    "type": "short_text",
+                    "label": "Sealed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_at",
+                    "type": "short_text",
+                    "label": "Sealed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_snapshot_json",
+                    "type": "long_text",
+                    "label": "Sealed Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sealed_snapshot_sha256",
+                    "type": "short_text",
+                    "label": "Sealed Snapshot Sha256",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shift_handover_ref",
+                    "type": "short_text",
+                    "label": "Shift Handover Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Occupancy Snapshots",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:occupancy-snapshots",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Occupancy Snapshots by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:occupancy-snapshots",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Occupancy Snapshots",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:occupancy-snapshots",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-437-attraction-timed-entry-live-occupancy-app",
+            "name": "Attraction Timed Entry & Live Occupancy",
+            "description": "Balance timed arrival quotas with live entry and exit counts for museums, gardens, and ticketed attractions. Track pass holders, re-entry, earlier-session groups still inside, deduplicated gate scans, verified exits, and sealed occupancy snapshots while keeping admission control with staff.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-437-attraction-timed-entry-live-occupancy-forms",
+            "name": "Attraction Timed Entry & Live Occupancy Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Attraction Timed Entry & Live Occupancy's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-437-attraction-timed-entry-live-occupancy-app",
+                "linkedSoftnAppId": "@packApp:fl-437-attraction-timed-entry-live-occupancy-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "entry-windows",
+                    "displayName": "Entry Windows",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "visitor-groups",
+                    "displayName": "Visitor Groups",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "admission-tickets",
+                    "displayName": "Admission Tickets",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "gate-scans",
+                    "displayName": "Gate Scans",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "exit-records",
+                    "displayName": "Exit Records",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "occupancy-snapshots",
+                    "displayName": "Occupancy Snapshots",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_entry_windows",
+                    "kind": "chart",
+                    "name": "Total Entry Windows",
+                    "spec": {
+                        "formId": "@pack:entry-windows",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_entry_windows",
+                    "kind": "chart",
+                    "name": "Entry Windows by Status",
+                    "spec": {
+                        "formId": "@pack:entry-windows",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_visitor_groups",
+                    "kind": "chart",
+                    "name": "Total Visitor Groups",
+                    "spec": {
+                        "formId": "@pack:visitor-groups",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "kpi_admission_tickets",
+                    "kind": "chart",
+                    "name": "Total Admission Tickets",
+                    "spec": {
+                        "formId": "@pack:admission-tickets",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_gate_scans",
+                    "kind": "chart",
+                    "name": "Total Gate Scans",
+                    "spec": {
+                        "formId": "@pack:gate-scans",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Entry Windows",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:entry-windows",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Entry Windows by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:entry-windows",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Visitor Groups",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:visitor-groups",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Admission Tickets",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:admission-tickets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Gate Scans",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:gate-scans",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "entry-windows",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "entry-windows",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "visitor-groups",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "visitor-groups",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "visitor-groups",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "visitor-groups",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "admission-tickets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "admission-tickets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "gate-scans",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "gate-scans",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "exit-records",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "exit-records",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "occupancy-snapshots",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "occupancy-snapshots",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "entry-windows",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "entry-windows",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "visitor-groups",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "visitor-groups",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "admission-tickets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "admission-tickets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "gate-scans",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "gate-scans",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "exit-records",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "exit-records",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "occupancy-snapshots",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "occupancy-snapshots",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

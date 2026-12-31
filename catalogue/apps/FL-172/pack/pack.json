@@ -1,0 +1,42 @@
+{
+  "id": "fl-172-tennis-social-rotation",
+  "slug": "fl-172-tennis-social-rotation",
+  "catalogueId": "FL-172",
+  "name": "Tennis Court Bookings & Social Rotation",
+  "shortName": "Tennis Court Bookings & Social Rotation",
+  "description": "Tennis court reservation grid with strict overlap prevention and fair social doubles rotation generator tracking partner history, rest breaks, late joiners, and match scores.",
+  "icon": "Trophy",
+  "category": "Sport & recreation",
+  "tags": [
+    "racquet club",
+    "doubles roster",
+    "tennis courts",
+    "court bookings",
+    "social rotation"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-172-tennis-social-rotation.softn",
+  "softnArchiveSha256": "c0b21ce3e7bdb7df82c87192c3524471d70e78eda9525c53e2f3e5cb3c856167",
+  "softnPackAppId": "fl-172-tennis-social-rotation-app",
+  "formsPackAppId": "fl-172-tennis-social-rotation-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "courts",
+    "players",
+    "sessions",
+    "bookings",
+    "checkins",
+    "rounds",
+    "pairings",
+    "round_assignments"
+  ],
+  "formCount": 8,
+  "appCount": 2,
+  "screenshots": []
+}

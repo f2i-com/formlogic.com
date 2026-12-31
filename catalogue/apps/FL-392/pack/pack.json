@@ -1,0 +1,66 @@
+{
+    "id": "fl-392-fine-art-edition-number-register",
+    "slug": "fl-392-fine-art-edition-number-register",
+    "catalogueId": "FL-392",
+    "name": "Fine Art Edition Number Register",
+    "shortName": "Fine Art Edition Number Register",
+    "description": "Assign limited edition numbers, separately mark artist and printer proofs, permanently void damaged impressions without silently returning them to stock, and issue immutable collector records linking physical prints to edition history.",
+    "icon": "Stamp",
+    "category": "Art, framing and restoration",
+    "tags": [
+        "fl-392",
+        "fine-art",
+        "printmaking",
+        "edition-register",
+        "artist-proofs",
+        "provenance",
+        "collector-records"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-392-fine-art-edition-number-register.softn",
+    "softnArchiveSha256": "d1bfda2c1b754ce35197dccfd44258d8197de89ccd8d16aace3c450956eb11ab",
+    "softnPackAppId": "fl-392-fine-art-edition-number-register-app",
+    "formsPackAppId": "fl-392-fine-art-edition-number-register-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "artworks": 2,
+            "editions": 2,
+            "impressions": 10,
+            "proof_reviews": 3,
+            "dispositions": 5,
+            "collector_records": 2
+        }
+    },
+    "tables": [
+        "artworks",
+        "editions",
+        "impressions",
+        "proof_reviews",
+        "dispositions",
+        "collector_records"
+    ],
+    "writableTables": [
+        "artworks"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

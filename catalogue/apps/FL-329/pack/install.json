@@ -1,0 +1,2163 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-329-newsagent-unsold-issue-returns",
+        "name": "Newsagent Unsold Issue Returns (SoftN + Forms)",
+        "description": "Track periodical issues from bundle intake to counter sales, return cutoffs, unsold return manifests, and distributor allowance reconciliation. Print unsold manifests and highlight issues still awaiting a distributor response.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-329"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "publications",
+            "title": "Publications",
+            "icon": "BookOpen",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"publications\" in Newsagent Unsold Issue Returns.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Publications",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-329-newsagent-unsold-issue-returns-app",
+                    "table": "publications",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "publication_code": "publication_code",
+                        "title_name": "title_name",
+                        "issn": "issn",
+                        "publisher_name": "publisher_name",
+                        "distributor_name": "distributor_name",
+                        "category": "category",
+                        "frequency": "frequency",
+                        "return_method": "return_method",
+                        "default_cover_price_cents": "default_cover_price_cents",
+                        "default_return_window_days": "default_return_window_days",
+                        "distributor_portal_url": "distributor_portal_url",
+                        "notes": "notes",
+                        "aisle_shelf_tag": "aisle_shelf_tag"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Publications",
+                    "description": "Synced live to SQLite table \"publications\" in Newsagent Unsold Issue Returns. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "publication_code",
+                    "type": "short_text",
+                    "label": "Publication Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "title_name",
+                    "type": "short_text",
+                    "label": "Title Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "issn",
+                    "type": "short_text",
+                    "label": "Issn",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "publisher_name",
+                    "type": "short_text",
+                    "label": "Publisher Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "distributor_name",
+                    "type": "short_text",
+                    "label": "Distributor Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "frequency",
+                    "type": "short_text",
+                    "label": "Frequency",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "return_method",
+                    "type": "short_text",
+                    "label": "Return Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_cover_price_cents",
+                    "type": "number",
+                    "label": "Default Cover Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_return_window_days",
+                    "type": "number",
+                    "label": "Default Return Window Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "distributor_portal_url",
+                    "type": "url",
+                    "label": "Distributor Portal URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "aisle_shelf_tag",
+                    "type": "short_text",
+                    "label": "Aisle Shelf Tag",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Publications",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:publications",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Publications by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:publications",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Publications",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:publications",
+                                "titleField": "publication_code",
+                                "limit": 10,
+                                "subtitleField": "category"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "issues",
+            "title": "Issues",
+            "icon": "BookOpen",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"issues\" in Newsagent Unsold Issue Returns.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Issues",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-329-newsagent-unsold-issue-returns-app",
+                    "table": "issues",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "issue_code": "issue_code",
+                        "publication_id": "publication_id",
+                        "issue_number": "issue_number",
+                        "issue_label": "issue_label",
+                        "on_sale_date": "on_sale_date",
+                        "off_sale_date": "off_sale_date",
+                        "cover_price_cents": "cover_price_cents",
+                        "status": "status",
+                        "received_copies": "received_copies",
+                        "sold_copies": "sold_copies",
+                        "returned_copies": "returned_copies",
+                        "unexplained_copies": "unexplained_copies",
+                        "accepted_return_copies": "accepted_return_copies",
+                        "under_review_copies": "under_review_copies",
+                        "rejected_return_copies": "rejected_return_copies",
+                        "expected_allowance_cents": "expected_allowance_cents",
+                        "credited_allowance_cents": "credited_allowance_cents",
+                        "outstanding_allowance_cents": "outstanding_allowance_cents",
+                        "notes": "notes",
+                        "barcode_addon": "barcode_addon"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Newsagent Unsold Issue Returns application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Issues",
+                    "description": "Read-only reporting view bound to SQLite table \"issues\" in Newsagent Unsold Issue Returns. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "issue_code",
+                    "type": "short_text",
+                    "label": "Issue Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "publication_id",
+                    "type": "linked_record",
+                    "label": "Publication",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:publications",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "issue_number",
+                    "type": "short_text",
+                    "label": "Issue Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "issue_label",
+                    "type": "short_text",
+                    "label": "Issue Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "on_sale_date",
+                    "type": "date",
+                    "label": "On Sale Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "off_sale_date",
+                    "type": "date",
+                    "label": "Off Sale Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cover_price_cents",
+                    "type": "number",
+                    "label": "Cover Price (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "received_copies",
+                    "type": "number",
+                    "label": "Received Copies",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sold_copies",
+                    "type": "number",
+                    "label": "Sold Copies",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "returned_copies",
+                    "type": "number",
+                    "label": "Returned Copies",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unexplained_copies",
+                    "type": "number",
+                    "label": "Unexplained Copies",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "accepted_return_copies",
+                    "type": "number",
+                    "label": "Accepted Return Copies",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "under_review_copies",
+                    "type": "number",
+                    "label": "Under Review Copies",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rejected_return_copies",
+                    "type": "number",
+                    "label": "Rejected Return Copies",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "expected_allowance_cents",
+                    "type": "number",
+                    "label": "Expected Allowance (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "credited_allowance_cents",
+                    "type": "number",
+                    "label": "Credited Allowance (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "outstanding_allowance_cents",
+                    "type": "number",
+                    "label": "Outstanding Allowance (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "barcode_addon",
+                    "type": "short_text",
+                    "label": "Barcode Addon",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Issues",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:issues",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Issues by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:issues",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Issues",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:issues",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "intakes",
+            "title": "Intakes",
+            "icon": "BookOpen",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"intakes\" in Newsagent Unsold Issue Returns.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Intakes",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-329-newsagent-unsold-issue-returns-app",
+                    "table": "intakes",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "intake_code": "intake_code",
+                        "issue_id": "issue_id",
+                        "publication_id": "publication_id",
+                        "received_date": "received_date",
+                        "delivery_docket_ref": "delivery_docket_ref",
+                        "bundle_count": "bundle_count",
+                        "copies_received": "copies_received",
+                        "damaged_on_arrival_copies": "damaged_on_arrival_copies",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "recorded_by": "recorded_by",
+                        "notes": "notes",
+                        "carrier_manifest_ref": "carrier_manifest_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Newsagent Unsold Issue Returns application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Intakes",
+                    "description": "Read-only reporting view bound to SQLite table \"intakes\" in Newsagent Unsold Issue Returns. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "intake_code",
+                    "type": "short_text",
+                    "label": "Intake Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "issue_id",
+                    "type": "linked_record",
+                    "label": "Issue",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:issues",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "publication_id",
+                    "type": "linked_record",
+                    "label": "Publication",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:publications",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "received_date",
+                    "type": "date",
+                    "label": "Received Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_docket_ref",
+                    "type": "short_text",
+                    "label": "Delivery Docket Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bundle_count",
+                    "type": "number",
+                    "label": "Bundle Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "copies_received",
+                    "type": "number",
+                    "label": "Copies Received",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "damaged_on_arrival_copies",
+                    "type": "number",
+                    "label": "Damaged On Arrival Copies",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "carrier_manifest_ref",
+                    "type": "short_text",
+                    "label": "Carrier Manifest Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Intakes",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:intakes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Intakes by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:intakes",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Intakes",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:intakes",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "sales",
+            "title": "Sales",
+            "icon": "BookOpen",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"sales\" in Newsagent Unsold Issue Returns.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Sales",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-329-newsagent-unsold-issue-returns-app",
+                    "table": "sales",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "sale_code": "sale_code",
+                        "issue_id": "issue_id",
+                        "publication_id": "publication_id",
+                        "sale_date": "sale_date",
+                        "shift_label": "shift_label",
+                        "copies_sold": "copies_sold",
+                        "unit_cover_price_cents": "unit_cover_price_cents",
+                        "gross_sales_cents": "gross_sales_cents",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "recorded_by": "recorded_by",
+                        "notes": "notes",
+                        "counter_tally_ref": "counter_tally_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Newsagent Unsold Issue Returns application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Sales",
+                    "description": "Read-only reporting view bound to SQLite table \"sales\" in Newsagent Unsold Issue Returns. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "sale_code",
+                    "type": "short_text",
+                    "label": "Sale Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "issue_id",
+                    "type": "linked_record",
+                    "label": "Issue",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:issues",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "publication_id",
+                    "type": "linked_record",
+                    "label": "Publication",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:publications",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "sale_date",
+                    "type": "date",
+                    "label": "Sale Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shift_label",
+                    "type": "short_text",
+                    "label": "Shift Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "copies_sold",
+                    "type": "number",
+                    "label": "Copies Sold",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_cover_price_cents",
+                    "type": "number",
+                    "label": "Unit Cover Price (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "gross_sales_cents",
+                    "type": "number",
+                    "label": "Gross Sales (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "counter_tally_ref",
+                    "type": "short_text",
+                    "label": "Counter Tally Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Sales",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sales",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Sales by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sales",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Sales",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:sales",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "return-windows",
+            "title": "Return Windows",
+            "icon": "BookOpen",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"return_windows\" in Newsagent Unsold Issue Returns.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Return Windows",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-329-newsagent-unsold-issue-returns-app",
+                    "table": "return_windows",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "window_code": "window_code",
+                        "issue_id": "issue_id",
+                        "publication_id": "publication_id",
+                        "return_open_date": "return_open_date",
+                        "cutoff_date": "cutoff_date",
+                        "cutoff_time": "cutoff_time",
+                        "claim_deadline_date": "claim_deadline_date",
+                        "return_method": "return_method",
+                        "window_status": "window_status",
+                        "extension_reason": "extension_reason",
+                        "notes": "notes",
+                        "distributor_cutoff_ref": "distributor_cutoff_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Newsagent Unsold Issue Returns application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Return Windows",
+                    "description": "Read-only reporting view bound to SQLite table \"return_windows\" in Newsagent Unsold Issue Returns. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "window_code",
+                    "type": "short_text",
+                    "label": "Window Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "issue_id",
+                    "type": "linked_record",
+                    "label": "Issue",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:issues",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "publication_id",
+                    "type": "linked_record",
+                    "label": "Publication",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:publications",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "return_open_date",
+                    "type": "date",
+                    "label": "Return Open Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cutoff_date",
+                    "type": "date",
+                    "label": "Cutoff Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cutoff_time",
+                    "type": "time",
+                    "label": "Cutoff Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "claim_deadline_date",
+                    "type": "date",
+                    "label": "Claim Deadline Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "return_method",
+                    "type": "short_text",
+                    "label": "Return Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "window_status",
+                    "type": "short_text",
+                    "label": "Window Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "extension_reason",
+                    "type": "long_text",
+                    "label": "Extension Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "distributor_cutoff_ref",
+                    "type": "short_text",
+                    "label": "Distributor Cutoff Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Return Windows",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:return-windows",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Return Windows",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:return-windows",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "window_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "manifests",
+            "title": "Manifests",
+            "icon": "BookOpen",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"manifests\" in Newsagent Unsold Issue Returns.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Manifests",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-329-newsagent-unsold-issue-returns-app",
+                    "table": "manifests",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "manifest_code": "manifest_code",
+                        "issue_id": "issue_id",
+                        "publication_id": "publication_id",
+                        "return_window_id": "return_window_id",
+                        "manifest_date": "manifest_date",
+                        "copies_returned": "copies_returned",
+                        "return_method": "return_method",
+                        "parcel_count": "parcel_count",
+                        "dispatch_ref": "dispatch_ref",
+                        "manifest_status": "manifest_status",
+                        "within_window": "within_window",
+                        "dispatched_date": "dispatched_date",
+                        "accepted_copies": "accepted_copies",
+                        "rejected_copies": "rejected_copies",
+                        "under_review_copies": "under_review_copies",
+                        "credited_allowance_cents": "credited_allowance_cents",
+                        "void_reason": "void_reason",
+                        "created_by": "created_by",
+                        "notes": "notes",
+                        "consignment_note_ref": "consignment_note_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Newsagent Unsold Issue Returns application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Manifests",
+                    "description": "Read-only reporting view bound to SQLite table \"manifests\" in Newsagent Unsold Issue Returns. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "manifest_code",
+                    "type": "short_text",
+                    "label": "Manifest Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "issue_id",
+                    "type": "linked_record",
+                    "label": "Issue",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:issues",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "publication_id",
+                    "type": "linked_record",
+                    "label": "Publication",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:publications",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "return_window_id",
+                    "type": "linked_record",
+                    "label": "Return Window",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:return-windows",
+                        "displayFieldIds": [
+                            "business_code",
+                            "window_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "manifest_date",
+                    "type": "date",
+                    "label": "Manifest Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "copies_returned",
+                    "type": "number",
+                    "label": "Copies Returned",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "return_method",
+                    "type": "short_text",
+                    "label": "Return Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "parcel_count",
+                    "type": "number",
+                    "label": "Parcel Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatch_ref",
+                    "type": "short_text",
+                    "label": "Dispatch Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "manifest_status",
+                    "type": "short_text",
+                    "label": "Manifest Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "within_window",
+                    "type": "number",
+                    "label": "Within Window",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispatched_date",
+                    "type": "date",
+                    "label": "Dispatched Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "accepted_copies",
+                    "type": "number",
+                    "label": "Accepted Copies",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rejected_copies",
+                    "type": "number",
+                    "label": "Rejected Copies",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "under_review_copies",
+                    "type": "number",
+                    "label": "Under Review Copies",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "credited_allowance_cents",
+                    "type": "number",
+                    "label": "Credited Allowance (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "consignment_note_ref",
+                    "type": "short_text",
+                    "label": "Consignment Note Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Manifests",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:manifests",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Manifests",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:manifests",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "manifest_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "allowances",
+            "title": "Allowances",
+            "icon": "BookOpen",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"allowances\" in Newsagent Unsold Issue Returns.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Allowances",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-329-newsagent-unsold-issue-returns-app",
+                    "table": "allowances",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "allowance_code": "allowance_code",
+                        "manifest_id": "manifest_id",
+                        "issue_id": "issue_id",
+                        "publication_id": "publication_id",
+                        "response_date": "response_date",
+                        "distributor_ref": "distributor_ref",
+                        "copies_accepted": "copies_accepted",
+                        "copies_rejected": "copies_rejected",
+                        "copies_under_review": "copies_under_review",
+                        "unit_allowance_cents": "unit_allowance_cents",
+                        "credited_amount_cents": "credited_amount_cents",
+                        "allowance_status": "allowance_status",
+                        "dispute_reason": "dispute_reason",
+                        "void_reason": "void_reason",
+                        "recorded_by": "recorded_by",
+                        "notes": "notes",
+                        "credit_note_number": "credit_note_number"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Newsagent Unsold Issue Returns application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Allowances",
+                    "description": "Read-only reporting view bound to SQLite table \"allowances\" in Newsagent Unsold Issue Returns. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "allowance_code",
+                    "type": "short_text",
+                    "label": "Allowance Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "manifest_id",
+                    "type": "linked_record",
+                    "label": "Manifest",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:manifests",
+                        "displayFieldIds": [
+                            "business_code",
+                            "manifest_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "issue_id",
+                    "type": "linked_record",
+                    "label": "Issue",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:issues",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "publication_id",
+                    "type": "linked_record",
+                    "label": "Publication",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:publications",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "response_date",
+                    "type": "date",
+                    "label": "Response Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "distributor_ref",
+                    "type": "short_text",
+                    "label": "Distributor Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "copies_accepted",
+                    "type": "number",
+                    "label": "Copies Accepted",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "copies_rejected",
+                    "type": "number",
+                    "label": "Copies Rejected",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "copies_under_review",
+                    "type": "number",
+                    "label": "Copies Under Review",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_allowance_cents",
+                    "type": "number",
+                    "label": "Unit Allowance (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "credited_amount_cents",
+                    "type": "number",
+                    "label": "Credited Amount (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allowance_status",
+                    "type": "short_text",
+                    "label": "Allowance Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispute_reason",
+                    "type": "long_text",
+                    "label": "Dispute Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "credit_note_number",
+                    "type": "short_text",
+                    "label": "Credit Note Number",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Allowances",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:allowances",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Allowances",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:allowances",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "allowance_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-329-newsagent-unsold-issue-returns-app",
+            "name": "Newsagent Unsold Issue Returns",
+            "description": "Track periodical issues from bundle intake to counter sales, return cutoffs, unsold return manifests, and distributor allowance reconciliation. Print unsold manifests and highlight issues still awaiting a distributor response.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-329-newsagent-unsold-issue-returns-forms",
+            "name": "Newsagent Unsold Issue Returns Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Newsagent Unsold Issue Returns's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-329-newsagent-unsold-issue-returns-app",
+                "linkedSoftnAppId": "@packApp:fl-329-newsagent-unsold-issue-returns-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "publications",
+                    "displayName": "Publications",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "issues",
+                    "displayName": "Issues",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "intakes",
+                    "displayName": "Intakes",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "sales",
+                    "displayName": "Sales",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "return-windows",
+                    "displayName": "Return Windows",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "manifests",
+                    "displayName": "Manifests",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "allowances",
+                    "displayName": "Allowances",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_publications",
+                    "kind": "chart",
+                    "name": "Total Publications",
+                    "spec": {
+                        "formId": "@pack:publications",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_publications",
+                    "kind": "chart",
+                    "name": "Publications by Category",
+                    "spec": {
+                        "formId": "@pack:publications",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "category",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_issues",
+                    "kind": "chart",
+                    "name": "Total Issues",
+                    "spec": {
+                        "formId": "@pack:issues",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_issues",
+                    "kind": "chart",
+                    "name": "Issues by Status",
+                    "spec": {
+                        "formId": "@pack:issues",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_intakes",
+                    "kind": "chart",
+                    "name": "Total Intakes",
+                    "spec": {
+                        "formId": "@pack:intakes",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_sales",
+                    "kind": "chart",
+                    "name": "Total Sales",
+                    "spec": {
+                        "formId": "@pack:sales",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Publications",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:publications",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Publications by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:publications",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Issues",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:issues",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Issues by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:issues",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Intakes",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:intakes",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Sales",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:sales",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "publications",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "publications",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "publications",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "publications",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "issues",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "issues",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "intakes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "intakes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "sales",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sales",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "return-windows",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "return-windows",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "manifests",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "manifests",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "allowances",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "allowances",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "publications",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "publications",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "issues",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "issues",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "intakes",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "intakes",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "sales",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sales",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "return-windows",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "return-windows",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "manifests",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "manifests",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "allowances",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "allowances",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,1922 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-124-community-compost-tracking",
+        "name": "FL-124 · Community Compost Drop-Off & Batch Tracking (SoftN + Reports)",
+        "description": "Community compost hub weigh-in kiosk, drop-off site register, running compost batch timeline, batch-to-batch material transfers with strict member contribution conservation, volunteer handling and temperature logs, finished compost harvest and member distribution tracking, printable member statements, and CSV exports. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-124",
+            "FL-124",
+            "food scraps",
+            "compost hub",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "sites",
+            "title": "Sites",
+            "icon": "Recycle",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"sites\" in FL-124 · Community Compost Drop-Off & Batch Tracking.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Sites",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-124-community-compost-tracking-app",
+                    "table": "sites",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "site_code": "site_code",
+                        "name": "name",
+                        "suburb": "suburb",
+                        "address": "address",
+                        "collection_days": "collection_days",
+                        "capacity_grams": "capacity_grams",
+                        "website_url": "website_url",
+                        "owner_user_id": "owner_user_id",
+                        "internal_site_cost_cents": "internal_site_cost_cents",
+                        "internal_site_notes": "internal_site_notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-124 · Community Compost Drop-Off & Batch Tracking application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Sites",
+                    "description": "Read-only reporting view bound to SQLite table \"sites\" in FL-124 · Community Compost Drop-Off & Batch Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "site_code",
+                    "type": "short_text",
+                    "label": "Site Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "suburb",
+                    "type": "short_text",
+                    "label": "Suburb",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "address",
+                    "type": "long_text",
+                    "label": "Address",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "collection_days",
+                    "type": "short_text",
+                    "label": "Collection Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "capacity_grams",
+                    "type": "number",
+                    "label": "Capacity Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "website_url",
+                    "type": "url",
+                    "label": "Website URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_site_cost_cents",
+                    "type": "number",
+                    "label": "Internal Site Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_site_notes",
+                    "type": "long_text",
+                    "label": "Internal Site Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Sites",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sites",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Sites by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sites",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Sites",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:sites",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "members",
+            "title": "Members",
+            "icon": "Recycle",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"members\" in FL-124 · Community Compost Drop-Off & Batch Tracking.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Members",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-124-community-compost-tracking-app",
+                    "table": "members",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "member_code": "member_code",
+                        "display_name": "display_name",
+                        "household_size": "household_size",
+                        "primary_site_id": "primary_site_id",
+                        "owner_user_id": "owner_user_id",
+                        "contact_email": "contact_email",
+                        "contact_phone": "contact_phone",
+                        "internal_member_notes": "internal_member_notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-124 · Community Compost Drop-Off & Batch Tracking application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Members",
+                    "description": "Read-only reporting view bound to SQLite table \"members\" in FL-124 · Community Compost Drop-Off & Batch Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "member_code",
+                    "type": "short_text",
+                    "label": "Member Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "display_name",
+                    "type": "short_text",
+                    "label": "Display Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "household_size",
+                    "type": "number",
+                    "label": "Household Size",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "primary_site_id",
+                    "type": "short_text",
+                    "label": "Primary Site",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_phone",
+                    "type": "phone",
+                    "label": "Contact Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_member_notes",
+                    "type": "long_text",
+                    "label": "Internal Member Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Members",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:members",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Members by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:members",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Members",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:members",
+                                "titleField": "member_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "batches",
+            "title": "Batches",
+            "icon": "Recycle",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"batches\" in FL-124 · Community Compost Drop-Off & Batch Tracking.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Batches",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-124-community-compost-tracking-app",
+                    "table": "batches",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "batch_code": "batch_code",
+                        "label": "label",
+                        "site_id": "site_id",
+                        "owner_user_id": "owner_user_id",
+                        "started_date": "started_date",
+                        "target_ready_date": "target_ready_date",
+                        "ready_date": "ready_date",
+                        "stage": "stage",
+                        "finished_output_grams": "finished_output_grams",
+                        "handling_notes": "handling_notes",
+                        "internal_batch_cost_cents": "internal_batch_cost_cents",
+                        "last_turned_date": "last_turned_date",
+                        "last_temp_c_tenths": "last_temp_c_tenths"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "stage"
+                },
+                "closedMessage": "Managed via the FL-124 · Community Compost Drop-Off & Batch Tracking application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Batches",
+                    "description": "Read-only reporting view bound to SQLite table \"batches\" in FL-124 · Community Compost Drop-Off & Batch Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "batch_code",
+                    "type": "short_text",
+                    "label": "Batch Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "label",
+                    "type": "short_text",
+                    "label": "Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "site_id",
+                    "type": "linked_record",
+                    "label": "Site",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:sites",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "started_date",
+                    "type": "date",
+                    "label": "Started Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "target_ready_date",
+                    "type": "date",
+                    "label": "Target Ready Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ready_date",
+                    "type": "date",
+                    "label": "Ready Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "stage",
+                    "type": "short_text",
+                    "label": "Stage",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "finished_output_grams",
+                    "type": "number",
+                    "label": "Finished Output Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "handling_notes",
+                    "type": "long_text",
+                    "label": "Handling Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_batch_cost_cents",
+                    "type": "number",
+                    "label": "Internal Batch Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "last_turned_date",
+                    "type": "date",
+                    "label": "Last Turned Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "last_temp_c_tenths",
+                    "type": "number",
+                    "label": "Last Temp C Tenths",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Batches",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:batches",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Batches",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:batches",
+                                "titleField": "batch_code",
+                                "limit": 10,
+                                "subtitleField": "label"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "deposits",
+            "title": "Deposits",
+            "icon": "Recycle",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"deposits\" in FL-124 · Community Compost Drop-Off & Batch Tracking.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Deposits",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-124-community-compost-tracking-app",
+                    "table": "deposits",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "deposit_code": "deposit_code",
+                        "member_id": "member_id",
+                        "site_id": "site_id",
+                        "batch_id": "batch_id",
+                        "owner_user_id": "owner_user_id",
+                        "deposit_date": "deposit_date",
+                        "feedstock_type": "feedstock_type",
+                        "weight_grams": "weight_grams",
+                        "original_weight_grams": "original_weight_grams",
+                        "bucket_count": "bucket_count",
+                        "contamination_flag": "contamination_flag",
+                        "recorded_by": "recorded_by",
+                        "evidence_url": "evidence_url",
+                        "notes": "notes",
+                        "is_voided": "is_voided",
+                        "void_reason": "void_reason",
+                        "voided_at": "voided_at"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-124 · Community Compost Drop-Off & Batch Tracking application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Deposits",
+                    "description": "Read-only reporting view bound to SQLite table \"deposits\" in FL-124 · Community Compost Drop-Off & Batch Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "deposit_code",
+                    "type": "short_text",
+                    "label": "Deposit Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "member_id",
+                    "type": "linked_record",
+                    "label": "Member",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:members",
+                        "displayFieldIds": [
+                            "member_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "site_id",
+                    "type": "linked_record",
+                    "label": "Site",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:sites",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "batch_id",
+                    "type": "linked_record",
+                    "label": "Batch",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:batches",
+                        "displayFieldIds": [
+                            "batch_code",
+                            "label"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "deposit_date",
+                    "type": "date",
+                    "label": "Deposit Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "feedstock_type",
+                    "type": "short_text",
+                    "label": "Feedstock Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weight_grams",
+                    "type": "number",
+                    "label": "Weight Grams",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "original_weight_grams",
+                    "type": "number",
+                    "label": "Original Weight Grams",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "bucket_count",
+                    "type": "number",
+                    "label": "Bucket Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contamination_flag",
+                    "type": "number",
+                    "label": "Contamination Flag",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "evidence_url",
+                    "type": "url",
+                    "label": "Evidence URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_voided",
+                    "type": "number",
+                    "label": "Is Voided",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Deposits",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:deposits",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Deposits",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:deposits",
+                                "titleField": "deposit_code",
+                                "limit": 10,
+                                "subtitleField": "deposit_date"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "allocations",
+            "title": "Allocations",
+            "icon": "Recycle",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"allocations\" in FL-124 · Community Compost Drop-Off & Batch Tracking.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Allocations",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-124-community-compost-tracking-app",
+                    "table": "allocations",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "allocation_code": "allocation_code",
+                        "allocation_type": "allocation_type",
+                        "deposit_id": "deposit_id",
+                        "member_id": "member_id",
+                        "from_batch_id": "from_batch_id",
+                        "to_batch_id": "to_batch_id",
+                        "owner_user_id": "owner_user_id",
+                        "allocation_date": "allocation_date",
+                        "weight_grams": "weight_grams",
+                        "original_weight_grams": "original_weight_grams",
+                        "recorded_by": "recorded_by",
+                        "notes": "notes",
+                        "is_voided": "is_voided",
+                        "void_reason": "void_reason",
+                        "voided_at": "voided_at"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-124 · Community Compost Drop-Off & Batch Tracking application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Allocations",
+                    "description": "Read-only reporting view bound to SQLite table \"allocations\" in FL-124 · Community Compost Drop-Off & Batch Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allocation_code",
+                    "type": "short_text",
+                    "label": "Allocation Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "allocation_type",
+                    "type": "short_text",
+                    "label": "Allocation Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "deposit_id",
+                    "type": "linked_record",
+                    "label": "Deposit",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:deposits",
+                        "displayFieldIds": [
+                            "deposit_code",
+                            "deposit_date"
+                        ]
+                    }
+                },
+                {
+                    "id": "member_id",
+                    "type": "linked_record",
+                    "label": "Member",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:members",
+                        "displayFieldIds": [
+                            "member_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "from_batch_id",
+                    "type": "short_text",
+                    "label": "From Batch",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "to_batch_id",
+                    "type": "short_text",
+                    "label": "To Batch",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allocation_date",
+                    "type": "date",
+                    "label": "Allocation Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "weight_grams",
+                    "type": "number",
+                    "label": "Weight Grams",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "original_weight_grams",
+                    "type": "number",
+                    "label": "Original Weight Grams",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_voided",
+                    "type": "number",
+                    "label": "Is Voided",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Allocations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:allocations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Allocations",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:allocations",
+                                "titleField": "allocation_code",
+                                "limit": 10,
+                                "subtitleField": "allocation_type"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "distributions",
+            "title": "Distributions",
+            "icon": "Recycle",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"distributions\" in FL-124 · Community Compost Drop-Off & Batch Tracking.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Distributions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-124-community-compost-tracking-app",
+                    "table": "distributions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "distribution_code": "distribution_code",
+                        "member_id": "member_id",
+                        "batch_id": "batch_id",
+                        "site_id": "site_id",
+                        "owner_user_id": "owner_user_id",
+                        "distribution_date": "distribution_date",
+                        "weight_grams": "weight_grams",
+                        "original_weight_grams": "original_weight_grams",
+                        "fee_cents": "fee_cents",
+                        "payment_method": "payment_method",
+                        "payment_ref": "payment_ref",
+                        "recorded_by": "recorded_by",
+                        "notes": "notes",
+                        "is_voided": "is_voided",
+                        "void_reason": "void_reason",
+                        "voided_at": "voided_at"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-124 · Community Compost Drop-Off & Batch Tracking application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Distributions",
+                    "description": "Read-only reporting view bound to SQLite table \"distributions\" in FL-124 · Community Compost Drop-Off & Batch Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "distribution_code",
+                    "type": "short_text",
+                    "label": "Distribution Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "member_id",
+                    "type": "linked_record",
+                    "label": "Member",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:members",
+                        "displayFieldIds": [
+                            "member_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "batch_id",
+                    "type": "linked_record",
+                    "label": "Batch",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:batches",
+                        "displayFieldIds": [
+                            "batch_code",
+                            "label"
+                        ]
+                    }
+                },
+                {
+                    "id": "site_id",
+                    "type": "linked_record",
+                    "label": "Site",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:sites",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "distribution_date",
+                    "type": "date",
+                    "label": "Distribution Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "weight_grams",
+                    "type": "number",
+                    "label": "Weight Grams",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "original_weight_grams",
+                    "type": "number",
+                    "label": "Original Weight Grams",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "fee_cents",
+                    "type": "number",
+                    "label": "Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_method",
+                    "type": "short_text",
+                    "label": "Payment Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_ref",
+                    "type": "short_text",
+                    "label": "Payment Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "is_voided",
+                    "type": "number",
+                    "label": "Is Voided",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Distributions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:distributions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Distributions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:distributions",
+                                "titleField": "distribution_code",
+                                "limit": 10,
+                                "subtitleField": "distribution_date"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "batch-events",
+            "title": "Batch Events",
+            "icon": "Recycle",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"batch_events\" in FL-124 · Community Compost Drop-Off & Batch Tracking.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Batch Events",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-124-community-compost-tracking-app",
+                    "table": "batch_events",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "batch_id": "batch_id",
+                        "site_id": "site_id",
+                        "event_type": "event_type",
+                        "event_date": "event_date",
+                        "temp_c_tenths": "temp_c_tenths",
+                        "moisture_status": "moisture_status",
+                        "delta_grams": "delta_grams",
+                        "notes": "notes",
+                        "recorded_by": "recorded_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-124 · Community Compost Drop-Off & Batch Tracking application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Batch Events",
+                    "description": "Read-only reporting view bound to SQLite table \"batch_events\" in FL-124 · Community Compost Drop-Off & Batch Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "batch_id",
+                    "type": "linked_record",
+                    "label": "Batch",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:batches",
+                        "displayFieldIds": [
+                            "batch_code",
+                            "label"
+                        ]
+                    }
+                },
+                {
+                    "id": "site_id",
+                    "type": "linked_record",
+                    "label": "Site",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:sites",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "event_type",
+                    "type": "short_text",
+                    "label": "Event Type",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "event_date",
+                    "type": "date",
+                    "label": "Event Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "temp_c_tenths",
+                    "type": "number",
+                    "label": "Temp C Tenths",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "moisture_status",
+                    "type": "short_text",
+                    "label": "Moisture Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delta_grams",
+                    "type": "number",
+                    "label": "Delta Grams",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Batch Events",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:batch-events",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Batch Events",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:batch-events",
+                                "titleField": "event_type",
+                                "limit": 10,
+                                "subtitleField": "event_date"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-124-community-compost-tracking-app",
+            "name": "FL-124 · Community Compost Drop-Off & Batch Tracking",
+            "description": "Community compost hub weigh-in kiosk, drop-off site register, running compost batch timeline, batch-to-batch material transfers with strict member contribution conservation, volunteer handling and temperature logs, finished compost harvest and member distribution tracking, printable member statements, and CSV exports.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-124-community-compost-tracking-forms",
+            "name": "FL-124 · Community Compost Drop-Off & Batch Tracking Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-124 · Community Compost Drop-Off & Batch Tracking's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-124-community-compost-tracking-app",
+                "linkedSoftnAppId": "@packApp:fl-124-community-compost-tracking-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "sites",
+                    "displayName": "Sites",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "members",
+                    "displayName": "Members",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "batches",
+                    "displayName": "Batches",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "deposits",
+                    "displayName": "Deposits",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "allocations",
+                    "displayName": "Allocations",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "distributions",
+                    "displayName": "Distributions",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "batch-events",
+                    "displayName": "Batch Events",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_sites",
+                    "kind": "chart",
+                    "name": "Total Sites",
+                    "spec": {
+                        "formId": "@pack:sites",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_sites",
+                    "kind": "chart",
+                    "name": "Sites by Status",
+                    "spec": {
+                        "formId": "@pack:sites",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_members",
+                    "kind": "chart",
+                    "name": "Total Members",
+                    "spec": {
+                        "formId": "@pack:members",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_members",
+                    "kind": "chart",
+                    "name": "Members by Status",
+                    "spec": {
+                        "formId": "@pack:members",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_batches",
+                    "kind": "chart",
+                    "name": "Total Batches",
+                    "spec": {
+                        "formId": "@pack:batches",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_deposits",
+                    "kind": "chart",
+                    "name": "Total Deposits",
+                    "spec": {
+                        "formId": "@pack:deposits",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Sites",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:sites",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Sites by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:sites",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Members",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:members",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Members by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:members",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Batches",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:batches",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Deposits",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:deposits",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "sites",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sites",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "members",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "members",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "batches",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "batches",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "deposits",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "deposits",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "allocations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "allocations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "distributions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "distributions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "batch-events",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "batch-events",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "sites",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sites",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "members",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "members",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "batches",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "batches",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "deposits",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "deposits",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "allocations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "allocations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "distributions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "distributions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "batch-events",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "batch-events",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "fl-219-meeting-room-av-checks",
+  "slug": "fl-219-meeting-room-av-checks",
+  "catalogueId": "FL-219",
+  "name": "Meeting Room AV Support & Equipment Checks",
+  "shortName": "Meeting Room AV Support & Equipment Checks",
+  "description": "Manage meeting room readiness checklists, required pre-flight AV equipment checks, verified substitute loaner pool tracking, and repeated fault tracing by room or hardware model.",
+  "icon": "MonitorSpeaker",
+  "category": "IT & digital services",
+  "tags": [
+    "audiovisual support",
+    "conference technology",
+    "meeting room av",
+    "equipment checks",
+    "loaner devices",
+    "fault tracing"
+  ],
+  "version": "1.1.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-219-meeting-room-av-checks.softn",
+  "softnArchiveSha256": "b5131ec06bec85543ee1af86ceccc6a81483af2c0a7d394c7d17d180c4ff6500",
+  "softnPackAppId": "fl-219-meeting-room-av-checks-app",
+  "formsPackAppId": "fl-219-meeting-room-av-checks-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "rooms",
+    "devices",
+    "events",
+    "checks",
+    "faults",
+    "loans",
+    "service_charges"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

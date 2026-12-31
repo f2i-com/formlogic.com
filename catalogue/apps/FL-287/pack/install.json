@@ -1,0 +1,1880 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-287-film-location-holds-release-schedule",
+        "name": "Film Location Holds & Releases (SoftN + Forms)",
+        "description": "Place provisional holds against individual rooms, compare shoot and access windows, record owner decisions without silently cancelling competing crews, and manage backup location release acknowledgements.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-287",
+            "film-production",
+            "location-scouting",
+            "room-holds",
+            "access-windows",
+            "release-schedule"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "locations",
+            "title": "Locations",
+            "icon": "Clapperboard",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"locations\" in Film Location Holds & Releases.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Locations",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-287-film-location-holds-release-schedule-app",
+                    "table": "locations",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "location_code": "location_code",
+                        "name": "name",
+                        "address": "address",
+                        "suburb": "suburb",
+                        "owner_contact_name": "owner_contact_name",
+                        "owner_contact_phone": "owner_contact_phone",
+                        "owner_contact_email": "owner_contact_email",
+                        "listing_url": "listing_url",
+                        "backup_tier": "backup_tier",
+                        "daily_location_fee_cents": "daily_location_fee_cents",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Locations",
+                    "description": "Synced live to SQLite table \"locations\" in Film Location Holds & Releases. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "location_code",
+                    "type": "short_text",
+                    "label": "Location Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "address",
+                    "type": "long_text",
+                    "label": "Address",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "suburb",
+                    "type": "short_text",
+                    "label": "Suburb",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_contact_name",
+                    "type": "short_text",
+                    "label": "Owner Contact Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_contact_phone",
+                    "type": "phone",
+                    "label": "Owner Contact Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_contact_email",
+                    "type": "email",
+                    "label": "Owner Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "listing_url",
+                    "type": "url",
+                    "label": "Listing URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "backup_tier",
+                    "type": "short_text",
+                    "label": "Backup Tier",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "daily_location_fee_cents",
+                    "type": "number",
+                    "label": "Daily Location Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Locations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:locations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Locations",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:locations",
+                                "titleField": "name",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "spaces",
+            "title": "Spaces",
+            "icon": "Clapperboard",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"spaces\" in Film Location Holds & Releases.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Spaces",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-287-film-location-holds-release-schedule-app",
+                    "table": "spaces",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "location_id": "location_id",
+                        "space_code": "space_code",
+                        "name": "name",
+                        "space_type": "space_type",
+                        "floor_level": "floor_level",
+                        "max_crew_size": "max_crew_size",
+                        "power_available": "power_available",
+                        "noise_constraints": "noise_constraints",
+                        "daily_space_fee_cents": "daily_space_fee_cents",
+                        "status": "status",
+                        "active_holds_count": "active_holds_count",
+                        "confirmed_holds_count": "confirmed_holds_count",
+                        "conflicted_holds_count": "conflicted_holds_count",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Film Location Holds & Releases application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Spaces",
+                    "description": "Read-only reporting view bound to SQLite table \"spaces\" in Film Location Holds & Releases. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "location_id",
+                    "type": "linked_record",
+                    "label": "Location",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:locations",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "space_code",
+                    "type": "short_text",
+                    "label": "Space Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "space_type",
+                    "type": "short_text",
+                    "label": "Space Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "floor_level",
+                    "type": "short_text",
+                    "label": "Floor Level",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_crew_size",
+                    "type": "number",
+                    "label": "Max Crew Size",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "power_available",
+                    "type": "short_text",
+                    "label": "Power Available",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "noise_constraints",
+                    "type": "short_text",
+                    "label": "Noise Constraints",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "daily_space_fee_cents",
+                    "type": "number",
+                    "label": "Daily Space Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "active_holds_count",
+                    "type": "number",
+                    "label": "Active Holds Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "confirmed_holds_count",
+                    "type": "number",
+                    "label": "Confirmed Holds Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "conflicted_holds_count",
+                    "type": "number",
+                    "label": "Conflicted Holds Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Spaces",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:spaces",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Spaces by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:spaces",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Spaces",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:spaces",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "holds",
+            "title": "Holds",
+            "icon": "Clapperboard",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"holds\" in Film Location Holds & Releases.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Holds",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-287-film-location-holds-release-schedule-app",
+                    "table": "holds",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "hold_code": "hold_code",
+                        "location_id": "location_id",
+                        "space_id": "space_id",
+                        "production_name": "production_name",
+                        "crew_name": "crew_name",
+                        "coordinator_name": "coordinator_name",
+                        "coordinator_contact": "coordinator_contact",
+                        "hold_rank": "hold_rank",
+                        "shoot_date": "shoot_date",
+                        "shoot_end_date": "shoot_end_date",
+                        "shoot_start_time": "shoot_start_time",
+                        "shoot_end_time": "shoot_end_time",
+                        "effective_start_at": "effective_start_at",
+                        "effective_end_at": "effective_end_at",
+                        "estimated_fee_cents": "estimated_fee_cents",
+                        "status": "status",
+                        "conflict_flag": "conflict_flag",
+                        "conflicting_hold_id": "conflicting_hold_id",
+                        "conflict_reason": "conflict_reason",
+                        "owner_decision_status": "owner_decision_status",
+                        "access_windows_count": "access_windows_count",
+                        "confirmed_by": "confirmed_by",
+                        "confirmed_at": "confirmed_at",
+                        "released_at": "released_at",
+                        "notes": "notes",
+                        "call_sheet_ref": "call_sheet_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Film Location Holds & Releases application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Holds",
+                    "description": "Read-only reporting view bound to SQLite table \"holds\" in Film Location Holds & Releases. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hold_code",
+                    "type": "short_text",
+                    "label": "Hold Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "location_id",
+                    "type": "linked_record",
+                    "label": "Location",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:locations",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "space_id",
+                    "type": "linked_record",
+                    "label": "Space",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:spaces",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "production_name",
+                    "type": "short_text",
+                    "label": "Production Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "crew_name",
+                    "type": "short_text",
+                    "label": "Crew Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "coordinator_name",
+                    "type": "short_text",
+                    "label": "Coordinator Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "coordinator_contact",
+                    "type": "short_text",
+                    "label": "Coordinator Contact",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hold_rank",
+                    "type": "short_text",
+                    "label": "Hold Rank",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shoot_date",
+                    "type": "date",
+                    "label": "Shoot Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shoot_end_date",
+                    "type": "date",
+                    "label": "Shoot End Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shoot_start_time",
+                    "type": "time",
+                    "label": "Shoot Start Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "shoot_end_time",
+                    "type": "time",
+                    "label": "Shoot End Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_start_at",
+                    "type": "short_text",
+                    "label": "Effective Start At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_end_at",
+                    "type": "short_text",
+                    "label": "Effective End At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_fee_cents",
+                    "type": "number",
+                    "label": "Estimated Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "conflict_flag",
+                    "type": "number",
+                    "label": "Conflict Flag",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "conflicting_hold_id",
+                    "type": "number",
+                    "label": "Conflicting Hold",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "conflict_reason",
+                    "type": "long_text",
+                    "label": "Conflict Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_decision_status",
+                    "type": "short_text",
+                    "label": "Owner Decision Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "access_windows_count",
+                    "type": "number",
+                    "label": "Access Windows Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "confirmed_by",
+                    "type": "short_text",
+                    "label": "Confirmed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "confirmed_at",
+                    "type": "short_text",
+                    "label": "Confirmed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "released_at",
+                    "type": "short_text",
+                    "label": "Released At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "call_sheet_ref",
+                    "type": "short_text",
+                    "label": "Call Sheet Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Holds",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:holds",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Holds by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:holds",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Holds",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:holds",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "access-windows",
+            "title": "Access Windows",
+            "icon": "Clapperboard",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"access_windows\" in Film Location Holds & Releases.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Access Windows",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-287-film-location-holds-release-schedule-app",
+                    "table": "access_windows",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "window_code": "window_code",
+                        "hold_id": "hold_id",
+                        "location_id": "location_id",
+                        "space_id": "space_id",
+                        "window_type": "window_type",
+                        "window_date": "window_date",
+                        "start_time": "start_time",
+                        "end_time": "end_time",
+                        "crew_headcount": "crew_headcount",
+                        "access_instructions": "access_instructions",
+                        "status": "status",
+                        "overlaps_confirmed": "overlaps_confirmed",
+                        "notes": "notes",
+                        "keyholder_contact": "keyholder_contact"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Film Location Holds & Releases application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Access Windows",
+                    "description": "Read-only reporting view bound to SQLite table \"access_windows\" in Film Location Holds & Releases. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "window_code",
+                    "type": "short_text",
+                    "label": "Window Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "hold_id",
+                    "type": "linked_record",
+                    "label": "Hold",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:holds",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "location_id",
+                    "type": "linked_record",
+                    "label": "Location",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:locations",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "space_id",
+                    "type": "linked_record",
+                    "label": "Space",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:spaces",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "window_type",
+                    "type": "short_text",
+                    "label": "Window Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "window_date",
+                    "type": "date",
+                    "label": "Window Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_time",
+                    "type": "time",
+                    "label": "Start Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_time",
+                    "type": "time",
+                    "label": "End Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "crew_headcount",
+                    "type": "number",
+                    "label": "Crew Headcount",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "access_instructions",
+                    "type": "short_text",
+                    "label": "Access Instructions",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "overlaps_confirmed",
+                    "type": "number",
+                    "label": "Overlaps Confirmed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "keyholder_contact",
+                    "type": "short_text",
+                    "label": "Keyholder Contact",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Access Windows",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:access-windows",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Access Windows by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:access-windows",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Access Windows",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:access-windows",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "decisions",
+            "title": "Decisions",
+            "icon": "Clapperboard",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"decisions\" in Film Location Holds & Releases.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Decisions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-287-film-location-holds-release-schedule-app",
+                    "table": "decisions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "decision_code": "decision_code",
+                        "hold_id": "hold_id",
+                        "location_id": "location_id",
+                        "space_id": "space_id",
+                        "decision_outcome": "decision_outcome",
+                        "owner_responder_name": "owner_responder_name",
+                        "decided_date": "decided_date",
+                        "quoted_fee_cents": "quoted_fee_cents",
+                        "conditions_text": "conditions_text",
+                        "recorded_by": "recorded_by",
+                        "status": "status",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Film Location Holds & Releases application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Decisions",
+                    "description": "Read-only reporting view bound to SQLite table \"decisions\" in Film Location Holds & Releases. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_code",
+                    "type": "short_text",
+                    "label": "Decision Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "hold_id",
+                    "type": "linked_record",
+                    "label": "Hold",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:holds",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "location_id",
+                    "type": "linked_record",
+                    "label": "Location",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:locations",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "space_id",
+                    "type": "linked_record",
+                    "label": "Space",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:spaces",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "decision_outcome",
+                    "type": "short_text",
+                    "label": "Decision Outcome",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_responder_name",
+                    "type": "short_text",
+                    "label": "Owner Responder Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "decided_date",
+                    "type": "date",
+                    "label": "Decided Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "quoted_fee_cents",
+                    "type": "number",
+                    "label": "Quoted Fee (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "conditions_text",
+                    "type": "short_text",
+                    "label": "Conditions Text",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Decisions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:decisions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Decisions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:decisions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Decisions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:decisions",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "releases",
+            "title": "Releases",
+            "icon": "Clapperboard",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"releases\" in Film Location Holds & Releases.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Releases",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-287-film-location-holds-release-schedule-app",
+                    "table": "releases",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "release_code": "release_code",
+                        "hold_id": "hold_id",
+                        "location_id": "location_id",
+                        "space_id": "space_id",
+                        "release_reason": "release_reason",
+                        "released_date": "released_date",
+                        "released_by": "released_by",
+                        "release_notice_ref": "release_notice_ref",
+                        "acknowledgement_status": "acknowledgement_status",
+                        "acknowledged_by_owner": "acknowledged_by_owner",
+                        "acknowledged_date": "acknowledged_date",
+                        "acknowledged_at": "acknowledged_at",
+                        "notes": "notes",
+                        "signed_ack_ref": "signed_ack_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Film Location Holds & Releases application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Releases",
+                    "description": "Read-only reporting view bound to SQLite table \"releases\" in Film Location Holds & Releases. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "release_code",
+                    "type": "short_text",
+                    "label": "Release Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "hold_id",
+                    "type": "linked_record",
+                    "label": "Hold",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:holds",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "location_id",
+                    "type": "linked_record",
+                    "label": "Location",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:locations",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "space_id",
+                    "type": "linked_record",
+                    "label": "Space",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:spaces",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "release_reason",
+                    "type": "long_text",
+                    "label": "Release Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "released_date",
+                    "type": "date",
+                    "label": "Released Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "released_by",
+                    "type": "short_text",
+                    "label": "Released By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "release_notice_ref",
+                    "type": "short_text",
+                    "label": "Release Notice Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "acknowledgement_status",
+                    "type": "short_text",
+                    "label": "Acknowledgement Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "acknowledged_by_owner",
+                    "type": "short_text",
+                    "label": "Acknowledged By Owner",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "acknowledged_date",
+                    "type": "date",
+                    "label": "Acknowledged Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "acknowledged_at",
+                    "type": "short_text",
+                    "label": "Acknowledged At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "signed_ack_ref",
+                    "type": "short_text",
+                    "label": "Signed Ack Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Releases",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:releases",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Releases",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:releases",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "release_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-287-film-location-holds-release-schedule-app",
+            "name": "Film Location Holds & Releases",
+            "description": "Place provisional holds against individual rooms, compare shoot and access windows, record owner decisions without silently cancelling competing crews, and manage backup location release acknowledgements.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-287-film-location-holds-release-schedule-forms",
+            "name": "Film Location Holds & Releases Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Film Location Holds & Releases's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-287-film-location-holds-release-schedule-app",
+                "linkedSoftnAppId": "@packApp:fl-287-film-location-holds-release-schedule-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "locations",
+                    "displayName": "Locations",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "spaces",
+                    "displayName": "Spaces",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "holds",
+                    "displayName": "Holds",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "access-windows",
+                    "displayName": "Access Windows",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "decisions",
+                    "displayName": "Decisions",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "releases",
+                    "displayName": "Releases",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_locations",
+                    "kind": "chart",
+                    "name": "Total Locations",
+                    "spec": {
+                        "formId": "@pack:locations",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_spaces",
+                    "kind": "chart",
+                    "name": "Total Spaces",
+                    "spec": {
+                        "formId": "@pack:spaces",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_spaces",
+                    "kind": "chart",
+                    "name": "Spaces by Status",
+                    "spec": {
+                        "formId": "@pack:spaces",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_holds",
+                    "kind": "chart",
+                    "name": "Total Holds",
+                    "spec": {
+                        "formId": "@pack:holds",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_access_windows",
+                    "kind": "chart",
+                    "name": "Total Access Windows",
+                    "spec": {
+                        "formId": "@pack:access-windows",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Locations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:locations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Spaces",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:spaces",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Spaces by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:spaces",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Holds",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:holds",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Access Windows",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:access-windows",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "locations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "locations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "locations",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "locations",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "spaces",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "spaces",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "holds",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "holds",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "access-windows",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "access-windows",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "decisions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "decisions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "releases",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "releases",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "locations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "locations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "spaces",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "spaces",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "holds",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "holds",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "access-windows",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "access-windows",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "decisions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "decisions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "releases",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "releases",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

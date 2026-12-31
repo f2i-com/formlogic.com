@@ -1,0 +1,61 @@
+{
+    "id": "fl-288-museum-object-loans-condition-reports",
+    "slug": "fl-288-museum-object-loans-condition-reports",
+    "catalogueId": "FL-288",
+    "name": "Museum Object Loans & Condition Reports",
+    "shortName": "Museum Object Loans & Condition Reports",
+    "description": "Record borrowed artworks, match outgoing and incoming condition photographs by viewpoint across touring venues, and manage lender acknowledgements.",
+    "icon": "Layers",
+    "category": "Creative work and venues",
+    "tags": [
+        "fl-288",
+        "museum-loans",
+        "condition-reports",
+        "travelling-exhibitions",
+        "conservation",
+        "registrars",
+        "galleries"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-288-museum-object-loans-condition-reports.softn",
+    "softnArchiveSha256": "32de7d0b515c6865f0ab84e239811c7a40af7967391fced30cba00590efb58af",
+    "softnPackAppId": "fl-288-museum-object-loans-condition-reports-app",
+    "formsPackAppId": "fl-288-museum-object-loans-condition-reports-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "seed": "required",
+        "endpoint": "/api/demo/load",
+        "expectedRows": {
+            "lenders": 2,
+            "venues": 3,
+            "objects": 3,
+            "legs": 3,
+            "condition_views": 4,
+            "acknowledgements": 3
+        }
+    },
+    "tables": [
+        "lenders",
+        "venues",
+        "objects",
+        "legs",
+        "condition_views",
+        "acknowledgements"
+    ],
+    "writableTables": [
+        "lenders"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

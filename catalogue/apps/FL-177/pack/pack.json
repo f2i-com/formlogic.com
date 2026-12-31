@@ -1,0 +1,39 @@
+{
+  "id": "fl-177-indoor-climbing-routes",
+  "slug": "fl-177-indoor-climbing-routes",
+  "catalogueId": "FL-177",
+  "name": "Indoor Climbing Route Setting",
+  "shortName": "Indoor Climbing Route Setting",
+  "description": "Climbing gyms divide walls into named sections and schedule route changes. Setters record intended grades and hold colours, then gather climber feedback. Managers see how long each route has been live and plan replacements to balance difficulty across the venue.",
+  "icon": "Mountain",
+  "category": "Sport & recreation",
+  "tags": [
+    "bouldering gym",
+    "route setter"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-177-indoor-climbing-routes.softn",
+  "softnArchiveSha256": "5b64183d59b50d1f6e613b07e3ccca0bbeaf1d1b44a3c1d0336e57cb4f384bd7",
+  "softnPackAppId": "fl-177-indoor-climbing-routes-app",
+  "formsPackAppId": "fl-177-indoor-climbing-routes-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "walls",
+    "sections",
+    "setters",
+    "climbers",
+    "routes",
+    "feedback",
+    "resets",
+    "setter_payouts"
+  ],
+  "formCount": 8,
+  "appCount": 2,
+  "screenshots": []
+}

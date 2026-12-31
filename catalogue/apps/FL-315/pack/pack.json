@@ -1,0 +1,56 @@
+{
+    "id": "fl-315-travel-credit-cancelled-trip-rebooking",
+    "slug": "fl-315-travel-credit-cancelled-trip-rebooking",
+    "catalogueId": "FL-315",
+    "name": "Travel Credit & Cancelled Trip Rebooking",
+    "shortName": "Travel Credit & Cancelled Trip Rebooking",
+    "description": "Record supplier-issued travel credits from cancelled trips with permitted travellers, providers, expiry deadlines, and fare restrictions; apply portions to replacement itineraries while preserving expired remainders in history and printing clean unused-credit statements.",
+    "icon": "Ticket",
+    "category": "Accommodation and travel",
+    "tags": [
+        "fl-315"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-315-travel-credit-cancelled-trip-rebooking.softn",
+    "softnArchiveSha256": "8eb1ac1df3c401693f2609028d64ad60c97e4f4e2afff27c377e1c3602fd5442",
+    "softnPackAppId": "fl-315-travel-credit-cancelled-trip-rebooking-app",
+    "formsPackAppId": "fl-315-travel-credit-cancelled-trip-rebooking-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "seed": "required",
+        "endpoint": "/api/demo/load",
+        "resetEndpoint": "/api/demo/reset",
+        "expectedRows": {
+            "providers": 2,
+            "travellers": 2,
+            "cancellations": 3,
+            "credits": 3,
+            "expiries": 5,
+            "applications": 2
+        }
+    },
+    "tables": [
+        "providers",
+        "travellers",
+        "cancellations",
+        "credits",
+        "expiries",
+        "applications"
+    ],
+    "writableTables": [
+        "providers"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

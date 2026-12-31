@@ -1,0 +1,39 @@
+{
+  "id": "fl-196-party-entertainment",
+  "slug": "fl-196-party-entertainment",
+  "catalogueId": "FL-196",
+  "name": "Party Entertainment Enquiries & Performer Scheduling",
+  "shortName": "Party Entertainment Enquiries & Performer Scheduling",
+  "description": "Agencies match party entertainment requests to available performers, costume requirements and travel windows. Customers approve a package before the organiser reserves props and assigns staff. Performers receive a call sheet with venue access and the agreed activity sequence.",
+  "icon": "Sparkles",
+  "category": "Events & entertainment",
+  "tags": [
+    "kids parties",
+    "entertainer agency"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-196-party-entertainment.softn",
+  "softnArchiveSha256": "4778448bff26e1308f45820d6401b66396fd71f1b2a2d64aac55a82cc600c206",
+  "softnPackAppId": "fl-196-party-entertainment-app",
+  "formsPackAppId": "fl-196-party-entertainment-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "acts",
+    "performers",
+    "props",
+    "enquiries",
+    "bookings",
+    "assignments",
+    "prop_allocations",
+    "booking_payments"
+  ],
+  "formCount": 8,
+  "appCount": 2,
+  "screenshots": []
+}

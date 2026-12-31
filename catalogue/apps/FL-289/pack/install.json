@@ -1,0 +1,1957 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-289-festival-wristband-gate-reconciliation",
+        "name": "Festival Wristband & Gate Reconciliation (SoftN + Forms)",
+        "description": "Issue numbered wristband ranges to festival entry gates, capture first-entry redemptions, replacement bands, spoilage, and unused stock returns, and pinpoint missing bands and exact serial gaps at closing without inflating attendance.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-289",
+            "festival-wristbands",
+            "gate-reconciliation",
+            "admission-stock",
+            "serial-gaps",
+            "event-operations"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "gates",
+            "title": "Gates",
+            "icon": "Ticket",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"gates\" in Festival Wristband & Gate Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Gates",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-289-festival-wristband-gate-reconciliation-app",
+                    "table": "gates",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "gate_code": "gate_code",
+                        "name": "name",
+                        "zone": "zone",
+                        "gate_type": "gate_type",
+                        "supervisor_name": "supervisor_name",
+                        "location_notes": "location_notes",
+                        "notes": "notes",
+                        "radio_channel": "radio_channel"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#0f5c5c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Gates",
+                    "description": "Synced live to SQLite table \"gates\" in Festival Wristband & Gate Reconciliation. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gate_code",
+                    "type": "short_text",
+                    "label": "Gate Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "zone",
+                    "type": "short_text",
+                    "label": "Zone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gate_type",
+                    "type": "short_text",
+                    "label": "Gate Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supervisor_name",
+                    "type": "short_text",
+                    "label": "Supervisor Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "location_notes",
+                    "type": "long_text",
+                    "label": "Location Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "radio_channel",
+                    "type": "short_text",
+                    "label": "Radio Channel",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Gates",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:gates",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Gates",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:gates",
+                                "titleField": "name",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "wristband-ranges",
+            "title": "Wristband Ranges",
+            "icon": "Ticket",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"wristband_ranges\" in Festival Wristband & Gate Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Wristband Ranges",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-289-festival-wristband-gate-reconciliation-app",
+                    "table": "wristband_ranges",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "range_code": "range_code",
+                        "event_day": "event_day",
+                        "tier": "tier",
+                        "colour_label": "colour_label",
+                        "serial_prefix": "serial_prefix",
+                        "serial_start": "serial_start",
+                        "serial_end": "serial_end",
+                        "total_bands": "total_bands",
+                        "issued_bands": "issued_bands",
+                        "available_bands": "available_bands",
+                        "unit_face_value_cents": "unit_face_value_cents",
+                        "status": "status",
+                        "notes": "notes",
+                        "supplier_box_ref": "supplier_box_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Festival Wristband & Gate Reconciliation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f5c5c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Wristband Ranges",
+                    "description": "Read-only reporting view bound to SQLite table \"wristband_ranges\" in Festival Wristband & Gate Reconciliation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "range_code",
+                    "type": "short_text",
+                    "label": "Range Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "event_day",
+                    "type": "short_text",
+                    "label": "Event Day",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "tier",
+                    "type": "short_text",
+                    "label": "Tier",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "colour_label",
+                    "type": "short_text",
+                    "label": "Colour Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "serial_prefix",
+                    "type": "short_text",
+                    "label": "Serial Prefix",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "serial_start",
+                    "type": "number",
+                    "label": "Serial Start",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "serial_end",
+                    "type": "number",
+                    "label": "Serial End",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "total_bands",
+                    "type": "number",
+                    "label": "Total Bands",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_bands",
+                    "type": "number",
+                    "label": "Issued Bands",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "available_bands",
+                    "type": "number",
+                    "label": "Available Bands",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_face_value_cents",
+                    "type": "number",
+                    "label": "Unit Face Value (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_box_ref",
+                    "type": "short_text",
+                    "label": "Supplier Box Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Wristband Ranges",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:wristband-ranges",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Wristband Ranges by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:wristband-ranges",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Wristband Ranges",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:wristband-ranges",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "gate-issues",
+            "title": "Gate Issues",
+            "icon": "Ticket",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"gate_issues\" in Festival Wristband & Gate Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Gate Issues",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-289-festival-wristband-gate-reconciliation-app",
+                    "table": "gate_issues",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "issue_ref": "issue_ref",
+                        "range_id": "range_id",
+                        "gate_id": "gate_id",
+                        "event_day": "event_day",
+                        "serial_prefix": "serial_prefix",
+                        "serial_start": "serial_start",
+                        "serial_end": "serial_end",
+                        "issued_qty": "issued_qty",
+                        "issued_at": "issued_at",
+                        "issued_by": "issued_by",
+                        "received_by": "received_by",
+                        "status": "status",
+                        "first_entry_qty": "first_entry_qty",
+                        "replacement_qty": "replacement_qty",
+                        "spoiled_qty": "spoiled_qty",
+                        "unused_qty": "unused_qty",
+                        "missing_qty": "missing_qty",
+                        "attendance_qty": "attendance_qty",
+                        "missing_exposure_cents": "missing_exposure_cents",
+                        "notes": "notes",
+                        "shift_label": "shift_label"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Festival Wristband & Gate Reconciliation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f5c5c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Gate Issues",
+                    "description": "Read-only reporting view bound to SQLite table \"gate_issues\" in Festival Wristband & Gate Reconciliation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issue_ref",
+                    "type": "short_text",
+                    "label": "Issue Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "range_id",
+                    "type": "linked_record",
+                    "label": "Range",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:wristband-ranges",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "gate_id",
+                    "type": "linked_record",
+                    "label": "Gate",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:gates",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "event_day",
+                    "type": "short_text",
+                    "label": "Event Day",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "serial_prefix",
+                    "type": "short_text",
+                    "label": "Serial Prefix",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "serial_start",
+                    "type": "number",
+                    "label": "Serial Start",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "serial_end",
+                    "type": "number",
+                    "label": "Serial End",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_qty",
+                    "type": "number",
+                    "label": "Issued Qty",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_at",
+                    "type": "short_text",
+                    "label": "Issued At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_by",
+                    "type": "short_text",
+                    "label": "Issued By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "received_by",
+                    "type": "short_text",
+                    "label": "Received By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "first_entry_qty",
+                    "type": "number",
+                    "label": "First Entry Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "replacement_qty",
+                    "type": "number",
+                    "label": "Replacement Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "spoiled_qty",
+                    "type": "number",
+                    "label": "Spoiled Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unused_qty",
+                    "type": "number",
+                    "label": "Unused Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "missing_qty",
+                    "type": "number",
+                    "label": "Missing Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "attendance_qty",
+                    "type": "number",
+                    "label": "Attendance Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "missing_exposure_cents",
+                    "type": "number",
+                    "label": "Missing Exposure (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "shift_label",
+                    "type": "short_text",
+                    "label": "Shift Label",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Gate Issues",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:gate-issues",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Gate Issues by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:gate-issues",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Gate Issues",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:gate-issues",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "redemptions",
+            "title": "Redemptions",
+            "icon": "Ticket",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"redemptions\" in Festival Wristband & Gate Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Redemptions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-289-festival-wristband-gate-reconciliation-app",
+                    "table": "redemptions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "redemption_ref": "redemption_ref",
+                        "issue_id": "issue_id",
+                        "gate_id": "gate_id",
+                        "range_id": "range_id",
+                        "serial_start": "serial_start",
+                        "serial_end": "serial_end",
+                        "quantity": "quantity",
+                        "redeemed_at": "redeemed_at",
+                        "recorded_by": "recorded_by",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "notes": "notes",
+                        "booth_lane": "booth_lane"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Festival Wristband & Gate Reconciliation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f5c5c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Redemptions",
+                    "description": "Read-only reporting view bound to SQLite table \"redemptions\" in Festival Wristband & Gate Reconciliation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "redemption_ref",
+                    "type": "short_text",
+                    "label": "Redemption Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "issue_id",
+                    "type": "linked_record",
+                    "label": "Issue",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:gate-issues",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "gate_id",
+                    "type": "linked_record",
+                    "label": "Gate",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:gates",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "range_id",
+                    "type": "linked_record",
+                    "label": "Range",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:wristband-ranges",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "serial_start",
+                    "type": "number",
+                    "label": "Serial Start",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "serial_end",
+                    "type": "number",
+                    "label": "Serial End",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quantity",
+                    "type": "number",
+                    "label": "Quantity",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "redeemed_at",
+                    "type": "short_text",
+                    "label": "Redeemed At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "booth_lane",
+                    "type": "short_text",
+                    "label": "Booth Lane",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Redemptions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:redemptions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Redemptions by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:redemptions",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Redemptions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:redemptions",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "replacements",
+            "title": "Replacements",
+            "icon": "Ticket",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"replacements\" in Festival Wristband & Gate Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Replacements",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-289-festival-wristband-gate-reconciliation-app",
+                    "table": "replacements",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "replacement_ref": "replacement_ref",
+                        "issue_id": "issue_id",
+                        "gate_id": "gate_id",
+                        "range_id": "range_id",
+                        "original_serial": "original_serial",
+                        "replacement_serial_start": "replacement_serial_start",
+                        "replacement_serial_end": "replacement_serial_end",
+                        "quantity": "quantity",
+                        "reason": "reason",
+                        "recorded_at": "recorded_at",
+                        "recorded_by": "recorded_by",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "notes": "notes",
+                        "supervisor_signoff": "supervisor_signoff"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Festival Wristband & Gate Reconciliation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f5c5c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Replacements",
+                    "description": "Read-only reporting view bound to SQLite table \"replacements\" in Festival Wristband & Gate Reconciliation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "replacement_ref",
+                    "type": "short_text",
+                    "label": "Replacement Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "issue_id",
+                    "type": "linked_record",
+                    "label": "Issue",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:gate-issues",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "gate_id",
+                    "type": "linked_record",
+                    "label": "Gate",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:gates",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "range_id",
+                    "type": "linked_record",
+                    "label": "Range",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:wristband-ranges",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "original_serial",
+                    "type": "short_text",
+                    "label": "Original Serial",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "replacement_serial_start",
+                    "type": "number",
+                    "label": "Replacement Serial Start",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "replacement_serial_end",
+                    "type": "number",
+                    "label": "Replacement Serial End",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quantity",
+                    "type": "number",
+                    "label": "Quantity",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reason",
+                    "type": "long_text",
+                    "label": "Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_at",
+                    "type": "short_text",
+                    "label": "Recorded At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supervisor_signoff",
+                    "type": "short_text",
+                    "label": "Supervisor Signoff",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Replacements",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:replacements",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Replacements by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:replacements",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Replacements",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:replacements",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "closing-counts",
+            "title": "Closing Counts",
+            "icon": "Ticket",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"closing_counts\" in Festival Wristband & Gate Reconciliation.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Closing Counts",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-289-festival-wristband-gate-reconciliation-app",
+                    "table": "closing_counts",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "count_ref": "count_ref",
+                        "issue_id": "issue_id",
+                        "gate_id": "gate_id",
+                        "range_id": "range_id",
+                        "counted_at": "counted_at",
+                        "counted_by": "counted_by",
+                        "status": "status",
+                        "issued_qty_snapshot": "issued_qty_snapshot",
+                        "first_entry_qty_snapshot": "first_entry_qty_snapshot",
+                        "replacement_qty_snapshot": "replacement_qty_snapshot",
+                        "spoiled_qty": "spoiled_qty",
+                        "unused_qty": "unused_qty",
+                        "unused_serial_start": "unused_serial_start",
+                        "unused_serial_end": "unused_serial_end",
+                        "spoiled_serials": "spoiled_serials",
+                        "accounted_qty": "accounted_qty",
+                        "missing_qty": "missing_qty",
+                        "missing_serials_note": "missing_serials_note",
+                        "attendance_qty_snapshot": "attendance_qty_snapshot",
+                        "reported_ticket_attendance": "reported_ticket_attendance",
+                        "attendance_variance_qty": "attendance_variance_qty",
+                        "missing_exposure_cents": "missing_exposure_cents",
+                        "supervisor_id": "supervisor_id",
+                        "supervisor_note": "supervisor_note",
+                        "approved_at": "approved_at",
+                        "void_reason": "void_reason",
+                        "notes": "notes",
+                        "bag_seal_ref": "bag_seal_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Festival Wristband & Gate Reconciliation application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f5c5c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Closing Counts",
+                    "description": "Read-only reporting view bound to SQLite table \"closing_counts\" in Festival Wristband & Gate Reconciliation. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "count_ref",
+                    "type": "short_text",
+                    "label": "Count Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "issue_id",
+                    "type": "linked_record",
+                    "label": "Issue",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:gate-issues",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "gate_id",
+                    "type": "linked_record",
+                    "label": "Gate",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:gates",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "range_id",
+                    "type": "linked_record",
+                    "label": "Range",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:wristband-ranges",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "counted_at",
+                    "type": "short_text",
+                    "label": "Counted At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "counted_by",
+                    "type": "short_text",
+                    "label": "Counted By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "issued_qty_snapshot",
+                    "type": "number",
+                    "label": "Issued Qty Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "first_entry_qty_snapshot",
+                    "type": "number",
+                    "label": "First Entry Qty Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "replacement_qty_snapshot",
+                    "type": "number",
+                    "label": "Replacement Qty Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "spoiled_qty",
+                    "type": "number",
+                    "label": "Spoiled Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unused_qty",
+                    "type": "number",
+                    "label": "Unused Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unused_serial_start",
+                    "type": "number",
+                    "label": "Unused Serial Start",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unused_serial_end",
+                    "type": "number",
+                    "label": "Unused Serial End",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "spoiled_serials",
+                    "type": "short_text",
+                    "label": "Spoiled Serials",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "accounted_qty",
+                    "type": "number",
+                    "label": "Accounted Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "missing_qty",
+                    "type": "number",
+                    "label": "Missing Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "missing_serials_note",
+                    "type": "short_text",
+                    "label": "Missing Serials Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "attendance_qty_snapshot",
+                    "type": "number",
+                    "label": "Attendance Qty Snapshot",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reported_ticket_attendance",
+                    "type": "number",
+                    "label": "Reported Ticket Attendance",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "attendance_variance_qty",
+                    "type": "number",
+                    "label": "Attendance Variance Qty",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "missing_exposure_cents",
+                    "type": "number",
+                    "label": "Missing Exposure (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supervisor_id",
+                    "type": "short_text",
+                    "label": "Supervisor",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supervisor_note",
+                    "type": "short_text",
+                    "label": "Supervisor Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_at",
+                    "type": "short_text",
+                    "label": "Approved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bag_seal_ref",
+                    "type": "short_text",
+                    "label": "Bag Seal Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Closing Counts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:closing-counts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Closing Counts by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:closing-counts",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Closing Counts",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:closing-counts",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-289-festival-wristband-gate-reconciliation-app",
+            "name": "Festival Wristband & Gate Reconciliation",
+            "description": "Issue numbered wristband ranges to festival entry gates, capture first-entry redemptions, replacement bands, spoilage, and unused stock returns, and pinpoint missing bands and exact serial gaps at closing without inflating attendance.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#0f5c5c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-289-festival-wristband-gate-reconciliation-forms",
+            "name": "Festival Wristband & Gate Reconciliation Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Festival Wristband & Gate Reconciliation's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-289-festival-wristband-gate-reconciliation-app",
+                "linkedSoftnAppId": "@packApp:fl-289-festival-wristband-gate-reconciliation-app"
+            },
+            "theme": {
+                "primaryColor": "#0f5c5c",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "gates",
+                    "displayName": "Gates",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "wristband-ranges",
+                    "displayName": "Wristband Ranges",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "gate-issues",
+                    "displayName": "Gate Issues",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "redemptions",
+                    "displayName": "Redemptions",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "replacements",
+                    "displayName": "Replacements",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "closing-counts",
+                    "displayName": "Closing Counts",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_gates",
+                    "kind": "chart",
+                    "name": "Total Gates",
+                    "spec": {
+                        "formId": "@pack:gates",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_wristband_ranges",
+                    "kind": "chart",
+                    "name": "Total Wristband Ranges",
+                    "spec": {
+                        "formId": "@pack:wristband-ranges",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_wristband_ranges",
+                    "kind": "chart",
+                    "name": "Wristband Ranges by Status",
+                    "spec": {
+                        "formId": "@pack:wristband-ranges",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_gate_issues",
+                    "kind": "chart",
+                    "name": "Total Gate Issues",
+                    "spec": {
+                        "formId": "@pack:gate-issues",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_redemptions",
+                    "kind": "chart",
+                    "name": "Total Redemptions",
+                    "spec": {
+                        "formId": "@pack:redemptions",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Gates",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:gates",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Wristband Ranges",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:wristband-ranges",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Wristband Ranges by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:wristband-ranges",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Gate Issues",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:gate-issues",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Redemptions",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:redemptions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "gates",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "gates",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "gates",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "gates",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "wristband-ranges",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "wristband-ranges",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "gate-issues",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "gate-issues",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "redemptions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "redemptions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "replacements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "replacements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "closing-counts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "closing-counts",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "gates",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "gates",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "wristband-ranges",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "wristband-ranges",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "gate-issues",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "gate-issues",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "redemptions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "redemptions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "replacements",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "replacements",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "closing-counts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "closing-counts",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

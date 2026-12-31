@@ -1,0 +1,37 @@
+{
+  "id": "fl-114-drill-core-sample-register",
+  "slug": "fl-114-drill-core-sample-register",
+  "catalogueId": "FL-114",
+  "name": "Drill Core Tray & Sample Register",
+  "shortName": "Drill Core Tray & Sample Register",
+  "description": "Core library and geological sample register where exploration teams assign trays to depth intervals, record rack positions and tray photos, log lithology, request sample intervals and build laboratory dispatch lists, with a hole-by-hole depth strip that raises visible gap and overlap exceptions and blocks dispatch until overlaps are resolved.",
+  "icon": "Layers",
+  "category": "Mining, quarrying & heavy industry",
+  "tags": [
+    "core library",
+    "geological samples"
+  ],
+  "version": "1.0.2",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-114-drill-core-sample-register.softn",
+  "softnArchiveSha256": "66c587f00c94bb1acd249a4038301fae9290ed6815cc111e0091da8e41447798",
+  "softnPackAppId": "fl-114-drill-core-sample-register-app",
+  "formsPackAppId": "fl-114-drill-core-sample-register-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "holes",
+    "racks",
+    "trays",
+    "intervals",
+    "dispatches",
+    "samples"
+  ],
+  "formCount": 6,
+  "appCount": 2,
+  "screenshots": []
+}

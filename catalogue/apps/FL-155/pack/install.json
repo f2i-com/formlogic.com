@@ -1,0 +1,2098 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-155-wig-hairpiece-orders",
+        "name": "FL-155 · Wig & Hairpiece Custom Orders (SoftN + Reports)",
+        "description": "Bespoke wig and hairpiece custom specification sheets, restricted-access cap dimensions, colour samples, supplier lead times, fitting adjustments, and immutable repeat-order revision tracking. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-155",
+            "FL-155",
+            "hair systems",
+            "wig fitting",
+            "bespoke hairpieces",
+            "custom specifications",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "clients",
+            "title": "Clients",
+            "icon": "Scissors",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"clients\" in FL-155 · Wig & Hairpiece Custom Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Clients",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-155-wig-hairpiece-orders-app",
+                    "table": "clients",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "client_code": "client_code",
+                        "display_name": "display_name",
+                        "phone": "phone",
+                        "privacy_tier": "privacy_tier",
+                        "owner_user_id": "owner_user_id",
+                        "portal_note": "portal_note",
+                        "portal_note_by": "portal_note_by",
+                        "internal_notes": "internal_notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-155 · Wig & Hairpiece Custom Orders application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Clients",
+                    "description": "Read-only reporting view bound to SQLite table \"clients\" in FL-155 · Wig & Hairpiece Custom Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "client_code",
+                    "type": "short_text",
+                    "label": "Client Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "display_name",
+                    "type": "short_text",
+                    "label": "Display Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "phone",
+                    "type": "phone",
+                    "label": "Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "privacy_tier",
+                    "type": "short_text",
+                    "label": "Privacy Tier",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "portal_note",
+                    "type": "short_text",
+                    "label": "Portal Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "portal_note_by",
+                    "type": "short_text",
+                    "label": "Portal Note By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Clients",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:clients",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Clients by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:clients",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Clients",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:clients",
+                                "titleField": "client_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "profiles",
+            "title": "Profiles",
+            "icon": "Scissors",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"profiles\" in FL-155 · Wig & Hairpiece Custom Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Profiles",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-155-wig-hairpiece-orders-app",
+                    "table": "profiles",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "profile_code": "profile_code",
+                        "client_id": "client_id",
+                        "owner_user_id": "owner_user_id",
+                        "measured_date": "measured_date",
+                        "measured_by": "measured_by",
+                        "circumference_mm": "circumference_mm",
+                        "front_to_nape_mm": "front_to_nape_mm",
+                        "ear_to_ear_forehead_mm": "ear_to_ear_forehead_mm",
+                        "ear_to_ear_top_mm": "ear_to_ear_top_mm",
+                        "temple_to_temple_mm": "temple_to_temple_mm",
+                        "nape_width_mm": "nape_width_mm",
+                        "cap_style": "cap_style",
+                        "customer_approved": "customer_approved",
+                        "approved_date": "approved_date",
+                        "notes": "notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-155 · Wig & Hairpiece Custom Orders application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Profiles",
+                    "description": "Read-only reporting view bound to SQLite table \"profiles\" in FL-155 · Wig & Hairpiece Custom Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "profile_code",
+                    "type": "short_text",
+                    "label": "Profile Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "client_id",
+                    "type": "linked_record",
+                    "label": "Client",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:clients",
+                        "displayFieldIds": [
+                            "client_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "measured_date",
+                    "type": "date",
+                    "label": "Measured Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "measured_by",
+                    "type": "short_text",
+                    "label": "Measured By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "circumference_mm",
+                    "type": "number",
+                    "label": "Circumference Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "front_to_nape_mm",
+                    "type": "number",
+                    "label": "Front To Nape Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ear_to_ear_forehead_mm",
+                    "type": "number",
+                    "label": "Ear To Ear Forehead Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ear_to_ear_top_mm",
+                    "type": "number",
+                    "label": "Ear To Ear Top Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "temple_to_temple_mm",
+                    "type": "number",
+                    "label": "Temple To Temple Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "nape_width_mm",
+                    "type": "number",
+                    "label": "Nape Width Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cap_style",
+                    "type": "short_text",
+                    "label": "Cap Style",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_approved",
+                    "type": "number",
+                    "label": "Customer Approved",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_date",
+                    "type": "date",
+                    "label": "Approved Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Profiles",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:profiles",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Profiles by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:profiles",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Profiles",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:profiles",
+                                "titleField": "profile_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "samples",
+            "title": "Samples",
+            "icon": "Scissors",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"samples\" in FL-155 · Wig & Hairpiece Custom Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Samples",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-155-wig-hairpiece-orders-app",
+                    "table": "samples",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "sample_code": "sample_code",
+                        "client_id": "client_id",
+                        "owner_user_id": "owner_user_id",
+                        "colour_code": "colour_code",
+                        "base_shade": "base_shade",
+                        "highlight_blend": "highlight_blend",
+                        "hair_origin": "hair_origin",
+                        "texture": "texture",
+                        "density_pct": "density_pct",
+                        "swatch_ref": "swatch_ref",
+                        "reference_url": "reference_url",
+                        "customer_approved": "customer_approved",
+                        "notes": "notes",
+                        "status": "status",
+                        "grey_pct": "grey_pct"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-155 · Wig & Hairpiece Custom Orders application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Samples",
+                    "description": "Read-only reporting view bound to SQLite table \"samples\" in FL-155 · Wig & Hairpiece Custom Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sample_code",
+                    "type": "short_text",
+                    "label": "Sample Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "client_id",
+                    "type": "linked_record",
+                    "label": "Client",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:clients",
+                        "displayFieldIds": [
+                            "client_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "colour_code",
+                    "type": "short_text",
+                    "label": "Colour Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "base_shade",
+                    "type": "short_text",
+                    "label": "Base Shade",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "highlight_blend",
+                    "type": "short_text",
+                    "label": "Highlight Blend",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hair_origin",
+                    "type": "short_text",
+                    "label": "Hair Origin",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "texture",
+                    "type": "short_text",
+                    "label": "Texture",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "density_pct",
+                    "type": "number",
+                    "label": "Density Pct",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "swatch_ref",
+                    "type": "short_text",
+                    "label": "Swatch Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reference_url",
+                    "type": "url",
+                    "label": "Reference URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_approved",
+                    "type": "number",
+                    "label": "Customer Approved",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "grey_pct",
+                    "type": "number",
+                    "label": "Grey Pct",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Samples",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:samples",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Samples by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:samples",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Samples",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:samples",
+                                "titleField": "sample_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "orders",
+            "title": "Orders",
+            "icon": "Scissors",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"orders\" in FL-155 · Wig & Hairpiece Custom Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Orders",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-155-wig-hairpiece-orders-app",
+                    "table": "orders",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "order_number": "order_number",
+                        "client_id": "client_id",
+                        "profile_id": "profile_id",
+                        "sample_id": "sample_id",
+                        "parent_order_id": "parent_order_id",
+                        "active_revision_id": "active_revision_id",
+                        "owner_user_id": "owner_user_id",
+                        "order_kind": "order_kind",
+                        "ordered_date": "ordered_date",
+                        "supplier_name": "supplier_name",
+                        "supplier_ref": "supplier_ref",
+                        "supplier_lead_days": "supplier_lead_days",
+                        "supplier_due_date": "supplier_due_date",
+                        "delivered_from_supplier_date": "delivered_from_supplier_date",
+                        "fitting_target_date": "fitting_target_date",
+                        "collected_date": "collected_date",
+                        "delivery_comparison_status": "delivery_comparison_status",
+                        "delivery_comparison_notes": "delivery_comparison_notes",
+                        "notes": "notes",
+                        "internal_notes": "internal_notes",
+                        "price_cents": "price_cents",
+                        "supplier_cost_cents": "supplier_cost_cents",
+                        "deposit_cents": "deposit_cents",
+                        "balance_cents": "balance_cents",
+                        "margin_cents": "margin_cents",
+                        "paid_date": "paid_date",
+                        "payment_method": "payment_method",
+                        "payment_ref": "payment_ref",
+                        "status": "status",
+                        "cancelled_at": "cancelled_at",
+                        "cancel_reason": "cancel_reason",
+                        "rush_production": "rush_production"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-155 · Wig & Hairpiece Custom Orders application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Orders",
+                    "description": "Read-only reporting view bound to SQLite table \"orders\" in FL-155 · Wig & Hairpiece Custom Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "order_number",
+                    "type": "short_text",
+                    "label": "Order Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "client_id",
+                    "type": "linked_record",
+                    "label": "Client",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:clients",
+                        "displayFieldIds": [
+                            "client_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "profile_id",
+                    "type": "linked_record",
+                    "label": "Profile",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:profiles",
+                        "displayFieldIds": [
+                            "profile_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "sample_id",
+                    "type": "linked_record",
+                    "label": "Sample",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:samples",
+                        "displayFieldIds": [
+                            "sample_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "parent_order_id",
+                    "type": "short_text",
+                    "label": "Parent Order",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "active_revision_id",
+                    "type": "short_text",
+                    "label": "Active Revision",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "order_kind",
+                    "type": "short_text",
+                    "label": "Order Kind",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ordered_date",
+                    "type": "date",
+                    "label": "Ordered Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_name",
+                    "type": "short_text",
+                    "label": "Supplier Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_ref",
+                    "type": "short_text",
+                    "label": "Supplier Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_lead_days",
+                    "type": "number",
+                    "label": "Supplier Lead Days",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_due_date",
+                    "type": "date",
+                    "label": "Supplier Due Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "delivered_from_supplier_date",
+                    "type": "date",
+                    "label": "Delivered From Supplier Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fitting_target_date",
+                    "type": "date",
+                    "label": "Fitting Target Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "collected_date",
+                    "type": "date",
+                    "label": "Collected Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_comparison_status",
+                    "type": "short_text",
+                    "label": "Delivery Comparison Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "delivery_comparison_notes",
+                    "type": "long_text",
+                    "label": "Delivery Comparison Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "price_cents",
+                    "type": "number",
+                    "label": "Price (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_cost_cents",
+                    "type": "number",
+                    "label": "Supplier Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "deposit_cents",
+                    "type": "number",
+                    "label": "Deposit (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "balance_cents",
+                    "type": "number",
+                    "label": "Balance (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "margin_cents",
+                    "type": "number",
+                    "label": "Margin (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_date",
+                    "type": "date",
+                    "label": "Paid Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_method",
+                    "type": "short_text",
+                    "label": "Payment Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_ref",
+                    "type": "short_text",
+                    "label": "Payment Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancelled_at",
+                    "type": "short_text",
+                    "label": "Cancelled At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "rush_production",
+                    "type": "number",
+                    "label": "Rush Production",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Orders",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:orders",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Orders by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:orders",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Orders",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:orders",
+                                "titleField": "order_number",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "revisions",
+            "title": "Revisions",
+            "icon": "Scissors",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"revisions\" in FL-155 · Wig & Hairpiece Custom Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Revisions",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-155-wig-hairpiece-orders-app",
+                    "table": "revisions",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "revision_code": "revision_code",
+                        "order_id": "order_id",
+                        "client_id": "client_id",
+                        "source_revision_id": "source_revision_id",
+                        "owner_user_id": "owner_user_id",
+                        "revision_no": "revision_no",
+                        "cap_style": "cap_style",
+                        "circumference_mm": "circumference_mm",
+                        "front_to_nape_mm": "front_to_nape_mm",
+                        "ear_to_ear_forehead_mm": "ear_to_ear_forehead_mm",
+                        "ear_to_ear_top_mm": "ear_to_ear_top_mm",
+                        "temple_to_temple_mm": "temple_to_temple_mm",
+                        "nape_width_mm": "nape_width_mm",
+                        "hair_length_mm": "hair_length_mm",
+                        "colour_code": "colour_code",
+                        "base_shade": "base_shade",
+                        "highlight_blend": "highlight_blend",
+                        "hair_origin": "hair_origin",
+                        "texture": "texture",
+                        "density_pct": "density_pct",
+                        "parting_style": "parting_style",
+                        "lace_tint": "lace_tint",
+                        "change_summary": "change_summary",
+                        "spec_locked": "spec_locked",
+                        "locked_at": "locked_at",
+                        "recorded_by": "recorded_by",
+                        "knotting_type": "knotting_type"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-155 · Wig & Hairpiece Custom Orders application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Revisions",
+                    "description": "Read-only reporting view bound to SQLite table \"revisions\" in FL-155 · Wig & Hairpiece Custom Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_code",
+                    "type": "short_text",
+                    "label": "Revision Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "order_id",
+                    "type": "linked_record",
+                    "label": "Order",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:orders",
+                        "displayFieldIds": [
+                            "order_number",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "client_id",
+                    "type": "linked_record",
+                    "label": "Client",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:clients",
+                        "displayFieldIds": [
+                            "client_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "source_revision_id",
+                    "type": "short_text",
+                    "label": "Source Revision",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_no",
+                    "type": "number",
+                    "label": "Revision No",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cap_style",
+                    "type": "short_text",
+                    "label": "Cap Style",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "circumference_mm",
+                    "type": "number",
+                    "label": "Circumference Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "front_to_nape_mm",
+                    "type": "number",
+                    "label": "Front To Nape Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ear_to_ear_forehead_mm",
+                    "type": "number",
+                    "label": "Ear To Ear Forehead Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "ear_to_ear_top_mm",
+                    "type": "number",
+                    "label": "Ear To Ear Top Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "temple_to_temple_mm",
+                    "type": "number",
+                    "label": "Temple To Temple Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "nape_width_mm",
+                    "type": "number",
+                    "label": "Nape Width Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hair_length_mm",
+                    "type": "number",
+                    "label": "Hair Length Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "colour_code",
+                    "type": "short_text",
+                    "label": "Colour Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "base_shade",
+                    "type": "short_text",
+                    "label": "Base Shade",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "highlight_blend",
+                    "type": "short_text",
+                    "label": "Highlight Blend",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hair_origin",
+                    "type": "short_text",
+                    "label": "Hair Origin",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "texture",
+                    "type": "short_text",
+                    "label": "Texture",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "density_pct",
+                    "type": "number",
+                    "label": "Density Pct",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "parting_style",
+                    "type": "short_text",
+                    "label": "Parting Style",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "lace_tint",
+                    "type": "short_text",
+                    "label": "Lace Tint",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "change_summary",
+                    "type": "long_text",
+                    "label": "Change Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "spec_locked",
+                    "type": "number",
+                    "label": "Spec Locked",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "locked_at",
+                    "type": "short_text",
+                    "label": "Locked At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by",
+                    "type": "short_text",
+                    "label": "Recorded By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "knotting_type",
+                    "type": "short_text",
+                    "label": "Knotting Type",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Revisions",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:revisions",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Revisions",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:revisions",
+                                "titleField": "revision_code",
+                                "limit": 10,
+                                "subtitleField": "revision_no"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "fittings",
+            "title": "Fittings",
+            "icon": "Scissors",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"fittings\" in FL-155 · Wig & Hairpiece Custom Orders.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Fittings",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-155-wig-hairpiece-orders-app",
+                    "table": "fittings",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "fitting_number": "fitting_number",
+                        "order_id": "order_id",
+                        "client_id": "client_id",
+                        "revision_id": "revision_id",
+                        "owner_user_id": "owner_user_id",
+                        "fitting_date": "fitting_date",
+                        "fitting_time": "fitting_time",
+                        "stylist_name": "stylist_name",
+                        "fitting_stage": "fitting_stage",
+                        "matches_spec": "matches_spec",
+                        "spec_variance_note": "spec_variance_note",
+                        "adjustments_made": "adjustments_made",
+                        "customer_approved": "customer_approved",
+                        "notes": "notes",
+                        "status": "status",
+                        "voided_at": "voided_at",
+                        "void_reason": "void_reason",
+                        "care_guide_issued": "care_guide_issued"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-155 · Wig & Hairpiece Custom Orders application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Fittings",
+                    "description": "Read-only reporting view bound to SQLite table \"fittings\" in FL-155 · Wig & Hairpiece Custom Orders. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fitting_number",
+                    "type": "short_text",
+                    "label": "Fitting Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "order_id",
+                    "type": "linked_record",
+                    "label": "Order",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:orders",
+                        "displayFieldIds": [
+                            "order_number",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "client_id",
+                    "type": "linked_record",
+                    "label": "Client",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:clients",
+                        "displayFieldIds": [
+                            "client_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "revision_id",
+                    "type": "linked_record",
+                    "label": "Revision",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:revisions",
+                        "displayFieldIds": [
+                            "revision_code",
+                            "revision_no"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fitting_date",
+                    "type": "date",
+                    "label": "Fitting Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "fitting_time",
+                    "type": "time",
+                    "label": "Fitting Time",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "stylist_name",
+                    "type": "short_text",
+                    "label": "Stylist Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "fitting_stage",
+                    "type": "short_text",
+                    "label": "Fitting Stage",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "matches_spec",
+                    "type": "number",
+                    "label": "Matches Spec",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "spec_variance_note",
+                    "type": "short_text",
+                    "label": "Spec Variance Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "adjustments_made",
+                    "type": "short_text",
+                    "label": "Adjustments Made",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "customer_approved",
+                    "type": "number",
+                    "label": "Customer Approved",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "care_guide_issued",
+                    "type": "number",
+                    "label": "Care Guide Issued",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Fittings",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:fittings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Fittings by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:fittings",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Fittings",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:fittings",
+                                "titleField": "fitting_number",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-155-wig-hairpiece-orders-app",
+            "name": "FL-155 · Wig & Hairpiece Custom Orders",
+            "description": "Bespoke wig and hairpiece custom specification sheets, restricted-access cap dimensions, colour samples, supplier lead times, fitting adjustments, and immutable repeat-order revision tracking.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-155-wig-hairpiece-orders-forms",
+            "name": "FL-155 · Wig & Hairpiece Custom Orders Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-155 · Wig & Hairpiece Custom Orders's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-155-wig-hairpiece-orders-app",
+                "linkedSoftnAppId": "@packApp:fl-155-wig-hairpiece-orders-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "clients",
+                    "displayName": "Clients",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "profiles",
+                    "displayName": "Profiles",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "samples",
+                    "displayName": "Samples",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "orders",
+                    "displayName": "Orders",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "revisions",
+                    "displayName": "Revisions",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "fittings",
+                    "displayName": "Fittings",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_clients",
+                    "kind": "chart",
+                    "name": "Total Clients",
+                    "spec": {
+                        "formId": "@pack:clients",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_clients",
+                    "kind": "chart",
+                    "name": "Clients by Status",
+                    "spec": {
+                        "formId": "@pack:clients",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_profiles",
+                    "kind": "chart",
+                    "name": "Total Profiles",
+                    "spec": {
+                        "formId": "@pack:profiles",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_profiles",
+                    "kind": "chart",
+                    "name": "Profiles by Status",
+                    "spec": {
+                        "formId": "@pack:profiles",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_samples",
+                    "kind": "chart",
+                    "name": "Total Samples",
+                    "spec": {
+                        "formId": "@pack:samples",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_orders",
+                    "kind": "chart",
+                    "name": "Total Orders",
+                    "spec": {
+                        "formId": "@pack:orders",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Clients",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:clients",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Clients by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:clients",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Profiles",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:profiles",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Profiles by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:profiles",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Samples",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:samples",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Orders",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:orders",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "clients",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "clients",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "profiles",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "profiles",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "samples",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "samples",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "orders",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "orders",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "revisions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "revisions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "fittings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "fittings",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "clients",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "clients",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "profiles",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "profiles",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "samples",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "samples",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "orders",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "orders",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "revisions",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "revisions",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "fittings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "fittings",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

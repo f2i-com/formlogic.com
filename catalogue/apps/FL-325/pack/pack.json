@@ -1,0 +1,65 @@
+{
+    "id": "fl-325-retail-display-space-supplier-promotions",
+    "slug": "fl-325-retail-display-space-supplier-promotions",
+    "catalogueId": "FL-325",
+    "name": "Retail Display Space & Supplier Promotions",
+    "shortName": "Retail Display Space & Supplier Promotions",
+    "description": "Map paid shelf bays and end displays by week for independent grocers and specialist retailers. Assign supplier brands, block overlapping bookings, record setup photos, subtract missed days, and generate supplier-facing proof reports.",
+    "icon": "Store",
+    "category": "Independent retail",
+    "tags": [
+        "fl-325",
+        "retail-display",
+        "end-cap",
+        "supplier-promotions",
+        "proof-report",
+        "independent-retail"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-325-retail-display-space-supplier-promotions.softn",
+    "softnArchiveSha256": "66851cb8df297863cae407d98f27e296f36de2815991b3edfcba5fa197fa7051",
+    "softnPackAppId": "fl-325-retail-display-space-supplier-promotions-app",
+    "formsPackAppId": "fl-325-retail-display-space-supplier-promotions-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "stores": 2,
+            "bays": 4,
+            "promotions": 3,
+            "bookings": 3,
+            "evidence": 4,
+            "missed_days": 2
+        }
+    },
+    "tables": [
+        "stores",
+        "bays",
+        "promotions",
+        "bookings",
+        "evidence",
+        "missed_days"
+    ],
+    "writableTables": [
+        "stores"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

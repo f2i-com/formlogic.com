@@ -1,0 +1,65 @@
+{
+    "id": "fl-332-tournament-draws-court-progression",
+    "slug": "fl-332-tournament-draws-court-progression",
+    "catalogueId": "FL-332",
+    "name": "Tournament Draws & Court Progression",
+    "shortName": "Tournament Draws & Court Progression",
+    "description": "Seed knockout brackets with automatic byes, assign courts, progress winners across elimination rounds, and flag downstream matches affected by score corrections for racquet sport clubs and weekend tournament organisers.",
+    "icon": "Trophy",
+    "category": "Clubs and recreation",
+    "tags": [
+        "fl-332",
+        "tournament-draws",
+        "knockout-bracket",
+        "court-progression",
+        "racquet-sports",
+        "clubs-and-recreation"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-332-tournament-draws-court-progression.softn",
+    "softnArchiveSha256": "ffbb4739f369ceec3b86dc2203ba1f3f1b34f4407401c986b39297b4acc2042b",
+    "softnPackAppId": "fl-332-tournament-draws-court-progression-app",
+    "formsPackAppId": "fl-332-tournament-draws-court-progression-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Melbourne",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "courts": 4,
+            "divisions": 2,
+            "seeds": 10,
+            "matches": 10,
+            "scores": 6,
+            "advancements": 8
+        }
+    },
+    "tables": [
+        "courts",
+        "divisions",
+        "seeds",
+        "matches",
+        "scores",
+        "advancements"
+    ],
+    "writableTables": [
+        "courts"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

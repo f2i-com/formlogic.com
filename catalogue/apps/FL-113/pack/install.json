@@ -1,0 +1,1855 @@
+{
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-113-mining-component-rebuilds",
+    "name": "FL-113 · Mining Equipment Component Rebuilds (SoftN + Reports)",
+    "description": "Serialised mining component lifecycle tracking: engines and transmissions follow their hours across machines through removal, strip-down, rebuild and refit, with an exchange pool view of spares, cores and outside-workshop units. A component can never be fitted to two machines at once. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.0.2",
+    "author": "FormLogic",
+    "tags": [
+      "fl-113",
+      "FL-113",
+      "component life",
+      "exchange pool",
+      "softn",
+      "sqlite",
+      "shared-database"
+    ]
+  },
+  "forms": [
+    {
+      "packFormId": "machines",
+      "title": "Machines",
+      "icon": "Wrench",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"machines\" in FL-113 · Mining Equipment Component Rebuilds.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Machines",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-113-mining-component-rebuilds-app",
+          "table": "machines",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "machine_code": "machine_code",
+            "name": "name",
+            "model": "model",
+            "site_area": "site_area",
+            "smu_hours": "smu_hours",
+            "last_reading_date": "last_reading_date",
+            "owner_user_id": "owner_user_id",
+            "internal_notes": "internal_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-113 · Mining Equipment Component Rebuilds application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Machines",
+          "description": "Read-only reporting view bound to SQLite table \"machines\" in FL-113 · Mining Equipment Component Rebuilds. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "machine_code",
+          "type": "short_text",
+          "label": "Machine Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "model",
+          "type": "short_text",
+          "label": "Model",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "site_area",
+          "type": "short_text",
+          "label": "Site Area",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "smu_hours",
+          "type": "number",
+          "label": "Smu Hours",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "last_reading_date",
+          "type": "date",
+          "label": "Last Reading Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Machines",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:machines",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Machines by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:machines",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Machines",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:machines",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "vendors",
+      "title": "Vendors",
+      "icon": "Wrench",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"vendors\" in FL-113 · Mining Equipment Component Rebuilds.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Vendors",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-113-mining-component-rebuilds-app",
+          "table": "vendors",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "vendor_code": "vendor_code",
+            "name": "name",
+            "contact_name": "contact_name",
+            "contact_phone": "contact_phone",
+            "website_url": "website_url",
+            "account_notes": "account_notes",
+            "status": "status",
+            "abn": "abn"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-113 · Mining Equipment Component Rebuilds application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Vendors",
+          "description": "Read-only reporting view bound to SQLite table \"vendors\" in FL-113 · Mining Equipment Component Rebuilds. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "vendor_code",
+          "type": "short_text",
+          "label": "Vendor Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "contact_name",
+          "type": "short_text",
+          "label": "Contact Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_phone",
+          "type": "phone",
+          "label": "Contact Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "website_url",
+          "type": "url",
+          "label": "Website URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "account_notes",
+          "type": "long_text",
+          "label": "Account Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "abn",
+          "type": "short_text",
+          "label": "ABN",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Vendors",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:vendors",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Vendors by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:vendors",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Vendors",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:vendors",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "components",
+      "title": "Components",
+      "icon": "Wrench",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"components\" in FL-113 · Mining Equipment Component Rebuilds.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Components",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-113-mining-component-rebuilds-app",
+          "table": "components",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "serial_number": "serial_number",
+            "family": "family",
+            "part_number": "part_number",
+            "description": "description",
+            "oem": "oem",
+            "life_limit_hours": "life_limit_hours",
+            "total_hours": "total_hours",
+            "hours_since_rebuild": "hours_since_rebuild",
+            "rebuild_count": "rebuild_count",
+            "replacement_cost_cents": "replacement_cost_cents",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "scrapped_at": "scrapped_at",
+            "scrap_reason": "scrap_reason"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-113 · Mining Equipment Component Rebuilds application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Components",
+          "description": "Read-only reporting view bound to SQLite table \"components\" in FL-113 · Mining Equipment Component Rebuilds. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "serial_number",
+          "type": "short_text",
+          "label": "Serial Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "family",
+          "type": "short_text",
+          "label": "Family",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "part_number",
+          "type": "short_text",
+          "label": "Part Number",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "description",
+          "type": "long_text",
+          "label": "Description",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "oem",
+          "type": "short_text",
+          "label": "Oem",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "life_limit_hours",
+          "type": "number",
+          "label": "Life Limit Hours",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_hours",
+          "type": "number",
+          "label": "Total Hours",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "hours_since_rebuild",
+          "type": "number",
+          "label": "Hours Since Rebuild",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rebuild_count",
+          "type": "number",
+          "label": "Rebuild Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "replacement_cost_cents",
+          "type": "number",
+          "label": "Replacement Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "scrapped_at",
+          "type": "short_text",
+          "label": "Scrapped At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "scrap_reason",
+          "type": "long_text",
+          "label": "Scrap Reason",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Components",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:components",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Components by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:components",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Components",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:components",
+                "titleField": "serial_number",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "fitments",
+      "title": "Fitments",
+      "icon": "Wrench",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"fitments\" in FL-113 · Mining Equipment Component Rebuilds.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Fitments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-113-mining-component-rebuilds-app",
+          "table": "fitments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "fitment_ref": "fitment_ref",
+            "component_id": "component_id",
+            "machine_id": "machine_id",
+            "position": "position",
+            "fitted_at": "fitted_at",
+            "fitted_smu": "fitted_smu",
+            "component_hours_at_fit": "component_hours_at_fit",
+            "removed_at": "removed_at",
+            "removed_smu": "removed_smu",
+            "hours_accrued": "hours_accrued",
+            "removal_reason": "removal_reason",
+            "work_order_ref": "work_order_ref",
+            "fitted_by": "fitted_by",
+            "removed_by": "removed_by",
+            "status": "status",
+            "void_reason": "void_reason"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-113 · Mining Equipment Component Rebuilds application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Fitments",
+          "description": "Read-only reporting view bound to SQLite table \"fitments\" in FL-113 · Mining Equipment Component Rebuilds. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fitment_ref",
+          "type": "short_text",
+          "label": "Fitment Ref",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "component_id",
+          "type": "linked_record",
+          "label": "Component",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:components",
+            "displayFieldIds": [
+              "serial_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "machine_id",
+          "type": "linked_record",
+          "label": "Machine",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:machines",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "position",
+          "type": "short_text",
+          "label": "Position",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "fitted_at",
+          "type": "short_text",
+          "label": "Fitted At",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "fitted_smu",
+          "type": "number",
+          "label": "Fitted Smu",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "component_hours_at_fit",
+          "type": "number",
+          "label": "Component Hours At Fit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "removed_at",
+          "type": "short_text",
+          "label": "Removed At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "removed_smu",
+          "type": "number",
+          "label": "Removed Smu",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "hours_accrued",
+          "type": "number",
+          "label": "Hours Accrued",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "removal_reason",
+          "type": "long_text",
+          "label": "Removal Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "work_order_ref",
+          "type": "short_text",
+          "label": "Work Order Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fitted_by",
+          "type": "short_text",
+          "label": "Fitted By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "removed_by",
+          "type": "short_text",
+          "label": "Removed By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Fitments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:fitments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Fitments by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:fitments",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Fitments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:fitments",
+                "titleField": "fitment_ref",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "readings",
+      "title": "Readings",
+      "icon": "Wrench",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"readings\" in FL-113 · Mining Equipment Component Rebuilds.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Readings",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-113-mining-component-rebuilds-app",
+          "table": "readings",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "machine_id": "machine_id",
+            "reading_date": "reading_date",
+            "smu_hours": "smu_hours",
+            "delta_hours": "delta_hours",
+            "notes": "notes",
+            "recorded_by": "recorded_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-113 · Mining Equipment Component Rebuilds application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Readings",
+          "description": "Read-only reporting view bound to SQLite table \"readings\" in FL-113 · Mining Equipment Component Rebuilds. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "machine_id",
+          "type": "linked_record",
+          "label": "Machine",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:machines",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "reading_date",
+          "type": "date",
+          "label": "Reading Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "smu_hours",
+          "type": "number",
+          "label": "Smu Hours",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "delta_hours",
+          "type": "number",
+          "label": "Delta Hours",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Readings",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:readings",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Readings",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:readings",
+                "titleField": "reading_date",
+                "limit": 10,
+                "subtitleField": "smu_hours"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "rebuilds",
+      "title": "Rebuilds",
+      "icon": "Wrench",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"rebuilds\" in FL-113 · Mining Equipment Component Rebuilds.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Rebuilds",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-113-mining-component-rebuilds-app",
+          "table": "rebuilds",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "rebuild_ref": "rebuild_ref",
+            "component_id": "component_id",
+            "location": "location",
+            "vendor_id": "vendor_id",
+            "stage_index": "stage_index",
+            "current_stage": "current_stage",
+            "stages_snapshot": "stages_snapshot",
+            "opened_at": "opened_at",
+            "target_date": "target_date",
+            "completed_at": "completed_at",
+            "outcome": "outcome",
+            "work_scope": "work_scope",
+            "quoted_cost_cents": "quoted_cost_cents",
+            "actual_cost_cents": "actual_cost_cents",
+            "vendor_invoice_ref": "vendor_invoice_ref",
+            "opened_by": "opened_by",
+            "status": "status",
+            "cancel_reason": "cancel_reason"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-113 · Mining Equipment Component Rebuilds application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Rebuilds",
+          "description": "Read-only reporting view bound to SQLite table \"rebuilds\" in FL-113 · Mining Equipment Component Rebuilds. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rebuild_ref",
+          "type": "short_text",
+          "label": "Rebuild Ref",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "component_id",
+          "type": "linked_record",
+          "label": "Component",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:components",
+            "displayFieldIds": [
+              "serial_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "location",
+          "type": "short_text",
+          "label": "Location",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "vendor_id",
+          "type": "linked_record",
+          "label": "Vendor",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:vendors",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "stage_index",
+          "type": "number",
+          "label": "Stage Index",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "current_stage",
+          "type": "short_text",
+          "label": "Current Stage",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "stages_snapshot",
+          "type": "short_text",
+          "label": "Stages Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "opened_at",
+          "type": "short_text",
+          "label": "Opened At",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "target_date",
+          "type": "date",
+          "label": "Target Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "completed_at",
+          "type": "short_text",
+          "label": "Completed At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "outcome",
+          "type": "short_text",
+          "label": "Outcome",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "work_scope",
+          "type": "short_text",
+          "label": "Work Scope",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "quoted_cost_cents",
+          "type": "number",
+          "label": "Quoted Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "actual_cost_cents",
+          "type": "number",
+          "label": "Actual Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "vendor_invoice_ref",
+          "type": "short_text",
+          "label": "Vendor Invoice Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "opened_by",
+          "type": "short_text",
+          "label": "Opened By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancel_reason",
+          "type": "long_text",
+          "label": "Cancel Reason",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Rebuilds",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:rebuilds",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Rebuilds by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:rebuilds",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Rebuilds",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:rebuilds",
+                "titleField": "rebuild_ref",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "rebuild-stage-events",
+      "title": "Rebuild Stage Events",
+      "icon": "Wrench",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"rebuild_stage_events\" in FL-113 · Mining Equipment Component Rebuilds.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Rebuild Stage Events",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-113-mining-component-rebuilds-app",
+          "table": "rebuild_stage_events",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "rebuild_id": "rebuild_id",
+            "stage_index": "stage_index",
+            "stage_name": "stage_name",
+            "entered_at": "entered_at",
+            "recorded_by": "recorded_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-113 · Mining Equipment Component Rebuilds application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Rebuild Stage Events",
+          "description": "Read-only reporting view bound to SQLite table \"rebuild_stage_events\" in FL-113 · Mining Equipment Component Rebuilds. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rebuild_id",
+          "type": "linked_record",
+          "label": "Rebuild",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:rebuilds",
+            "displayFieldIds": [
+              "rebuild_ref",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "stage_index",
+          "type": "number",
+          "label": "Stage Index",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "stage_name",
+          "type": "short_text",
+          "label": "Stage Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "entered_at",
+          "type": "short_text",
+          "label": "Entered At",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Rebuild Stage Events",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:rebuild-stage-events",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Rebuild Stage Events",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:rebuild-stage-events",
+                "titleField": "stage_index",
+                "limit": 10,
+                "subtitleField": "stage_name"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-113-mining-component-rebuilds-app",
+      "name": "FL-113 · Mining Equipment Component Rebuilds",
+      "description": "Serialised mining component lifecycle tracking: engines and transmissions follow their hours across machines through removal, strip-down, rebuild and refit, with an exchange pool view of spares, cores and outside-workshop units. A component can never be fitted to two machines at once.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-113-mining-component-rebuilds-forms",
+      "name": "FL-113 · Mining Equipment Component Rebuilds Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-113 · Mining Equipment Component Rebuilds's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-113-mining-component-rebuilds-app",
+        "linkedSoftnAppId": "@packApp:fl-113-mining-component-rebuilds-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "machines",
+          "displayName": "Machines",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "vendors",
+          "displayName": "Vendors",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "components",
+          "displayName": "Components",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "fitments",
+          "displayName": "Fitments",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "readings",
+          "displayName": "Readings",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "rebuilds",
+          "displayName": "Rebuilds",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "rebuild-stage-events",
+          "displayName": "Rebuild Stage Events",
+          "sortOrder": 6,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_machines",
+          "kind": "chart",
+          "name": "Total Machines",
+          "spec": {
+            "formId": "@pack:machines",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_machines",
+          "kind": "chart",
+          "name": "Machines by Status",
+          "spec": {
+            "formId": "@pack:machines",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_vendors",
+          "kind": "chart",
+          "name": "Total Vendors",
+          "spec": {
+            "formId": "@pack:vendors",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_vendors",
+          "kind": "chart",
+          "name": "Vendors by Status",
+          "spec": {
+            "formId": "@pack:vendors",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_components",
+          "kind": "chart",
+          "name": "Total Components",
+          "spec": {
+            "formId": "@pack:components",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_fitments",
+          "kind": "chart",
+          "name": "Total Fitments",
+          "spec": {
+            "formId": "@pack:fitments",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Machines",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:machines",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Machines by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:machines",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Vendors",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:vendors",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Vendors by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:vendors",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Components",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:components",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Fitments",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:fitments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "machines",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "machines",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "vendors",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "vendors",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "components",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "components",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "fitments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "fitments",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "readings",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "readings",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "rebuilds",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "rebuilds",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "rebuild-stage-events",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "rebuild-stage-events",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "machines",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "machines",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "vendors",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "vendors",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "components",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "components",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "fitments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "fitments",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "readings",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "readings",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "rebuilds",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "rebuilds",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "rebuild-stage-events",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "rebuild-stage-events",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

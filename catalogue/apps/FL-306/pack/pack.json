@@ -1,0 +1,67 @@
+{
+    "id": "fl-306-vehicle-dismantling-salvaged-parts-inventory",
+    "slug": "fl-306-vehicle-dismantling-salvaged-parts-inventory",
+    "catalogueId": "FL-306",
+    "name": "Vehicle Dismantling & Salvaged Parts",
+    "shortName": "Vehicle Dismantling & Salvaged Parts",
+    "description": "Give every donor vehicle a digital parts tree. Tag removed assemblies and components with condition photos and shelf locations, track parts retained inside assemblies, enforce reclassification before listing stripped assemblies, and record recovered part sales.",
+    "icon": "Car",
+    "category": "Automotive and parts",
+    "tags": [
+        "fl-306",
+        "auto-recycler",
+        "motorcycle-wrecker",
+        "vehicle-dismantling",
+        "salvaged-parts",
+        "parts-tree",
+        "wrecking-yard"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-306-vehicle-dismantling-salvaged-parts-inventory.softn",
+    "softnArchiveSha256": "4146a82169625fcf2acb8a719fb2ebbd77f1a46e009a486c71d964aa05f153ea",
+    "softnPackAppId": "fl-306-vehicle-dismantling-salvaged-parts-inventory-app",
+    "formsPackAppId": "fl-306-vehicle-dismantling-salvaged-parts-inventory-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Melbourne",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "donors": 3,
+            "shelves": 4,
+            "assemblies": 4,
+            "components": 6,
+            "inspections": 4,
+            "sales": 3
+        }
+    },
+    "tables": [
+        "donors",
+        "shelves",
+        "assemblies",
+        "components",
+        "inspections",
+        "sales"
+    ],
+    "writableTables": [
+        "donors",
+        "shelves"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

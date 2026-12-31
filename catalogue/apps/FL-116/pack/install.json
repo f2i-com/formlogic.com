@@ -1,0 +1,1832 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-116-haul-road-maintenance",
+        "name": "FL-116 · Haul Road Maintenance Requests (SoftN + Reports)",
+        "description": "Operators submit location references and photos of haul road issues for supervisor review. Maintenance planners group nearby requests into grader tasks. A completion photo and inspection note close each underlying request individually, leaving missed sections visible for follow-up. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.1",
+        "author": "FormLogic",
+        "tags": [
+            "fl-116",
+            "FL-116",
+            "grader jobs",
+            "road defects",
+            "haul road",
+            "inspections",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "roads",
+            "title": "Roads",
+            "icon": "Wrench",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"roads\" in FL-116 · Haul Road Maintenance Requests.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Roads",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-116-haul-road-maintenance-app",
+                    "table": "roads",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "road_code": "road_code",
+                        "road_name": "road_name",
+                        "haul_class": "haul_class",
+                        "length_metres": "length_metres",
+                        "speed_limit_kph": "speed_limit_kph",
+                        "surface_type": "surface_type",
+                        "spec_url": "spec_url",
+                        "internal_notes": "internal_notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-116 · Haul Road Maintenance Requests application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Roads",
+                    "description": "Read-only reporting view bound to SQLite table \"roads\" in FL-116 · Haul Road Maintenance Requests. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "road_code",
+                    "type": "short_text",
+                    "label": "Road Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "road_name",
+                    "type": "short_text",
+                    "label": "Road Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "haul_class",
+                    "type": "short_text",
+                    "label": "Haul Class",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "length_metres",
+                    "type": "number",
+                    "label": "Length Metres",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "speed_limit_kph",
+                    "type": "number",
+                    "label": "Speed Limit Kph",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "surface_type",
+                    "type": "short_text",
+                    "label": "Surface Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "spec_url",
+                    "type": "url",
+                    "label": "Spec URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Roads",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:roads",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Roads by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:roads",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Roads",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:roads",
+                                "titleField": "road_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "sections",
+            "title": "Sections",
+            "icon": "Wrench",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"sections\" in FL-116 · Haul Road Maintenance Requests.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Sections",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-116-haul-road-maintenance-app",
+                    "table": "sections",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "road_id": "road_id",
+                        "section_code": "section_code",
+                        "section_name": "section_name",
+                        "chainage_start_m": "chainage_start_m",
+                        "chainage_end_m": "chainage_end_m",
+                        "target_grade_pct_tenths": "target_grade_pct_tenths",
+                        "review_category": "review_category",
+                        "owner_user_id": "owner_user_id",
+                        "internal_notes": "internal_notes",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-116 · Haul Road Maintenance Requests application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Sections",
+                    "description": "Read-only reporting view bound to SQLite table \"sections\" in FL-116 · Haul Road Maintenance Requests. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "road_id",
+                    "type": "linked_record",
+                    "label": "Road",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:roads",
+                        "displayFieldIds": [
+                            "road_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "section_code",
+                    "type": "short_text",
+                    "label": "Section Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "section_name",
+                    "type": "short_text",
+                    "label": "Section Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "chainage_start_m",
+                    "type": "number",
+                    "label": "Chainage Start M",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "chainage_end_m",
+                    "type": "number",
+                    "label": "Chainage End M",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "target_grade_pct_tenths",
+                    "type": "number",
+                    "label": "Target Grade Pct Tenths",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "review_category",
+                    "type": "short_text",
+                    "label": "Review Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Sections",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sections",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Sections by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:sections",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Sections",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:sections",
+                                "titleField": "section_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "requests",
+            "title": "Requests",
+            "icon": "Wrench",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"requests\" in FL-116 · Haul Road Maintenance Requests.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Requests",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-116-haul-road-maintenance-app",
+                    "table": "requests",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "request_code": "request_code",
+                        "road_id": "road_id",
+                        "section_id": "section_id",
+                        "owner_user_id": "owner_user_id",
+                        "reported_date": "reported_date",
+                        "chainage_m": "chainage_m",
+                        "location_ref": "location_ref",
+                        "review_category": "review_category",
+                        "severity": "severity",
+                        "hazard_summary": "hazard_summary",
+                        "photo_url": "photo_url",
+                        "reported_by": "reported_by",
+                        "status": "status",
+                        "closed_date": "closed_date",
+                        "cancelled_reason": "cancelled_reason",
+                        "notes": "notes"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-116 · Haul Road Maintenance Requests application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Requests",
+                    "description": "Read-only reporting view bound to SQLite table \"requests\" in FL-116 · Haul Road Maintenance Requests. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "request_code",
+                    "type": "short_text",
+                    "label": "Request Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "road_id",
+                    "type": "linked_record",
+                    "label": "Road",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:roads",
+                        "displayFieldIds": [
+                            "road_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "section_id",
+                    "type": "linked_record",
+                    "label": "Section",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:sections",
+                        "displayFieldIds": [
+                            "section_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reported_date",
+                    "type": "date",
+                    "label": "Reported Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "chainage_m",
+                    "type": "number",
+                    "label": "Chainage M",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "location_ref",
+                    "type": "short_text",
+                    "label": "Location Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "review_category",
+                    "type": "short_text",
+                    "label": "Review Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "severity",
+                    "type": "short_text",
+                    "label": "Severity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "hazard_summary",
+                    "type": "long_text",
+                    "label": "Hazard Summary",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "photo_url",
+                    "type": "url",
+                    "label": "Photo URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reported_by",
+                    "type": "short_text",
+                    "label": "Reported By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "closed_date",
+                    "type": "date",
+                    "label": "Closed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancelled_reason",
+                    "type": "long_text",
+                    "label": "Cancelled Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Requests",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:requests",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Requests by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:requests",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Requests",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:requests",
+                                "titleField": "request_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "work-orders",
+            "title": "Work Orders",
+            "icon": "Wrench",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"work_orders\" in FL-116 · Haul Road Maintenance Requests.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Work Orders",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-116-haul-road-maintenance-app",
+                    "table": "work_orders",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "wo_code": "wo_code",
+                        "road_id": "road_id",
+                        "primary_section_id": "primary_section_id",
+                        "owner_user_id": "owner_user_id",
+                        "planned_date": "planned_date",
+                        "completed_date": "completed_date",
+                        "grader_unit": "grader_unit",
+                        "watercart_unit": "watercart_unit",
+                        "crew_name": "crew_name",
+                        "task_summary": "task_summary",
+                        "estimated_hours_tenths": "estimated_hours_tenths",
+                        "actual_hours_tenths": "actual_hours_tenths",
+                        "grader_cost_cents": "grader_cost_cents",
+                        "material_cost_cents": "material_cost_cents",
+                        "total_cost_cents": "total_cost_cents",
+                        "status": "status",
+                        "payment_status": "payment_status",
+                        "paid_date": "paid_date",
+                        "payment_method": "payment_method",
+                        "payment_ref": "payment_ref",
+                        "notes": "notes",
+                        "cancel_reason": "cancel_reason",
+                        "actual_material_tonnes_tenths": "actual_material_tonnes_tenths"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-116 · Haul Road Maintenance Requests application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Work Orders",
+                    "description": "Read-only reporting view bound to SQLite table \"work_orders\" in FL-116 · Haul Road Maintenance Requests. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "wo_code",
+                    "type": "short_text",
+                    "label": "Wo Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "road_id",
+                    "type": "linked_record",
+                    "label": "Road",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:roads",
+                        "displayFieldIds": [
+                            "road_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "primary_section_id",
+                    "type": "short_text",
+                    "label": "Primary Section",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "planned_date",
+                    "type": "date",
+                    "label": "Planned Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_date",
+                    "type": "date",
+                    "label": "Completed Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "grader_unit",
+                    "type": "short_text",
+                    "label": "Grader Unit",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "watercart_unit",
+                    "type": "short_text",
+                    "label": "Watercart Unit",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "crew_name",
+                    "type": "short_text",
+                    "label": "Crew Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "task_summary",
+                    "type": "long_text",
+                    "label": "Task Summary",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "estimated_hours_tenths",
+                    "type": "number",
+                    "label": "Estimated Hours Tenths",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "actual_hours_tenths",
+                    "type": "number",
+                    "label": "Actual Hours Tenths",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "grader_cost_cents",
+                    "type": "number",
+                    "label": "Grader Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "material_cost_cents",
+                    "type": "number",
+                    "label": "Material Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_cost_cents",
+                    "type": "number",
+                    "label": "Total Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_status",
+                    "type": "short_text",
+                    "label": "Payment Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_date",
+                    "type": "date",
+                    "label": "Paid Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_method",
+                    "type": "short_text",
+                    "label": "Payment Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_ref",
+                    "type": "short_text",
+                    "label": "Payment Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancel_reason",
+                    "type": "long_text",
+                    "label": "Cancel Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "actual_material_tonnes_tenths",
+                    "type": "number",
+                    "label": "Actual Material Tonnes Tenths",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Work Orders",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:work-orders",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Work Orders by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:work-orders",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Work Orders",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:work-orders",
+                                "titleField": "wo_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "links",
+            "title": "Links",
+            "icon": "Wrench",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"links\" in FL-116 · Haul Road Maintenance Requests.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Links",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-116-haul-road-maintenance-app",
+                    "table": "links",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "work_order_id": "work_order_id",
+                        "request_id": "request_id",
+                        "section_id": "section_id",
+                        "owner_user_id": "owner_user_id",
+                        "link_status": "link_status",
+                        "linked_at": "linked_at",
+                        "completed_at": "completed_at"
+                    },
+                    "createdAtColumn": null,
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the FL-116 · Haul Road Maintenance Requests application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Links",
+                    "description": "Read-only reporting view bound to SQLite table \"links\" in FL-116 · Haul Road Maintenance Requests. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "work_order_id",
+                    "type": "linked_record",
+                    "label": "Work Order",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:work-orders",
+                        "displayFieldIds": [
+                            "wo_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "request_id",
+                    "type": "linked_record",
+                    "label": "Request",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:requests",
+                        "displayFieldIds": [
+                            "request_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "section_id",
+                    "type": "linked_record",
+                    "label": "Section",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:sections",
+                        "displayFieldIds": [
+                            "section_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "link_status",
+                    "type": "short_text",
+                    "label": "Link Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "linked_at",
+                    "type": "short_text",
+                    "label": "Linked At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "completed_at",
+                    "type": "short_text",
+                    "label": "Completed At",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Links",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:links",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Links",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:links",
+                                "titleField": "link_status",
+                                "limit": 10,
+                                "subtitleField": "linked_at"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "inspections",
+            "title": "Inspections",
+            "icon": "Wrench",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"inspections\" in FL-116 · Haul Road Maintenance Requests.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Inspections",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-116-haul-road-maintenance-app",
+                    "table": "inspections",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "inspection_code": "inspection_code",
+                        "work_order_id": "work_order_id",
+                        "request_id": "request_id",
+                        "road_id": "road_id",
+                        "section_id": "section_id",
+                        "owner_user_id": "owner_user_id",
+                        "inspection_date": "inspection_date",
+                        "inspector_name": "inspector_name",
+                        "outcome": "outcome",
+                        "surface_rating": "surface_rating",
+                        "completion_photo_url": "completion_photo_url",
+                        "inspection_note": "inspection_note",
+                        "status": "status",
+                        "void_reason": "void_reason",
+                        "voided_at": "voided_at",
+                        "windrow_height_cm": "windrow_height_cm",
+                        "dust_suppressed": "dust_suppressed",
+                        "signoff_ref": "signoff_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the FL-116 · Haul Road Maintenance Requests application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Inspections",
+                    "description": "Read-only reporting view bound to SQLite table \"inspections\" in FL-116 · Haul Road Maintenance Requests. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "inspection_code",
+                    "type": "short_text",
+                    "label": "Inspection Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "work_order_id",
+                    "type": "linked_record",
+                    "label": "Work Order",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:work-orders",
+                        "displayFieldIds": [
+                            "wo_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "request_id",
+                    "type": "linked_record",
+                    "label": "Request",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:requests",
+                        "displayFieldIds": [
+                            "request_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "road_id",
+                    "type": "linked_record",
+                    "label": "Road",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:roads",
+                        "displayFieldIds": [
+                            "road_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "section_id",
+                    "type": "linked_record",
+                    "label": "Section",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:sections",
+                        "displayFieldIds": [
+                            "section_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "inspection_date",
+                    "type": "date",
+                    "label": "Inspection Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "inspector_name",
+                    "type": "short_text",
+                    "label": "Inspector Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "outcome",
+                    "type": "short_text",
+                    "label": "Outcome",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "surface_rating",
+                    "type": "number",
+                    "label": "Surface Rating",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "completion_photo_url",
+                    "type": "url",
+                    "label": "Completion Photo URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "inspection_note",
+                    "type": "short_text",
+                    "label": "Inspection Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "windrow_height_cm",
+                    "type": "number",
+                    "label": "Windrow Height Cm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dust_suppressed",
+                    "type": "number",
+                    "label": "Dust Suppressed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "signoff_ref",
+                    "type": "short_text",
+                    "label": "Signoff Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Inspections",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:inspections",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Inspections by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:inspections",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Inspections",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:inspections",
+                                "titleField": "inspection_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-116-haul-road-maintenance-app",
+            "name": "FL-116 · Haul Road Maintenance Requests",
+            "description": "Operators submit location references and photos of haul road issues for supervisor review. Maintenance planners group nearby requests into grader tasks. A completion photo and inspection note close each underlying request individually, leaving missed sections visible for follow-up.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-116-haul-road-maintenance-forms",
+            "name": "FL-116 · Haul Road Maintenance Requests Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-116 · Haul Road Maintenance Requests's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-116-haul-road-maintenance-app",
+                "linkedSoftnAppId": "@packApp:fl-116-haul-road-maintenance-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "roads",
+                    "displayName": "Roads",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "sections",
+                    "displayName": "Sections",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "requests",
+                    "displayName": "Requests",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "work-orders",
+                    "displayName": "Work Orders",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "links",
+                    "displayName": "Links",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "inspections",
+                    "displayName": "Inspections",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_roads",
+                    "kind": "chart",
+                    "name": "Total Roads",
+                    "spec": {
+                        "formId": "@pack:roads",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_roads",
+                    "kind": "chart",
+                    "name": "Roads by Status",
+                    "spec": {
+                        "formId": "@pack:roads",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_sections",
+                    "kind": "chart",
+                    "name": "Total Sections",
+                    "spec": {
+                        "formId": "@pack:sections",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_sections",
+                    "kind": "chart",
+                    "name": "Sections by Status",
+                    "spec": {
+                        "formId": "@pack:sections",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_requests",
+                    "kind": "chart",
+                    "name": "Total Requests",
+                    "spec": {
+                        "formId": "@pack:requests",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_work_orders",
+                    "kind": "chart",
+                    "name": "Total Work Orders",
+                    "spec": {
+                        "formId": "@pack:work-orders",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Roads",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:roads",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Roads by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:roads",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Sections",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:sections",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Sections by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:sections",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Requests",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:requests",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Work Orders",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:work-orders",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "roads",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "roads",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "sections",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sections",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "requests",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "requests",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "work-orders",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "work-orders",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "links",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "links",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "inspections",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "inspections",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "roads",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "roads",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "sections",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "sections",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "requests",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "requests",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "work-orders",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "work-orders",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "links",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "links",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "inspections",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "inspections",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

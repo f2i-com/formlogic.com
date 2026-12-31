@@ -1,0 +1,41 @@
+{
+  "id": "fl-147-optical-frame-orders",
+  "slug": "fl-147-optical-frame-orders",
+  "catalogueId": "FL-147",
+  "name": "Optical Frame Orders & Collection Tracking",
+  "shortName": "Optical Frame Orders & Collection Tracking",
+  "description": "Optical dispensary order timeline, frame stock, coded lab tracking, QC checks, remakes, and per-pair collection queue allowing independent collection of each pair in a multi-pair order.",
+  "icon": "Glasses",
+  "category": "Health & support service administration",
+  "tags": [
+    "optician",
+    "spectacle orders",
+    "optical frames",
+    "collection tracking"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-147-optical-frame-orders.softn",
+  "softnArchiveSha256": "ed6ade7e596fb803c9590f826b3beb454561ab7e7ed35c121652db82c348a355",
+  "softnPackAppId": "fl-147-optical-frame-orders-app",
+  "formsPackAppId": "fl-147-optical-frame-orders-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "customers",
+    "labs",
+    "frames",
+    "orders",
+    "order_pairs",
+    "shipments",
+    "checks",
+    "collections"
+  ],
+  "formCount": 8,
+  "appCount": 2,
+  "screenshots": []
+}

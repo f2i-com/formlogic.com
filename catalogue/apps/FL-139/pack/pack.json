@@ -1,0 +1,39 @@
+{
+  "id": "fl-139-aquarium-maintenance-tanks",
+  "slug": "fl-139-aquarium-maintenance-tanks",
+  "catalogueId": "FL-139",
+  "name": "Aquarium Maintenance & Tank Records",
+  "shortName": "Aquarium Maintenance & Tank Records",
+  "description": "Commercial and residential aquarium maintenance service tracking multi-tank client sites, independent tank water-chemistry histories, visit comparisons, equipment logs, and next-round replacement parts.",
+  "icon": "Waves",
+  "category": "Animal care & equestrian services",
+  "tags": [
+    "aquascaping",
+    "aquarium service",
+    "water chemistry",
+    "tank records"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-139-aquarium-maintenance-tanks.softn",
+  "softnArchiveSha256": "00c649ad83bc26f45a938ce66b5e43953ae8f60aaeed38d9a68538cc0c8dab47",
+  "softnPackAppId": "fl-139-aquarium-maintenance-tanks-app",
+  "formsPackAppId": "fl-139-aquarium-maintenance-tanks-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "sites",
+    "tanks",
+    "equipment",
+    "visits",
+    "readings",
+    "parts"
+  ],
+  "formCount": 6,
+  "appCount": 2,
+  "screenshots": []
+}

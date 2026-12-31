@@ -1,0 +1,2259 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-366-school-interview-evening-planner",
+        "name": "School Interview Evening Planner (SoftN + Forms)",
+        "description": "Give families a compact itinerary across several teachers. Respect travel gaps between buildings and allow one teacher cancellation without dismantling the family schedule.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-366",
+            "school",
+            "parent-teacher",
+            "interviews",
+            "itinerary",
+            "scheduling",
+            "campus-walking-gaps"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "evenings",
+            "title": "Evenings",
+            "icon": "CalendarClock",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"evenings\" in School Interview Evening Planner.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Evenings",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-366-school-interview-evening-planner-app",
+                    "table": "evenings",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "evening_code": "evening_code",
+                        "title": "title",
+                        "term_label": "term_label",
+                        "evening_date": "evening_date",
+                        "booking_open_date": "booking_open_date",
+                        "booking_close_date": "booking_close_date",
+                        "start_minute": "start_minute",
+                        "end_minute": "end_minute",
+                        "default_slot_minutes": "default_slot_minutes",
+                        "same_building_gap_minutes": "same_building_gap_minutes",
+                        "cross_building_gap_minutes": "cross_building_gap_minutes",
+                        "status": "status",
+                        "campus_note": "campus_note",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "year_group_label": "year_group_label"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the School Interview Evening Planner application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f2942",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Evenings",
+                    "description": "Read-only reporting view bound to SQLite table \"evenings\" in School Interview Evening Planner. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "evening_code",
+                    "type": "short_text",
+                    "label": "Evening Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "title",
+                    "type": "short_text",
+                    "label": "Title",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "term_label",
+                    "type": "short_text",
+                    "label": "Term Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "evening_date",
+                    "type": "date",
+                    "label": "Evening Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "booking_open_date",
+                    "type": "date",
+                    "label": "Booking Open Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "booking_close_date",
+                    "type": "date",
+                    "label": "Booking Close Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_minute",
+                    "type": "number",
+                    "label": "Start Minute",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_minute",
+                    "type": "number",
+                    "label": "End Minute",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "default_slot_minutes",
+                    "type": "number",
+                    "label": "Default Slot Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "same_building_gap_minutes",
+                    "type": "number",
+                    "label": "Same Building Gap Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cross_building_gap_minutes",
+                    "type": "number",
+                    "label": "Cross Building Gap Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "campus_note",
+                    "type": "short_text",
+                    "label": "Campus Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "year_group_label",
+                    "type": "short_text",
+                    "label": "Year Group Label",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Evenings",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:evenings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Evenings by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:evenings",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Evenings",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:evenings",
+                                "titleField": "title",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "rooms",
+            "title": "Rooms",
+            "icon": "CalendarClock",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"rooms\" in School Interview Evening Planner.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Rooms",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-366-school-interview-evening-planner-app",
+                    "table": "rooms",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "room_code": "room_code",
+                        "room_name": "room_name",
+                        "building_code": "building_code",
+                        "building_name": "building_name",
+                        "floor_label": "floor_label",
+                        "wayfinding_code": "wayfinding_code",
+                        "capacity": "capacity",
+                        "accessibility_notes": "accessibility_notes",
+                        "map_url": "map_url",
+                        "business_code": "business_code"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#0f2942",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Rooms",
+                    "description": "Synced live to SQLite table \"rooms\" in School Interview Evening Planner. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "room_code",
+                    "type": "short_text",
+                    "label": "Room Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "room_name",
+                    "type": "short_text",
+                    "label": "Room Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "building_code",
+                    "type": "short_text",
+                    "label": "Building Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "building_name",
+                    "type": "short_text",
+                    "label": "Building Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "floor_label",
+                    "type": "short_text",
+                    "label": "Floor Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "wayfinding_code",
+                    "type": "short_text",
+                    "label": "Wayfinding Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "capacity",
+                    "type": "number",
+                    "label": "Capacity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "accessibility_notes",
+                    "type": "long_text",
+                    "label": "Accessibility Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "map_url",
+                    "type": "url",
+                    "label": "Map URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Rooms",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:rooms",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Rooms",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:rooms",
+                                "titleField": "room_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "building-gaps",
+            "title": "Building Gaps",
+            "icon": "CalendarClock",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"building_gaps\" in School Interview Evening Planner.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Building Gaps",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-366-school-interview-evening-planner-app",
+                    "table": "building_gaps",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "evening_id": "evening_id",
+                        "gap_code": "gap_code",
+                        "from_building_code": "from_building_code",
+                        "to_building_code": "to_building_code",
+                        "walk_minutes": "walk_minutes",
+                        "bidirectional": "bidirectional",
+                        "route_note": "route_note",
+                        "status": "status",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the School Interview Evening Planner application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f2942",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Building Gaps",
+                    "description": "Read-only reporting view bound to SQLite table \"building_gaps\" in School Interview Evening Planner. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "evening_id",
+                    "type": "linked_record",
+                    "label": "Evening",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:evenings",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "gap_code",
+                    "type": "short_text",
+                    "label": "Gap Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "from_building_code",
+                    "type": "short_text",
+                    "label": "From Building Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "to_building_code",
+                    "type": "short_text",
+                    "label": "To Building Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "walk_minutes",
+                    "type": "number",
+                    "label": "Walk Minutes",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "bidirectional",
+                    "type": "number",
+                    "label": "Bidirectional",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "route_note",
+                    "type": "short_text",
+                    "label": "Route Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Building Gaps",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:building-gaps",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Building Gaps by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:building-gaps",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Building Gaps",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:building-gaps",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "teachers",
+            "title": "Teachers",
+            "icon": "CalendarClock",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"teachers\" in School Interview Evening Planner.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Teachers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-366-school-interview-evening-planner-app",
+                    "table": "teachers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "evening_id": "evening_id",
+                        "teacher_code": "teacher_code",
+                        "display_name": "display_name",
+                        "subject_area": "subject_area",
+                        "contact_email": "contact_email",
+                        "room_id": "room_id",
+                        "slot_duration_minutes": "slot_duration_minutes",
+                        "break_start_minute": "break_start_minute",
+                        "break_end_minute": "break_end_minute",
+                        "availability_status": "availability_status",
+                        "cancellation_reason": "cancellation_reason",
+                        "cancelled_at": "cancelled_at",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the School Interview Evening Planner application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f2942",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Teachers",
+                    "description": "Read-only reporting view bound to SQLite table \"teachers\" in School Interview Evening Planner. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "evening_id",
+                    "type": "linked_record",
+                    "label": "Evening",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:evenings",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "teacher_code",
+                    "type": "short_text",
+                    "label": "Teacher Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "display_name",
+                    "type": "short_text",
+                    "label": "Display Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "subject_area",
+                    "type": "short_text",
+                    "label": "Subject Area",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "room_id",
+                    "type": "linked_record",
+                    "label": "Room",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:rooms",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "slot_duration_minutes",
+                    "type": "number",
+                    "label": "Slot Duration Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "break_start_minute",
+                    "type": "number",
+                    "label": "Break Start Minute",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "break_end_minute",
+                    "type": "number",
+                    "label": "Break End Minute",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "availability_status",
+                    "type": "short_text",
+                    "label": "Availability Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancellation_reason",
+                    "type": "long_text",
+                    "label": "Cancellation Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancelled_at",
+                    "type": "short_text",
+                    "label": "Cancelled At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Teachers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:teachers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Teachers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:teachers",
+                                "titleField": "teacher_code",
+                                "limit": 10,
+                                "subtitleField": "display_name"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "families",
+            "title": "Families",
+            "icon": "CalendarClock",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"families\" in School Interview Evening Planner.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Families",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-366-school-interview-evening-planner-app",
+                    "table": "families",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "evening_id": "evening_id",
+                        "family_ref": "family_ref",
+                        "household_label": "household_label",
+                        "student_ref": "student_ref",
+                        "authorised_user_id": "authorised_user_id",
+                        "arrival_minute": "arrival_minute",
+                        "departure_minute": "departure_minute",
+                        "preferred_teacher_ids_json": "preferred_teacher_ids_json",
+                        "mobility_extra_gap_minutes": "mobility_extra_gap_minutes",
+                        "status": "status",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by",
+                        "interpreter_language": "interpreter_language"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the School Interview Evening Planner application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f2942",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Families",
+                    "description": "Read-only reporting view bound to SQLite table \"families\" in School Interview Evening Planner. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "evening_id",
+                    "type": "linked_record",
+                    "label": "Evening",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:evenings",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "family_ref",
+                    "type": "short_text",
+                    "label": "Family Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "household_label",
+                    "type": "short_text",
+                    "label": "Household Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "student_ref",
+                    "type": "short_text",
+                    "label": "Student Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "authorised_user_id",
+                    "type": "short_text",
+                    "label": "Authorised User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "arrival_minute",
+                    "type": "number",
+                    "label": "Arrival Minute",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "departure_minute",
+                    "type": "number",
+                    "label": "Departure Minute",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "preferred_teacher_ids_json",
+                    "type": "long_text",
+                    "label": "Preferred Teacher Ids Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "mobility_extra_gap_minutes",
+                    "type": "number",
+                    "label": "Mobility Extra Gap Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "interpreter_language",
+                    "type": "short_text",
+                    "label": "Interpreter Language",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Families",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:families",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Families by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:families",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Families",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:families",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "slots",
+            "title": "Slots",
+            "icon": "CalendarClock",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"slots\" in School Interview Evening Planner.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Slots",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-366-school-interview-evening-planner-app",
+                    "table": "slots",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "evening_id": "evening_id",
+                        "teacher_id": "teacher_id",
+                        "room_id": "room_id",
+                        "slot_code": "slot_code",
+                        "start_minute": "start_minute",
+                        "end_minute": "end_minute",
+                        "slot_type": "slot_type",
+                        "status": "status",
+                        "business_code": "business_code",
+                        "created_by": "created_by",
+                        "updated_by": "updated_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the School Interview Evening Planner application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f2942",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Slots",
+                    "description": "Read-only reporting view bound to SQLite table \"slots\" in School Interview Evening Planner. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "evening_id",
+                    "type": "linked_record",
+                    "label": "Evening",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:evenings",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "teacher_id",
+                    "type": "linked_record",
+                    "label": "Teacher",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:teachers",
+                        "displayFieldIds": [
+                            "teacher_code",
+                            "display_name"
+                        ]
+                    }
+                },
+                {
+                    "id": "room_id",
+                    "type": "linked_record",
+                    "label": "Room",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:rooms",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "slot_code",
+                    "type": "short_text",
+                    "label": "Slot Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_minute",
+                    "type": "number",
+                    "label": "Start Minute",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_minute",
+                    "type": "number",
+                    "label": "End Minute",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "slot_type",
+                    "type": "short_text",
+                    "label": "Slot Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "created_by",
+                    "type": "short_text",
+                    "label": "Created By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "updated_by",
+                    "type": "short_text",
+                    "label": "Updated By",
+                    "required": true,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Slots",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:slots",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Slots by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:slots",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Slots",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:slots",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "interviews",
+            "title": "Interviews",
+            "icon": "CalendarClock",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"interviews\" in School Interview Evening Planner.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Interviews",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-366-school-interview-evening-planner-app",
+                    "table": "interviews",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "evening_id": "evening_id",
+                        "family_id": "family_id",
+                        "teacher_id": "teacher_id",
+                        "room_id": "room_id",
+                        "slot_id": "slot_id",
+                        "booking_code": "booking_code",
+                        "start_minute": "start_minute",
+                        "end_minute": "end_minute",
+                        "building_code": "building_code",
+                        "status": "status",
+                        "topic_note": "topic_note",
+                        "cancellation_reason": "cancellation_reason",
+                        "replaced_by_interview_id": "replaced_by_interview_id",
+                        "business_code": "business_code",
+                        "booked_by": "booked_by",
+                        "cancelled_by": "cancelled_by",
+                        "attendance_mode": "attendance_mode"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the School Interview Evening Planner application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f2942",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Interviews",
+                    "description": "Read-only reporting view bound to SQLite table \"interviews\" in School Interview Evening Planner. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "evening_id",
+                    "type": "linked_record",
+                    "label": "Evening",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:evenings",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "family_id",
+                    "type": "linked_record",
+                    "label": "Family",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:families",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "teacher_id",
+                    "type": "linked_record",
+                    "label": "Teacher",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:teachers",
+                        "displayFieldIds": [
+                            "teacher_code",
+                            "display_name"
+                        ]
+                    }
+                },
+                {
+                    "id": "room_id",
+                    "type": "linked_record",
+                    "label": "Room",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:rooms",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "slot_id",
+                    "type": "linked_record",
+                    "label": "Slot",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:slots",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "booking_code",
+                    "type": "short_text",
+                    "label": "Booking Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_minute",
+                    "type": "number",
+                    "label": "Start Minute",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_minute",
+                    "type": "number",
+                    "label": "End Minute",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "building_code",
+                    "type": "short_text",
+                    "label": "Building Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "topic_note",
+                    "type": "short_text",
+                    "label": "Topic Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancellation_reason",
+                    "type": "long_text",
+                    "label": "Cancellation Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "replaced_by_interview_id",
+                    "type": "number",
+                    "label": "Replaced By Interview",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "booked_by",
+                    "type": "short_text",
+                    "label": "Booked By",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "cancelled_by",
+                    "type": "short_text",
+                    "label": "Cancelled By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "attendance_mode",
+                    "type": "short_text",
+                    "label": "Attendance Mode",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Interviews",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:interviews",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Interviews by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:interviews",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Interviews",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:interviews",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "published-schedules",
+            "title": "Published Schedules",
+            "icon": "CalendarClock",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"published_schedules\" in School Interview Evening Planner.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Published Schedules",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-366-school-interview-evening-planner-app",
+                    "table": "published_schedules",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "evening_id": "evening_id",
+                        "publish_code": "publish_code",
+                        "revision_no": "revision_no",
+                        "evening_code_snapshot": "evening_code_snapshot",
+                        "evening_title_snapshot": "evening_title_snapshot",
+                        "evening_date_snapshot": "evening_date_snapshot",
+                        "school_name_snapshot": "school_name_snapshot",
+                        "business_code_snapshot": "business_code_snapshot",
+                        "published_date": "published_date",
+                        "total_families_count": "total_families_count",
+                        "total_interviews_count": "total_interviews_count",
+                        "total_cancelled_interviews_count": "total_cancelled_interviews_count",
+                        "total_teachers_count": "total_teachers_count",
+                        "max_family_span_minutes": "max_family_span_minutes",
+                        "snapshot_json": "snapshot_json",
+                        "notes": "notes",
+                        "business_code": "business_code",
+                        "published_by": "published_by"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the School Interview Evening Planner application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f2942",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Published Schedules",
+                    "description": "Read-only reporting view bound to SQLite table \"published_schedules\" in School Interview Evening Planner. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "evening_id",
+                    "type": "linked_record",
+                    "label": "Evening",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:evenings",
+                        "displayFieldIds": [
+                            "title",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "publish_code",
+                    "type": "short_text",
+                    "label": "Publish Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_no",
+                    "type": "number",
+                    "label": "Revision No",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "evening_code_snapshot",
+                    "type": "short_text",
+                    "label": "Evening Code Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "evening_title_snapshot",
+                    "type": "short_text",
+                    "label": "Evening Title Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "evening_date_snapshot",
+                    "type": "short_text",
+                    "label": "Evening Date Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "school_name_snapshot",
+                    "type": "short_text",
+                    "label": "School Name Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code_snapshot",
+                    "type": "short_text",
+                    "label": "Business Code Snapshot",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "published_date",
+                    "type": "date",
+                    "label": "Published Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "total_families_count",
+                    "type": "number",
+                    "label": "Total Families Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_interviews_count",
+                    "type": "number",
+                    "label": "Total Interviews Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_cancelled_interviews_count",
+                    "type": "number",
+                    "label": "Total Cancelled Interviews Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_teachers_count",
+                    "type": "number",
+                    "label": "Total Teachers Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_family_span_minutes",
+                    "type": "number",
+                    "label": "Max Family Span Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "snapshot_json",
+                    "type": "long_text",
+                    "label": "Snapshot Json",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "published_by",
+                    "type": "short_text",
+                    "label": "Published By",
+                    "required": true,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Published Schedules",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:published-schedules",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Published Schedules",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:published-schedules",
+                                "titleField": "publish_code",
+                                "limit": 10,
+                                "subtitleField": "revision_no"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-366-school-interview-evening-planner-app",
+            "name": "School Interview Evening Planner",
+            "description": "Give families a compact itinerary across several teachers. Respect travel gaps between buildings and allow one teacher cancellation without dismantling the family schedule.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#0f2942",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-366-school-interview-evening-planner-forms",
+            "name": "School Interview Evening Planner Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to School Interview Evening Planner's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-366-school-interview-evening-planner-app",
+                "linkedSoftnAppId": "@packApp:fl-366-school-interview-evening-planner-app"
+            },
+            "theme": {
+                "primaryColor": "#0f2942",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "evenings",
+                    "displayName": "Evenings",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "rooms",
+                    "displayName": "Rooms",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "building-gaps",
+                    "displayName": "Building Gaps",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "teachers",
+                    "displayName": "Teachers",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "families",
+                    "displayName": "Families",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "slots",
+                    "displayName": "Slots",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "interviews",
+                    "displayName": "Interviews",
+                    "sortOrder": 6,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "published-schedules",
+                    "displayName": "Published Schedules",
+                    "sortOrder": 7,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_evenings",
+                    "kind": "chart",
+                    "name": "Total Evenings",
+                    "spec": {
+                        "formId": "@pack:evenings",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_evenings",
+                    "kind": "chart",
+                    "name": "Evenings by Status",
+                    "spec": {
+                        "formId": "@pack:evenings",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_rooms",
+                    "kind": "chart",
+                    "name": "Total Rooms",
+                    "spec": {
+                        "formId": "@pack:rooms",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "kpi_building_gaps",
+                    "kind": "chart",
+                    "name": "Total Building Gaps",
+                    "spec": {
+                        "formId": "@pack:building-gaps",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_teachers",
+                    "kind": "chart",
+                    "name": "Total Teachers",
+                    "spec": {
+                        "formId": "@pack:teachers",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Evenings",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:evenings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Evenings by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:evenings",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Rooms",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:rooms",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Building Gaps",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:building-gaps",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Teachers",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:teachers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "evenings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "evenings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "rooms",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "rooms",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "rooms",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "rooms",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "building-gaps",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "building-gaps",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "teachers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "teachers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "families",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "families",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "slots",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "slots",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "interviews",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "interviews",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "published-schedules",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "published-schedules",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "evenings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "evenings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "rooms",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "rooms",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "building-gaps",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "building-gaps",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "teachers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "teachers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "families",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "families",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "slots",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "slots",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "interviews",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "interviews",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "published-schedules",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "published-schedules",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

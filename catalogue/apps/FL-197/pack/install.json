@@ -1,0 +1,2425 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-197-photo-booth-hire",
+        "name": "Photo Booth Hire & Event Templates (SoftN + Reports)",
+        "description": "Reserve photo booth kits, backdrops and attendants together, manage print layout templates and versioned customer artwork proofs where outdated proofs cannot replace approved setup sheet artwork, and track packing and post-event equipment collection. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-197",
+            "FL-197",
+            "photobooth rental",
+            "event prints",
+            "photo booth hire",
+            "print templates",
+            "setup sheet",
+            "packing list",
+            "softn",
+            "sqlite",
+            "shared-database"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "booths",
+            "title": "Booths",
+            "icon": "Camera",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"booths\" in Photo Booth Hire & Event Templates.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Booths",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-197-photo-booth-hire-app",
+                    "table": "booths",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "booth_code": "booth_code",
+                        "name": "name",
+                        "booth_type": "booth_type",
+                        "printer_model": "printer_model",
+                        "default_backdrop": "default_backdrop",
+                        "footprint_w_mm": "footprint_w_mm",
+                        "footprint_d_mm": "footprint_d_mm",
+                        "weight_kg": "weight_kg",
+                        "included_items_summary": "included_items_summary",
+                        "spec_sheet_url": "spec_sheet_url",
+                        "base_rate_cents": "base_rate_cents",
+                        "extra_hour_cents": "extra_hour_cents",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "power_requirements": "power_requirements"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Photo Booth Hire & Event Templates application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Booths",
+                    "description": "Read-only reporting view bound to SQLite table \"booths\" in Photo Booth Hire & Event Templates. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "booth_code",
+                    "type": "short_text",
+                    "label": "Booth Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "booth_type",
+                    "type": "short_text",
+                    "label": "Booth Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "printer_model",
+                    "type": "short_text",
+                    "label": "Printer Model",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_backdrop",
+                    "type": "short_text",
+                    "label": "Default Backdrop",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "footprint_w_mm",
+                    "type": "number",
+                    "label": "Footprint W Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "footprint_d_mm",
+                    "type": "number",
+                    "label": "Footprint D Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "weight_kg",
+                    "type": "number",
+                    "label": "Weight Kg",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "included_items_summary",
+                    "type": "long_text",
+                    "label": "Included Items Summary",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "spec_sheet_url",
+                    "type": "url",
+                    "label": "Spec Sheet URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "base_rate_cents",
+                    "type": "number",
+                    "label": "Base Rate (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "extra_hour_cents",
+                    "type": "number",
+                    "label": "Extra Hour (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "power_requirements",
+                    "type": "short_text",
+                    "label": "Power Requirements",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Booths",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:booths",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Booths by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:booths",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Booths",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:booths",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "layouts",
+            "title": "Layouts",
+            "icon": "Camera",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"layouts\" in Photo Booth Hire & Event Templates.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Layouts",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-197-photo-booth-hire-app",
+                    "table": "layouts",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "layout_code": "layout_code",
+                        "name": "name",
+                        "format_kind": "format_kind",
+                        "orientation": "orientation",
+                        "photo_slots": "photo_slots",
+                        "width_mm": "width_mm",
+                        "height_mm": "height_mm",
+                        "default_bg_hex": "default_bg_hex",
+                        "default_accent_hex": "default_accent_hex",
+                        "default_font_style": "default_font_style",
+                        "max_heading_chars": "max_heading_chars",
+                        "max_subline_chars": "max_subline_chars",
+                        "template_preview_url": "template_preview_url",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "bleed_mm": "bleed_mm"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Photo Booth Hire & Event Templates application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Layouts",
+                    "description": "Read-only reporting view bound to SQLite table \"layouts\" in Photo Booth Hire & Event Templates. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "layout_code",
+                    "type": "short_text",
+                    "label": "Layout Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "name",
+                    "type": "short_text",
+                    "label": "Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "format_kind",
+                    "type": "short_text",
+                    "label": "Format Kind",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "orientation",
+                    "type": "short_text",
+                    "label": "Orientation",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "photo_slots",
+                    "type": "number",
+                    "label": "Photo Slots",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "width_mm",
+                    "type": "number",
+                    "label": "Width Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "height_mm",
+                    "type": "number",
+                    "label": "Height Mm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_bg_hex",
+                    "type": "short_text",
+                    "label": "Default Bg Hex",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_accent_hex",
+                    "type": "short_text",
+                    "label": "Default Accent Hex",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_font_style",
+                    "type": "short_text",
+                    "label": "Default Font Style",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_heading_chars",
+                    "type": "number",
+                    "label": "Max Heading Chars",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_subline_chars",
+                    "type": "number",
+                    "label": "Max Subline Chars",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "template_preview_url",
+                    "type": "url",
+                    "label": "Template Preview URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bleed_mm",
+                    "type": "number",
+                    "label": "Bleed Mm",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Layouts",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:layouts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Layouts by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:layouts",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Layouts",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:layouts",
+                                "titleField": "name",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "events",
+            "title": "Events",
+            "icon": "Camera",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"events\" in Photo Booth Hire & Event Templates.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Events",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-197-photo-booth-hire-app",
+                    "table": "events",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "event_code": "event_code",
+                        "booth_id": "booth_id",
+                        "layout_id": "layout_id",
+                        "owner_user_id": "owner_user_id",
+                        "event_name": "event_name",
+                        "event_type": "event_type",
+                        "client_name": "client_name",
+                        "client_email": "client_email",
+                        "client_phone": "client_phone",
+                        "billing_address": "billing_address",
+                        "venue_name": "venue_name",
+                        "venue_address": "venue_address",
+                        "event_date": "event_date",
+                        "bump_in_time": "bump_in_time",
+                        "start_time": "start_time",
+                        "end_time": "end_time",
+                        "packdown_time": "packdown_time",
+                        "bump_in_min": "bump_in_min",
+                        "start_min": "start_min",
+                        "end_min": "end_min",
+                        "packdown_min": "packdown_min",
+                        "backdrop_name": "backdrop_name",
+                        "attendant_name": "attendant_name",
+                        "print_heading": "print_heading",
+                        "print_subline": "print_subline",
+                        "print_footer": "print_footer",
+                        "colour_theme_hex": "colour_theme_hex",
+                        "artwork_due_date": "artwork_due_date",
+                        "approved_proof_id": "approved_proof_id",
+                        "approved_artwork_ref": "approved_artwork_ref",
+                        "approved_proof_revision": "approved_proof_revision",
+                        "approved_at": "approved_at",
+                        "approved_by_name": "approved_by_name",
+                        "quote_total_cents": "quote_total_cents",
+                        "deposit_required_cents": "deposit_required_cents",
+                        "paid_cents": "paid_cents",
+                        "cost_estimate_cents": "cost_estimate_cents",
+                        "internal_notes": "internal_notes",
+                        "cancellation_reason": "cancellation_reason",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "bump_in_notes": "bump_in_notes",
+                        "gallery_url": "gallery_url"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Photo Booth Hire & Event Templates application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Events",
+                    "description": "Read-only reporting view bound to SQLite table \"events\" in Photo Booth Hire & Event Templates. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "event_code",
+                    "type": "short_text",
+                    "label": "Event Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "booth_id",
+                    "type": "linked_record",
+                    "label": "Booth",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:booths",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "layout_id",
+                    "type": "linked_record",
+                    "label": "Layout",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:layouts",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "event_name",
+                    "type": "short_text",
+                    "label": "Event Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "event_type",
+                    "type": "short_text",
+                    "label": "Event Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "client_name",
+                    "type": "short_text",
+                    "label": "Client Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "client_email",
+                    "type": "email",
+                    "label": "Client Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "client_phone",
+                    "type": "phone",
+                    "label": "Client Phone",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "billing_address",
+                    "type": "long_text",
+                    "label": "Billing Address",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "venue_name",
+                    "type": "short_text",
+                    "label": "Venue Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "venue_address",
+                    "type": "long_text",
+                    "label": "Venue Address",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "event_date",
+                    "type": "date",
+                    "label": "Event Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "bump_in_time",
+                    "type": "time",
+                    "label": "Bump In Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_time",
+                    "type": "time",
+                    "label": "Start Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_time",
+                    "type": "time",
+                    "label": "End Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "packdown_time",
+                    "type": "time",
+                    "label": "Packdown Time",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "bump_in_min",
+                    "type": "number",
+                    "label": "Bump In Min",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "start_min",
+                    "type": "number",
+                    "label": "Start Min",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "end_min",
+                    "type": "number",
+                    "label": "End Min",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "packdown_min",
+                    "type": "number",
+                    "label": "Packdown Min",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "backdrop_name",
+                    "type": "short_text",
+                    "label": "Backdrop Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "attendant_name",
+                    "type": "short_text",
+                    "label": "Attendant Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "print_heading",
+                    "type": "short_text",
+                    "label": "Print Heading",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "print_subline",
+                    "type": "short_text",
+                    "label": "Print Subline",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "print_footer",
+                    "type": "short_text",
+                    "label": "Print Footer",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "colour_theme_hex",
+                    "type": "short_text",
+                    "label": "Colour Theme Hex",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "artwork_due_date",
+                    "type": "date",
+                    "label": "Artwork Due Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_proof_id",
+                    "type": "short_text",
+                    "label": "Approved Proof",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_artwork_ref",
+                    "type": "short_text",
+                    "label": "Approved Artwork Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_proof_revision",
+                    "type": "number",
+                    "label": "Approved Proof Revision",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_at",
+                    "type": "short_text",
+                    "label": "Approved At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approved_by_name",
+                    "type": "short_text",
+                    "label": "Approved By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quote_total_cents",
+                    "type": "number",
+                    "label": "Quote Total (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "deposit_required_cents",
+                    "type": "number",
+                    "label": "Deposit Required (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_cents",
+                    "type": "number",
+                    "label": "Paid (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cost_estimate_cents",
+                    "type": "number",
+                    "label": "Cost Estimate (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "cancellation_reason",
+                    "type": "long_text",
+                    "label": "Cancellation Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bump_in_notes",
+                    "type": "long_text",
+                    "label": "Bump In Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "gallery_url",
+                    "type": "url",
+                    "label": "Gallery URL",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Events",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:events",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Events by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:events",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Events",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:events",
+                                "titleField": "event_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "proofs",
+            "title": "Proofs",
+            "icon": "Camera",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"proofs\" in Photo Booth Hire & Event Templates.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Proofs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-197-photo-booth-hire-app",
+                    "table": "proofs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "proof_code": "proof_code",
+                        "event_id": "event_id",
+                        "layout_id": "layout_id",
+                        "owner_user_id": "owner_user_id",
+                        "revision_number": "revision_number",
+                        "artwork_ref": "artwork_ref",
+                        "heading_text": "heading_text",
+                        "subline_text": "subline_text",
+                        "footer_text": "footer_text",
+                        "bg_hex": "bg_hex",
+                        "accent_hex": "accent_hex",
+                        "font_style": "font_style",
+                        "preview_url": "preview_url",
+                        "designer_notes": "designer_notes",
+                        "revision_reason": "revision_reason",
+                        "client_feedback": "client_feedback",
+                        "superseded_by_proof_id": "superseded_by_proof_id",
+                        "superseded_at": "superseded_at",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "pre_archive_status": "pre_archive_status",
+                        "printer_profile": "printer_profile"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Photo Booth Hire & Event Templates application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Proofs",
+                    "description": "Read-only reporting view bound to SQLite table \"proofs\" in Photo Booth Hire & Event Templates. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "proof_code",
+                    "type": "short_text",
+                    "label": "Proof Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "event_id",
+                    "type": "linked_record",
+                    "label": "Event",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:events",
+                        "displayFieldIds": [
+                            "event_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "layout_id",
+                    "type": "linked_record",
+                    "label": "Layout",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:layouts",
+                        "displayFieldIds": [
+                            "name",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_number",
+                    "type": "number",
+                    "label": "Revision Number",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "artwork_ref",
+                    "type": "short_text",
+                    "label": "Artwork Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "heading_text",
+                    "type": "short_text",
+                    "label": "Heading Text",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "subline_text",
+                    "type": "short_text",
+                    "label": "Subline Text",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "footer_text",
+                    "type": "short_text",
+                    "label": "Footer Text",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bg_hex",
+                    "type": "short_text",
+                    "label": "Bg Hex",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "accent_hex",
+                    "type": "short_text",
+                    "label": "Accent Hex",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "font_style",
+                    "type": "short_text",
+                    "label": "Font Style",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "preview_url",
+                    "type": "url",
+                    "label": "Preview URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "designer_notes",
+                    "type": "long_text",
+                    "label": "Designer Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "revision_reason",
+                    "type": "long_text",
+                    "label": "Revision Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "client_feedback",
+                    "type": "short_text",
+                    "label": "Client Feedback",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "superseded_by_proof_id",
+                    "type": "short_text",
+                    "label": "Superseded By Proof",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "superseded_at",
+                    "type": "short_text",
+                    "label": "Superseded At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pre_archive_status",
+                    "type": "short_text",
+                    "label": "Pre Archive Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "printer_profile",
+                    "type": "short_text",
+                    "label": "Printer Profile",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Proofs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:proofs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Proofs by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:proofs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Proofs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:proofs",
+                                "titleField": "proof_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "approvals",
+            "title": "Approvals",
+            "icon": "Camera",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"approvals\" in Photo Booth Hire & Event Templates.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Approvals",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-197-photo-booth-hire-app",
+                    "table": "approvals",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "approval_code": "approval_code",
+                        "event_id": "event_id",
+                        "proof_id": "proof_id",
+                        "owner_user_id": "owner_user_id",
+                        "proof_revision": "proof_revision",
+                        "artwork_ref": "artwork_ref",
+                        "decision": "decision",
+                        "approver_name": "approver_name",
+                        "approver_role": "approver_role",
+                        "comments": "comments",
+                        "decided_at": "decided_at",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Photo Booth Hire & Event Templates application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Approvals",
+                    "description": "Read-only reporting view bound to SQLite table \"approvals\" in Photo Booth Hire & Event Templates. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "approval_code",
+                    "type": "short_text",
+                    "label": "Approval Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "event_id",
+                    "type": "linked_record",
+                    "label": "Event",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:events",
+                        "displayFieldIds": [
+                            "event_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "proof_id",
+                    "type": "linked_record",
+                    "label": "Proof",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:proofs",
+                        "displayFieldIds": [
+                            "proof_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "proof_revision",
+                    "type": "number",
+                    "label": "Proof Revision",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "artwork_ref",
+                    "type": "short_text",
+                    "label": "Artwork Ref",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "decision",
+                    "type": "short_text",
+                    "label": "Decision",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "approver_name",
+                    "type": "short_text",
+                    "label": "Approver Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "approver_role",
+                    "type": "short_text",
+                    "label": "Approver Role",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "comments",
+                    "type": "short_text",
+                    "label": "Comments",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decided_at",
+                    "type": "short_text",
+                    "label": "Decided At",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Approvals",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:approvals",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Approvals by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:approvals",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Approvals",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:approvals",
+                                "titleField": "approval_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "equipment",
+            "title": "Equipment",
+            "icon": "Camera",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"equipment\" in Photo Booth Hire & Event Templates.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Equipment",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-197-photo-booth-hire-app",
+                    "table": "equipment",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "item_code": "item_code",
+                        "event_id": "event_id",
+                        "owner_user_id": "owner_user_id",
+                        "item_name": "item_name",
+                        "category": "category",
+                        "quantity": "quantity",
+                        "unit_label": "unit_label",
+                        "pack_stage": "pack_stage",
+                        "packed_by": "packed_by",
+                        "packed_at": "packed_at",
+                        "collected_by": "collected_by",
+                        "collected_at": "collected_at",
+                        "condition_notes": "condition_notes",
+                        "replacement_cost_cents": "replacement_cost_cents",
+                        "internal_notes": "internal_notes",
+                        "status": "status",
+                        "serial_tag": "serial_tag"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Photo Booth Hire & Event Templates application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Equipment",
+                    "description": "Read-only reporting view bound to SQLite table \"equipment\" in Photo Booth Hire & Event Templates. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "item_code",
+                    "type": "short_text",
+                    "label": "Item Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "event_id",
+                    "type": "linked_record",
+                    "label": "Event",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:events",
+                        "displayFieldIds": [
+                            "event_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "item_name",
+                    "type": "short_text",
+                    "label": "Item Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "category",
+                    "type": "short_text",
+                    "label": "Category",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "quantity",
+                    "type": "number",
+                    "label": "Quantity",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_label",
+                    "type": "short_text",
+                    "label": "Unit Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "pack_stage",
+                    "type": "short_text",
+                    "label": "Pack Stage",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "packed_by",
+                    "type": "short_text",
+                    "label": "Packed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "packed_at",
+                    "type": "short_text",
+                    "label": "Packed At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "collected_by",
+                    "type": "short_text",
+                    "label": "Collected By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "collected_at",
+                    "type": "short_text",
+                    "label": "Collected At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "condition_notes",
+                    "type": "long_text",
+                    "label": "Condition Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "replacement_cost_cents",
+                    "type": "number",
+                    "label": "Replacement Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "internal_notes",
+                    "type": "long_text",
+                    "label": "Internal Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "serial_tag",
+                    "type": "short_text",
+                    "label": "Serial Tag",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Equipment",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:equipment",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Equipment by Category",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:equipment",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "category",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Equipment",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:equipment",
+                                "titleField": "item_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "payments",
+            "title": "Payments",
+            "icon": "Camera",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in Photo Booth Hire & Event Templates.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Payments",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-197-photo-booth-hire-app",
+                    "table": "payments",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "payment_code": "payment_code",
+                        "event_id": "event_id",
+                        "owner_user_id": "owner_user_id",
+                        "payment_type": "payment_type",
+                        "amount_cents": "amount_cents",
+                        "due_date": "due_date",
+                        "paid_date": "paid_date",
+                        "payment_method": "payment_method",
+                        "payment_ref": "payment_ref",
+                        "invoice_ref": "invoice_ref",
+                        "notes": "notes",
+                        "void_reason": "void_reason",
+                        "status": "status"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Photo Booth Hire & Event Templates application API so business rules, validation, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Payments",
+                    "description": "Read-only reporting view bound to SQLite table \"payments\" in Photo Booth Hire & Event Templates. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_code",
+                    "type": "short_text",
+                    "label": "Payment Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "event_id",
+                    "type": "linked_record",
+                    "label": "Event",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:events",
+                        "displayFieldIds": [
+                            "event_code",
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "owner_user_id",
+                    "type": "short_text",
+                    "label": "Owner User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_type",
+                    "type": "short_text",
+                    "label": "Payment Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "amount_cents",
+                    "type": "number",
+                    "label": "Amount (Cents)",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "due_date",
+                    "type": "date",
+                    "label": "Due Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "paid_date",
+                    "type": "date",
+                    "label": "Paid Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_method",
+                    "type": "short_text",
+                    "label": "Payment Method",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "payment_ref",
+                    "type": "short_text",
+                    "label": "Payment Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "invoice_ref",
+                    "type": "short_text",
+                    "label": "Invoice Ref",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "void_reason",
+                    "type": "long_text",
+                    "label": "Void Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:payments",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Payments by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:payments",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Payments",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:payments",
+                                "titleField": "payment_code",
+                                "limit": 10,
+                                "subtitleField": "status"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-197-photo-booth-hire-app",
+            "name": "Photo Booth Hire & Event Templates",
+            "description": "Reserve photo booth kits, backdrops and attendants together, manage print layout templates and versioned customer artwork proofs where outdated proofs cannot replace approved setup sheet artwork, and track packing and post-event equipment collection.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-197-photo-booth-hire-forms",
+            "name": "Photo Booth Hire & Event Templates Reports & Views",
+            "description": "Read-only FormLogic dashboards, tables, and exports bound to Photo Booth Hire & Event Templates's managed SQLite database without bypassing PHP business rules.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-197-photo-booth-hire-app",
+                "linkedSoftnAppId": "@packApp:fl-197-photo-booth-hire-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "booths",
+                    "displayName": "Booths",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "layouts",
+                    "displayName": "Layouts",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "events",
+                    "displayName": "Events",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "proofs",
+                    "displayName": "Proofs",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "approvals",
+                    "displayName": "Approvals",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "equipment",
+                    "displayName": "Equipment",
+                    "sortOrder": 5,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "payments",
+                    "displayName": "Payments",
+                    "sortOrder": 6,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_booths",
+                    "kind": "chart",
+                    "name": "Total Booths",
+                    "spec": {
+                        "formId": "@pack:booths",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "bar_booths",
+                    "kind": "chart",
+                    "name": "Booths by Status",
+                    "spec": {
+                        "formId": "@pack:booths",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "indigo",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_layouts",
+                    "kind": "chart",
+                    "name": "Total Layouts",
+                    "spec": {
+                        "formId": "@pack:layouts",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_layouts",
+                    "kind": "chart",
+                    "name": "Layouts by Status",
+                    "spec": {
+                        "formId": "@pack:layouts",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_events",
+                    "kind": "chart",
+                    "name": "Total Events",
+                    "spec": {
+                        "formId": "@pack:events",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_proofs",
+                    "kind": "chart",
+                    "name": "Total Proofs",
+                    "spec": {
+                        "formId": "@pack:proofs",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Booths",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:booths",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wc_0",
+                            "kind": "report",
+                            "title": "Booths by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:booths",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "indigo",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Layouts",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:layouts",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Layouts by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:layouts",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Events",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:events",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Proofs",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:proofs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "booths",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "booths",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "layouts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "layouts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "events",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "events",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "proofs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "proofs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "approvals",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "approvals",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "equipment",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "equipment",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "booths",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "booths",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "layouts",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "layouts",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "events",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "events",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "proofs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "proofs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "approvals",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "approvals",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "equipment",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "equipment",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "payments",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

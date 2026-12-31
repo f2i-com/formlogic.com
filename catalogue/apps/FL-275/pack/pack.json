@@ -1,0 +1,65 @@
+{
+    "id": "fl-275-commercial-fit-out-make-good-tracker",
+    "slug": "fl-275-commercial-fit-out-make-good-tracker",
+    "catalogueId": "FL-275",
+    "name": "Commercial Fit-Out Make-Good Tracker",
+    "shortName": "Commercial Fit-Out Make-Good Tracker",
+    "description": "Compare agreed original lease condition against current commercial fit-out by room. Assign remove, retain, or reinstate per fixture, record written landlord waivers with permanent reopen history, and hand over an itemised make-good scope with completion evidence.",
+    "icon": "ClipboardCheck",
+    "category": "Building and property",
+    "tags": [
+        "fl-275",
+        "make-good",
+        "commercial-fit-out",
+        "lease-exit",
+        "waivers",
+        "property-management"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-275-commercial-fit-out-make-good-tracker.softn",
+    "softnArchiveSha256": "6f22dba5400816ac698fc17b38613406bc2f21bb9455036e631c3a7da8696138",
+    "softnPackAppId": "fl-275-commercial-fit-out-make-good-tracker-app",
+    "formsPackAppId": "fl-275-commercial-fit-out-make-good-tracker-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "tenancies": 3,
+            "rooms": 4,
+            "fixtures": 10,
+            "agreed_actions": 13,
+            "waivers": 3,
+            "completions": 2
+        }
+    },
+    "tables": [
+        "tenancies",
+        "rooms",
+        "fixtures",
+        "agreed_actions",
+        "waivers",
+        "completions"
+    ],
+    "writableTables": [
+        "tenancies"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

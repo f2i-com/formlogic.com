@@ -1,0 +1,38 @@
+{
+  "id": "fl-009-portable-building-hire",
+  "slug": "fl-009-portable-building-hire",
+  "catalogueId": "FL-009",
+  "name": "Portable Building & Site Office Hire",
+  "shortName": "Portable Building & Site Office Hire",
+  "description": "Portable building, demountable, and site office hire management with a live Cabin Movement Board (in yard, in transit, installed), fit-out checklists, planned end date vs confirmed collection tracking, automatic delivery-clash detection on hire extensions, separate damage and cleaning charges, and manual payment tracking.",
+  "icon": "Building2",
+  "category": "Equipment hire & lending",
+  "tags": [
+    "demountables",
+    "temporary buildings"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-009-portable-building-hire.softn",
+  "softnArchiveSha256": "6809c195c2064252b9bf8d22deedfc9ac8760ca2faa7dbfe89b632a3b452ad28",
+  "softnPackAppId": "fl-009-portable-building-hire-app",
+  "formsPackAppId": "fl-009-portable-building-hire-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "sites",
+    "cabins",
+    "contracts",
+    "fitouts",
+    "relocations",
+    "charges",
+    "payments"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

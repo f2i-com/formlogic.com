@@ -1,0 +1,64 @@
+{
+    "id": "fl-363-floor-care-rotation-room-release",
+    "slug": "fl-363-floor-care-rotation-room-release",
+    "catalogueId": "FL-363",
+    "name": "Floor Care Rotation & Room Release",
+    "shortName": "Floor Care Rotation & Room Release",
+    "description": "Map recurring deep-clean zones against occupied hours, crew availability and operator-entered closure windows. Enforce shared-route open access rules and reopen each area only on recorded staff release.",
+    "icon": "ShieldCheck",
+    "category": "Cleaning and building services",
+    "tags": [
+        "fl-363"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-363-floor-care-rotation-room-release.softn",
+    "softnArchiveSha256": "f2a02f2d876a92fe16a74622538152e82c0919bbc0aa0ac2b7ea69f3b2acb87d",
+    "softnPackAppId": "fl-363-floor-care-rotation-room-release-app",
+    "formsPackAppId": "fl-363-floor-care-rotation-room-release-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "loadEndpoint": "/api/demo/load",
+        "resetEndpoint": "/api/demo/reset",
+        "expectedRows": {
+            "floor_zones": 5,
+            "floor_surfaces": 5,
+            "care_rotations": 5,
+            "tenant_bookings": 4,
+            "zone_closures": 5,
+            "room_releases": 1,
+            "schedule_packs": 2
+        }
+    },
+    "tables": [
+        "floor_zones",
+        "floor_surfaces",
+        "care_rotations",
+        "tenant_bookings",
+        "zone_closures",
+        "room_releases",
+        "schedule_packs"
+    ],
+    "writableTables": [
+        "floor_zones"
+    ],
+    "formCount": 7,
+    "appCount": 2,
+    "screenshots": []
+}

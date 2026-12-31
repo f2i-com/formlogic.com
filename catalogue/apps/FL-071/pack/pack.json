@@ -1,0 +1,39 @@
+{
+  "id": "fl-071-bakery-wholesale-orders",
+  "slug": "fl-071-bakery-wholesale-orders",
+  "catalogueId": "FL-071",
+  "name": "Bakery Wholesale Orders & Production Runs",
+  "shortName": "Bakery Wholesale Orders & Production Runs",
+  "description": "Manage recurring wholesale cafe standing orders and date-specific bake overrides before daily cutoff, calculate total dough and tray requirements by product, and generate per-customer packing slips and delivery runs.",
+  "icon": "Croissant",
+  "category": "Food production & hospitality",
+  "tags": [
+    "bread orders",
+    "bakery planning"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-071-bakery-wholesale-orders.softn",
+  "softnArchiveSha256": "3e7b83032ec9c3f8826817d2e8b44cab305f9992dce4f5751ac64e34c14f1f32",
+  "softnPackAppId": "fl-071-bakery-wholesale-orders-app",
+  "formsPackAppId": "fl-071-bakery-wholesale-orders-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "products",
+    "recipes",
+    "accounts",
+    "standing_orders",
+    "exceptions",
+    "batches",
+    "packs",
+    "payments"
+  ],
+  "formCount": 8,
+  "appCount": 2,
+  "screenshots": []
+}

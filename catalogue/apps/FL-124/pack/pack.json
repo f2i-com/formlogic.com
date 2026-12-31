@@ -1,0 +1,38 @@
+{
+  "id": "fl-124-community-compost-tracking",
+  "slug": "fl-124-community-compost-tracking",
+  "catalogueId": "FL-124",
+  "name": "Community Compost Drop-Off & Batch Tracking",
+  "shortName": "Community Compost Drop-Off & Batch Tracking",
+  "description": "Community compost hub weigh-in kiosk, drop-off site register, running compost batch timeline, batch-to-batch material transfers with strict member contribution conservation, volunteer handling and temperature logs, finished compost harvest and member distribution tracking, printable member statements, and CSV exports.",
+  "icon": "Recycle",
+  "category": "Waste, utilities & environment",
+  "tags": [
+    "food scraps",
+    "compost hub"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-124-community-compost-tracking.softn",
+  "softnArchiveSha256": "25a6348e15bb8893f3cf80cc186771878710d7f9e0c76646c4cc34b052dcadc9",
+  "softnPackAppId": "fl-124-community-compost-tracking-app",
+  "formsPackAppId": "fl-124-community-compost-tracking-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "sites",
+    "members",
+    "batches",
+    "deposits",
+    "allocations",
+    "distributions",
+    "batch_events"
+  ],
+  "formCount": 7,
+  "appCount": 2,
+  "screenshots": []
+}

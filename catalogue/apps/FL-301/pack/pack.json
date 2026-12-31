@@ -1,0 +1,63 @@
+{
+    "id": "fl-301-service-area-call-out-fee-lookup",
+    "slug": "fl-301-service-area-call-out-fee-lookup",
+    "catalogueId": "FL-301",
+    "name": "Service Area & Call-Out Fee Lookup",
+    "shortName": "Service Area & Call-Out Fee Lookup",
+    "description": "Check suburb and postcode service coverage, evaluate dated local-time call-out fee rules, route conflicts and unknown locations to human review, and draft caller-safe Aokie responses.",
+    "icon": "Layers",
+    "category": "Field service and call-outs",
+    "tags": [
+        "fl-301",
+        "service-area",
+        "call-out-fee",
+        "trades",
+        "aokie",
+        "receptionist",
+        "pricing-rules"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-301-service-area-call-out-fee-lookup.softn",
+    "softnArchiveSha256": "443819751d99864a1391d37478c9141eb2a1edaf7c79fa905725de54edcee3dd",
+    "softnPackAppId": "fl-301-service-area-call-out-fee-lookup-app",
+    "formsPackAppId": "fl-301-service-area-call-out-fee-lookup-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "seed": "required",
+        "endpoint": "/api/demo/load",
+        "expectedRows": {
+            "service_areas": 2,
+            "postcodes": 3,
+            "suburbs": 4,
+            "services": 3,
+            "time_bands": 2,
+            "fee_rules": 5,
+            "enquiries": 3
+        }
+    },
+    "tables": [
+        "service_areas",
+        "postcodes",
+        "suburbs",
+        "services",
+        "time_bands",
+        "fee_rules",
+        "enquiries"
+    ],
+    "writableTables": [
+        "service_areas"
+    ],
+    "formCount": 7,
+    "appCount": 2,
+    "screenshots": []
+}

@@ -1,0 +1,1806 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-362-washroom-dispenser-refill-planning",
+        "name": "Washroom Dispenser Refill Planning (SoftN + Forms)",
+        "description": "Plan commercial washroom replenishment by installed dispenser and packaging unit. Map dispenser models and compatible refill box packs to rooms, compare visit-to-visit measured levels while keeping unknown readings strictly unestimated, compute exact box loads and expected spare cartridges, prepare floor-by-floor trolley lists, and seal immutable visit sign-off snapshots.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-362",
+            "washroom-hygiene",
+            "dispenser-refill",
+            "trolley-pick-list",
+            "consumables-planning",
+            "cleaning-services",
+            "packaging-units"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "rooms",
+            "title": "Rooms",
+            "icon": "ClipboardList",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"rooms\" in Washroom Dispenser Refill Planning.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Rooms",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-362-washroom-dispenser-refill-planning-app",
+                    "table": "rooms",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "room_code": "room_code",
+                        "building_name": "building_name",
+                        "floor_label": "floor_label",
+                        "floor_sort_order": "floor_sort_order",
+                        "room_name": "room_name",
+                        "washroom_type": "washroom_type",
+                        "daily_footfall_band": "daily_footfall_band",
+                        "access_notes_url": "access_notes_url",
+                        "contact_email": "contact_email",
+                        "notes": "notes",
+                        "zone_ref": "zone_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Rooms",
+                    "description": "Synced live to SQLite table \"rooms\" in Washroom Dispenser Refill Planning. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "room_code",
+                    "type": "short_text",
+                    "label": "Room Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "building_name",
+                    "type": "short_text",
+                    "label": "Building Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "floor_label",
+                    "type": "short_text",
+                    "label": "Floor Label",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "floor_sort_order",
+                    "type": "number",
+                    "label": "Floor Sort Order",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "room_name",
+                    "type": "short_text",
+                    "label": "Room Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "washroom_type",
+                    "type": "short_text",
+                    "label": "Washroom Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "daily_footfall_band",
+                    "type": "short_text",
+                    "label": "Daily Footfall Band",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "access_notes_url",
+                    "type": "url",
+                    "label": "Access Notes URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "contact_email",
+                    "type": "email",
+                    "label": "Contact Email",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "zone_ref",
+                    "type": "short_text",
+                    "label": "Zone Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Rooms",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:rooms",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Rooms",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:rooms",
+                                "titleField": "room_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "compatible-packs",
+            "title": "Compatible Packs",
+            "icon": "ClipboardList",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"compatible_packs\" in Washroom Dispenser Refill Planning.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Compatible Packs",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-362-washroom-dispenser-refill-planning-app",
+                    "table": "compatible_packs",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "pack_code": "pack_code",
+                        "pack_name": "pack_name",
+                        "consumable_type": "consumable_type",
+                        "dispenser_model_family": "dispenser_model_family",
+                        "unit_label": "unit_label",
+                        "units_per_box": "units_per_box",
+                        "unit_volume_ml": "unit_volume_ml",
+                        "box_cost_cents": "box_cost_cents",
+                        "supplier_sku": "supplier_sku",
+                        "status": "status",
+                        "mapped_dispensers_count": "mapped_dispensers_count",
+                        "total_boxes_loaded": "total_boxes_loaded",
+                        "total_units_dispensed": "total_units_dispensed",
+                        "notes": "notes",
+                        "sds_ref": "sds_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Washroom Dispenser Refill Planning application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Compatible Packs",
+                    "description": "Read-only reporting view bound to SQLite table \"compatible_packs\" in Washroom Dispenser Refill Planning. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pack_code",
+                    "type": "short_text",
+                    "label": "Pack Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "pack_name",
+                    "type": "short_text",
+                    "label": "Pack Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "consumable_type",
+                    "type": "short_text",
+                    "label": "Consumable Type",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "dispenser_model_family",
+                    "type": "short_text",
+                    "label": "Dispenser Model Family",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_label",
+                    "type": "short_text",
+                    "label": "Unit Label",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "units_per_box",
+                    "type": "number",
+                    "label": "Units Per Box",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "unit_volume_ml",
+                    "type": "number",
+                    "label": "Unit Volume Ml",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "box_cost_cents",
+                    "type": "number",
+                    "label": "Box Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "supplier_sku",
+                    "type": "short_text",
+                    "label": "Supplier SKU",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "mapped_dispensers_count",
+                    "type": "number",
+                    "label": "Mapped Dispensers Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_boxes_loaded",
+                    "type": "number",
+                    "label": "Total Boxes Loaded",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_units_dispensed",
+                    "type": "number",
+                    "label": "Total Units Dispensed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "sds_ref",
+                    "type": "short_text",
+                    "label": "Sds Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Compatible Packs",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:compatible-packs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Compatible Packs by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:compatible-packs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Compatible Packs",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:compatible-packs",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "dispensers",
+            "title": "Dispensers",
+            "icon": "ClipboardList",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"dispensers\" in Washroom Dispenser Refill Planning.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Dispensers",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-362-washroom-dispenser-refill-planning-app",
+                    "table": "dispensers",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "dispenser_code": "dispenser_code",
+                        "room_id": "room_id",
+                        "compatible_pack_id": "compatible_pack_id",
+                        "dispenser_model": "dispenser_model",
+                        "fixture_position": "fixture_position",
+                        "capacity_units": "capacity_units",
+                        "par_refill_units": "par_refill_units",
+                        "low_threshold_pct": "low_threshold_pct",
+                        "status": "status",
+                        "last_reading_date": "last_reading_date",
+                        "last_level_pct": "last_level_pct",
+                        "last_reading_status": "last_reading_status",
+                        "readings_count": "readings_count",
+                        "total_units_refilled": "total_units_refilled",
+                        "notes": "notes",
+                        "asset_tag_ref": "asset_tag_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Washroom Dispenser Refill Planning application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Dispensers",
+                    "description": "Read-only reporting view bound to SQLite table \"dispensers\" in Washroom Dispenser Refill Planning. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "dispenser_code",
+                    "type": "short_text",
+                    "label": "Dispenser Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "room_id",
+                    "type": "linked_record",
+                    "label": "Room",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:rooms",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "compatible_pack_id",
+                    "type": "linked_record",
+                    "label": "Compatible Pack",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:compatible-packs",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "dispenser_model",
+                    "type": "short_text",
+                    "label": "Dispenser Model",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "fixture_position",
+                    "type": "short_text",
+                    "label": "Fixture Position",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "capacity_units",
+                    "type": "number",
+                    "label": "Capacity Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "par_refill_units",
+                    "type": "number",
+                    "label": "Par Refill Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "low_threshold_pct",
+                    "type": "number",
+                    "label": "Low Threshold Pct",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "last_reading_date",
+                    "type": "date",
+                    "label": "Last Reading Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "last_level_pct",
+                    "type": "number",
+                    "label": "Last Level Pct",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "last_reading_status",
+                    "type": "short_text",
+                    "label": "Last Reading Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "readings_count",
+                    "type": "number",
+                    "label": "Readings Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_units_refilled",
+                    "type": "number",
+                    "label": "Total Units Refilled",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "asset_tag_ref",
+                    "type": "short_text",
+                    "label": "Asset Tag Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Dispensers",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:dispensers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Dispensers by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:dispensers",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Dispensers",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:dispensers",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "visits",
+            "title": "Visits",
+            "icon": "ClipboardList",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"visits\" in Washroom Dispenser Refill Planning.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Visits",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-362-washroom-dispenser-refill-planning-app",
+                    "table": "visits",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "visit_code": "visit_code",
+                        "building_name": "building_name",
+                        "visit_date": "visit_date",
+                        "service_window": "service_window",
+                        "technician_name": "technician_name",
+                        "site_client_user_id": "site_client_user_id",
+                        "status": "status",
+                        "signed_off_date": "signed_off_date",
+                        "signed_off_by_name": "signed_off_by_name",
+                        "signoff_snapshot_json": "signoff_snapshot_json",
+                        "readings_measured_count": "readings_measured_count",
+                        "readings_unknown_count": "readings_unknown_count",
+                        "refill_lines_count": "refill_lines_count",
+                        "total_units_needed": "total_units_needed",
+                        "total_boxes_to_load": "total_boxes_to_load",
+                        "total_expected_spare_units": "total_expected_spare_units",
+                        "total_box_cost_cents": "total_box_cost_cents",
+                        "notes": "notes",
+                        "trolley_bay_ref": "trolley_bay_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Washroom Dispenser Refill Planning application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Visits",
+                    "description": "Read-only reporting view bound to SQLite table \"visits\" in Washroom Dispenser Refill Planning. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "visit_code",
+                    "type": "short_text",
+                    "label": "Visit Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "building_name",
+                    "type": "short_text",
+                    "label": "Building Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "visit_date",
+                    "type": "date",
+                    "label": "Visit Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "service_window",
+                    "type": "short_text",
+                    "label": "Service Window",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "technician_name",
+                    "type": "short_text",
+                    "label": "Technician Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "site_client_user_id",
+                    "type": "short_text",
+                    "label": "Site Client User",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "signed_off_date",
+                    "type": "date",
+                    "label": "Signed Off Date",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "signed_off_by_name",
+                    "type": "short_text",
+                    "label": "Signed Off By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "signoff_snapshot_json",
+                    "type": "long_text",
+                    "label": "Signoff Snapshot Json",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "readings_measured_count",
+                    "type": "number",
+                    "label": "Readings Measured Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "readings_unknown_count",
+                    "type": "number",
+                    "label": "Readings Unknown Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "refill_lines_count",
+                    "type": "number",
+                    "label": "Refill Lines Count",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_units_needed",
+                    "type": "number",
+                    "label": "Total Units Needed",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_boxes_to_load",
+                    "type": "number",
+                    "label": "Total Boxes To Load",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_expected_spare_units",
+                    "type": "number",
+                    "label": "Total Expected Spare Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "total_box_cost_cents",
+                    "type": "number",
+                    "label": "Total Box Cost (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "trolley_bay_ref",
+                    "type": "short_text",
+                    "label": "Trolley Bay Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Visits",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:visits",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Visits by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:visits",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Visits",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:visits",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "readings",
+            "title": "Readings",
+            "icon": "ClipboardList",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"readings\" in Washroom Dispenser Refill Planning.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Readings",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-362-washroom-dispenser-refill-planning-app",
+                    "table": "readings",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "reading_code": "reading_code",
+                        "visit_id": "visit_id",
+                        "room_id": "room_id",
+                        "dispenser_id": "dispenser_id",
+                        "reading_date": "reading_date",
+                        "reading_status": "reading_status",
+                        "measured_level_pct": "measured_level_pct",
+                        "remaining_units": "remaining_units",
+                        "previous_reading_id": "previous_reading_id",
+                        "previous_level_pct": "previous_level_pct",
+                        "level_delta_pct": "level_delta_pct",
+                        "unknown_reason": "unknown_reason",
+                        "recommended_refill_units": "recommended_refill_units",
+                        "notes": "notes",
+                        "inspection_note_ref": "inspection_note_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Washroom Dispenser Refill Planning application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Readings",
+                    "description": "Read-only reporting view bound to SQLite table \"readings\" in Washroom Dispenser Refill Planning. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reading_code",
+                    "type": "short_text",
+                    "label": "Reading Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "visit_id",
+                    "type": "linked_record",
+                    "label": "Visit",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:visits",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "room_id",
+                    "type": "linked_record",
+                    "label": "Room",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:rooms",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "dispenser_id",
+                    "type": "linked_record",
+                    "label": "Dispenser",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:dispensers",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "reading_date",
+                    "type": "date",
+                    "label": "Reading Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "reading_status",
+                    "type": "short_text",
+                    "label": "Reading Status",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "measured_level_pct",
+                    "type": "number",
+                    "label": "Measured Level Pct",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "remaining_units",
+                    "type": "number",
+                    "label": "Remaining Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "previous_reading_id",
+                    "type": "number",
+                    "label": "Previous Reading",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "previous_level_pct",
+                    "type": "number",
+                    "label": "Previous Level Pct",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "level_delta_pct",
+                    "type": "number",
+                    "label": "Level Delta Pct",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unknown_reason",
+                    "type": "long_text",
+                    "label": "Unknown Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recommended_refill_units",
+                    "type": "number",
+                    "label": "Recommended Refill Units",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "inspection_note_ref",
+                    "type": "short_text",
+                    "label": "Inspection Note Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Readings",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:readings",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Readings",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:readings",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "reading_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "refills",
+            "title": "Refills",
+            "icon": "ClipboardList",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"refills\" in Washroom Dispenser Refill Planning.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Refills",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-362-washroom-dispenser-refill-planning-app",
+                    "table": "refills",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "refill_code": "refill_code",
+                        "visit_id": "visit_id",
+                        "room_id": "room_id",
+                        "dispenser_id": "dispenser_id",
+                        "compatible_pack_id": "compatible_pack_id",
+                        "reading_id": "reading_id",
+                        "refill_date": "refill_date",
+                        "units_needed": "units_needed",
+                        "units_loaded": "units_loaded",
+                        "refill_status": "refill_status",
+                        "notes": "notes",
+                        "batch_lot_ref": "batch_lot_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": null
+                },
+                "closedMessage": "Managed via the Washroom Dispenser Refill Planning application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Refills",
+                    "description": "Read-only reporting view bound to SQLite table \"refills\" in Washroom Dispenser Refill Planning. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "refill_code",
+                    "type": "short_text",
+                    "label": "Refill Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "visit_id",
+                    "type": "linked_record",
+                    "label": "Visit",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:visits",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "room_id",
+                    "type": "linked_record",
+                    "label": "Room",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:rooms",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "dispenser_id",
+                    "type": "linked_record",
+                    "label": "Dispenser",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:dispensers",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "compatible_pack_id",
+                    "type": "linked_record",
+                    "label": "Compatible Pack",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:compatible-packs",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "reading_id",
+                    "type": "linked_record",
+                    "label": "Reading",
+                    "required": false,
+                    "properties": {
+                        "targetFormId": "@pack:readings",
+                        "displayFieldIds": [
+                            "business_code",
+                            "reading_code"
+                        ]
+                    }
+                },
+                {
+                    "id": "refill_date",
+                    "type": "date",
+                    "label": "Refill Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "units_needed",
+                    "type": "number",
+                    "label": "Units Needed",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "units_loaded",
+                    "type": "number",
+                    "label": "Units Loaded",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "refill_status",
+                    "type": "short_text",
+                    "label": "Refill Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "notes",
+                    "type": "long_text",
+                    "label": "Notes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "batch_lot_ref",
+                    "type": "short_text",
+                    "label": "Batch Lot Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Refills",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:refills",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Refills",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:refills",
+                                "titleField": "business_code",
+                                "limit": 10,
+                                "subtitleField": "refill_code"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-362-washroom-dispenser-refill-planning-app",
+            "name": "Washroom Dispenser Refill Planning",
+            "description": "Plan commercial washroom replenishment by installed dispenser and packaging unit. Map dispenser models and compatible refill box packs to rooms, compare visit-to-visit measured levels while keeping unknown readings strictly unestimated, compute exact box loads and expected spare cartridges, prepare floor-by-floor trolley lists, and seal immutable visit sign-off snapshots.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-362-washroom-dispenser-refill-planning-forms",
+            "name": "Washroom Dispenser Refill Planning Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Washroom Dispenser Refill Planning's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-362-washroom-dispenser-refill-planning-app",
+                "linkedSoftnAppId": "@packApp:fl-362-washroom-dispenser-refill-planning-app"
+            },
+            "theme": {
+                "primaryColor": "#0f766e",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "rooms",
+                    "displayName": "Rooms",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "compatible-packs",
+                    "displayName": "Compatible Packs",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "dispensers",
+                    "displayName": "Dispensers",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "visits",
+                    "displayName": "Visits",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "readings",
+                    "displayName": "Readings",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "refills",
+                    "displayName": "Refills",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_rooms",
+                    "kind": "chart",
+                    "name": "Total Rooms",
+                    "spec": {
+                        "formId": "@pack:rooms",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_compatible_packs",
+                    "kind": "chart",
+                    "name": "Total Compatible Packs",
+                    "spec": {
+                        "formId": "@pack:compatible-packs",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_compatible_packs",
+                    "kind": "chart",
+                    "name": "Compatible Packs by Status",
+                    "spec": {
+                        "formId": "@pack:compatible-packs",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_dispensers",
+                    "kind": "chart",
+                    "name": "Total Dispensers",
+                    "spec": {
+                        "formId": "@pack:dispensers",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_visits",
+                    "kind": "chart",
+                    "name": "Total Visits",
+                    "spec": {
+                        "formId": "@pack:visits",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Rooms",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:rooms",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Compatible Packs",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:compatible-packs",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Compatible Packs by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:compatible-packs",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Dispensers",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:dispensers",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Visits",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:visits",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "rooms",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "rooms",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "rooms",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "rooms",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "compatible-packs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "compatible-packs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "dispensers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "dispensers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "visits",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "visits",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "readings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "readings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "refills",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "refills",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "rooms",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "rooms",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "compatible-packs",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "compatible-packs",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "dispensers",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "dispensers",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "visits",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "visits",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "readings",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "readings",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "refills",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "refills",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

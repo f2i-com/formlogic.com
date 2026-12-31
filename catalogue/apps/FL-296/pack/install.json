@@ -1,0 +1,1736 @@
+{
+    "formatVersion": 1,
+    "packMeta": {
+        "id": "fl-296-allotment-water-rosters-turn-exchanges",
+        "name": "Allotment Water Rosters & Turn Exchanges (SoftN + Forms)",
+        "description": "Manage weekly shared irrigation water rosters by outlet and allotment plot, execute conflict-checked bilateral turn exchanges with unchanged allocations, log actual used minutes, and keep missed turns visible for equitable redistribution.",
+        "version": "1.0.0",
+        "author": "FormLogic",
+        "tags": [
+            "fl-296"
+        ]
+    },
+    "forms": [
+        {
+            "packFormId": "plots",
+            "title": "Plots",
+            "icon": "Layers",
+            "description": "Synced FormLogic form (safe fields only) bound to SQLite table \"plots\" in Allotment Water Rosters & Turn Exchanges.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Plots",
+                "isClosed": false,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-296-allotment-water-rosters-turn-exchanges-app",
+                    "table": "plots",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "plot_code": "plot_code",
+                        "plot_name": "plot_name",
+                        "holder_name": "holder_name",
+                        "holder_contact": "holder_contact",
+                        "zone_name": "zone_name",
+                        "plot_area_sqm": "plot_area_sqm",
+                        "default_weekly_minutes": "default_weekly_minutes",
+                        "seasonal_levy_cents": "seasonal_levy_cents",
+                        "info_url": "info_url",
+                        "access_gate_note": "access_gate_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                }
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Plots",
+                    "description": "Synced live to SQLite table \"plots\" in Allotment Water Rosters & Turn Exchanges. Calculated fields and approval transitions remain protected by database and PHP rules.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "plot_code",
+                    "type": "short_text",
+                    "label": "Plot Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "plot_name",
+                    "type": "short_text",
+                    "label": "Plot Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "holder_name",
+                    "type": "short_text",
+                    "label": "Holder Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "holder_contact",
+                    "type": "short_text",
+                    "label": "Holder Contact",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "zone_name",
+                    "type": "short_text",
+                    "label": "Zone Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "plot_area_sqm",
+                    "type": "number",
+                    "label": "Plot Area Sqm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "default_weekly_minutes",
+                    "type": "number",
+                    "label": "Default Weekly Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "seasonal_levy_cents",
+                    "type": "number",
+                    "label": "Seasonal Levy (Cents)",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "info_url",
+                    "type": "url",
+                    "label": "Info URL",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "access_gate_note",
+                    "type": "short_text",
+                    "label": "Access Gate Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": true,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Plots",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:plots",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Plots",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:plots",
+                                "titleField": "plot_code",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "outlets",
+            "title": "Outlets",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"outlets\" in Allotment Water Rosters & Turn Exchanges.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Outlets",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-296-allotment-water-rosters-turn-exchanges-app",
+                    "table": "outlets",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "outlet_code": "outlet_code",
+                        "outlet_name": "outlet_name",
+                        "zone_name": "zone_name",
+                        "nominal_flow_lpm": "nominal_flow_lpm",
+                        "max_concurrent_turns": "max_concurrent_turns",
+                        "status": "status",
+                        "location_ref": "location_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Allotment Water Rosters & Turn Exchanges application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Outlets",
+                    "description": "Read-only reporting view bound to SQLite table \"outlets\" in Allotment Water Rosters & Turn Exchanges. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "outlet_code",
+                    "type": "short_text",
+                    "label": "Outlet Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "outlet_name",
+                    "type": "short_text",
+                    "label": "Outlet Name",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "zone_name",
+                    "type": "short_text",
+                    "label": "Zone Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "nominal_flow_lpm",
+                    "type": "number",
+                    "label": "Nominal Flow Lpm",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "max_concurrent_turns",
+                    "type": "number",
+                    "label": "Max Concurrent Turns",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "location_ref",
+                    "type": "short_text",
+                    "label": "Location Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Outlets",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:outlets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Outlets by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:outlets",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Outlets",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:outlets",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "allocations",
+            "title": "Allocations",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"allocations\" in Allotment Water Rosters & Turn Exchanges.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Allocations",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-296-allotment-water-rosters-turn-exchanges-app",
+                    "table": "allocations",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "allocation_code": "allocation_code",
+                        "week_start": "week_start",
+                        "plot_id": "plot_id",
+                        "allocated_minutes": "allocated_minutes",
+                        "bonus_redistributed_minutes": "bonus_redistributed_minutes",
+                        "effective_limit_minutes": "effective_limit_minutes",
+                        "scheduled_minutes": "scheduled_minutes",
+                        "used_minutes": "used_minutes",
+                        "missed_minutes": "missed_minutes",
+                        "unscheduled_minutes": "unscheduled_minutes",
+                        "status": "status",
+                        "roster_note": "roster_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Allotment Water Rosters & Turn Exchanges application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Allocations",
+                    "description": "Read-only reporting view bound to SQLite table \"allocations\" in Allotment Water Rosters & Turn Exchanges. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "allocation_code",
+                    "type": "short_text",
+                    "label": "Allocation Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "week_start",
+                    "type": "short_text",
+                    "label": "Week Start",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "plot_id",
+                    "type": "linked_record",
+                    "label": "Plot",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:plots",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "allocated_minutes",
+                    "type": "number",
+                    "label": "Allocated Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "bonus_redistributed_minutes",
+                    "type": "number",
+                    "label": "Bonus Redistributed Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "effective_limit_minutes",
+                    "type": "number",
+                    "label": "Effective Limit Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "scheduled_minutes",
+                    "type": "number",
+                    "label": "Scheduled Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "used_minutes",
+                    "type": "number",
+                    "label": "Used Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "missed_minutes",
+                    "type": "number",
+                    "label": "Missed Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "unscheduled_minutes",
+                    "type": "number",
+                    "label": "Unscheduled Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "roster_note",
+                    "type": "short_text",
+                    "label": "Roster Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Allocations",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:allocations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Allocations by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:allocations",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Allocations",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:allocations",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "turns",
+            "title": "Turns",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"turns\" in Allotment Water Rosters & Turn Exchanges.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Turns",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-296-allotment-water-rosters-turn-exchanges-app",
+                    "table": "turns",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "turn_code": "turn_code",
+                        "week_start": "week_start",
+                        "turn_date": "turn_date",
+                        "day_of_week": "day_of_week",
+                        "start_minute": "start_minute",
+                        "end_minute": "end_minute",
+                        "duration_minutes": "duration_minutes",
+                        "outlet_id": "outlet_id",
+                        "plot_id": "plot_id",
+                        "allocation_id": "allocation_id",
+                        "status": "status",
+                        "redistribution_status": "redistribution_status",
+                        "redistributed_from_turn_id": "redistributed_from_turn_id",
+                        "redistributed_to_turn_id": "redistributed_to_turn_id",
+                        "used_minutes": "used_minutes",
+                        "missed_reason": "missed_reason",
+                        "source_channel": "source_channel",
+                        "steward_note": "steward_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Allotment Water Rosters & Turn Exchanges application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Turns",
+                    "description": "Read-only reporting view bound to SQLite table \"turns\" in Allotment Water Rosters & Turn Exchanges. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "turn_code",
+                    "type": "short_text",
+                    "label": "Turn Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "week_start",
+                    "type": "short_text",
+                    "label": "Week Start",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "turn_date",
+                    "type": "date",
+                    "label": "Turn Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "day_of_week",
+                    "type": "number",
+                    "label": "Day Of Week",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "start_minute",
+                    "type": "number",
+                    "label": "Start Minute",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "end_minute",
+                    "type": "number",
+                    "label": "End Minute",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "duration_minutes",
+                    "type": "number",
+                    "label": "Duration Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "outlet_id",
+                    "type": "linked_record",
+                    "label": "Outlet",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:outlets",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "plot_id",
+                    "type": "linked_record",
+                    "label": "Plot",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:plots",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "allocation_id",
+                    "type": "linked_record",
+                    "label": "Allocation",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:allocations",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "redistribution_status",
+                    "type": "short_text",
+                    "label": "Redistribution Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "redistributed_from_turn_id",
+                    "type": "number",
+                    "label": "Redistributed From Turn",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "redistributed_to_turn_id",
+                    "type": "number",
+                    "label": "Redistributed To Turn",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "used_minutes",
+                    "type": "number",
+                    "label": "Used Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "missed_reason",
+                    "type": "long_text",
+                    "label": "Missed Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "source_channel",
+                    "type": "short_text",
+                    "label": "Source Channel",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "steward_note",
+                    "type": "short_text",
+                    "label": "Steward Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Turns",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:turns",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Turns by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:turns",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Turns",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:turns",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "exchanges",
+            "title": "Exchanges",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"exchanges\" in Allotment Water Rosters & Turn Exchanges.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Exchanges",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-296-allotment-water-rosters-turn-exchanges-app",
+                    "table": "exchanges",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "exchange_code": "exchange_code",
+                        "week_start": "week_start",
+                        "turn_a_id": "turn_a_id",
+                        "turn_b_id": "turn_b_id",
+                        "plot_a_id": "plot_a_id",
+                        "plot_b_id": "plot_b_id",
+                        "turn_a_minutes": "turn_a_minutes",
+                        "turn_b_minutes": "turn_b_minutes",
+                        "status": "status",
+                        "proposed_by_id": "proposed_by_id",
+                        "decided_by_id": "decided_by_id",
+                        "decided_by_name": "decided_by_name",
+                        "decided_at": "decided_at",
+                        "reason": "reason",
+                        "decision_note": "decision_note",
+                        "noticeboard_ref": "noticeboard_ref"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Allotment Water Rosters & Turn Exchanges application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Exchanges",
+                    "description": "Read-only reporting view bound to SQLite table \"exchanges\" in Allotment Water Rosters & Turn Exchanges. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "exchange_code",
+                    "type": "short_text",
+                    "label": "Exchange Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "week_start",
+                    "type": "short_text",
+                    "label": "Week Start",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "turn_a_id",
+                    "type": "number",
+                    "label": "Turn A",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "turn_b_id",
+                    "type": "number",
+                    "label": "Turn B",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "plot_a_id",
+                    "type": "number",
+                    "label": "Plot A",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "plot_b_id",
+                    "type": "number",
+                    "label": "Plot B",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "turn_a_minutes",
+                    "type": "number",
+                    "label": "Turn A Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "turn_b_minutes",
+                    "type": "number",
+                    "label": "Turn B Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "proposed_by_id",
+                    "type": "short_text",
+                    "label": "Proposed By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decided_by_id",
+                    "type": "short_text",
+                    "label": "Decided By",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decided_by_name",
+                    "type": "short_text",
+                    "label": "Decided By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decided_at",
+                    "type": "short_text",
+                    "label": "Decided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "reason",
+                    "type": "long_text",
+                    "label": "Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "decision_note",
+                    "type": "short_text",
+                    "label": "Decision Note",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "noticeboard_ref",
+                    "type": "short_text",
+                    "label": "Noticeboard Ref",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Exchanges",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:exchanges",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Exchanges by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:exchanges",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Exchanges",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:exchanges",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "packFormId": "usages",
+            "title": "Usages",
+            "icon": "Layers",
+            "description": "Read-only FormLogic reporting view bound to SQLite table \"usages\" in Allotment Water Rosters & Turn Exchanges.",
+            "settings": {
+                "presentationMode": "both",
+                "defaultPresentationMode": "classic",
+                "showProgressBar": true,
+                "allowBackNavigation": true,
+                "submitButtonText": "Save Usages",
+                "isClosed": true,
+                "nativeTableBinding": {
+                    "appId": "@packApp:fl-296-allotment-water-rosters-turn-exchanges-app",
+                    "table": "usages",
+                    "primaryKey": [
+                        "id"
+                    ],
+                    "columns": {
+                        "business_code": "business_code",
+                        "usage_code": "usage_code",
+                        "turn_id": "turn_id",
+                        "week_start": "week_start",
+                        "plot_id": "plot_id",
+                        "outlet_id": "outlet_id",
+                        "used_minutes": "used_minutes",
+                        "recorded_date": "recorded_date",
+                        "recorded_by_name": "recorded_by_name",
+                        "source_channel": "source_channel",
+                        "status": "status",
+                        "voided_at": "voided_at",
+                        "voided_reason": "voided_reason",
+                        "field_note": "field_note"
+                    },
+                    "createdAtColumn": "created_at",
+                    "statusColumn": "status"
+                },
+                "closedMessage": "Managed via the Allotment Water Rosters & Turn Exchanges application API so calculations, approvals, and audit history are enforced."
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "fields": [
+                {
+                    "id": "welcome",
+                    "type": "welcome_screen",
+                    "label": "Usages",
+                    "description": "Read-only reporting view bound to SQLite table \"usages\" in Allotment Water Rosters & Turn Exchanges. Record changes must flow through the SoftN app API.",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "business_code",
+                    "type": "short_text",
+                    "label": "Business Code",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "usage_code",
+                    "type": "short_text",
+                    "label": "Usage Code",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "turn_id",
+                    "type": "linked_record",
+                    "label": "Turn",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:turns",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "week_start",
+                    "type": "short_text",
+                    "label": "Week Start",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "plot_id",
+                    "type": "linked_record",
+                    "label": "Plot",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:plots",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "outlet_id",
+                    "type": "linked_record",
+                    "label": "Outlet",
+                    "required": true,
+                    "properties": {
+                        "targetFormId": "@pack:outlets",
+                        "displayFieldIds": [
+                            "status"
+                        ]
+                    }
+                },
+                {
+                    "id": "used_minutes",
+                    "type": "number",
+                    "label": "Used Minutes",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_date",
+                    "type": "date",
+                    "label": "Recorded Date",
+                    "required": true,
+                    "properties": {}
+                },
+                {
+                    "id": "recorded_by_name",
+                    "type": "short_text",
+                    "label": "Recorded By Name",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "source_channel",
+                    "type": "short_text",
+                    "label": "Source Channel",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "status",
+                    "type": "short_text",
+                    "label": "Status",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_at",
+                    "type": "short_text",
+                    "label": "Voided At",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "voided_reason",
+                    "type": "long_text",
+                    "label": "Voided Reason",
+                    "required": false,
+                    "properties": {}
+                },
+                {
+                    "id": "field_note",
+                    "type": "short_text",
+                    "label": "Field Note",
+                    "required": false,
+                    "properties": {}
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "allowNewResponses": false,
+                "kind": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "k1",
+                            "title": "Total Usages",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 4,
+                                "h": 1
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:usages",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                }
+                            }
+                        },
+                        {
+                            "id": "c1",
+                            "title": "Usages by Status",
+                            "layout": {
+                                "x": 0,
+                                "y": 1,
+                                "w": 6,
+                                "h": 3
+                            },
+                            "kind": "report",
+                            "spec": {
+                                "formId": "@pack:usages",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "seriesSort": "value",
+                                "sort": "desc",
+                                "limit": 8
+                            }
+                        },
+                        {
+                            "id": "l1",
+                            "title": "Recent Usages",
+                            "layout": {
+                                "x": 0,
+                                "y": 4,
+                                "w": 12,
+                                "h": 3
+                            },
+                            "kind": "list",
+                            "list": {
+                                "formId": "@pack:usages",
+                                "titleField": "status",
+                                "limit": 10
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "apps": [
+        {
+            "packAppId": "fl-296-allotment-water-rosters-turn-exchanges-app",
+            "name": "Allotment Water Rosters & Turn Exchanges",
+            "description": "Manage weekly shared irrigation water rosters by outlet and allotment plot, execute conflict-checked bilateral turn exchanges with unchanged allocations, log actual used minutes, and keep missed turns visible for equitable redistribution.",
+            "settings": {
+                "softnApp": true,
+                "appKind": "softn"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [],
+            "roles": []
+        },
+        {
+            "packAppId": "fl-296-allotment-water-rosters-turn-exchanges-forms",
+            "name": "Allotment Water Rosters & Turn Exchanges Forms & Reports",
+            "description": "Schema-matched FormLogic forms, dashboards, and exports bound to Allotment Water Rosters & Turn Exchanges's managed SQLite database with protected calculations and approvals.",
+            "settings": {
+                "appKind": "admin",
+                "unifiedSqlite": true,
+                "defaultRoleName": "Reporting Viewer",
+                "sharedDatabaseAppId": "@packApp:fl-296-allotment-water-rosters-turn-exchanges-app",
+                "linkedSoftnAppId": "@packApp:fl-296-allotment-water-rosters-turn-exchanges-app"
+            },
+            "theme": {
+                "primaryColor": "#1d4ed8",
+                "backgroundColor": "#ffffff",
+                "textColor": "#0f172a",
+                "fontFamily": "Inter",
+                "borderRadius": "medium"
+            },
+            "forms": [
+                {
+                    "packFormId": "plots",
+                    "displayName": "Plots",
+                    "sortOrder": 0,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "outlets",
+                    "displayName": "Outlets",
+                    "sortOrder": 1,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "allocations",
+                    "displayName": "Allocations",
+                    "sortOrder": 2,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "turns",
+                    "displayName": "Turns",
+                    "sortOrder": 3,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "exchanges",
+                    "displayName": "Exchanges",
+                    "sortOrder": 4,
+                    "isVisible": true
+                },
+                {
+                    "packFormId": "usages",
+                    "displayName": "Usages",
+                    "sortOrder": 5,
+                    "isVisible": true
+                }
+            ],
+            "reports": [
+                {
+                    "reportId": "kpi_plots",
+                    "kind": "chart",
+                    "name": "Total Plots",
+                    "spec": {
+                        "formId": "@pack:plots",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "blue"
+                    }
+                },
+                {
+                    "reportId": "kpi_outlets",
+                    "kind": "chart",
+                    "name": "Total Outlets",
+                    "spec": {
+                        "formId": "@pack:outlets",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "emerald"
+                    }
+                },
+                {
+                    "reportId": "bar_outlets",
+                    "kind": "chart",
+                    "name": "Outlets by Status",
+                    "spec": {
+                        "formId": "@pack:outlets",
+                        "viz": "bar",
+                        "groupBy": {
+                            "field": "status",
+                            "bucket": "none"
+                        },
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "teal",
+                        "showDataLabels": true
+                    }
+                },
+                {
+                    "reportId": "kpi_allocations",
+                    "kind": "chart",
+                    "name": "Total Allocations",
+                    "spec": {
+                        "formId": "@pack:allocations",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "violet"
+                    }
+                },
+                {
+                    "reportId": "kpi_turns",
+                    "kind": "chart",
+                    "name": "Total Turns",
+                    "spec": {
+                        "formId": "@pack:turns",
+                        "viz": "kpi",
+                        "measure": {
+                            "fn": "count"
+                        },
+                        "color": "amber"
+                    }
+                }
+            ],
+            "customScreen": {
+                "enabled": true,
+                "mode": "dashboard",
+                "dashboard": {
+                    "version": 1,
+                    "cols": 12,
+                    "widgets": [
+                        {
+                            "id": "wk_0",
+                            "kind": "report",
+                            "title": "Total Plots",
+                            "layout": {
+                                "x": 0,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:plots",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "blue"
+                            }
+                        },
+                        {
+                            "id": "wk_1",
+                            "kind": "report",
+                            "title": "Total Outlets",
+                            "layout": {
+                                "x": 3,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:outlets",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "emerald"
+                            }
+                        },
+                        {
+                            "id": "wc_1",
+                            "kind": "report",
+                            "title": "Outlets by Status",
+                            "layout": {
+                                "x": 6,
+                                "y": 2,
+                                "w": 6,
+                                "h": 4
+                            },
+                            "spec": {
+                                "formId": "@pack:outlets",
+                                "viz": "bar",
+                                "groupBy": {
+                                    "field": "status",
+                                    "bucket": "none"
+                                },
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "teal",
+                                "showDataLabels": true
+                            }
+                        },
+                        {
+                            "id": "wk_2",
+                            "kind": "report",
+                            "title": "Total Allocations",
+                            "layout": {
+                                "x": 6,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:allocations",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "violet"
+                            }
+                        },
+                        {
+                            "id": "wk_3",
+                            "kind": "report",
+                            "title": "Total Turns",
+                            "layout": {
+                                "x": 9,
+                                "y": 0,
+                                "w": 3,
+                                "h": 2
+                            },
+                            "spec": {
+                                "formId": "@pack:turns",
+                                "viz": "kpi",
+                                "measure": {
+                                    "fn": "count"
+                                },
+                                "color": "amber"
+                            }
+                        }
+                    ]
+                }
+            },
+            "roles": [
+                {
+                    "name": "Member",
+                    "system": true,
+                    "description": "Synced form access on safe intake tables plus read-only reporting on protected ledger/approval tables.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "plots",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "plots",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "plots",
+                            "permission": "submit_responses"
+                        },
+                        {
+                            "packFormId": "plots",
+                            "permission": "edit_responses"
+                        },
+                        {
+                            "packFormId": "outlets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "outlets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "allocations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "allocations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "turns",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "turns",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "exchanges",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "exchanges",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "usages",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "usages",
+                            "permission": "export_responses"
+                        }
+                    ]
+                },
+                {
+                    "name": "Reporting Viewer",
+                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+                    "permissions": [
+                        {
+                            "packFormId": null,
+                            "permission": "view_analytics"
+                        },
+                        {
+                            "packFormId": "plots",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "plots",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "outlets",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "outlets",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "allocations",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "allocations",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "turns",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "turns",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "exchanges",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "exchanges",
+                            "permission": "export_responses"
+                        },
+                        {
+                            "packFormId": "usages",
+                            "permission": "view_all_responses"
+                        },
+                        {
+                            "packFormId": "usages",
+                            "permission": "export_responses"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

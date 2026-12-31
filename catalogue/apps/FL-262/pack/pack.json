@@ -1,0 +1,65 @@
+{
+    "id": "fl-262-earthmoving-cut-fill-dockets",
+    "slug": "fl-262-earthmoving-cut-fill-dockets",
+    "catalogueId": "FL-262",
+    "name": "Earthmoving Cut & Fill Dockets",
+    "shortName": "Earthmoving Cut & Fill Dockets",
+    "description": "Map earthmoving loads from cut zones to fill zones and tips. Compare planned and delivered volume by zone in exact integer cubic metres and preserve each material's historical conversion basis on every posted docket.",
+    "icon": "Truck",
+    "category": "Quarries and fleet",
+    "tags": [
+        "fl-262",
+        "earthmoving",
+        "cut-and-fill",
+        "civil-earthworks",
+        "bulk-haulage",
+        "compaction-factor"
+    ],
+    "version": "1.0.0",
+    "formatVersion": 1,
+    "catalogVersion": 2,
+    "readiness": "ready",
+    "status": "published",
+    "visibility": "public",
+    "itemType": "softn_app",
+    "softnArchive": "fl-262-earthmoving-cut-fill-dockets.softn",
+    "softnArchiveSha256": "4b1733dfd960a3d68242772c19cf3b28d9a6dc0a69f38329867497c2c084f04c",
+    "softnPackAppId": "fl-262-earthmoving-cut-fill-dockets-app",
+    "formsPackAppId": "fl-262-earthmoving-cut-fill-dockets-forms",
+    "priceCents": 0,
+    "currency": "AUD",
+    "billingModel": "free",
+    "sourceVisibility": "open",
+    "demoEnabled": true,
+    "demo": {
+        "defaults": {
+            "currency": "AUD",
+            "locale": "en-AU",
+            "timezone": "Australia/Sydney",
+            "dateFormat": "DD/MM/YYYY"
+        },
+        "seed": "required",
+        "expectedRows": {
+            "zones": 5,
+            "materials": 3,
+            "conversions": 4,
+            "targets": 4,
+            "loads": 5,
+            "movements": 4
+        }
+    },
+    "tables": [
+        "zones",
+        "materials",
+        "conversions",
+        "targets",
+        "loads",
+        "movements"
+    ],
+    "writableTables": [
+        "zones"
+    ],
+    "formCount": 6,
+    "appCount": 2,
+    "screenshots": []
+}

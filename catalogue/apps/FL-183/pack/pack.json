@@ -1,0 +1,39 @@
+{
+  "id": "fl-183-food-pantry-parcels",
+  "slug": "fl-183-food-pantry-parcels",
+  "catalogueId": "FL-183",
+  "name": "Food Pantry Parcel Distribution",
+  "shortName": "Food Pantry Parcel Distribution",
+  "description": "Coordinate community food pantry collections using privacy-first household reference codes, reserve and pack parcels with quantity-preserving item swaps, return cancelled collection stock atomically, and generate de-identified demand reports.",
+  "icon": "Package",
+  "category": "Community organisations & membership",
+  "tags": [
+    "food bank",
+    "community pantry"
+  ],
+  "version": "1.0.0",
+  "formatVersion": 1,
+  "itemType": "softn_app",
+  "softnArchive": "fl-183-food-pantry-parcels.softn",
+  "softnArchiveSha256": "0f8100860d7f049c82df4537123384f01d2f200493e2797e5f33e77be3cc37cd",
+  "softnPackAppId": "fl-183-food-pantry-parcels-app",
+  "formsPackAppId": "fl-183-food-pantry-parcels-forms",
+  "priceCents": 0,
+  "currency": "AUD",
+  "billingModel": "free",
+  "sourceVisibility": "open",
+  "demoEnabled": true,
+  "tables": [
+    "households",
+    "supplies",
+    "appointments",
+    "parcels",
+    "contents",
+    "issues",
+    "unfilled_requests",
+    "funding_entries"
+  ],
+  "formCount": 8,
+  "appCount": 2,
+  "screenshots": []
+}
