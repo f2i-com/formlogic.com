@@ -2,7 +2,7 @@
 
 All 500 apps listed at [formlogic.com/packs](https://formlogic.com/packs) are in this repository:
 
-- **471 apps** are in [`apps`](apps), an exact copy of the catalogue formlogic.com serves (31 December 2026).
+- **471 apps** are in [`apps`](apps), the catalogue formlogic.com serves (version of 2 January 2027).
 - **29 apps** come with every FormLogic release and are in [`formlogic/backend/resources/softn-packs`](../formlogic/backend/resources/softn-packs).
 
 The 471 are not part of the FormLogic download. A self-hosted site chooses which of them to publish.
