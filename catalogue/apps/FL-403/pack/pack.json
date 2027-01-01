@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-403-farm-gate-pick-your-own-visits.softn",
-    "softnArchiveSha256": "b16774842ace7ea3c57f73ce50e8a63cd782bd67d64907e0e7e566e7c2d56776",
+    "softnArchiveSha256": "8d9c88223276d181ca2c86f528f73dbca8357f1f169fdfcb26d343621b5f769b",
     "softnPackAppId": "fl-403-farm-gate-pick-your-own-visits-app",
     "formsPackAppId": "fl-403-farm-gate-pick-your-own-visits-forms",
     "priceCents": 0,

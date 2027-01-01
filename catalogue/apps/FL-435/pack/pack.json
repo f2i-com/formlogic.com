@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-435-repair-loan-device-pool.softn",
-    "softnArchiveSha256": "7bb65a4a847fed4ad518088f36fece440844a9fbe5e14e4f62c35d72db3b28e4",
+    "softnArchiveSha256": "b2cb559db471fff4b301cdf0f0fe70ac8664c53478b80a16af32f4bee763f570",
     "softnPackAppId": "fl-435-repair-loan-device-pool-app",
     "formsPackAppId": "fl-435-repair-loan-device-pool-forms",
     "priceCents": 0,

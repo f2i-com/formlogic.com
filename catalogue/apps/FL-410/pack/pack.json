@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-410-parcel-locker-occupancy-exceptions.softn",
-    "softnArchiveSha256": "7bd9b6244d828fba969cfda64c5fae7b1598de456d09d3875cb1a3b8b8631be1",
+    "softnArchiveSha256": "8451bd7c67363e37541ec1cbffce99117c78417a4135e97151574ffd3eca6f3d",
     "softnPackAppId": "fl-410-parcel-locker-occupancy-exceptions-app",
     "formsPackAppId": "fl-410-parcel-locker-occupancy-exceptions-forms",
     "priceCents": 0,

@@ -23,7 +23,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-280-product-recall-response-recovery.softn",
-    "softnArchiveSha256": "adddf9b06451581ca59a344f36fdac06bfed05b1c06384318fc29463cf9ed923",
+    "softnArchiveSha256": "1e92bfadf0c32e04b2e9b9a1c6614478f9c13aca50abb0f5bdea2b1db57d7f7f",
     "softnPackAppId": "fl-280-product-recall-response-recovery-app",
     "formsPackAppId": "fl-280-product-recall-response-recovery-forms",
     "priceCents": 0,

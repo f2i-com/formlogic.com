@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-441-aokie-reception-scenario-testing.softn",
-    "softnArchiveSha256": "bfeb640286db718dc782c54f7ef13b2b17aca7046d078bc91cac6448d3a6fc82",
+    "softnArchiveSha256": "b66f2e7e03aca710412dcf117aa9b6c4e8d716eb5677df446115a52664a5fa01",
     "softnPackAppId": "fl-441-aokie-reception-scenario-testing-app",
     "formsPackAppId": "fl-441-aokie-reception-scenario-testing-forms",
     "priceCents": 0,

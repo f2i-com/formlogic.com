@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-413-building-material-submittal-register.softn",
-    "softnArchiveSha256": "57ff917f75644c0b32cbca79ccf2139485f9efccfd8d9e52ffa5e139fd94df86",
+    "softnArchiveSha256": "c6d44f17beb5a439a240d6694d1173c7780b79fffe897c051e92552dade3905e",
     "softnPackAppId": "fl-413-building-material-submittal-register-app",
     "formsPackAppId": "fl-413-building-material-submittal-register-forms",
     "priceCents": 0,

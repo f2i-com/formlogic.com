@@ -23,7 +23,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-269-inter-branch-stock-transfers.softn",
-    "softnArchiveSha256": "97969af63a77000ca1ac4feaf79302d6ae7ffc6ec3b0cc6ab0d43b1909eb8975",
+    "softnArchiveSha256": "cbd17555ddad86fed09f8ab0edffdf3c88777dde1584c112a8ddcee1e9c65074",
     "softnPackAppId": "fl-269-inter-branch-stock-transfers-app",
     "formsPackAppId": "fl-269-inter-branch-stock-transfers-forms",
     "priceCents": 0,

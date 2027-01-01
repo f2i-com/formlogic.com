@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-374-mutual-aid-request-supply-matching.softn",
-    "softnArchiveSha256": "ce39941f6a3c1573a745fc34de9c80923917719d1108f0fd8c51948561152e50",
+    "softnArchiveSha256": "33f821910b5d08c412f3aaab4e32c98f276c8f7315e5d8f385d1eb0d662e65d5",
     "softnPackAppId": "fl-374-mutual-aid-request-supply-matching-app",
     "formsPackAppId": "fl-374-mutual-aid-request-supply-matching-forms",
     "priceCents": 0,

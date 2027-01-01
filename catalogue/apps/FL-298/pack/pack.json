@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-298-community-workshop-machine-bookings.softn",
-    "softnArchiveSha256": "d1fbf61053c4499ea622630d06b8e84691ef09de2c5b582477d871b3d681aef2",
+    "softnArchiveSha256": "69b60e7e1a6a9a015aa6952675eae57b20140a4d3ae4a26992eaeba6ed787067",
     "softnPackAppId": "fl-298-community-workshop-machine-bookings-app",
     "formsPackAppId": "fl-298-community-workshop-machine-bookings-forms",
     "priceCents": 0,

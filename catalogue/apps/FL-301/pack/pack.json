@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-301-service-area-call-out-fee-lookup.softn",
-    "softnArchiveSha256": "ec8049169a97215fc4eaff69e8bea3ffbda1a749b0b860c968532633c396553f",
+    "softnArchiveSha256": "e424bdc6833f504f400c591c110a308d9c08c53b030da3aa6760e54b48d9ceb8",
     "softnPackAppId": "fl-301-service-area-call-out-fee-lookup-app",
     "formsPackAppId": "fl-301-service-area-call-out-fee-lookup-forms",
     "priceCents": 0,

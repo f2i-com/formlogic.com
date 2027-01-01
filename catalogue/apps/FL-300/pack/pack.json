@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-300-grant-spending-acquittal-reports.softn",
-    "softnArchiveSha256": "7eb6227f87256c782bee300cb6593154300dcbeaca8d9003805473c77507fa94",
+    "softnArchiveSha256": "976d7ab582bba5081fdf0c91deb2c27ffa7ebef0f0c3fd4d53fb69d506e0f87d",
     "softnPackAppId": "fl-300-grant-spending-acquittal-reports-app",
     "formsPackAppId": "fl-300-grant-spending-acquittal-reports-forms",
     "priceCents": 0,

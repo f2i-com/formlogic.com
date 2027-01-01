@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-310-fleet-toll-charges-trip-allocation.softn",
-    "softnArchiveSha256": "7215f991f77bbe742d0f7f194c4589701918871450d45fbe4d27832861ae8ddc",
+    "softnArchiveSha256": "0d018819168f639331a4a537a09002e6ee26d9a02be89d1a54bca7254ca9d558",
     "softnPackAppId": "fl-310-fleet-toll-charges-trip-allocation-app",
     "formsPackAppId": "fl-310-fleet-toll-charges-trip-allocation-forms",
     "priceCents": 0,

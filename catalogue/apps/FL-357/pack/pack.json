@@ -23,7 +23,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-357-after-hours-duty-handover.softn",
-    "softnArchiveSha256": "f35dcc9fb3bd80db72b7b54b5f245e00e87927ee2bdc49e64539b30475779c6c",
+    "softnArchiveSha256": "3f9c3ce4df93b48b9492f5ca3ce6bab3be0da8e71572bc8ced4d8946f8902b12",
     "softnPackAppId": "fl-357-after-hours-duty-handover-app",
     "formsPackAppId": "fl-357-after-hours-duty-handover-forms",
     "priceCents": 0,

@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-425-warehouse-quarantine-stock-release.softn",
-    "softnArchiveSha256": "4e87b613ac295239831ccbcc7396ed4986542e40dd896ea4330318e06be84eda",
+    "softnArchiveSha256": "da3ea45d3cf4feb2f590b20a0869e9f98f8438cce013053b924f2d046c9f3c8e",
     "softnPackAppId": "fl-425-warehouse-quarantine-stock-release-app",
     "formsPackAppId": "fl-425-warehouse-quarantine-stock-release-forms",
     "priceCents": 0,

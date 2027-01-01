@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-427-commercial-energy-peak-demand-review.softn",
-    "softnArchiveSha256": "54a31dc88a85ffec3f54626b4e61db20d91cc972bdb4bd427cdba7f197cf2da5",
+    "softnArchiveSha256": "f8b21791c1eb3ef8148e6923191ced3b19fc72af157efd960d1811ab17a9e1a5",
     "softnPackAppId": "fl-427-commercial-energy-peak-demand-review-app",
     "formsPackAppId": "fl-427-commercial-energy-peak-demand-review-forms",
     "priceCents": 0,

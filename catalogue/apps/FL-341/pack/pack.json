@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-341-3d-print-farm-queue-filament-allocation.softn",
-    "softnArchiveSha256": "d5f1414751904024fbb5fa3add0545d4f709eb51111e970fe0a32975bab67818",
+    "softnArchiveSha256": "58ef8322485de98230401a2dbc4ac753ed21d37fbf14ece1ee77b7d81d49a2d6",
     "softnPackAppId": "fl-341-3d-print-farm-queue-filament-allocation-app",
     "formsPackAppId": "fl-341-3d-print-farm-queue-filament-allocation-forms",
     "priceCents": 0,

@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-420-online-order-edit-fulfilment-lock.softn",
-    "softnArchiveSha256": "6551d4977b575c5eb95ba05345e227cbb4676ab183456adaad4641dd096b10fa",
+    "softnArchiveSha256": "163a49cd45f05a900096254a1403e167a8726a08d47da6da2991297d6e0824e0",
     "softnPackAppId": "fl-420-online-order-edit-fulfilment-lock-app",
     "formsPackAppId": "fl-420-online-order-edit-fulfilment-lock-forms",
     "priceCents": 0,

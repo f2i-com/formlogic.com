@@ -22,7 +22,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-339-software-feature-retirement-customer-migration.softn",
-    "softnArchiveSha256": "04866e75155c0b3622654352ce3be8de5f94353151501ec262a2c80a87720b33",
+    "softnArchiveSha256": "9df0e239302c4501c4d20ba9ff108ecbeb4d27ced4e4bedc66a31f1a0600a77a",
     "softnPackAppId": "fl-339-software-feature-retirement-customer-migration-app",
     "formsPackAppId": "fl-339-software-feature-retirement-customer-migration-forms",
     "priceCents": 0,

@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-416-product-variant-listing-completeness.softn",
-    "softnArchiveSha256": "01c91e128789fb756666c00b01b8b4aaf7707123483f2df5b22d2d3b24a6012d",
+    "softnArchiveSha256": "303bc4b7c2e34efb79d938e2a20da33432c0ceee3b6ef10acd16caa2fdc66a38",
     "softnPackAppId": "fl-416-product-variant-listing-completeness-app",
     "formsPackAppId": "fl-416-product-variant-listing-completeness-forms",
     "priceCents": 0,

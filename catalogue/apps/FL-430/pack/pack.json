@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-430-reusable-packaging-refill-station-sales.softn",
-    "softnArchiveSha256": "4988ea56318fbc0c1726f63afeb48ef2f4b2084a32ef5488cd33996f398b48cf",
+    "softnArchiveSha256": "b468b224fd73258b581e35c4e946126fb78a544eb6d2df120373b719507ad434",
     "softnPackAppId": "fl-430-reusable-packaging-refill-station-sales-app",
     "formsPackAppId": "fl-430-reusable-packaging-refill-station-sales-forms",
     "priceCents": 0,

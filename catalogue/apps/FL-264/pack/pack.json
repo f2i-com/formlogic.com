@@ -23,7 +23,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-264-crusher-run-yield-downtime-costing.softn",
-    "softnArchiveSha256": "bea16ee0ed7824359257fe077b86b80cfa151d0d1e196737c32bf862d121c0c5",
+    "softnArchiveSha256": "3bd261a5d94eb44d789c52d961f3a133508043aa3059bf709faf6d1858e6bb96",
     "softnPackAppId": "fl-264-crusher-run-yield-downtime-costing-app",
     "formsPackAppId": "fl-264-crusher-run-yield-downtime-costing-forms",
     "priceCents": 0,

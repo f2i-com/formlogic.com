@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-294-client-data-handover-export-verification.softn",
-    "softnArchiveSha256": "474c8aabff95219a328674400ea06ddb58a20bd085cd47f847a96ee09de53fba",
+    "softnArchiveSha256": "2fef46487177b640fafcfec2a83e49f5a61b1dac28181d48dd4334208f653d9c",
     "softnPackAppId": "fl-294-client-data-handover-export-verification-app",
     "formsPackAppId": "fl-294-client-data-handover-export-verification-forms",
     "priceCents": 0,

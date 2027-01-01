@@ -23,7 +23,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-373-community-noticeboard-moderation.softn",
-    "softnArchiveSha256": "f71e679eb7b118f5e7e7e4c3c57b35b2f3e297600a22809a862b43a0dc738c89",
+    "softnArchiveSha256": "4813edfb794a9c7cc20b94e8f153af63f552f91578fe0a778b013bb237688fb4",
     "softnPackAppId": "fl-373-community-noticeboard-moderation-app",
     "formsPackAppId": "fl-373-community-noticeboard-moderation-forms",
     "priceCents": 0,

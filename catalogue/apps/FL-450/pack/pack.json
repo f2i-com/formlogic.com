@@ -25,7 +25,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-450-quarry-product-downgrade-reclassification.softn",
-    "softnArchiveSha256": "b76efb4487dedc1e85e06150ff0fd43a5d784747d35c695cfaa5a9ec9a2fe47c",
+    "softnArchiveSha256": "a70c16d794d68fcd49b21ffd8932c961ed9fdb0f07eb29206946575fb3043666",
     "softnPackAppId": "fl-450-quarry-product-downgrade-reclassification-app",
     "formsPackAppId": "fl-450-quarry-product-downgrade-reclassification-forms",
     "priceCents": 0,

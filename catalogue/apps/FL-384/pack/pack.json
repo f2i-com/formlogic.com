@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-384-grave-care-visit-reports.softn",
-    "softnArchiveSha256": "b0c23ac2634355590cc05665e07a3c2167d6175555639815b4fc62e3902f822e",
+    "softnArchiveSha256": "be2471db0dd0d173f196df4620241c584129e113d526a6c07a2c093bcac5d829",
     "softnPackAppId": "fl-384-grave-care-visit-reports-app",
     "formsPackAppId": "fl-384-grave-care-visit-reports-forms",
     "priceCents": 0,

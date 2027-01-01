@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-423-cross-dock-inbound-to-outbound-matching.softn",
-    "softnArchiveSha256": "0805f5e75971fb151a4e8af2eae3ce04c4b1c2cccd6ff08a8eaae214ef85e1ef",
+    "softnArchiveSha256": "007264ce7a6607c1da05515d34e707b8a6fbce73333eb940c4de194c1c8204eb",
     "softnPackAppId": "fl-423-cross-dock-inbound-to-outbound-matching-app",
     "formsPackAppId": "fl-423-cross-dock-inbound-to-outbound-matching-forms",
     "priceCents": 0,

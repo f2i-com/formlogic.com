@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-406-airport-shuttle-flight-change-board.softn",
-    "softnArchiveSha256": "58152c40453592b15151a0546d9b8dcef82349d64c64d5e5ac70efd0d15a929f",
+    "softnArchiveSha256": "f1a14e3a8a666e1a50b47d54dba5ebd3f4f73b12e92f108895e470353dff6b56",
     "softnPackAppId": "fl-406-airport-shuttle-flight-change-board-app",
     "formsPackAppId": "fl-406-airport-shuttle-flight-change-board-forms",
     "priceCents": 0,

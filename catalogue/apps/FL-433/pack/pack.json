@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-433-device-refresh-wave-planner.softn",
-    "softnArchiveSha256": "62312da8054e080f858a61c3f2d3ef9081df4f52cdfc6cc0bbef631e7536c52d",
+    "softnArchiveSha256": "b632fd11af16664ee8677d769f659687f4974d7876c61098580810d1bb84e8e2",
     "softnPackAppId": "fl-433-device-refresh-wave-planner-app",
     "formsPackAppId": "fl-433-device-refresh-wave-planner-forms",
     "priceCents": 0,

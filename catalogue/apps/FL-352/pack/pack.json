@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-352-blanket-purchase-order-balance-tracker.softn",
-    "softnArchiveSha256": "e88fb3e37d297020ecaa9237556d01dd760ad09acf1c1e44c04e48ce2d3e173a",
+    "softnArchiveSha256": "cc7d886be42a9b33e1f7a6755c58b09dd8a0067e1e12991a44b410dc7dcaf1dd",
     "softnPackAppId": "fl-352-blanket-purchase-order-balance-tracker-app",
     "formsPackAppId": "fl-352-blanket-purchase-order-balance-tracker-forms",
     "priceCents": 0,

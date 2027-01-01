@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-328-personalised-print-data-preflight.softn",
-    "softnArchiveSha256": "c01d569af6cae926797d40abe169724ed706b691d614d22fd50f4d25e1e85655",
+    "softnArchiveSha256": "3d06ae530f703a2e6b88617d7bd1db8ebf4435ca8ec6f4214beab28042951b9b",
     "softnPackAppId": "fl-328-personalised-print-data-preflight-app",
     "formsPackAppId": "fl-328-personalised-print-data-preflight-forms",
     "priceCents": 0,

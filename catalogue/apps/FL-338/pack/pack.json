@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-338-app-upgrade-compatibility-matrix.softn",
-    "softnArchiveSha256": "722b2558d5781c7862150eb080f5816b590128f9811b36d0c14b6039e0717383",
+    "softnArchiveSha256": "0a800ae342ab5f4f9e45feb9b5dca2959d1b37d51dbc0992a10f07414d2e177f",
     "softnPackAppId": "fl-338-app-upgrade-compatibility-matrix-app",
     "formsPackAppId": "fl-338-app-upgrade-compatibility-matrix-forms",
     "priceCents": 0,

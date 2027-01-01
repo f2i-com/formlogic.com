@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-460-inter-branch-labour-recharges.softn",
-    "softnArchiveSha256": "d49b2689fc5b9a8c755c3bd9457a06b8bfe37982dc37a89b7e5b30c67488debd",
+    "softnArchiveSha256": "367ba33d003a11f22ebaeb9990ca2ea8c1e3312b79e6f4ee954c4a44d3da7707",
     "softnPackAppId": "fl-460-inter-branch-labour-recharges-app",
     "formsPackAppId": "fl-460-inter-branch-labour-recharges-forms",
     "priceCents": 0,

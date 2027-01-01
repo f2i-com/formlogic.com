@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-409-fleet-depot-charging-reservations.softn",
-    "softnArchiveSha256": "8d8c12c82925d28038f8af0c3bd22d95b1a9fc053a1f9f0c6ae506110ef987d8",
+    "softnArchiveSha256": "704bd111dbe5b2782c463f1bbfcfe4b9af5a8808d10d3f416ae3aeecc954d333",
     "softnPackAppId": "fl-409-fleet-depot-charging-reservations-app",
     "formsPackAppId": "fl-409-fleet-depot-charging-reservations-forms",
     "priceCents": 0,
