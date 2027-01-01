@@ -14,11 +14,11 @@
     "call sheets",
     "running sheet"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-194-stage-crew-cues.softn",
-  "softnArchiveSha256": "9a77885d40f44420c18bbb289d6d2d7213db84b727a984ee6f4555091641b1fb",
+  "softnArchiveSha256": "c6012b9b3a6e7f24c7356d9807f7c4d16025893c8fee3aaec26c02af3fad749b",
   "softnPackAppId": "fl-194-stage-crew-cues-app",
   "formsPackAppId": "fl-194-stage-crew-cues-forms",
   "priceCents": 0,

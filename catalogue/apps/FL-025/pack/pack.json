@@ -11,11 +11,11 @@
     "joinery",
     "kitchen cabinets"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-025-cabinetmaking-cut-lists.softn",
-  "softnArchiveSha256": "6afa3e50eef1771dc1fc02e4a52aed9cb81f9bc1bf6fa3c9e864344a3286f543",
+  "softnArchiveSha256": "cd29ea9714888ae81adaec8a4026f6d15b998d7111e2311a1ebcd21a413a3a17",
   "softnPackAppId": "fl-025-cabinetmaking-cut-lists-app",
   "formsPackAppId": "fl-025-cabinetmaking-cut-lists-forms",
   "priceCents": 0,

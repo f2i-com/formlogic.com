@@ -1,1884 +1,1884 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-194-stage-crew-cues",
-        "name": "FL-194 · Stage Crew Calls & Production Cues (SoftN + Reports)",
-        "description": "Stage manager cue sequence editor, script scenes, department crew calls and acknowledgements, rehearsal notes, and immutable frozen performance running sheets. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-194",
-            "FL-194",
-            "stage manager",
-            "theatre production",
-            "cues",
-            "call sheets",
-            "running sheet",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "productions",
-            "title": "Productions",
-            "icon": "Clapperboard",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"productions\" in FL-194 · Stage Crew Calls & Production Cues.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Productions",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-194-stage-crew-cues-app",
-                    "table": "productions",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "production_code": "production_code",
-                        "title": "title",
-                        "venue_name": "venue_name",
-                        "stage_manager_name": "stage_manager_name",
-                        "opening_date": "opening_date",
-                        "closing_date": "closing_date",
-                        "departments_csv": "departments_csv",
-                        "cue_prefix": "cue_prefix",
-                        "script_url": "script_url",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "budget_cents": "budget_cents",
-                        "status": "status",
-                        "risk_assessment_ref": "risk_assessment_ref"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-194 · Stage Crew Calls & Production Cues application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Productions",
-                    "description": "Read-only reporting view bound to SQLite table \"productions\" in FL-194 · Stage Crew Calls & Production Cues. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "production_code",
-                    "type": "short_text",
-                    "label": "Production Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "venue_name",
-                    "type": "short_text",
-                    "label": "Venue Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "stage_manager_name",
-                    "type": "short_text",
-                    "label": "Stage Manager Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "opening_date",
-                    "type": "date",
-                    "label": "Opening Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "closing_date",
-                    "type": "date",
-                    "label": "Closing Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "departments_csv",
-                    "type": "short_text",
-                    "label": "Departments CSV",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cue_prefix",
-                    "type": "short_text",
-                    "label": "Cue Prefix",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "script_url",
-                    "type": "url",
-                    "label": "Script URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "budget_cents",
-                    "type": "number",
-                    "label": "Budget (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "risk_assessment_ref",
-                    "type": "short_text",
-                    "label": "Risk Assessment Ref",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Productions",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:productions",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Productions by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:productions",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Productions",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:productions",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "scenes",
-            "title": "Scenes",
-            "icon": "Clapperboard",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"scenes\" in FL-194 · Stage Crew Calls & Production Cues.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Scenes",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-194-stage-crew-cues-app",
-                    "table": "scenes",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "scene_code": "scene_code",
-                        "production_id": "production_id",
-                        "act_number": "act_number",
-                        "scene_order": "scene_order",
-                        "title": "title",
-                        "script_pages": "script_pages",
-                        "estimated_min": "estimated_min",
-                        "notes": "notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-194 · Stage Crew Calls & Production Cues application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Scenes",
-                    "description": "Read-only reporting view bound to SQLite table \"scenes\" in FL-194 · Stage Crew Calls & Production Cues. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "scene_code",
-                    "type": "short_text",
-                    "label": "Scene Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "production_id",
-                    "type": "linked_record",
-                    "label": "Production",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:productions",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "act_number",
-                    "type": "number",
-                    "label": "Act Number",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "scene_order",
-                    "type": "number",
-                    "label": "Scene Order",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "script_pages",
-                    "type": "short_text",
-                    "label": "Script Pages",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "estimated_min",
-                    "type": "number",
-                    "label": "Estimated Min",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Scenes",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:scenes",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Scenes by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:scenes",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Scenes",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:scenes",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "cues",
-            "title": "Cues",
-            "icon": "Clapperboard",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"cues\" in FL-194 · Stage Crew Calls & Production Cues.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Cues",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-194-stage-crew-cues-app",
-                    "table": "cues",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "cue_uid": "cue_uid",
-                        "production_id": "production_id",
-                        "scene_id": "scene_id",
-                        "cue_seq": "cue_seq",
-                        "cue_number": "cue_number",
-                        "department": "department",
-                        "trigger_line": "trigger_line",
-                        "action_description": "action_description",
-                        "duration_sec": "duration_sec",
-                        "standby_sec": "standby_sec",
-                        "notes": "notes",
-                        "status": "status",
-                        "safety_critical": "safety_critical"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-194 · Stage Crew Calls & Production Cues application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Cues",
-                    "description": "Read-only reporting view bound to SQLite table \"cues\" in FL-194 · Stage Crew Calls & Production Cues. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cue_uid",
-                    "type": "short_text",
-                    "label": "Cue Uid",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "production_id",
-                    "type": "linked_record",
-                    "label": "Production",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:productions",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "scene_id",
-                    "type": "linked_record",
-                    "label": "Scene",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:scenes",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "cue_seq",
-                    "type": "number",
-                    "label": "Cue Seq",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "cue_number",
-                    "type": "short_text",
-                    "label": "Cue Number",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "department",
-                    "type": "short_text",
-                    "label": "Department",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "trigger_line",
-                    "type": "short_text",
-                    "label": "Trigger Line",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "action_description",
-                    "type": "long_text",
-                    "label": "Action Description",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "duration_sec",
-                    "type": "number",
-                    "label": "Duration Sec",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "standby_sec",
-                    "type": "number",
-                    "label": "Standby Sec",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "safety_critical",
-                    "type": "number",
-                    "label": "Safety Critical",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Cues",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:cues",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Cues by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:cues",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Cues",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:cues",
-                                "titleField": "cue_number",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "editions",
-            "title": "Editions",
-            "icon": "Clapperboard",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"editions\" in FL-194 · Stage Crew Calls & Production Cues.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Editions",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-194-stage-crew-cues-app",
-                    "table": "editions",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "edition_code": "edition_code",
-                        "production_id": "production_id",
-                        "edition_number": "edition_number",
-                        "performance_label": "performance_label",
-                        "performance_date": "performance_date",
-                        "curtain_time": "curtain_time",
-                        "issued_by": "issued_by",
-                        "snapshot_json": "snapshot_json",
-                        "cues_count": "cues_count",
-                        "scenes_count": "scenes_count",
-                        "change_summary": "change_summary",
-                        "status": "status",
-                        "stage_manager_signoff": "stage_manager_signoff"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-194 · Stage Crew Calls & Production Cues application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Editions",
-                    "description": "Read-only reporting view bound to SQLite table \"editions\" in FL-194 · Stage Crew Calls & Production Cues. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "edition_code",
-                    "type": "short_text",
-                    "label": "Edition Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "production_id",
-                    "type": "linked_record",
-                    "label": "Production",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:productions",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "edition_number",
-                    "type": "number",
-                    "label": "Edition Number",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "performance_label",
-                    "type": "short_text",
-                    "label": "Performance Label",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "performance_date",
-                    "type": "date",
-                    "label": "Performance Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "curtain_time",
-                    "type": "time",
-                    "label": "Curtain Time",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "issued_by",
-                    "type": "short_text",
-                    "label": "Issued By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "snapshot_json",
-                    "type": "long_text",
-                    "label": "Snapshot Json",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "cues_count",
-                    "type": "number",
-                    "label": "Cues Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "scenes_count",
-                    "type": "number",
-                    "label": "Scenes Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "change_summary",
-                    "type": "long_text",
-                    "label": "Change Summary",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "stage_manager_signoff",
-                    "type": "short_text",
-                    "label": "Stage Manager Signoff",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Editions",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:editions",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Editions by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:editions",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Editions",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:editions",
-                                "titleField": "edition_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "calls",
-            "title": "Calls",
-            "icon": "Clapperboard",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"calls\" in FL-194 · Stage Crew Calls & Production Cues.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Calls",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-194-stage-crew-cues-app",
-                    "table": "calls",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "call_code": "call_code",
-                        "production_id": "production_id",
-                        "edition_id": "edition_id",
-                        "department": "department",
-                        "call_type": "call_type",
-                        "call_date": "call_date",
-                        "call_time": "call_time",
-                        "duration_min": "duration_min",
-                        "location": "location",
-                        "crew_member_name": "crew_member_name",
-                        "crew_role": "crew_role",
-                        "email": "email",
-                        "phone": "phone",
-                        "owner_user_id": "owner_user_id",
-                        "ack_status": "ack_status",
-                        "acknowledged_at": "acknowledged_at",
-                        "ack_note": "ack_note",
-                        "call_fee_cents": "call_fee_cents",
-                        "fee_status": "fee_status",
-                        "paid_date": "paid_date",
-                        "payment_method": "payment_method",
-                        "payment_ref": "payment_ref",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "check_in_note": "check_in_note"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-194 · Stage Crew Calls & Production Cues application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Calls",
-                    "description": "Read-only reporting view bound to SQLite table \"calls\" in FL-194 · Stage Crew Calls & Production Cues. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "call_code",
-                    "type": "short_text",
-                    "label": "Call Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "production_id",
-                    "type": "linked_record",
-                    "label": "Production",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:productions",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "edition_id",
-                    "type": "linked_record",
-                    "label": "Edition",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:editions",
-                        "displayFieldIds": [
-                            "edition_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "department",
-                    "type": "short_text",
-                    "label": "Department",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "call_type",
-                    "type": "short_text",
-                    "label": "Call Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "call_date",
-                    "type": "date",
-                    "label": "Call Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "call_time",
-                    "type": "time",
-                    "label": "Call Time",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "duration_min",
-                    "type": "number",
-                    "label": "Duration Min",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "location",
-                    "type": "short_text",
-                    "label": "Location",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "crew_member_name",
-                    "type": "short_text",
-                    "label": "Crew Member Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "crew_role",
-                    "type": "short_text",
-                    "label": "Crew Role",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "email",
-                    "type": "email",
-                    "label": "Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "phone",
-                    "type": "phone",
-                    "label": "Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "ack_status",
-                    "type": "short_text",
-                    "label": "Ack Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "acknowledged_at",
-                    "type": "short_text",
-                    "label": "Acknowledged At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "ack_note",
-                    "type": "short_text",
-                    "label": "Ack Note",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "call_fee_cents",
-                    "type": "number",
-                    "label": "Call Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "fee_status",
-                    "type": "short_text",
-                    "label": "Fee Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_date",
-                    "type": "date",
-                    "label": "Paid Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_method",
-                    "type": "short_text",
-                    "label": "Payment Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_ref",
-                    "type": "short_text",
-                    "label": "Payment Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "check_in_note",
-                    "type": "short_text",
-                    "label": "Check In Note",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Calls",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:calls",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Calls by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:calls",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Calls",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:calls",
-                                "titleField": "call_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "notes",
-            "title": "Notes",
-            "icon": "Clapperboard",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"notes\" in FL-194 · Stage Crew Calls & Production Cues.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Notes",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-194-stage-crew-cues-app",
-                    "table": "notes",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "note_code": "note_code",
-                        "production_id": "production_id",
-                        "scene_id": "scene_id",
-                        "cue_id": "cue_id",
-                        "edition_id": "edition_id",
-                        "department": "department",
-                        "category": "category",
-                        "author_name": "author_name",
-                        "author_type": "author_type",
-                        "owner_user_id": "owner_user_id",
-                        "note_text": "note_text",
-                        "resolution_note": "resolution_note",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-194 · Stage Crew Calls & Production Cues application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Notes",
-                    "description": "Read-only reporting view bound to SQLite table \"notes\" in FL-194 · Stage Crew Calls & Production Cues. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "note_code",
-                    "type": "short_text",
-                    "label": "Note Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "production_id",
-                    "type": "linked_record",
-                    "label": "Production",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:productions",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "scene_id",
-                    "type": "linked_record",
-                    "label": "Scene",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:scenes",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "cue_id",
-                    "type": "linked_record",
-                    "label": "Cue",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:cues",
-                        "displayFieldIds": [
-                            "cue_number",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "edition_id",
-                    "type": "linked_record",
-                    "label": "Edition",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:editions",
-                        "displayFieldIds": [
-                            "edition_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "department",
-                    "type": "short_text",
-                    "label": "Department",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "category",
-                    "type": "short_text",
-                    "label": "Category",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "author_name",
-                    "type": "short_text",
-                    "label": "Author Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "author_type",
-                    "type": "short_text",
-                    "label": "Author Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "note_text",
-                    "type": "short_text",
-                    "label": "Note Text",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "resolution_note",
-                    "type": "short_text",
-                    "label": "Resolution Note",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Notes",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:notes",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Notes by Category",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:notes",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Notes",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:notes",
-                                "titleField": "note_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-194-stage-crew-cues-app",
-            "name": "FL-194 · Stage Crew Calls & Production Cues",
-            "description": "Stage manager cue sequence editor, script scenes, department crew calls and acknowledgements, rehearsal notes, and immutable frozen performance running sheets.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-194-stage-crew-cues-forms",
-            "name": "FL-194 · Stage Crew Calls & Production Cues Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-194 · Stage Crew Calls & Production Cues's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-194-stage-crew-cues-app",
-                "linkedSoftnAppId": "@packApp:fl-194-stage-crew-cues-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "productions",
-                    "displayName": "Productions",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "scenes",
-                    "displayName": "Scenes",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "cues",
-                    "displayName": "Cues",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "editions",
-                    "displayName": "Editions",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "calls",
-                    "displayName": "Calls",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "notes",
-                    "displayName": "Notes",
-                    "sortOrder": 5,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_productions",
-                    "kind": "chart",
-                    "name": "Total Productions",
-                    "spec": {
-                        "formId": "@pack:productions",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_productions",
-                    "kind": "chart",
-                    "name": "Productions by Status",
-                    "spec": {
-                        "formId": "@pack:productions",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_scenes",
-                    "kind": "chart",
-                    "name": "Total Scenes",
-                    "spec": {
-                        "formId": "@pack:scenes",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_scenes",
-                    "kind": "chart",
-                    "name": "Scenes by Status",
-                    "spec": {
-                        "formId": "@pack:scenes",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_cues",
-                    "kind": "chart",
-                    "name": "Total Cues",
-                    "spec": {
-                        "formId": "@pack:cues",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_editions",
-                    "kind": "chart",
-                    "name": "Total Editions",
-                    "spec": {
-                        "formId": "@pack:editions",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Productions",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:productions",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Productions by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:productions",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Scenes",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:scenes",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Scenes by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:scenes",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Cues",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:cues",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Editions",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:editions",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "productions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "productions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "scenes",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "scenes",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "cues",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "cues",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "editions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "editions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "calls",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "calls",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "notes",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "notes",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "productions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "productions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "scenes",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "scenes",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "cues",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "cues",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "editions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "editions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "calls",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "calls",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "notes",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "notes",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-194-stage-crew-cues",
+    "name": "FL-194 · Stage Crew Calls & Production Cues (SoftN + Reports)",
+    "description": "Stage manager cue sequence editor, script scenes, department crew calls and acknowledgements, rehearsal notes, and immutable frozen performance running sheets. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-194",
+      "FL-194",
+      "stage manager",
+      "theatre production",
+      "cues",
+      "call sheets",
+      "running sheet",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "productions",
+      "title": "Productions",
+      "icon": "Clapperboard",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"productions\" in FL-194 · Stage Crew Calls & Production Cues.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Productions",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-194-stage-crew-cues-app",
+          "table": "productions",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "production_code": "production_code",
+            "title": "title",
+            "venue_name": "venue_name",
+            "stage_manager_name": "stage_manager_name",
+            "opening_date": "opening_date",
+            "closing_date": "closing_date",
+            "departments_csv": "departments_csv",
+            "cue_prefix": "cue_prefix",
+            "script_url": "script_url",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "budget_cents": "budget_cents",
+            "status": "status",
+            "risk_assessment_ref": "risk_assessment_ref"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-194 · Stage Crew Calls & Production Cues application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Productions",
+          "description": "Read-only reporting view bound to SQLite table \"productions\" in FL-194 · Stage Crew Calls & Production Cues. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "production_code",
+          "type": "short_text",
+          "label": "Production Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "venue_name",
+          "type": "short_text",
+          "label": "Venue Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "stage_manager_name",
+          "type": "short_text",
+          "label": "Stage Manager Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "opening_date",
+          "type": "date",
+          "label": "Opening Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "closing_date",
+          "type": "date",
+          "label": "Closing Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "departments_csv",
+          "type": "short_text",
+          "label": "Departments CSV",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cue_prefix",
+          "type": "short_text",
+          "label": "Cue Prefix",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "script_url",
+          "type": "url",
+          "label": "Script URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "budget_cents",
+          "type": "number",
+          "label": "Budget (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "risk_assessment_ref",
+          "type": "short_text",
+          "label": "Risk Assessment Ref",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Productions",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:productions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Productions by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:productions",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Productions",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:productions",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "scenes",
+      "title": "Scenes",
+      "icon": "Clapperboard",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"scenes\" in FL-194 · Stage Crew Calls & Production Cues.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Scenes",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-194-stage-crew-cues-app",
+          "table": "scenes",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "scene_code": "scene_code",
+            "production_id": "production_id",
+            "act_number": "act_number",
+            "scene_order": "scene_order",
+            "title": "title",
+            "script_pages": "script_pages",
+            "estimated_min": "estimated_min",
+            "notes": "notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-194 · Stage Crew Calls & Production Cues application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Scenes",
+          "description": "Read-only reporting view bound to SQLite table \"scenes\" in FL-194 · Stage Crew Calls & Production Cues. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "scene_code",
+          "type": "short_text",
+          "label": "Scene Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "production_id",
+          "type": "linked_record",
+          "label": "Production",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:productions",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "act_number",
+          "type": "number",
+          "label": "Act Number",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "scene_order",
+          "type": "number",
+          "label": "Scene Order",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "script_pages",
+          "type": "short_text",
+          "label": "Script Pages",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "estimated_min",
+          "type": "number",
+          "label": "Estimated Min",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Scenes",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:scenes",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Scenes by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:scenes",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Scenes",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:scenes",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "cues",
+      "title": "Cues",
+      "icon": "Clapperboard",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"cues\" in FL-194 · Stage Crew Calls & Production Cues.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Cues",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-194-stage-crew-cues-app",
+          "table": "cues",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "cue_uid": "cue_uid",
+            "production_id": "production_id",
+            "scene_id": "scene_id",
+            "cue_seq": "cue_seq",
+            "cue_number": "cue_number",
+            "department": "department",
+            "trigger_line": "trigger_line",
+            "action_description": "action_description",
+            "duration_sec": "duration_sec",
+            "standby_sec": "standby_sec",
+            "notes": "notes",
+            "status": "status",
+            "safety_critical": "safety_critical"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-194 · Stage Crew Calls & Production Cues application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Cues",
+          "description": "Read-only reporting view bound to SQLite table \"cues\" in FL-194 · Stage Crew Calls & Production Cues. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cue_uid",
+          "type": "short_text",
+          "label": "Cue Uid",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "production_id",
+          "type": "linked_record",
+          "label": "Production",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:productions",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "scene_id",
+          "type": "linked_record",
+          "label": "Scene",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:scenes",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "cue_seq",
+          "type": "number",
+          "label": "Cue Seq",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "cue_number",
+          "type": "short_text",
+          "label": "Cue Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "department",
+          "type": "short_text",
+          "label": "Department",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "trigger_line",
+          "type": "short_text",
+          "label": "Trigger Line",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "action_description",
+          "type": "long_text",
+          "label": "Action Description",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "duration_sec",
+          "type": "number",
+          "label": "Duration Sec",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "standby_sec",
+          "type": "number",
+          "label": "Standby Sec",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "safety_critical",
+          "type": "number",
+          "label": "Safety Critical",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Cues",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:cues",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Cues by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:cues",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Cues",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:cues",
+                "titleField": "cue_number",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "editions",
+      "title": "Editions",
+      "icon": "Clapperboard",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"editions\" in FL-194 · Stage Crew Calls & Production Cues.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Editions",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-194-stage-crew-cues-app",
+          "table": "editions",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "edition_code": "edition_code",
+            "production_id": "production_id",
+            "edition_number": "edition_number",
+            "performance_label": "performance_label",
+            "performance_date": "performance_date",
+            "curtain_time": "curtain_time",
+            "issued_by": "issued_by",
+            "snapshot_json": "snapshot_json",
+            "cues_count": "cues_count",
+            "scenes_count": "scenes_count",
+            "change_summary": "change_summary",
+            "status": "status",
+            "stage_manager_signoff": "stage_manager_signoff"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-194 · Stage Crew Calls & Production Cues application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Editions",
+          "description": "Read-only reporting view bound to SQLite table \"editions\" in FL-194 · Stage Crew Calls & Production Cues. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "edition_code",
+          "type": "short_text",
+          "label": "Edition Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "production_id",
+          "type": "linked_record",
+          "label": "Production",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:productions",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "edition_number",
+          "type": "number",
+          "label": "Edition Number",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "performance_label",
+          "type": "short_text",
+          "label": "Performance Label",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "performance_date",
+          "type": "date",
+          "label": "Performance Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "curtain_time",
+          "type": "time",
+          "label": "Curtain Time",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "issued_by",
+          "type": "short_text",
+          "label": "Issued By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "snapshot_json",
+          "type": "long_text",
+          "label": "Snapshot Json",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "cues_count",
+          "type": "number",
+          "label": "Cues Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "scenes_count",
+          "type": "number",
+          "label": "Scenes Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "change_summary",
+          "type": "long_text",
+          "label": "Change Summary",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "stage_manager_signoff",
+          "type": "short_text",
+          "label": "Stage Manager Signoff",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Editions",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:editions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Editions by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:editions",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Editions",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:editions",
+                "titleField": "edition_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "calls",
+      "title": "Calls",
+      "icon": "Clapperboard",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"calls\" in FL-194 · Stage Crew Calls & Production Cues.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Calls",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-194-stage-crew-cues-app",
+          "table": "calls",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "call_code": "call_code",
+            "production_id": "production_id",
+            "edition_id": "edition_id",
+            "department": "department",
+            "call_type": "call_type",
+            "call_date": "call_date",
+            "call_time": "call_time",
+            "duration_min": "duration_min",
+            "location": "location",
+            "crew_member_name": "crew_member_name",
+            "crew_role": "crew_role",
+            "email": "email",
+            "phone": "phone",
+            "owner_user_id": "owner_user_id",
+            "ack_status": "ack_status",
+            "acknowledged_at": "acknowledged_at",
+            "ack_note": "ack_note",
+            "call_fee_cents": "call_fee_cents",
+            "fee_status": "fee_status",
+            "paid_date": "paid_date",
+            "payment_method": "payment_method",
+            "payment_ref": "payment_ref",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "check_in_note": "check_in_note"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-194 · Stage Crew Calls & Production Cues application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Calls",
+          "description": "Read-only reporting view bound to SQLite table \"calls\" in FL-194 · Stage Crew Calls & Production Cues. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "call_code",
+          "type": "short_text",
+          "label": "Call Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "production_id",
+          "type": "linked_record",
+          "label": "Production",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:productions",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "edition_id",
+          "type": "linked_record",
+          "label": "Edition",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:editions",
+            "displayFieldIds": [
+              "edition_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "department",
+          "type": "short_text",
+          "label": "Department",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "call_type",
+          "type": "short_text",
+          "label": "Call Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "call_date",
+          "type": "date",
+          "label": "Call Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "call_time",
+          "type": "time",
+          "label": "Call Time",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "duration_min",
+          "type": "number",
+          "label": "Duration Min",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "location",
+          "type": "short_text",
+          "label": "Location",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "crew_member_name",
+          "type": "short_text",
+          "label": "Crew Member Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "crew_role",
+          "type": "short_text",
+          "label": "Crew Role",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "email",
+          "type": "email",
+          "label": "Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "phone",
+          "type": "phone",
+          "label": "Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "ack_status",
+          "type": "short_text",
+          "label": "Ack Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "acknowledged_at",
+          "type": "short_text",
+          "label": "Acknowledged At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "ack_note",
+          "type": "short_text",
+          "label": "Ack Note",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "call_fee_cents",
+          "type": "number",
+          "label": "Call Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fee_status",
+          "type": "short_text",
+          "label": "Fee Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_date",
+          "type": "date",
+          "label": "Paid Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_ref",
+          "type": "short_text",
+          "label": "Payment Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "check_in_note",
+          "type": "short_text",
+          "label": "Check In Note",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Calls",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:calls",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Calls by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:calls",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Calls",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:calls",
+                "titleField": "call_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "notes",
+      "title": "Notes",
+      "icon": "Clapperboard",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"notes\" in FL-194 · Stage Crew Calls & Production Cues.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Notes",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-194-stage-crew-cues-app",
+          "table": "notes",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "note_code": "note_code",
+            "production_id": "production_id",
+            "scene_id": "scene_id",
+            "cue_id": "cue_id",
+            "edition_id": "edition_id",
+            "department": "department",
+            "category": "category",
+            "author_name": "author_name",
+            "author_type": "author_type",
+            "owner_user_id": "owner_user_id",
+            "note_text": "note_text",
+            "resolution_note": "resolution_note",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-194 · Stage Crew Calls & Production Cues application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Notes",
+          "description": "Read-only reporting view bound to SQLite table \"notes\" in FL-194 · Stage Crew Calls & Production Cues. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "note_code",
+          "type": "short_text",
+          "label": "Note Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "production_id",
+          "type": "linked_record",
+          "label": "Production",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:productions",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "scene_id",
+          "type": "linked_record",
+          "label": "Scene",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:scenes",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "cue_id",
+          "type": "linked_record",
+          "label": "Cue",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:cues",
+            "displayFieldIds": [
+              "cue_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "edition_id",
+          "type": "linked_record",
+          "label": "Edition",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:editions",
+            "displayFieldIds": [
+              "edition_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "department",
+          "type": "short_text",
+          "label": "Department",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "author_name",
+          "type": "short_text",
+          "label": "Author Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "author_type",
+          "type": "short_text",
+          "label": "Author Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "note_text",
+          "type": "short_text",
+          "label": "Note Text",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "resolution_note",
+          "type": "short_text",
+          "label": "Resolution Note",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Notes",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:notes",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Notes by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:notes",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Notes",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:notes",
+                "titleField": "note_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-194-stage-crew-cues-app",
+      "name": "FL-194 · Stage Crew Calls & Production Cues",
+      "description": "Stage manager cue sequence editor, script scenes, department crew calls and acknowledgements, rehearsal notes, and immutable frozen performance running sheets.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-194-stage-crew-cues-forms",
+      "name": "FL-194 · Stage Crew Calls & Production Cues Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-194 · Stage Crew Calls & Production Cues's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-194-stage-crew-cues-app",
+        "linkedSoftnAppId": "@packApp:fl-194-stage-crew-cues-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "productions",
+          "displayName": "Productions",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "scenes",
+          "displayName": "Scenes",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "cues",
+          "displayName": "Cues",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "editions",
+          "displayName": "Editions",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "calls",
+          "displayName": "Calls",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "notes",
+          "displayName": "Notes",
+          "sortOrder": 5,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_productions",
+          "kind": "chart",
+          "name": "Total Productions",
+          "spec": {
+            "formId": "@pack:productions",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_productions",
+          "kind": "chart",
+          "name": "Productions by Status",
+          "spec": {
+            "formId": "@pack:productions",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_scenes",
+          "kind": "chart",
+          "name": "Total Scenes",
+          "spec": {
+            "formId": "@pack:scenes",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_scenes",
+          "kind": "chart",
+          "name": "Scenes by Status",
+          "spec": {
+            "formId": "@pack:scenes",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_cues",
+          "kind": "chart",
+          "name": "Total Cues",
+          "spec": {
+            "formId": "@pack:cues",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_editions",
+          "kind": "chart",
+          "name": "Total Editions",
+          "spec": {
+            "formId": "@pack:editions",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Productions",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:productions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Productions by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:productions",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Scenes",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:scenes",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Scenes by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:scenes",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Cues",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:cues",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Editions",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:editions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "productions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "productions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "scenes",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "scenes",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "cues",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "cues",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "editions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "editions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "calls",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "calls",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "notes",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "notes",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "productions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "productions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "scenes",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "scenes",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "cues",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "cues",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "editions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "editions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "calls",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "calls",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "notes",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "notes",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

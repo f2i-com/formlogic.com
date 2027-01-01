@@ -13,11 +13,11 @@
     "bales",
     "dispatch manifest"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-110-shearing-shed-bales.softn",
-  "softnArchiveSha256": "2486a1bd8f903da3f8bb2694e6a7f927e2c1842ff2cffd9f920d71311e38579f",
+  "softnArchiveSha256": "4167b65bad624e4cc84370ad991ab907030714c9ec986c52743e58313bf2fac6",
   "softnPackAppId": "fl-110-shearing-shed-bales-app",
   "formsPackAppId": "fl-110-shearing-shed-bales-forms",
   "priceCents": 0,
