@@ -14,11 +14,11 @@
     "returns desk",
     "uniforms"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-180-sports-equipment-issue.softn",
-  "softnArchiveSha256": "eb1bfb459b86b0a8736c247d6ec77635dd3b0e022643891f5e0999239c51e889",
+  "softnArchiveSha256": "3d6a48068f71e7204efb23cf3dd184d7cf8597a3159ec0939c6c75e840a8b0e8",
   "softnPackAppId": "fl-180-sports-equipment-issue-app",
   "formsPackAppId": "fl-180-sports-equipment-issue-forms",
   "priceCents": 0,

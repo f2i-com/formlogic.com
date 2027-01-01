@@ -1,2176 +1,2176 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-011-pool-service-rounds",
-        "name": "FL-011 · Pool Service Rounds & Customer Reports (SoftN + Reports)",
-        "description": "Pool cleaning and water test log management with suburb-grouped weekly run sheets, mobile stop cards, water chemistry readings, actual chemical dosing and charges, before-and-after photo evidence, skip-with-reason follow-up tracking (zero product charges on skipped stops), printable customer visit reports, separate equipment quote requests, and CSV exports. Includes the standalone SoftN v2 application plus 9 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-011",
-            "FL-011",
-            "pool cleaning",
-            "water test log",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "pools",
-            "title": "Pools",
-            "icon": "Waves",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"pools\" in FL-011 · Pool Service Rounds & Customer Reports.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Pools",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-011-pool-service-rounds-app",
-                    "table": "pools",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "pool_code": "pool_code",
-                        "external_ref_id": "external_ref_id",
-                        "owner_user_id": "owner_user_id",
-                        "customer_name": "customer_name",
-                        "suburb": "suburb",
-                        "street_address": "street_address",
-                        "contact_note": "contact_note",
-                        "gate_access_notes": "gate_access_notes",
-                        "pool_type": "pool_type",
-                        "volume_litres": "volume_litres",
-                        "equipment_summary": "equipment_summary",
-                        "visit_cycle": "visit_cycle",
-                        "preferred_day": "preferred_day",
-                        "service_fee_cents": "service_fee_cents",
-                        "status": "status",
-                        "last_service_date": "last_service_date"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-011 · Pool Service Rounds & Customer Reports application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Pools",
-                    "description": "Read-only reporting view bound to SQLite table \"pools\" in FL-011 · Pool Service Rounds & Customer Reports. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pool_code",
-                    "type": "short_text",
-                    "label": "Pool Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "external_ref_id",
-                    "type": "short_text",
-                    "label": "External Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "customer_name",
-                    "type": "short_text",
-                    "label": "Customer Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "suburb",
-                    "type": "short_text",
-                    "label": "Suburb",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "street_address",
-                    "type": "long_text",
-                    "label": "Street Address",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_note",
-                    "type": "short_text",
-                    "label": "Contact Note",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "gate_access_notes",
-                    "type": "long_text",
-                    "label": "Gate Access Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pool_type",
-                    "type": "short_text",
-                    "label": "Pool Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "volume_litres",
-                    "type": "number",
-                    "label": "Volume Litres",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "equipment_summary",
-                    "type": "long_text",
-                    "label": "Equipment Summary",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "visit_cycle",
-                    "type": "short_text",
-                    "label": "Visit Cycle",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "preferred_day",
-                    "type": "short_text",
-                    "label": "Preferred Day",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "service_fee_cents",
-                    "type": "number",
-                    "label": "Service Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "last_service_date",
-                    "type": "date",
-                    "label": "Last Service Date",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Pools",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:pools",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Pools by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:pools",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Pools",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:pools",
-                                "titleField": "customer_name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "rounds",
-            "title": "Rounds",
-            "icon": "Waves",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"rounds\" in FL-011 · Pool Service Rounds & Customer Reports.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Rounds",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-011-pool-service-rounds-app",
-                    "table": "rounds",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "round_code": "round_code",
-                        "name": "name",
-                        "suburb_zone": "suburb_zone",
-                        "service_day": "service_day",
-                        "technician_name": "technician_name",
-                        "active": "active",
-                        "notes": "notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-011 · Pool Service Rounds & Customer Reports application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Rounds",
-                    "description": "Read-only reporting view bound to SQLite table \"rounds\" in FL-011 · Pool Service Rounds & Customer Reports. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "round_code",
-                    "type": "short_text",
-                    "label": "Round Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "suburb_zone",
-                    "type": "short_text",
-                    "label": "Suburb Zone",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "service_day",
-                    "type": "short_text",
-                    "label": "Service Day",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "technician_name",
-                    "type": "short_text",
-                    "label": "Technician Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "active",
-                    "type": "number",
-                    "label": "Active",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Rounds",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:rounds",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Rounds",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:rounds",
-                                "titleField": "name",
-                                "limit": 10
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "supplies",
-            "title": "Supplies",
-            "icon": "Waves",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"supplies\" in FL-011 · Pool Service Rounds & Customer Reports.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Supplies",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-011-pool-service-rounds-app",
-                    "table": "supplies",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "sku": "sku",
-                        "name": "name",
-                        "category": "category",
-                        "unit_label": "unit_label",
-                        "unit_price_cents": "unit_price_cents",
-                        "stock_qty_tenths": "stock_qty_tenths",
-                        "active": "active"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-011 · Pool Service Rounds & Customer Reports application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Supplies",
-                    "description": "Read-only reporting view bound to SQLite table \"supplies\" in FL-011 · Pool Service Rounds & Customer Reports. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "sku",
-                    "type": "short_text",
-                    "label": "SKU",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "category",
-                    "type": "short_text",
-                    "label": "Category",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_label",
-                    "type": "short_text",
-                    "label": "Unit Label",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_price_cents",
-                    "type": "number",
-                    "label": "Unit Price (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "stock_qty_tenths",
-                    "type": "number",
-                    "label": "Stock Qty Tenths",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "active",
-                    "type": "number",
-                    "label": "Active",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Supplies",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:supplies",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Supplies by Category",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:supplies",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Supplies",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:supplies",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "sku"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "visits",
-            "title": "Visits",
-            "icon": "Waves",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"visits\" in FL-011 · Pool Service Rounds & Customer Reports.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Visits",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-011-pool-service-rounds-app",
-                    "table": "visits",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "visit_ref": "visit_ref",
-                        "owner_user_id": "owner_user_id",
-                        "pool_id": "pool_id",
-                        "round_id": "round_id",
-                        "scheduled_date": "scheduled_date",
-                        "stop_order": "stop_order",
-                        "technician_name": "technician_name",
-                        "status": "status",
-                        "started_at": "started_at",
-                        "completed_at": "completed_at",
-                        "skipped_at": "skipped_at",
-                        "skip_reason_code": "skip_reason_code",
-                        "skip_reason_note": "skip_reason_note",
-                        "follow_up_date": "follow_up_date",
-                        "follow_up_visit_id": "follow_up_visit_id",
-                        "checklist_json": "checklist_json",
-                        "before_photo_data": "before_photo_data",
-                        "after_photo_data": "after_photo_data",
-                        "technician_notes": "technician_notes",
-                        "service_fee_cents": "service_fee_cents",
-                        "before_photo_caption": "before_photo_caption",
-                        "after_photo_caption": "after_photo_caption",
-                        "customer_report_sent_at": "customer_report_sent_at"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-011 · Pool Service Rounds & Customer Reports application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Visits",
-                    "description": "Read-only reporting view bound to SQLite table \"visits\" in FL-011 · Pool Service Rounds & Customer Reports. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "visit_ref",
-                    "type": "short_text",
-                    "label": "Visit Ref",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pool_id",
-                    "type": "linked_record",
-                    "label": "Pool",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:pools",
-                        "displayFieldIds": [
-                            "customer_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "round_id",
-                    "type": "linked_record",
-                    "label": "Round",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:rounds",
-                        "displayFieldIds": [
-                            "name"
-                        ]
-                    }
-                },
-                {
-                    "id": "scheduled_date",
-                    "type": "date",
-                    "label": "Scheduled Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "stop_order",
-                    "type": "number",
-                    "label": "Stop Order",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "technician_name",
-                    "type": "short_text",
-                    "label": "Technician Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "started_at",
-                    "type": "short_text",
-                    "label": "Started At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "completed_at",
-                    "type": "short_text",
-                    "label": "Completed At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "skipped_at",
-                    "type": "short_text",
-                    "label": "Skipped At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "skip_reason_code",
-                    "type": "long_text",
-                    "label": "Skip Reason Code",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "skip_reason_note",
-                    "type": "long_text",
-                    "label": "Skip Reason Note",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "follow_up_date",
-                    "type": "date",
-                    "label": "Follow Up Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "follow_up_visit_id",
-                    "type": "short_text",
-                    "label": "Follow Up Visit",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "checklist_json",
-                    "type": "long_text",
-                    "label": "Checklist Json",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "before_photo_data",
-                    "type": "short_text",
-                    "label": "Before Photo Data",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "after_photo_data",
-                    "type": "short_text",
-                    "label": "After Photo Data",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "technician_notes",
-                    "type": "long_text",
-                    "label": "Technician Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "service_fee_cents",
-                    "type": "number",
-                    "label": "Service Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "before_photo_caption",
-                    "type": "short_text",
-                    "label": "Before Photo Caption",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "after_photo_caption",
-                    "type": "short_text",
-                    "label": "After Photo Caption",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "customer_report_sent_at",
-                    "type": "short_text",
-                    "label": "Customer Report Sent At",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Visits",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:visits",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Visits by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:visits",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Visits",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:visits",
-                                "titleField": "visit_ref",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "readings",
-            "title": "Readings",
-            "icon": "Waves",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"readings\" in FL-011 · Pool Service Rounds & Customer Reports.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Readings",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-011-pool-service-rounds-app",
-                    "table": "readings",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "visit_id": "visit_id",
-                        "pool_id": "pool_id",
-                        "ph_tenths": "ph_tenths",
-                        "free_chlorine_tenths": "free_chlorine_tenths",
-                        "total_alkalinity_ppm": "total_alkalinity_ppm",
-                        "stabiliser_ppm": "stabiliser_ppm",
-                        "temp_c_tenths": "temp_c_tenths",
-                        "water_clarity": "water_clarity",
-                        "recorded_at": "recorded_at"
-                    },
-                    "createdAtColumn": null,
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-011 · Pool Service Rounds & Customer Reports application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Readings",
-                    "description": "Read-only reporting view bound to SQLite table \"readings\" in FL-011 · Pool Service Rounds & Customer Reports. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "visit_id",
-                    "type": "linked_record",
-                    "label": "Visit",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:visits",
-                        "displayFieldIds": [
-                            "visit_ref",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "pool_id",
-                    "type": "linked_record",
-                    "label": "Pool",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:pools",
-                        "displayFieldIds": [
-                            "customer_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "ph_tenths",
-                    "type": "number",
-                    "label": "Ph Tenths",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "free_chlorine_tenths",
-                    "type": "number",
-                    "label": "Free Chlorine Tenths",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "total_alkalinity_ppm",
-                    "type": "number",
-                    "label": "Total Alkalinity Ppm",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "stabiliser_ppm",
-                    "type": "number",
-                    "label": "Stabiliser Ppm",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "temp_c_tenths",
-                    "type": "number",
-                    "label": "Temp C Tenths",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "water_clarity",
-                    "type": "short_text",
-                    "label": "Water Clarity",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_at",
-                    "type": "short_text",
-                    "label": "Recorded At",
-                    "required": true,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Readings",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:readings",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Readings",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:readings",
-                                "titleField": "ph_tenths",
-                                "limit": 10,
-                                "subtitleField": "free_chlorine_tenths"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "visit-supplies",
-            "title": "Visit Supplies",
-            "icon": "Waves",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"visit_supplies\" in FL-011 · Pool Service Rounds & Customer Reports.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Visit Supplies",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-011-pool-service-rounds-app",
-                    "table": "visit_supplies",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "visit_id": "visit_id",
-                        "supply_id": "supply_id",
-                        "supply_name": "supply_name",
-                        "unit_label": "unit_label",
-                        "qty_tenths": "qty_tenths",
-                        "unit_price_cents": "unit_price_cents",
-                        "line_total_cents": "line_total_cents"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-011 · Pool Service Rounds & Customer Reports application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Visit Supplies",
-                    "description": "Read-only reporting view bound to SQLite table \"visit_supplies\" in FL-011 · Pool Service Rounds & Customer Reports. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "visit_id",
-                    "type": "linked_record",
-                    "label": "Visit",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:visits",
-                        "displayFieldIds": [
-                            "visit_ref",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "supply_id",
-                    "type": "linked_record",
-                    "label": "Supply",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:supplies",
-                        "displayFieldIds": [
-                            "name",
-                            "sku"
-                        ]
-                    }
-                },
-                {
-                    "id": "supply_name",
-                    "type": "short_text",
-                    "label": "Supply Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_label",
-                    "type": "short_text",
-                    "label": "Unit Label",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "qty_tenths",
-                    "type": "number",
-                    "label": "Qty Tenths",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_price_cents",
-                    "type": "number",
-                    "label": "Unit Price (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "line_total_cents",
-                    "type": "number",
-                    "label": "Line Total (Cents)",
-                    "required": true,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Visit Supplies",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:visit-supplies",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Visit Supplies",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:visit-supplies",
-                                "titleField": "supply_name",
-                                "limit": 10,
-                                "subtitleField": "unit_label"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "charges",
-            "title": "Charges",
-            "icon": "Waves",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"charges\" in FL-011 · Pool Service Rounds & Customer Reports.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Charges",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-011-pool-service-rounds-app",
-                    "table": "charges",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "visit_id": "visit_id",
-                        "charge_type": "charge_type",
-                        "description": "description",
-                        "amount_cents": "amount_cents",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-011 · Pool Service Rounds & Customer Reports application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Charges",
-                    "description": "Read-only reporting view bound to SQLite table \"charges\" in FL-011 · Pool Service Rounds & Customer Reports. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "visit_id",
-                    "type": "linked_record",
-                    "label": "Visit",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:visits",
-                        "displayFieldIds": [
-                            "visit_ref",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "charge_type",
-                    "type": "short_text",
-                    "label": "Charge Type",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "description",
-                    "type": "long_text",
-                    "label": "Description",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Charges",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:charges",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Charges by Charge Type",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:charges",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "charge_type",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Charges",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:charges",
-                                "titleField": "charge_type",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "payments",
-            "title": "Payments",
-            "icon": "Waves",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-011 · Pool Service Rounds & Customer Reports.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Payments",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-011-pool-service-rounds-app",
-                    "table": "payments",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "visit_id": "visit_id",
-                        "method": "method",
-                        "amount_cents": "amount_cents",
-                        "reference": "reference",
-                        "recorded_by": "recorded_by",
-                        "received_at": "received_at"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-011 · Pool Service Rounds & Customer Reports application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Payments",
-                    "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-011 · Pool Service Rounds & Customer Reports. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "visit_id",
-                    "type": "linked_record",
-                    "label": "Visit",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:visits",
-                        "displayFieldIds": [
-                            "visit_ref",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "method",
-                    "type": "short_text",
-                    "label": "Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "reference",
-                    "type": "short_text",
-                    "label": "Reference",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "received_at",
-                    "type": "short_text",
-                    "label": "Received At",
-                    "required": true,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:payments",
-                                "titleField": "reference",
-                                "limit": 10
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "equipment-quotes",
-            "title": "Equipment Quotes",
-            "icon": "Waves",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"equipment_quotes\" in FL-011 · Pool Service Rounds & Customer Reports.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Equipment Quotes",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-011-pool-service-rounds-app",
-                    "table": "equipment_quotes",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "quote_ref": "quote_ref",
-                        "owner_user_id": "owner_user_id",
-                        "pool_id": "pool_id",
-                        "visit_id": "visit_id",
-                        "requested_by": "requested_by",
-                        "equipment_item": "equipment_item",
-                        "issue_description": "issue_description",
-                        "estimated_cents": "estimated_cents",
-                        "status": "status",
-                        "quote_notes": "quote_notes",
-                        "quote_valid_until": "quote_valid_until"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-011 · Pool Service Rounds & Customer Reports application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Equipment Quotes",
-                    "description": "Read-only reporting view bound to SQLite table \"equipment_quotes\" in FL-011 · Pool Service Rounds & Customer Reports. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "quote_ref",
-                    "type": "short_text",
-                    "label": "Quote Ref",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pool_id",
-                    "type": "linked_record",
-                    "label": "Pool",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:pools",
-                        "displayFieldIds": [
-                            "customer_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "visit_id",
-                    "type": "linked_record",
-                    "label": "Visit",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:visits",
-                        "displayFieldIds": [
-                            "visit_ref",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "requested_by",
-                    "type": "short_text",
-                    "label": "Requested By",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "equipment_item",
-                    "type": "short_text",
-                    "label": "Equipment Item",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "issue_description",
-                    "type": "long_text",
-                    "label": "Issue Description",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "estimated_cents",
-                    "type": "number",
-                    "label": "Estimated (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "quote_notes",
-                    "type": "long_text",
-                    "label": "Quote Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "quote_valid_until",
-                    "type": "short_text",
-                    "label": "Quote Valid Until",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Equipment Quotes",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:equipment-quotes",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Equipment Quotes by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:equipment-quotes",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Equipment Quotes",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:equipment-quotes",
-                                "titleField": "quote_ref",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-011-pool-service-rounds-app",
-            "name": "FL-011 · Pool Service Rounds & Customer Reports",
-            "description": "Pool cleaning and water test log management with suburb-grouped weekly run sheets, mobile stop cards, water chemistry readings, actual chemical dosing and charges, before-and-after photo evidence, skip-with-reason follow-up tracking (zero product charges on skipped stops), printable customer visit reports, separate equipment quote requests, and CSV exports.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-011-pool-service-rounds-forms",
-            "name": "FL-011 · Pool Service Rounds & Customer Reports Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-011 · Pool Service Rounds & Customer Reports's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-011-pool-service-rounds-app",
-                "linkedSoftnAppId": "@packApp:fl-011-pool-service-rounds-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "pools",
-                    "displayName": "Pools",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "rounds",
-                    "displayName": "Rounds",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "supplies",
-                    "displayName": "Supplies",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "visits",
-                    "displayName": "Visits",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "readings",
-                    "displayName": "Readings",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "visit-supplies",
-                    "displayName": "Visit Supplies",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "charges",
-                    "displayName": "Charges",
-                    "sortOrder": 6,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "payments",
-                    "displayName": "Payments",
-                    "sortOrder": 7,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "equipment-quotes",
-                    "displayName": "Equipment Quotes",
-                    "sortOrder": 8,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_pools",
-                    "kind": "chart",
-                    "name": "Total Pools",
-                    "spec": {
-                        "formId": "@pack:pools",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_pools",
-                    "kind": "chart",
-                    "name": "Pools by Status",
-                    "spec": {
-                        "formId": "@pack:pools",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_rounds",
-                    "kind": "chart",
-                    "name": "Total Rounds",
-                    "spec": {
-                        "formId": "@pack:rounds",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "kpi_supplies",
-                    "kind": "chart",
-                    "name": "Total Supplies",
-                    "spec": {
-                        "formId": "@pack:supplies",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_visits",
-                    "kind": "chart",
-                    "name": "Total Visits",
-                    "spec": {
-                        "formId": "@pack:visits",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Pools",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:pools",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Pools by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:pools",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Rounds",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:rounds",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Supplies",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:supplies",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Visits",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:visits",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "pools",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "pools",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "rounds",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "rounds",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "supplies",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "supplies",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "visits",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "visits",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "readings",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "readings",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "visit-supplies",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "visit-supplies",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "charges",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "charges",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "equipment-quotes",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "equipment-quotes",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "pools",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "pools",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "rounds",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "rounds",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "supplies",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "supplies",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "visits",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "visits",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "readings",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "readings",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "visit-supplies",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "visit-supplies",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "charges",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "charges",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "equipment-quotes",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "equipment-quotes",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-011-pool-service-rounds",
+    "name": "FL-011 · Pool Service Rounds & Customer Reports (SoftN + Reports)",
+    "description": "Pool cleaning and water test log management with suburb-grouped weekly run sheets, mobile stop cards, water chemistry readings, actual chemical dosing and charges, before-and-after photo evidence, skip-with-reason follow-up tracking (zero product charges on skipped stops), printable customer visit reports, separate equipment quote requests, and CSV exports. Includes the standalone SoftN v2 application plus 9 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-011",
+      "FL-011",
+      "pool cleaning",
+      "water test log",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "pools",
+      "title": "Pools",
+      "icon": "Waves",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"pools\" in FL-011 · Pool Service Rounds & Customer Reports.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Pools",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-011-pool-service-rounds-app",
+          "table": "pools",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "pool_code": "pool_code",
+            "external_ref_id": "external_ref_id",
+            "owner_user_id": "owner_user_id",
+            "customer_name": "customer_name",
+            "suburb": "suburb",
+            "street_address": "street_address",
+            "contact_note": "contact_note",
+            "gate_access_notes": "gate_access_notes",
+            "pool_type": "pool_type",
+            "volume_litres": "volume_litres",
+            "equipment_summary": "equipment_summary",
+            "visit_cycle": "visit_cycle",
+            "preferred_day": "preferred_day",
+            "service_fee_cents": "service_fee_cents",
+            "status": "status",
+            "last_service_date": "last_service_date"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-011 · Pool Service Rounds & Customer Reports application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Pools",
+          "description": "Read-only reporting view bound to SQLite table \"pools\" in FL-011 · Pool Service Rounds & Customer Reports. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pool_code",
+          "type": "short_text",
+          "label": "Pool Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "external_ref_id",
+          "type": "short_text",
+          "label": "External Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "customer_name",
+          "type": "short_text",
+          "label": "Customer Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "suburb",
+          "type": "short_text",
+          "label": "Suburb",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "street_address",
+          "type": "long_text",
+          "label": "Street Address",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_note",
+          "type": "short_text",
+          "label": "Contact Note",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gate_access_notes",
+          "type": "long_text",
+          "label": "Gate Access Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pool_type",
+          "type": "short_text",
+          "label": "Pool Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "volume_litres",
+          "type": "number",
+          "label": "Volume Litres",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "equipment_summary",
+          "type": "long_text",
+          "label": "Equipment Summary",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "visit_cycle",
+          "type": "short_text",
+          "label": "Visit Cycle",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "preferred_day",
+          "type": "short_text",
+          "label": "Preferred Day",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "service_fee_cents",
+          "type": "number",
+          "label": "Service Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "last_service_date",
+          "type": "date",
+          "label": "Last Service Date",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Pools",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:pools",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Pools by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:pools",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Pools",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:pools",
+                "titleField": "customer_name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "rounds",
+      "title": "Rounds",
+      "icon": "Waves",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"rounds\" in FL-011 · Pool Service Rounds & Customer Reports.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Rounds",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-011-pool-service-rounds-app",
+          "table": "rounds",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "round_code": "round_code",
+            "name": "name",
+            "suburb_zone": "suburb_zone",
+            "service_day": "service_day",
+            "technician_name": "technician_name",
+            "active": "active",
+            "notes": "notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-011 · Pool Service Rounds & Customer Reports application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Rounds",
+          "description": "Read-only reporting view bound to SQLite table \"rounds\" in FL-011 · Pool Service Rounds & Customer Reports. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "round_code",
+          "type": "short_text",
+          "label": "Round Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "suburb_zone",
+          "type": "short_text",
+          "label": "Suburb Zone",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "service_day",
+          "type": "short_text",
+          "label": "Service Day",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "technician_name",
+          "type": "short_text",
+          "label": "Technician Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "active",
+          "type": "number",
+          "label": "Active",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Rounds",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:rounds",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Rounds",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:rounds",
+                "titleField": "name",
+                "limit": 10
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "supplies",
+      "title": "Supplies",
+      "icon": "Waves",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"supplies\" in FL-011 · Pool Service Rounds & Customer Reports.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Supplies",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-011-pool-service-rounds-app",
+          "table": "supplies",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "sku": "sku",
+            "name": "name",
+            "category": "category",
+            "unit_label": "unit_label",
+            "unit_price_cents": "unit_price_cents",
+            "stock_qty_tenths": "stock_qty_tenths",
+            "active": "active"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-011 · Pool Service Rounds & Customer Reports application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Supplies",
+          "description": "Read-only reporting view bound to SQLite table \"supplies\" in FL-011 · Pool Service Rounds & Customer Reports. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "sku",
+          "type": "short_text",
+          "label": "SKU",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_label",
+          "type": "short_text",
+          "label": "Unit Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_price_cents",
+          "type": "number",
+          "label": "Unit Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "stock_qty_tenths",
+          "type": "number",
+          "label": "Stock Qty Tenths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "active",
+          "type": "number",
+          "label": "Active",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Supplies",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:supplies",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Supplies by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:supplies",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Supplies",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:supplies",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "sku"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "visits",
+      "title": "Visits",
+      "icon": "Waves",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"visits\" in FL-011 · Pool Service Rounds & Customer Reports.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Visits",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-011-pool-service-rounds-app",
+          "table": "visits",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "visit_ref": "visit_ref",
+            "owner_user_id": "owner_user_id",
+            "pool_id": "pool_id",
+            "round_id": "round_id",
+            "scheduled_date": "scheduled_date",
+            "stop_order": "stop_order",
+            "technician_name": "technician_name",
+            "status": "status",
+            "started_at": "started_at",
+            "completed_at": "completed_at",
+            "skipped_at": "skipped_at",
+            "skip_reason_code": "skip_reason_code",
+            "skip_reason_note": "skip_reason_note",
+            "follow_up_date": "follow_up_date",
+            "follow_up_visit_id": "follow_up_visit_id",
+            "checklist_json": "checklist_json",
+            "before_photo_data": "before_photo_data",
+            "after_photo_data": "after_photo_data",
+            "technician_notes": "technician_notes",
+            "service_fee_cents": "service_fee_cents",
+            "before_photo_caption": "before_photo_caption",
+            "after_photo_caption": "after_photo_caption",
+            "customer_report_sent_at": "customer_report_sent_at"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-011 · Pool Service Rounds & Customer Reports application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Visits",
+          "description": "Read-only reporting view bound to SQLite table \"visits\" in FL-011 · Pool Service Rounds & Customer Reports. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "visit_ref",
+          "type": "short_text",
+          "label": "Visit Ref",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pool_id",
+          "type": "linked_record",
+          "label": "Pool",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:pools",
+            "displayFieldIds": [
+              "customer_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "round_id",
+          "type": "linked_record",
+          "label": "Round",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:rounds",
+            "displayFieldIds": [
+              "name"
+            ]
+          }
+        },
+        {
+          "id": "scheduled_date",
+          "type": "date",
+          "label": "Scheduled Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "stop_order",
+          "type": "number",
+          "label": "Stop Order",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "technician_name",
+          "type": "short_text",
+          "label": "Technician Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "started_at",
+          "type": "short_text",
+          "label": "Started At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "completed_at",
+          "type": "short_text",
+          "label": "Completed At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "skipped_at",
+          "type": "short_text",
+          "label": "Skipped At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "skip_reason_code",
+          "type": "long_text",
+          "label": "Skip Reason Code",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "skip_reason_note",
+          "type": "long_text",
+          "label": "Skip Reason Note",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "follow_up_date",
+          "type": "date",
+          "label": "Follow Up Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "follow_up_visit_id",
+          "type": "short_text",
+          "label": "Follow Up Visit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "checklist_json",
+          "type": "long_text",
+          "label": "Checklist Json",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "before_photo_data",
+          "type": "short_text",
+          "label": "Before Photo Data",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "after_photo_data",
+          "type": "short_text",
+          "label": "After Photo Data",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "technician_notes",
+          "type": "long_text",
+          "label": "Technician Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "service_fee_cents",
+          "type": "number",
+          "label": "Service Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "before_photo_caption",
+          "type": "short_text",
+          "label": "Before Photo Caption",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "after_photo_caption",
+          "type": "short_text",
+          "label": "After Photo Caption",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "customer_report_sent_at",
+          "type": "short_text",
+          "label": "Customer Report Sent At",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Visits",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:visits",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Visits by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:visits",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Visits",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:visits",
+                "titleField": "visit_ref",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "readings",
+      "title": "Readings",
+      "icon": "Waves",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"readings\" in FL-011 · Pool Service Rounds & Customer Reports.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Readings",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-011-pool-service-rounds-app",
+          "table": "readings",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "visit_id": "visit_id",
+            "pool_id": "pool_id",
+            "ph_tenths": "ph_tenths",
+            "free_chlorine_tenths": "free_chlorine_tenths",
+            "total_alkalinity_ppm": "total_alkalinity_ppm",
+            "stabiliser_ppm": "stabiliser_ppm",
+            "temp_c_tenths": "temp_c_tenths",
+            "water_clarity": "water_clarity",
+            "recorded_at": "recorded_at"
+          },
+          "createdAtColumn": null,
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-011 · Pool Service Rounds & Customer Reports application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Readings",
+          "description": "Read-only reporting view bound to SQLite table \"readings\" in FL-011 · Pool Service Rounds & Customer Reports. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "visit_id",
+          "type": "linked_record",
+          "label": "Visit",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:visits",
+            "displayFieldIds": [
+              "visit_ref",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "pool_id",
+          "type": "linked_record",
+          "label": "Pool",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:pools",
+            "displayFieldIds": [
+              "customer_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "ph_tenths",
+          "type": "number",
+          "label": "Ph Tenths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "free_chlorine_tenths",
+          "type": "number",
+          "label": "Free Chlorine Tenths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_alkalinity_ppm",
+          "type": "number",
+          "label": "Total Alkalinity Ppm",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "stabiliser_ppm",
+          "type": "number",
+          "label": "Stabiliser Ppm",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "temp_c_tenths",
+          "type": "number",
+          "label": "Temp C Tenths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "water_clarity",
+          "type": "short_text",
+          "label": "Water Clarity",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_at",
+          "type": "short_text",
+          "label": "Recorded At",
+          "required": true,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Readings",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:readings",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Readings",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:readings",
+                "titleField": "ph_tenths",
+                "limit": 10,
+                "subtitleField": "free_chlorine_tenths"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "visit-supplies",
+      "title": "Visit Supplies",
+      "icon": "Waves",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"visit_supplies\" in FL-011 · Pool Service Rounds & Customer Reports.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Visit Supplies",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-011-pool-service-rounds-app",
+          "table": "visit_supplies",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "visit_id": "visit_id",
+            "supply_id": "supply_id",
+            "supply_name": "supply_name",
+            "unit_label": "unit_label",
+            "qty_tenths": "qty_tenths",
+            "unit_price_cents": "unit_price_cents",
+            "line_total_cents": "line_total_cents"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-011 · Pool Service Rounds & Customer Reports application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Visit Supplies",
+          "description": "Read-only reporting view bound to SQLite table \"visit_supplies\" in FL-011 · Pool Service Rounds & Customer Reports. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "visit_id",
+          "type": "linked_record",
+          "label": "Visit",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:visits",
+            "displayFieldIds": [
+              "visit_ref",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "supply_id",
+          "type": "linked_record",
+          "label": "Supply",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:supplies",
+            "displayFieldIds": [
+              "name",
+              "sku"
+            ]
+          }
+        },
+        {
+          "id": "supply_name",
+          "type": "short_text",
+          "label": "Supply Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "unit_label",
+          "type": "short_text",
+          "label": "Unit Label",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "qty_tenths",
+          "type": "number",
+          "label": "Qty Tenths",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "unit_price_cents",
+          "type": "number",
+          "label": "Unit Price (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "line_total_cents",
+          "type": "number",
+          "label": "Line Total (Cents)",
+          "required": true,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Visit Supplies",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:visit-supplies",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Visit Supplies",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:visit-supplies",
+                "titleField": "supply_name",
+                "limit": 10,
+                "subtitleField": "unit_label"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "charges",
+      "title": "Charges",
+      "icon": "Waves",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"charges\" in FL-011 · Pool Service Rounds & Customer Reports.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Charges",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-011-pool-service-rounds-app",
+          "table": "charges",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "visit_id": "visit_id",
+            "charge_type": "charge_type",
+            "description": "description",
+            "amount_cents": "amount_cents",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-011 · Pool Service Rounds & Customer Reports application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Charges",
+          "description": "Read-only reporting view bound to SQLite table \"charges\" in FL-011 · Pool Service Rounds & Customer Reports. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "visit_id",
+          "type": "linked_record",
+          "label": "Visit",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:visits",
+            "displayFieldIds": [
+              "visit_ref",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "charge_type",
+          "type": "short_text",
+          "label": "Charge Type",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "description",
+          "type": "long_text",
+          "label": "Description",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Charges",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:charges",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Charges by Charge Type",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:charges",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "charge_type",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Charges",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:charges",
+                "titleField": "charge_type",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "payments",
+      "title": "Payments",
+      "icon": "Waves",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-011 · Pool Service Rounds & Customer Reports.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Payments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-011-pool-service-rounds-app",
+          "table": "payments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "visit_id": "visit_id",
+            "method": "method",
+            "amount_cents": "amount_cents",
+            "reference": "reference",
+            "recorded_by": "recorded_by",
+            "received_at": "received_at"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-011 · Pool Service Rounds & Customer Reports application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Payments",
+          "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-011 · Pool Service Rounds & Customer Reports. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "visit_id",
+          "type": "linked_record",
+          "label": "Visit",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:visits",
+            "displayFieldIds": [
+              "visit_ref",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "method",
+          "type": "short_text",
+          "label": "Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "reference",
+          "type": "short_text",
+          "label": "Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "received_at",
+          "type": "short_text",
+          "label": "Received At",
+          "required": true,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Payments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Payments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:payments",
+                "titleField": "reference",
+                "limit": 10
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "equipment-quotes",
+      "title": "Equipment Quotes",
+      "icon": "Waves",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"equipment_quotes\" in FL-011 · Pool Service Rounds & Customer Reports.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Equipment Quotes",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-011-pool-service-rounds-app",
+          "table": "equipment_quotes",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "quote_ref": "quote_ref",
+            "owner_user_id": "owner_user_id",
+            "pool_id": "pool_id",
+            "visit_id": "visit_id",
+            "requested_by": "requested_by",
+            "equipment_item": "equipment_item",
+            "issue_description": "issue_description",
+            "estimated_cents": "estimated_cents",
+            "status": "status",
+            "quote_notes": "quote_notes",
+            "quote_valid_until": "quote_valid_until"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-011 · Pool Service Rounds & Customer Reports application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Equipment Quotes",
+          "description": "Read-only reporting view bound to SQLite table \"equipment_quotes\" in FL-011 · Pool Service Rounds & Customer Reports. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "quote_ref",
+          "type": "short_text",
+          "label": "Quote Ref",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pool_id",
+          "type": "linked_record",
+          "label": "Pool",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:pools",
+            "displayFieldIds": [
+              "customer_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "visit_id",
+          "type": "linked_record",
+          "label": "Visit",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:visits",
+            "displayFieldIds": [
+              "visit_ref",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "requested_by",
+          "type": "short_text",
+          "label": "Requested By",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "equipment_item",
+          "type": "short_text",
+          "label": "Equipment Item",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "issue_description",
+          "type": "long_text",
+          "label": "Issue Description",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "estimated_cents",
+          "type": "number",
+          "label": "Estimated (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "quote_notes",
+          "type": "long_text",
+          "label": "Quote Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "quote_valid_until",
+          "type": "short_text",
+          "label": "Quote Valid Until",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Equipment Quotes",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:equipment-quotes",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Equipment Quotes by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:equipment-quotes",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Equipment Quotes",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:equipment-quotes",
+                "titleField": "quote_ref",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-011-pool-service-rounds-app",
+      "name": "FL-011 · Pool Service Rounds & Customer Reports",
+      "description": "Pool cleaning and water test log management with suburb-grouped weekly run sheets, mobile stop cards, water chemistry readings, actual chemical dosing and charges, before-and-after photo evidence, skip-with-reason follow-up tracking (zero product charges on skipped stops), printable customer visit reports, separate equipment quote requests, and CSV exports.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-011-pool-service-rounds-forms",
+      "name": "FL-011 · Pool Service Rounds & Customer Reports Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-011 · Pool Service Rounds & Customer Reports's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-011-pool-service-rounds-app",
+        "linkedSoftnAppId": "@packApp:fl-011-pool-service-rounds-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "pools",
+          "displayName": "Pools",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "rounds",
+          "displayName": "Rounds",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "supplies",
+          "displayName": "Supplies",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "visits",
+          "displayName": "Visits",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "readings",
+          "displayName": "Readings",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "visit-supplies",
+          "displayName": "Visit Supplies",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "charges",
+          "displayName": "Charges",
+          "sortOrder": 6,
+          "isVisible": true
+        },
+        {
+          "packFormId": "payments",
+          "displayName": "Payments",
+          "sortOrder": 7,
+          "isVisible": true
+        },
+        {
+          "packFormId": "equipment-quotes",
+          "displayName": "Equipment Quotes",
+          "sortOrder": 8,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_pools",
+          "kind": "chart",
+          "name": "Total Pools",
+          "spec": {
+            "formId": "@pack:pools",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_pools",
+          "kind": "chart",
+          "name": "Pools by Status",
+          "spec": {
+            "formId": "@pack:pools",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_rounds",
+          "kind": "chart",
+          "name": "Total Rounds",
+          "spec": {
+            "formId": "@pack:rounds",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "kpi_supplies",
+          "kind": "chart",
+          "name": "Total Supplies",
+          "spec": {
+            "formId": "@pack:supplies",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_visits",
+          "kind": "chart",
+          "name": "Total Visits",
+          "spec": {
+            "formId": "@pack:visits",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Pools",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:pools",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Pools by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:pools",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Rounds",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:rounds",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Supplies",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:supplies",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Visits",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:visits",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "pools",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "pools",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "rounds",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "rounds",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "supplies",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "supplies",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "visits",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "visits",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "readings",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "readings",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "visit-supplies",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "visit-supplies",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "charges",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "charges",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "equipment-quotes",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "equipment-quotes",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "pools",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "pools",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "rounds",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "rounds",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "supplies",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "supplies",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "visits",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "visits",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "readings",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "readings",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "visit-supplies",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "visit-supplies",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "charges",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "charges",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "equipment-quotes",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "equipment-quotes",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

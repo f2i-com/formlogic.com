@@ -1,2330 +1,2330 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-014-pest-control-visits",
-        "name": "FL-014 · Pest Control Visit & Treatment History (SoftN + Reports)",
-        "description": "Pest management property floor-plan sketches, inspection point observations, chemical treatment logs, automatic carry-forward of inaccessible zones onto the next visit sheet, and room-and-date customer treatment history. Includes the standalone SoftN v2 application plus 9 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-014",
-            "FL-014",
-            "exterminator",
-            "pest inspection",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "sites",
-            "title": "Sites",
-            "icon": "Shield",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"sites\" in FL-014 · Pest Control Visit & Treatment History.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Sites",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-014-pest-control-visits-app",
-                    "table": "sites",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "site_code": "site_code",
-                        "external_ref_id": "external_ref_id",
-                        "site_name": "site_name",
-                        "property_type": "property_type",
-                        "customer_name": "customer_name",
-                        "customer_contact": "customer_contact",
-                        "customer_user_id": "customer_user_id",
-                        "address": "address",
-                        "suburb": "suburb",
-                        "access_notes": "access_notes",
-                        "status": "status",
-                        "customer_ref": "customer_ref"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-014 · Pest Control Visit & Treatment History application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Sites",
-                    "description": "Read-only reporting view bound to SQLite table \"sites\" in FL-014 · Pest Control Visit & Treatment History. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "site_code",
-                    "type": "short_text",
-                    "label": "Site Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "external_ref_id",
-                    "type": "short_text",
-                    "label": "External Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "site_name",
-                    "type": "short_text",
-                    "label": "Site Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "property_type",
-                    "type": "short_text",
-                    "label": "Property Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "customer_name",
-                    "type": "short_text",
-                    "label": "Customer Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "customer_contact",
-                    "type": "short_text",
-                    "label": "Customer Contact",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "customer_user_id",
-                    "type": "short_text",
-                    "label": "Customer User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "address",
-                    "type": "long_text",
-                    "label": "Address",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "suburb",
-                    "type": "short_text",
-                    "label": "Suburb",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "access_notes",
-                    "type": "long_text",
-                    "label": "Access Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "customer_ref",
-                    "type": "short_text",
-                    "label": "Customer Ref",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Sites",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:sites",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Sites by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:sites",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Sites",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:sites",
-                                "titleField": "customer_name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "zones",
-            "title": "Zones",
-            "icon": "Shield",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"zones\" in FL-014 · Pest Control Visit & Treatment History.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Zones",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-014-pest-control-visits-app",
-                    "table": "zones",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "site_id": "site_id",
-                        "zone_code": "zone_code",
-                        "zone_name": "zone_name",
-                        "zone_type": "zone_type",
-                        "floor_x": "floor_x",
-                        "floor_y": "floor_y",
-                        "floor_w": "floor_w",
-                        "floor_h": "floor_h",
-                        "treatment_fee_cents": "treatment_fee_cents",
-                        "outstanding_inaccessible": "outstanding_inaccessible",
-                        "outstanding_since_visit_id": "outstanding_since_visit_id",
-                        "outstanding_since_visit_code": "outstanding_since_visit_code",
-                        "outstanding_reason": "outstanding_reason",
-                        "outstanding_notes": "outstanding_notes",
-                        "last_treated_at": "last_treated_at",
-                        "last_inspected_at": "last_inspected_at",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-014 · Pest Control Visit & Treatment History application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Zones",
-                    "description": "Read-only reporting view bound to SQLite table \"zones\" in FL-014 · Pest Control Visit & Treatment History. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "site_id",
-                    "type": "linked_record",
-                    "label": "Site",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:sites",
-                        "displayFieldIds": [
-                            "customer_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "zone_code",
-                    "type": "short_text",
-                    "label": "Zone Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "zone_name",
-                    "type": "short_text",
-                    "label": "Zone Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "zone_type",
-                    "type": "short_text",
-                    "label": "Zone Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "floor_x",
-                    "type": "number",
-                    "label": "Floor X",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "floor_y",
-                    "type": "number",
-                    "label": "Floor Y",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "floor_w",
-                    "type": "number",
-                    "label": "Floor W",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "floor_h",
-                    "type": "number",
-                    "label": "Floor H",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "treatment_fee_cents",
-                    "type": "number",
-                    "label": "Treatment Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "outstanding_inaccessible",
-                    "type": "number",
-                    "label": "Outstanding Inaccessible",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "outstanding_since_visit_id",
-                    "type": "number",
-                    "label": "Outstanding Since Visit",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "outstanding_since_visit_code",
-                    "type": "short_text",
-                    "label": "Outstanding Since Visit Code",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "outstanding_reason",
-                    "type": "long_text",
-                    "label": "Outstanding Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "outstanding_notes",
-                    "type": "long_text",
-                    "label": "Outstanding Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "last_treated_at",
-                    "type": "short_text",
-                    "label": "Last Treated At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "last_inspected_at",
-                    "type": "short_text",
-                    "label": "Last Inspected At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Zones",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:zones",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Zones by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:zones",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Zones",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:zones",
-                                "titleField": "zone_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "points",
-            "title": "Points",
-            "icon": "Shield",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"points\" in FL-014 · Pest Control Visit & Treatment History.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Points",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-014-pest-control-visits-app",
-                    "table": "points",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "site_id": "site_id",
-                        "zone_id": "zone_id",
-                        "point_code": "point_code",
-                        "label": "label",
-                        "point_type": "point_type",
-                        "map_x": "map_x",
-                        "map_y": "map_y",
-                        "status": "status",
-                        "notes": "notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-014 · Pest Control Visit & Treatment History application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Points",
-                    "description": "Read-only reporting view bound to SQLite table \"points\" in FL-014 · Pest Control Visit & Treatment History. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "site_id",
-                    "type": "linked_record",
-                    "label": "Site",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:sites",
-                        "displayFieldIds": [
-                            "customer_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "zone_id",
-                    "type": "linked_record",
-                    "label": "Zone",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:zones",
-                        "displayFieldIds": [
-                            "zone_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "point_code",
-                    "type": "short_text",
-                    "label": "Point Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "label",
-                    "type": "short_text",
-                    "label": "Label",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "point_type",
-                    "type": "short_text",
-                    "label": "Point Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "map_x",
-                    "type": "number",
-                    "label": "Map X",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "map_y",
-                    "type": "number",
-                    "label": "Map Y",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Points",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:points",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Points by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:points",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Points",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:points",
-                                "titleField": "point_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "visits",
-            "title": "Visits",
-            "icon": "Shield",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"visits\" in FL-014 · Pest Control Visit & Treatment History.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Visits",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-014-pest-control-visits-app",
-                    "table": "visits",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "visit_code": "visit_code",
-                        "site_id": "site_id",
-                        "scheduled_date": "scheduled_date",
-                        "completed_date": "completed_date",
-                        "visit_type": "visit_type",
-                        "technician_name": "technician_name",
-                        "status": "status",
-                        "inspection_fee_cents": "inspection_fee_cents",
-                        "summary_notes": "summary_notes",
-                        "created_by_user_id": "created_by_user_id",
-                        "weather_conditions": "weather_conditions",
-                        "reentry_advisory": "reentry_advisory"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-014 · Pest Control Visit & Treatment History application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Visits",
-                    "description": "Read-only reporting view bound to SQLite table \"visits\" in FL-014 · Pest Control Visit & Treatment History. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "visit_code",
-                    "type": "short_text",
-                    "label": "Visit Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "site_id",
-                    "type": "linked_record",
-                    "label": "Site",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:sites",
-                        "displayFieldIds": [
-                            "customer_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "scheduled_date",
-                    "type": "date",
-                    "label": "Scheduled Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "completed_date",
-                    "type": "date",
-                    "label": "Completed Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "visit_type",
-                    "type": "short_text",
-                    "label": "Visit Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "technician_name",
-                    "type": "short_text",
-                    "label": "Technician Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "inspection_fee_cents",
-                    "type": "number",
-                    "label": "Inspection Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "summary_notes",
-                    "type": "long_text",
-                    "label": "Summary Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "created_by_user_id",
-                    "type": "short_text",
-                    "label": "Created By User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "weather_conditions",
-                    "type": "short_text",
-                    "label": "Weather Conditions",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reentry_advisory",
-                    "type": "short_text",
-                    "label": "Reentry Advisory",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Visits",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:visits",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Visits by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:visits",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Visits",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:visits",
-                                "titleField": "visit_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "visit-zones",
-            "title": "Visit Zones",
-            "icon": "Shield",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"visit_zones\" in FL-014 · Pest Control Visit & Treatment History.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Visit Zones",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-014-pest-control-visits-app",
-                    "table": "visit_zones",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "visit_id": "visit_id",
-                        "zone_id": "zone_id",
-                        "zone_name_snapshot": "zone_name_snapshot",
-                        "outcome": "outcome",
-                        "outstanding_from_prior_visit": "outstanding_from_prior_visit",
-                        "prior_inaccessible_visit_id": "prior_inaccessible_visit_id",
-                        "prior_inaccessible_visit_code": "prior_inaccessible_visit_code",
-                        "prior_inaccessible_reason": "prior_inaccessible_reason",
-                        "inaccessible_reason": "inaccessible_reason",
-                        "inaccessible_notes": "inaccessible_notes",
-                        "photo_evidence_url": "photo_evidence_url"
-                    },
-                    "createdAtColumn": null,
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-014 · Pest Control Visit & Treatment History application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Visit Zones",
-                    "description": "Read-only reporting view bound to SQLite table \"visit_zones\" in FL-014 · Pest Control Visit & Treatment History. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "visit_id",
-                    "type": "linked_record",
-                    "label": "Visit",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:visits",
-                        "displayFieldIds": [
-                            "visit_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "zone_id",
-                    "type": "linked_record",
-                    "label": "Zone",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:zones",
-                        "displayFieldIds": [
-                            "zone_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "zone_name_snapshot",
-                    "type": "short_text",
-                    "label": "Zone Name Snapshot",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "outcome",
-                    "type": "short_text",
-                    "label": "Outcome",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "outstanding_from_prior_visit",
-                    "type": "number",
-                    "label": "Outstanding From Prior Visit",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "prior_inaccessible_visit_id",
-                    "type": "number",
-                    "label": "Prior Inaccessible Visit",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "prior_inaccessible_visit_code",
-                    "type": "short_text",
-                    "label": "Prior Inaccessible Visit Code",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "prior_inaccessible_reason",
-                    "type": "long_text",
-                    "label": "Prior Inaccessible Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "inaccessible_reason",
-                    "type": "long_text",
-                    "label": "Inaccessible Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "inaccessible_notes",
-                    "type": "long_text",
-                    "label": "Inaccessible Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "photo_evidence_url",
-                    "type": "url",
-                    "label": "Photo Evidence URL",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Visit Zones",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:visit-zones",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Visit Zones",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:visit-zones",
-                                "titleField": "zone_name_snapshot",
-                                "limit": 10,
-                                "subtitleField": "outcome"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "observations",
-            "title": "Observations",
-            "icon": "Shield",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"observations\" in FL-014 · Pest Control Visit & Treatment History.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Observations",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-014-pest-control-visits-app",
-                    "table": "observations",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "visit_id": "visit_id",
-                        "site_id": "site_id",
-                        "zone_id": "zone_id",
-                        "point_id": "point_id",
-                        "pest_type": "pest_type",
-                        "severity": "severity",
-                        "bait_consumed_pct": "bait_consumed_pct",
-                        "notes": "notes",
-                        "photo_evidence_url": "photo_evidence_url"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-014 · Pest Control Visit & Treatment History application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Observations",
-                    "description": "Read-only reporting view bound to SQLite table \"observations\" in FL-014 · Pest Control Visit & Treatment History. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "visit_id",
-                    "type": "linked_record",
-                    "label": "Visit",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:visits",
-                        "displayFieldIds": [
-                            "visit_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "site_id",
-                    "type": "linked_record",
-                    "label": "Site",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:sites",
-                        "displayFieldIds": [
-                            "customer_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "zone_id",
-                    "type": "linked_record",
-                    "label": "Zone",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:zones",
-                        "displayFieldIds": [
-                            "zone_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "point_id",
-                    "type": "linked_record",
-                    "label": "Point",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:points",
-                        "displayFieldIds": [
-                            "point_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "pest_type",
-                    "type": "short_text",
-                    "label": "Pest Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "severity",
-                    "type": "short_text",
-                    "label": "Severity",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bait_consumed_pct",
-                    "type": "number",
-                    "label": "Bait Consumed Pct",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "photo_evidence_url",
-                    "type": "url",
-                    "label": "Photo Evidence URL",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Observations",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:observations",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Observations",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:observations",
-                                "titleField": "pest_type",
-                                "limit": 10,
-                                "subtitleField": "severity"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "actions",
-            "title": "Actions",
-            "icon": "Shield",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"actions\" in FL-014 · Pest Control Visit & Treatment History.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Actions",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-014-pest-control-visits-app",
-                    "table": "actions",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "visit_id": "visit_id",
-                        "site_id": "site_id",
-                        "zone_id": "zone_id",
-                        "point_id": "point_id",
-                        "action_type": "action_type",
-                        "product_name": "product_name",
-                        "apvma_or_batch": "apvma_or_batch",
-                        "concentration": "concentration",
-                        "quantity_value": "quantity_value",
-                        "quantity_unit": "quantity_unit",
-                        "application_method": "application_method",
-                        "fee_cents": "fee_cents",
-                        "notes": "notes",
-                        "sds_ref": "sds_ref"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-014 · Pest Control Visit & Treatment History application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Actions",
-                    "description": "Read-only reporting view bound to SQLite table \"actions\" in FL-014 · Pest Control Visit & Treatment History. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "visit_id",
-                    "type": "linked_record",
-                    "label": "Visit",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:visits",
-                        "displayFieldIds": [
-                            "visit_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "site_id",
-                    "type": "linked_record",
-                    "label": "Site",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:sites",
-                        "displayFieldIds": [
-                            "customer_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "zone_id",
-                    "type": "linked_record",
-                    "label": "Zone",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:zones",
-                        "displayFieldIds": [
-                            "zone_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "point_id",
-                    "type": "linked_record",
-                    "label": "Point",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:points",
-                        "displayFieldIds": [
-                            "point_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "action_type",
-                    "type": "short_text",
-                    "label": "Action Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "product_name",
-                    "type": "short_text",
-                    "label": "Product Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "apvma_or_batch",
-                    "type": "short_text",
-                    "label": "Apvma Or Batch",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "concentration",
-                    "type": "short_text",
-                    "label": "Concentration",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "quantity_value",
-                    "type": "short_text",
-                    "label": "Quantity Value",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "quantity_unit",
-                    "type": "short_text",
-                    "label": "Quantity Unit",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "application_method",
-                    "type": "short_text",
-                    "label": "Application Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "fee_cents",
-                    "type": "number",
-                    "label": "Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "sds_ref",
-                    "type": "short_text",
-                    "label": "Sds Ref",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Actions",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:actions",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Actions",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:actions",
-                                "titleField": "action_type",
-                                "limit": 10,
-                                "subtitleField": "product_name"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "charges",
-            "title": "Charges",
-            "icon": "Shield",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"charges\" in FL-014 · Pest Control Visit & Treatment History.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Charges",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-014-pest-control-visits-app",
-                    "table": "charges",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "visit_id": "visit_id",
-                        "site_id": "site_id",
-                        "action_id": "action_id",
-                        "charge_type": "charge_type",
-                        "description": "description",
-                        "amount_cents": "amount_cents",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-014 · Pest Control Visit & Treatment History application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Charges",
-                    "description": "Read-only reporting view bound to SQLite table \"charges\" in FL-014 · Pest Control Visit & Treatment History. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "visit_id",
-                    "type": "linked_record",
-                    "label": "Visit",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:visits",
-                        "displayFieldIds": [
-                            "visit_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "site_id",
-                    "type": "linked_record",
-                    "label": "Site",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:sites",
-                        "displayFieldIds": [
-                            "customer_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "action_id",
-                    "type": "linked_record",
-                    "label": "Action",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:actions",
-                        "displayFieldIds": [
-                            "action_type",
-                            "product_name"
-                        ]
-                    }
-                },
-                {
-                    "id": "charge_type",
-                    "type": "short_text",
-                    "label": "Charge Type",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "description",
-                    "type": "long_text",
-                    "label": "Description",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Charges",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:charges",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Charges by Charge Type",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:charges",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "charge_type",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Charges",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:charges",
-                                "titleField": "charge_type",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "payments",
-            "title": "Payments",
-            "icon": "Shield",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-014 · Pest Control Visit & Treatment History.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Payments",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-014-pest-control-visits-app",
-                    "table": "payments",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "visit_id": "visit_id",
-                        "site_id": "site_id",
-                        "method": "method",
-                        "amount_cents": "amount_cents",
-                        "reference": "reference",
-                        "recorded_by_user_id": "recorded_by_user_id",
-                        "recorded_at": "recorded_at"
-                    },
-                    "createdAtColumn": null,
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-014 · Pest Control Visit & Treatment History application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Payments",
-                    "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-014 · Pest Control Visit & Treatment History. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "visit_id",
-                    "type": "linked_record",
-                    "label": "Visit",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:visits",
-                        "displayFieldIds": [
-                            "visit_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "site_id",
-                    "type": "linked_record",
-                    "label": "Site",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:sites",
-                        "displayFieldIds": [
-                            "customer_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "method",
-                    "type": "short_text",
-                    "label": "Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "reference",
-                    "type": "short_text",
-                    "label": "Reference",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by_user_id",
-                    "type": "short_text",
-                    "label": "Recorded By User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_at",
-                    "type": "short_text",
-                    "label": "Recorded At",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:payments",
-                                "titleField": "reference",
-                                "limit": 10
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-014-pest-control-visits-app",
-            "name": "FL-014 · Pest Control Visit & Treatment History",
-            "description": "Pest management property floor-plan sketches, inspection point observations, chemical treatment logs, automatic carry-forward of inaccessible zones onto the next visit sheet, and room-and-date customer treatment history.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-014-pest-control-visits-forms",
-            "name": "FL-014 · Pest Control Visit & Treatment History Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-014 · Pest Control Visit & Treatment History's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-014-pest-control-visits-app",
-                "linkedSoftnAppId": "@packApp:fl-014-pest-control-visits-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "sites",
-                    "displayName": "Sites",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "zones",
-                    "displayName": "Zones",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "points",
-                    "displayName": "Points",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "visits",
-                    "displayName": "Visits",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "visit-zones",
-                    "displayName": "Visit Zones",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "observations",
-                    "displayName": "Observations",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "actions",
-                    "displayName": "Actions",
-                    "sortOrder": 6,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "charges",
-                    "displayName": "Charges",
-                    "sortOrder": 7,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "payments",
-                    "displayName": "Payments",
-                    "sortOrder": 8,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_sites",
-                    "kind": "chart",
-                    "name": "Total Sites",
-                    "spec": {
-                        "formId": "@pack:sites",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_sites",
-                    "kind": "chart",
-                    "name": "Sites by Status",
-                    "spec": {
-                        "formId": "@pack:sites",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_zones",
-                    "kind": "chart",
-                    "name": "Total Zones",
-                    "spec": {
-                        "formId": "@pack:zones",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_zones",
-                    "kind": "chart",
-                    "name": "Zones by Status",
-                    "spec": {
-                        "formId": "@pack:zones",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_points",
-                    "kind": "chart",
-                    "name": "Total Points",
-                    "spec": {
-                        "formId": "@pack:points",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_visits",
-                    "kind": "chart",
-                    "name": "Total Visits",
-                    "spec": {
-                        "formId": "@pack:visits",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Sites",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:sites",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Sites by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:sites",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Zones",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:zones",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Zones by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:zones",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Points",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:points",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Visits",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:visits",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "sites",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "sites",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "zones",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "zones",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "points",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "points",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "visits",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "visits",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "visit-zones",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "visit-zones",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "observations",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "observations",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "actions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "actions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "charges",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "charges",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "sites",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "sites",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "zones",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "zones",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "points",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "points",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "visits",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "visits",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "visit-zones",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "visit-zones",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "observations",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "observations",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "actions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "actions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "charges",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "charges",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-014-pest-control-visits",
+    "name": "FL-014 · Pest Control Visit & Treatment History (SoftN + Reports)",
+    "description": "Pest management property floor-plan sketches, inspection point observations, chemical treatment logs, automatic carry-forward of inaccessible zones onto the next visit sheet, and room-and-date customer treatment history. Includes the standalone SoftN v2 application plus 9 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-014",
+      "FL-014",
+      "exterminator",
+      "pest inspection",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "sites",
+      "title": "Sites",
+      "icon": "Shield",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"sites\" in FL-014 · Pest Control Visit & Treatment History.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Sites",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-014-pest-control-visits-app",
+          "table": "sites",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "site_code": "site_code",
+            "external_ref_id": "external_ref_id",
+            "site_name": "site_name",
+            "property_type": "property_type",
+            "customer_name": "customer_name",
+            "customer_contact": "customer_contact",
+            "customer_user_id": "customer_user_id",
+            "address": "address",
+            "suburb": "suburb",
+            "access_notes": "access_notes",
+            "status": "status",
+            "customer_ref": "customer_ref"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-014 · Pest Control Visit & Treatment History application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Sites",
+          "description": "Read-only reporting view bound to SQLite table \"sites\" in FL-014 · Pest Control Visit & Treatment History. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "site_code",
+          "type": "short_text",
+          "label": "Site Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "external_ref_id",
+          "type": "short_text",
+          "label": "External Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "site_name",
+          "type": "short_text",
+          "label": "Site Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "property_type",
+          "type": "short_text",
+          "label": "Property Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "customer_name",
+          "type": "short_text",
+          "label": "Customer Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "customer_contact",
+          "type": "short_text",
+          "label": "Customer Contact",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "customer_user_id",
+          "type": "short_text",
+          "label": "Customer User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "address",
+          "type": "long_text",
+          "label": "Address",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "suburb",
+          "type": "short_text",
+          "label": "Suburb",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "access_notes",
+          "type": "long_text",
+          "label": "Access Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "customer_ref",
+          "type": "short_text",
+          "label": "Customer Ref",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Sites",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:sites",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Sites by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:sites",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Sites",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:sites",
+                "titleField": "customer_name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "zones",
+      "title": "Zones",
+      "icon": "Shield",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"zones\" in FL-014 · Pest Control Visit & Treatment History.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Zones",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-014-pest-control-visits-app",
+          "table": "zones",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "site_id": "site_id",
+            "zone_code": "zone_code",
+            "zone_name": "zone_name",
+            "zone_type": "zone_type",
+            "floor_x": "floor_x",
+            "floor_y": "floor_y",
+            "floor_w": "floor_w",
+            "floor_h": "floor_h",
+            "treatment_fee_cents": "treatment_fee_cents",
+            "outstanding_inaccessible": "outstanding_inaccessible",
+            "outstanding_since_visit_id": "outstanding_since_visit_id",
+            "outstanding_since_visit_code": "outstanding_since_visit_code",
+            "outstanding_reason": "outstanding_reason",
+            "outstanding_notes": "outstanding_notes",
+            "last_treated_at": "last_treated_at",
+            "last_inspected_at": "last_inspected_at",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-014 · Pest Control Visit & Treatment History application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Zones",
+          "description": "Read-only reporting view bound to SQLite table \"zones\" in FL-014 · Pest Control Visit & Treatment History. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "site_id",
+          "type": "linked_record",
+          "label": "Site",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sites",
+            "displayFieldIds": [
+              "customer_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "zone_code",
+          "type": "short_text",
+          "label": "Zone Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "zone_name",
+          "type": "short_text",
+          "label": "Zone Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "zone_type",
+          "type": "short_text",
+          "label": "Zone Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "floor_x",
+          "type": "number",
+          "label": "Floor X",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "floor_y",
+          "type": "number",
+          "label": "Floor Y",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "floor_w",
+          "type": "number",
+          "label": "Floor W",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "floor_h",
+          "type": "number",
+          "label": "Floor H",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "treatment_fee_cents",
+          "type": "number",
+          "label": "Treatment Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "outstanding_inaccessible",
+          "type": "number",
+          "label": "Outstanding Inaccessible",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "outstanding_since_visit_id",
+          "type": "number",
+          "label": "Outstanding Since Visit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "outstanding_since_visit_code",
+          "type": "short_text",
+          "label": "Outstanding Since Visit Code",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "outstanding_reason",
+          "type": "long_text",
+          "label": "Outstanding Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "outstanding_notes",
+          "type": "long_text",
+          "label": "Outstanding Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "last_treated_at",
+          "type": "short_text",
+          "label": "Last Treated At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "last_inspected_at",
+          "type": "short_text",
+          "label": "Last Inspected At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Zones",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:zones",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Zones by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:zones",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Zones",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:zones",
+                "titleField": "zone_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "points",
+      "title": "Points",
+      "icon": "Shield",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"points\" in FL-014 · Pest Control Visit & Treatment History.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Points",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-014-pest-control-visits-app",
+          "table": "points",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "site_id": "site_id",
+            "zone_id": "zone_id",
+            "point_code": "point_code",
+            "label": "label",
+            "point_type": "point_type",
+            "map_x": "map_x",
+            "map_y": "map_y",
+            "status": "status",
+            "notes": "notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-014 · Pest Control Visit & Treatment History application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Points",
+          "description": "Read-only reporting view bound to SQLite table \"points\" in FL-014 · Pest Control Visit & Treatment History. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "site_id",
+          "type": "linked_record",
+          "label": "Site",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sites",
+            "displayFieldIds": [
+              "customer_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "zone_id",
+          "type": "linked_record",
+          "label": "Zone",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:zones",
+            "displayFieldIds": [
+              "zone_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "point_code",
+          "type": "short_text",
+          "label": "Point Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "label",
+          "type": "short_text",
+          "label": "Label",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "point_type",
+          "type": "short_text",
+          "label": "Point Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "map_x",
+          "type": "number",
+          "label": "Map X",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "map_y",
+          "type": "number",
+          "label": "Map Y",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Points",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:points",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Points by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:points",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Points",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:points",
+                "titleField": "point_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "visits",
+      "title": "Visits",
+      "icon": "Shield",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"visits\" in FL-014 · Pest Control Visit & Treatment History.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Visits",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-014-pest-control-visits-app",
+          "table": "visits",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "visit_code": "visit_code",
+            "site_id": "site_id",
+            "scheduled_date": "scheduled_date",
+            "completed_date": "completed_date",
+            "visit_type": "visit_type",
+            "technician_name": "technician_name",
+            "status": "status",
+            "inspection_fee_cents": "inspection_fee_cents",
+            "summary_notes": "summary_notes",
+            "created_by_user_id": "created_by_user_id",
+            "weather_conditions": "weather_conditions",
+            "reentry_advisory": "reentry_advisory"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-014 · Pest Control Visit & Treatment History application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Visits",
+          "description": "Read-only reporting view bound to SQLite table \"visits\" in FL-014 · Pest Control Visit & Treatment History. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "visit_code",
+          "type": "short_text",
+          "label": "Visit Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "site_id",
+          "type": "linked_record",
+          "label": "Site",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sites",
+            "displayFieldIds": [
+              "customer_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "scheduled_date",
+          "type": "date",
+          "label": "Scheduled Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "completed_date",
+          "type": "date",
+          "label": "Completed Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "visit_type",
+          "type": "short_text",
+          "label": "Visit Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "technician_name",
+          "type": "short_text",
+          "label": "Technician Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "inspection_fee_cents",
+          "type": "number",
+          "label": "Inspection Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "summary_notes",
+          "type": "long_text",
+          "label": "Summary Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "created_by_user_id",
+          "type": "short_text",
+          "label": "Created By User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "weather_conditions",
+          "type": "short_text",
+          "label": "Weather Conditions",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reentry_advisory",
+          "type": "short_text",
+          "label": "Reentry Advisory",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Visits",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:visits",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Visits by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:visits",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Visits",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:visits",
+                "titleField": "visit_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "visit-zones",
+      "title": "Visit Zones",
+      "icon": "Shield",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"visit_zones\" in FL-014 · Pest Control Visit & Treatment History.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Visit Zones",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-014-pest-control-visits-app",
+          "table": "visit_zones",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "visit_id": "visit_id",
+            "zone_id": "zone_id",
+            "zone_name_snapshot": "zone_name_snapshot",
+            "outcome": "outcome",
+            "outstanding_from_prior_visit": "outstanding_from_prior_visit",
+            "prior_inaccessible_visit_id": "prior_inaccessible_visit_id",
+            "prior_inaccessible_visit_code": "prior_inaccessible_visit_code",
+            "prior_inaccessible_reason": "prior_inaccessible_reason",
+            "inaccessible_reason": "inaccessible_reason",
+            "inaccessible_notes": "inaccessible_notes",
+            "photo_evidence_url": "photo_evidence_url"
+          },
+          "createdAtColumn": null,
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-014 · Pest Control Visit & Treatment History application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Visit Zones",
+          "description": "Read-only reporting view bound to SQLite table \"visit_zones\" in FL-014 · Pest Control Visit & Treatment History. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "visit_id",
+          "type": "linked_record",
+          "label": "Visit",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:visits",
+            "displayFieldIds": [
+              "visit_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "zone_id",
+          "type": "linked_record",
+          "label": "Zone",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:zones",
+            "displayFieldIds": [
+              "zone_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "zone_name_snapshot",
+          "type": "short_text",
+          "label": "Zone Name Snapshot",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "outcome",
+          "type": "short_text",
+          "label": "Outcome",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "outstanding_from_prior_visit",
+          "type": "number",
+          "label": "Outstanding From Prior Visit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "prior_inaccessible_visit_id",
+          "type": "number",
+          "label": "Prior Inaccessible Visit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "prior_inaccessible_visit_code",
+          "type": "short_text",
+          "label": "Prior Inaccessible Visit Code",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "prior_inaccessible_reason",
+          "type": "long_text",
+          "label": "Prior Inaccessible Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "inaccessible_reason",
+          "type": "long_text",
+          "label": "Inaccessible Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "inaccessible_notes",
+          "type": "long_text",
+          "label": "Inaccessible Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "photo_evidence_url",
+          "type": "url",
+          "label": "Photo Evidence URL",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Visit Zones",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:visit-zones",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Visit Zones",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:visit-zones",
+                "titleField": "zone_name_snapshot",
+                "limit": 10,
+                "subtitleField": "outcome"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "observations",
+      "title": "Observations",
+      "icon": "Shield",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"observations\" in FL-014 · Pest Control Visit & Treatment History.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Observations",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-014-pest-control-visits-app",
+          "table": "observations",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "visit_id": "visit_id",
+            "site_id": "site_id",
+            "zone_id": "zone_id",
+            "point_id": "point_id",
+            "pest_type": "pest_type",
+            "severity": "severity",
+            "bait_consumed_pct": "bait_consumed_pct",
+            "notes": "notes",
+            "photo_evidence_url": "photo_evidence_url"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-014 · Pest Control Visit & Treatment History application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Observations",
+          "description": "Read-only reporting view bound to SQLite table \"observations\" in FL-014 · Pest Control Visit & Treatment History. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "visit_id",
+          "type": "linked_record",
+          "label": "Visit",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:visits",
+            "displayFieldIds": [
+              "visit_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "site_id",
+          "type": "linked_record",
+          "label": "Site",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sites",
+            "displayFieldIds": [
+              "customer_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "zone_id",
+          "type": "linked_record",
+          "label": "Zone",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:zones",
+            "displayFieldIds": [
+              "zone_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "point_id",
+          "type": "linked_record",
+          "label": "Point",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:points",
+            "displayFieldIds": [
+              "point_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "pest_type",
+          "type": "short_text",
+          "label": "Pest Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "severity",
+          "type": "short_text",
+          "label": "Severity",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bait_consumed_pct",
+          "type": "number",
+          "label": "Bait Consumed Pct",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "photo_evidence_url",
+          "type": "url",
+          "label": "Photo Evidence URL",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Observations",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:observations",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Observations",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:observations",
+                "titleField": "pest_type",
+                "limit": 10,
+                "subtitleField": "severity"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "actions",
+      "title": "Actions",
+      "icon": "Shield",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"actions\" in FL-014 · Pest Control Visit & Treatment History.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Actions",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-014-pest-control-visits-app",
+          "table": "actions",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "visit_id": "visit_id",
+            "site_id": "site_id",
+            "zone_id": "zone_id",
+            "point_id": "point_id",
+            "action_type": "action_type",
+            "product_name": "product_name",
+            "apvma_or_batch": "apvma_or_batch",
+            "concentration": "concentration",
+            "quantity_value": "quantity_value",
+            "quantity_unit": "quantity_unit",
+            "application_method": "application_method",
+            "fee_cents": "fee_cents",
+            "notes": "notes",
+            "sds_ref": "sds_ref"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-014 · Pest Control Visit & Treatment History application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Actions",
+          "description": "Read-only reporting view bound to SQLite table \"actions\" in FL-014 · Pest Control Visit & Treatment History. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "visit_id",
+          "type": "linked_record",
+          "label": "Visit",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:visits",
+            "displayFieldIds": [
+              "visit_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "site_id",
+          "type": "linked_record",
+          "label": "Site",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sites",
+            "displayFieldIds": [
+              "customer_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "zone_id",
+          "type": "linked_record",
+          "label": "Zone",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:zones",
+            "displayFieldIds": [
+              "zone_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "point_id",
+          "type": "linked_record",
+          "label": "Point",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:points",
+            "displayFieldIds": [
+              "point_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "action_type",
+          "type": "short_text",
+          "label": "Action Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "product_name",
+          "type": "short_text",
+          "label": "Product Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "apvma_or_batch",
+          "type": "short_text",
+          "label": "Apvma Or Batch",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "concentration",
+          "type": "short_text",
+          "label": "Concentration",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "quantity_value",
+          "type": "short_text",
+          "label": "Quantity Value",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "quantity_unit",
+          "type": "short_text",
+          "label": "Quantity Unit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "application_method",
+          "type": "short_text",
+          "label": "Application Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fee_cents",
+          "type": "number",
+          "label": "Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "sds_ref",
+          "type": "short_text",
+          "label": "Sds Ref",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Actions",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:actions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Actions",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:actions",
+                "titleField": "action_type",
+                "limit": 10,
+                "subtitleField": "product_name"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "charges",
+      "title": "Charges",
+      "icon": "Shield",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"charges\" in FL-014 · Pest Control Visit & Treatment History.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Charges",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-014-pest-control-visits-app",
+          "table": "charges",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "visit_id": "visit_id",
+            "site_id": "site_id",
+            "action_id": "action_id",
+            "charge_type": "charge_type",
+            "description": "description",
+            "amount_cents": "amount_cents",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-014 · Pest Control Visit & Treatment History application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Charges",
+          "description": "Read-only reporting view bound to SQLite table \"charges\" in FL-014 · Pest Control Visit & Treatment History. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "visit_id",
+          "type": "linked_record",
+          "label": "Visit",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:visits",
+            "displayFieldIds": [
+              "visit_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "site_id",
+          "type": "linked_record",
+          "label": "Site",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sites",
+            "displayFieldIds": [
+              "customer_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "action_id",
+          "type": "linked_record",
+          "label": "Action",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:actions",
+            "displayFieldIds": [
+              "action_type",
+              "product_name"
+            ]
+          }
+        },
+        {
+          "id": "charge_type",
+          "type": "short_text",
+          "label": "Charge Type",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "description",
+          "type": "long_text",
+          "label": "Description",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Charges",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:charges",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Charges by Charge Type",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:charges",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "charge_type",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Charges",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:charges",
+                "titleField": "charge_type",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "payments",
+      "title": "Payments",
+      "icon": "Shield",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-014 · Pest Control Visit & Treatment History.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Payments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-014-pest-control-visits-app",
+          "table": "payments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "visit_id": "visit_id",
+            "site_id": "site_id",
+            "method": "method",
+            "amount_cents": "amount_cents",
+            "reference": "reference",
+            "recorded_by_user_id": "recorded_by_user_id",
+            "recorded_at": "recorded_at"
+          },
+          "createdAtColumn": null,
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-014 · Pest Control Visit & Treatment History application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Payments",
+          "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-014 · Pest Control Visit & Treatment History. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "visit_id",
+          "type": "linked_record",
+          "label": "Visit",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:visits",
+            "displayFieldIds": [
+              "visit_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "site_id",
+          "type": "linked_record",
+          "label": "Site",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sites",
+            "displayFieldIds": [
+              "customer_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "method",
+          "type": "short_text",
+          "label": "Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "reference",
+          "type": "short_text",
+          "label": "Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by_user_id",
+          "type": "short_text",
+          "label": "Recorded By User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_at",
+          "type": "short_text",
+          "label": "Recorded At",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Payments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Payments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:payments",
+                "titleField": "reference",
+                "limit": 10
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-014-pest-control-visits-app",
+      "name": "FL-014 · Pest Control Visit & Treatment History",
+      "description": "Pest management property floor-plan sketches, inspection point observations, chemical treatment logs, automatic carry-forward of inaccessible zones onto the next visit sheet, and room-and-date customer treatment history.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-014-pest-control-visits-forms",
+      "name": "FL-014 · Pest Control Visit & Treatment History Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-014 · Pest Control Visit & Treatment History's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-014-pest-control-visits-app",
+        "linkedSoftnAppId": "@packApp:fl-014-pest-control-visits-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "sites",
+          "displayName": "Sites",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "zones",
+          "displayName": "Zones",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "points",
+          "displayName": "Points",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "visits",
+          "displayName": "Visits",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "visit-zones",
+          "displayName": "Visit Zones",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "observations",
+          "displayName": "Observations",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "actions",
+          "displayName": "Actions",
+          "sortOrder": 6,
+          "isVisible": true
+        },
+        {
+          "packFormId": "charges",
+          "displayName": "Charges",
+          "sortOrder": 7,
+          "isVisible": true
+        },
+        {
+          "packFormId": "payments",
+          "displayName": "Payments",
+          "sortOrder": 8,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_sites",
+          "kind": "chart",
+          "name": "Total Sites",
+          "spec": {
+            "formId": "@pack:sites",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_sites",
+          "kind": "chart",
+          "name": "Sites by Status",
+          "spec": {
+            "formId": "@pack:sites",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_zones",
+          "kind": "chart",
+          "name": "Total Zones",
+          "spec": {
+            "formId": "@pack:zones",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_zones",
+          "kind": "chart",
+          "name": "Zones by Status",
+          "spec": {
+            "formId": "@pack:zones",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_points",
+          "kind": "chart",
+          "name": "Total Points",
+          "spec": {
+            "formId": "@pack:points",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_visits",
+          "kind": "chart",
+          "name": "Total Visits",
+          "spec": {
+            "formId": "@pack:visits",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Sites",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:sites",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Sites by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:sites",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Zones",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:zones",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Zones by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:zones",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Points",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:points",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Visits",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:visits",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "sites",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "sites",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "zones",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "zones",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "points",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "points",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "visits",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "visits",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "visit-zones",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "visit-zones",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "observations",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "observations",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "actions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "actions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "charges",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "charges",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "sites",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "sites",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "zones",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "zones",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "points",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "points",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "visits",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "visits",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "visit-zones",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "visit-zones",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "observations",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "observations",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "actions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "actions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "charges",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "charges",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

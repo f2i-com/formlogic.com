@@ -1,2126 +1,2126 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-183-food-pantry-parcels",
-        "name": "FL-183 · Food Pantry Parcel Distribution (SoftN + Reports)",
-        "description": "Coordinate community food pantry collections using privacy-first household reference codes, reserve and pack parcels with quantity-preserving item swaps, return cancelled collection stock atomically, and generate de-identified demand reports. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-183",
-            "FL-183",
-            "food bank",
-            "community pantry",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "households",
-            "title": "Households",
-            "icon": "Package",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"households\" in FL-183 · Food Pantry Parcel Distribution.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Households",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-183-food-pantry-parcels-app",
-                    "table": "households",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "ref_code": "ref_code",
-                        "household_size": "household_size",
-                        "dietary_tags": "dietary_tags",
-                        "preferred_pickup_day": "preferred_pickup_day",
-                        "suburb_postcode": "suburb_postcode",
-                        "contact_name": "contact_name",
-                        "phone_or_email": "phone_or_email",
-                        "referral_agency": "referral_agency",
-                        "owner_user_id": "owner_user_id",
-                        "status": "status",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-183 · Food Pantry Parcel Distribution application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Households",
-                    "description": "Read-only reporting view bound to SQLite table \"households\" in FL-183 · Food Pantry Parcel Distribution. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "ref_code",
-                    "type": "short_text",
-                    "label": "Ref Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "household_size",
-                    "type": "number",
-                    "label": "Household Size",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "dietary_tags",
-                    "type": "short_text",
-                    "label": "Dietary Tags",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "preferred_pickup_day",
-                    "type": "short_text",
-                    "label": "Preferred Pickup Day",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "suburb_postcode",
-                    "type": "short_text",
-                    "label": "Suburb Postcode",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_name",
-                    "type": "short_text",
-                    "label": "Contact Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "phone_or_email",
-                    "type": "email",
-                    "label": "Phone Or Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "referral_agency",
-                    "type": "short_text",
-                    "label": "Referral Agency",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Households",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:households",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Households by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:households",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Households",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:households",
-                                "titleField": "ref_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "supplies",
-            "title": "Supplies",
-            "icon": "Package",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"supplies\" in FL-183 · Food Pantry Parcel Distribution.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Supplies",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-183-food-pantry-parcels-app",
-                    "table": "supplies",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "item_code": "item_code",
-                        "name": "name",
-                        "category": "category",
-                        "unit": "unit",
-                        "unit_weight_g": "unit_weight_g",
-                        "unit_cost_cents": "unit_cost_cents",
-                        "on_hand_qty": "on_hand_qty",
-                        "reserved_qty": "reserved_qty",
-                        "reorder_threshold": "reorder_threshold",
-                        "expiry_date": "expiry_date",
-                        "allergen_flags": "allergen_flags",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "supplier_url": "supplier_url"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-183 · Food Pantry Parcel Distribution application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Supplies",
-                    "description": "Read-only reporting view bound to SQLite table \"supplies\" in FL-183 · Food Pantry Parcel Distribution. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "item_code",
-                    "type": "short_text",
-                    "label": "Item Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "category",
-                    "type": "short_text",
-                    "label": "Category",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "unit",
-                    "type": "short_text",
-                    "label": "Unit",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_weight_g",
-                    "type": "number",
-                    "label": "Unit Weight G",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_cost_cents",
-                    "type": "number",
-                    "label": "Unit Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "on_hand_qty",
-                    "type": "number",
-                    "label": "On Hand Qty",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reserved_qty",
-                    "type": "number",
-                    "label": "Reserved Qty",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reorder_threshold",
-                    "type": "number",
-                    "label": "Reorder Threshold",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "expiry_date",
-                    "type": "date",
-                    "label": "Expiry Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "allergen_flags",
-                    "type": "short_text",
-                    "label": "Allergen Flags",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "supplier_url",
-                    "type": "url",
-                    "label": "Supplier URL",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Supplies",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:supplies",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Supplies by Category",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:supplies",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Supplies",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:supplies",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "appointments",
-            "title": "Appointments",
-            "icon": "Package",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"appointments\" in FL-183 · Food Pantry Parcel Distribution.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Appointments",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-183-food-pantry-parcels-app",
-                    "table": "appointments",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "appointment_code": "appointment_code",
-                        "household_id": "household_id",
-                        "pickup_date": "pickup_date",
-                        "pickup_window": "pickup_window",
-                        "template_name": "template_name",
-                        "status": "status",
-                        "unfilled_note": "unfilled_note",
-                        "cancel_reason": "cancel_reason",
-                        "cancelled_at": "cancelled_at",
-                        "collected_at": "collected_at",
-                        "owner_user_id_snapshot": "owner_user_id_snapshot",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "pickup_notes": "pickup_notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-183 · Food Pantry Parcel Distribution application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Appointments",
-                    "description": "Read-only reporting view bound to SQLite table \"appointments\" in FL-183 · Food Pantry Parcel Distribution. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "appointment_code",
-                    "type": "short_text",
-                    "label": "Appointment Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "household_id",
-                    "type": "linked_record",
-                    "label": "Household",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:households",
-                        "displayFieldIds": [
-                            "ref_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "pickup_date",
-                    "type": "date",
-                    "label": "Pickup Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "pickup_window",
-                    "type": "short_text",
-                    "label": "Pickup Window",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "template_name",
-                    "type": "short_text",
-                    "label": "Template Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unfilled_note",
-                    "type": "short_text",
-                    "label": "Unfilled Note",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancel_reason",
-                    "type": "long_text",
-                    "label": "Cancel Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancelled_at",
-                    "type": "short_text",
-                    "label": "Cancelled At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "collected_at",
-                    "type": "short_text",
-                    "label": "Collected At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id_snapshot",
-                    "type": "short_text",
-                    "label": "Owner User Id Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pickup_notes",
-                    "type": "long_text",
-                    "label": "Pickup Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Appointments",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:appointments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Appointments by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:appointments",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Appointments",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:appointments",
-                                "titleField": "appointment_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "parcels",
-            "title": "Parcels",
-            "icon": "Package",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"parcels\" in FL-183 · Food Pantry Parcel Distribution.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Parcels",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-183-food-pantry-parcels-app",
-                    "table": "parcels",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "parcel_code": "parcel_code",
-                        "appointment_id": "appointment_id",
-                        "household_id": "household_id",
-                        "template_name": "template_name",
-                        "pack_status": "pack_status",
-                        "packed_by": "packed_by",
-                        "packed_at": "packed_at",
-                        "issued_at": "issued_at",
-                        "total_weight_g": "total_weight_g",
-                        "owner_user_id_snapshot": "owner_user_id_snapshot",
-                        "notes": "notes",
-                        "swap_count": "swap_count"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-183 · Food Pantry Parcel Distribution application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Parcels",
-                    "description": "Read-only reporting view bound to SQLite table \"parcels\" in FL-183 · Food Pantry Parcel Distribution. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "parcel_code",
-                    "type": "short_text",
-                    "label": "Parcel Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "appointment_id",
-                    "type": "linked_record",
-                    "label": "Appointment",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:appointments",
-                        "displayFieldIds": [
-                            "appointment_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "household_id",
-                    "type": "linked_record",
-                    "label": "Household",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:households",
-                        "displayFieldIds": [
-                            "ref_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "template_name",
-                    "type": "short_text",
-                    "label": "Template Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pack_status",
-                    "type": "short_text",
-                    "label": "Pack Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "packed_by",
-                    "type": "short_text",
-                    "label": "Packed By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "packed_at",
-                    "type": "short_text",
-                    "label": "Packed At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "issued_at",
-                    "type": "short_text",
-                    "label": "Issued At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "total_weight_g",
-                    "type": "number",
-                    "label": "Total Weight G",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id_snapshot",
-                    "type": "short_text",
-                    "label": "Owner User Id Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "swap_count",
-                    "type": "number",
-                    "label": "Swap Count",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Parcels",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:parcels",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Parcels",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:parcels",
-                                "titleField": "parcel_code",
-                                "limit": 10,
-                                "subtitleField": "template_name"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "contents",
-            "title": "Contents",
-            "icon": "Package",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"contents\" in FL-183 · Food Pantry Parcel Distribution.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Contents",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-183-food-pantry-parcels-app",
-                    "table": "contents",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "parcel_id": "parcel_id",
-                        "supply_id": "supply_id",
-                        "original_supply_id": "original_supply_id",
-                        "requested_qty": "requested_qty",
-                        "reserved_qty": "reserved_qty",
-                        "issued_qty": "issued_qty",
-                        "unfilled_qty": "unfilled_qty",
-                        "line_status": "line_status",
-                        "swap_reason": "swap_reason",
-                        "notes": "notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-183 · Food Pantry Parcel Distribution application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Contents",
-                    "description": "Read-only reporting view bound to SQLite table \"contents\" in FL-183 · Food Pantry Parcel Distribution. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "parcel_id",
-                    "type": "linked_record",
-                    "label": "Parcel",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:parcels",
-                        "displayFieldIds": [
-                            "parcel_code",
-                            "template_name"
-                        ]
-                    }
-                },
-                {
-                    "id": "supply_id",
-                    "type": "linked_record",
-                    "label": "Supply",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:supplies",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "original_supply_id",
-                    "type": "short_text",
-                    "label": "Original Supply",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "requested_qty",
-                    "type": "number",
-                    "label": "Requested Qty",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "reserved_qty",
-                    "type": "number",
-                    "label": "Reserved Qty",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "issued_qty",
-                    "type": "number",
-                    "label": "Issued Qty",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unfilled_qty",
-                    "type": "number",
-                    "label": "Unfilled Qty",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "line_status",
-                    "type": "short_text",
-                    "label": "Line Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "swap_reason",
-                    "type": "long_text",
-                    "label": "Swap Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Contents",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:contents",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Contents",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:contents",
-                                "titleField": "requested_qty",
-                                "limit": 10,
-                                "subtitleField": "reserved_qty"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "issues",
-            "title": "Issues",
-            "icon": "Package",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"issues\" in FL-183 · Food Pantry Parcel Distribution.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Issues",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-183-food-pantry-parcels-app",
-                    "table": "issues",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "supply_id": "supply_id",
-                        "parcel_id": "parcel_id",
-                        "appointment_id": "appointment_id",
-                        "content_id": "content_id",
-                        "movement_type": "movement_type",
-                        "on_hand_delta": "on_hand_delta",
-                        "reserved_delta": "reserved_delta",
-                        "available_delta": "available_delta",
-                        "reason": "reason",
-                        "recorded_by": "recorded_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-183 · Food Pantry Parcel Distribution application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Issues",
-                    "description": "Read-only reporting view bound to SQLite table \"issues\" in FL-183 · Food Pantry Parcel Distribution. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "supply_id",
-                    "type": "linked_record",
-                    "label": "Supply",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:supplies",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "parcel_id",
-                    "type": "linked_record",
-                    "label": "Parcel",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:parcels",
-                        "displayFieldIds": [
-                            "parcel_code",
-                            "template_name"
-                        ]
-                    }
-                },
-                {
-                    "id": "appointment_id",
-                    "type": "linked_record",
-                    "label": "Appointment",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:appointments",
-                        "displayFieldIds": [
-                            "appointment_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "content_id",
-                    "type": "linked_record",
-                    "label": "Content",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:contents",
-                        "displayFieldIds": [
-                            "requested_qty",
-                            "reserved_qty"
-                        ]
-                    }
-                },
-                {
-                    "id": "movement_type",
-                    "type": "short_text",
-                    "label": "Movement Type",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "on_hand_delta",
-                    "type": "number",
-                    "label": "On Hand Delta",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reserved_delta",
-                    "type": "number",
-                    "label": "Reserved Delta",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "available_delta",
-                    "type": "number",
-                    "label": "Available Delta",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reason",
-                    "type": "long_text",
-                    "label": "Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Issues",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:issues",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Issues",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:issues",
-                                "titleField": "movement_type",
-                                "limit": 10,
-                                "subtitleField": "on_hand_delta"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "unfilled-requests",
-            "title": "Unfilled Requests",
-            "icon": "Package",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"unfilled_requests\" in FL-183 · Food Pantry Parcel Distribution.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Unfilled Requests",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-183-food-pantry-parcels-app",
-                    "table": "unfilled_requests",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "appointment_id": "appointment_id",
-                        "household_ref_code": "household_ref_code",
-                        "category": "category",
-                        "item_label": "item_label",
-                        "requested_qty": "requested_qty",
-                        "unit": "unit",
-                        "reason": "reason",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-183 · Food Pantry Parcel Distribution application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Unfilled Requests",
-                    "description": "Read-only reporting view bound to SQLite table \"unfilled_requests\" in FL-183 · Food Pantry Parcel Distribution. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "appointment_id",
-                    "type": "linked_record",
-                    "label": "Appointment",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:appointments",
-                        "displayFieldIds": [
-                            "appointment_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "household_ref_code",
-                    "type": "short_text",
-                    "label": "Household Ref Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "category",
-                    "type": "short_text",
-                    "label": "Category",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "item_label",
-                    "type": "short_text",
-                    "label": "Item Label",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "requested_qty",
-                    "type": "number",
-                    "label": "Requested Qty",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit",
-                    "type": "short_text",
-                    "label": "Unit",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reason",
-                    "type": "long_text",
-                    "label": "Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Unfilled Requests",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:unfilled-requests",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Unfilled Requests by Category",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:unfilled-requests",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Unfilled Requests",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:unfilled-requests",
-                                "titleField": "household_ref_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "funding-entries",
-            "title": "Funding Entries",
-            "icon": "Package",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"funding_entries\" in FL-183 · Food Pantry Parcel Distribution.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Funding Entries",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-183-food-pantry-parcels-app",
-                    "table": "funding_entries",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "entry_code": "entry_code",
-                        "entry_type": "entry_type",
-                        "donor_or_vendor": "donor_or_vendor",
-                        "amount_cents": "amount_cents",
-                        "paid_cents": "paid_cents",
-                        "payment_status": "payment_status",
-                        "payment_method": "payment_method",
-                        "payment_ref": "payment_ref",
-                        "paid_date": "paid_date",
-                        "recorded_date": "recorded_date",
-                        "notes": "notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-183 · Food Pantry Parcel Distribution application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Funding Entries",
-                    "description": "Read-only reporting view bound to SQLite table \"funding_entries\" in FL-183 · Food Pantry Parcel Distribution. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "entry_code",
-                    "type": "short_text",
-                    "label": "Entry Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "entry_type",
-                    "type": "short_text",
-                    "label": "Entry Type",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "donor_or_vendor",
-                    "type": "short_text",
-                    "label": "Donor Or Vendor",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_cents",
-                    "type": "number",
-                    "label": "Paid (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_status",
-                    "type": "short_text",
-                    "label": "Payment Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_method",
-                    "type": "short_text",
-                    "label": "Payment Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_ref",
-                    "type": "short_text",
-                    "label": "Payment Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_date",
-                    "type": "date",
-                    "label": "Paid Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_date",
-                    "type": "date",
-                    "label": "Recorded Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Funding Entries",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:funding-entries",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Funding Entries by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:funding-entries",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Funding Entries",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:funding-entries",
-                                "titleField": "payment_ref",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-183-food-pantry-parcels-app",
-            "name": "FL-183 · Food Pantry Parcel Distribution",
-            "description": "Coordinate community food pantry collections using privacy-first household reference codes, reserve and pack parcels with quantity-preserving item swaps, return cancelled collection stock atomically, and generate de-identified demand reports.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-183-food-pantry-parcels-forms",
-            "name": "FL-183 · Food Pantry Parcel Distribution Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-183 · Food Pantry Parcel Distribution's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-183-food-pantry-parcels-app",
-                "linkedSoftnAppId": "@packApp:fl-183-food-pantry-parcels-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "households",
-                    "displayName": "Households",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "supplies",
-                    "displayName": "Supplies",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "appointments",
-                    "displayName": "Appointments",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "parcels",
-                    "displayName": "Parcels",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "contents",
-                    "displayName": "Contents",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "issues",
-                    "displayName": "Issues",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "unfilled-requests",
-                    "displayName": "Unfilled Requests",
-                    "sortOrder": 6,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "funding-entries",
-                    "displayName": "Funding Entries",
-                    "sortOrder": 7,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_households",
-                    "kind": "chart",
-                    "name": "Total Households",
-                    "spec": {
-                        "formId": "@pack:households",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_households",
-                    "kind": "chart",
-                    "name": "Households by Status",
-                    "spec": {
-                        "formId": "@pack:households",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_supplies",
-                    "kind": "chart",
-                    "name": "Total Supplies",
-                    "spec": {
-                        "formId": "@pack:supplies",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_supplies",
-                    "kind": "chart",
-                    "name": "Supplies by Category",
-                    "spec": {
-                        "formId": "@pack:supplies",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "category",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_appointments",
-                    "kind": "chart",
-                    "name": "Total Appointments",
-                    "spec": {
-                        "formId": "@pack:appointments",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_parcels",
-                    "kind": "chart",
-                    "name": "Total Parcels",
-                    "spec": {
-                        "formId": "@pack:parcels",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Households",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:households",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Households by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:households",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Supplies",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:supplies",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Supplies by Category",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:supplies",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Appointments",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:appointments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Parcels",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:parcels",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "households",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "households",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "supplies",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "supplies",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "appointments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "appointments",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "parcels",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "parcels",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "contents",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "contents",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "issues",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "issues",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "unfilled-requests",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "unfilled-requests",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "funding-entries",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "funding-entries",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "households",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "households",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "supplies",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "supplies",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "appointments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "appointments",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "parcels",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "parcels",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "contents",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "contents",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "issues",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "issues",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "unfilled-requests",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "unfilled-requests",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "funding-entries",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "funding-entries",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-183-food-pantry-parcels",
+    "name": "FL-183 · Food Pantry Parcel Distribution (SoftN + Reports)",
+    "description": "Coordinate community food pantry collections using privacy-first household reference codes, reserve and pack parcels with quantity-preserving item swaps, return cancelled collection stock atomically, and generate de-identified demand reports. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-183",
+      "FL-183",
+      "food bank",
+      "community pantry",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "households",
+      "title": "Households",
+      "icon": "Package",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"households\" in FL-183 · Food Pantry Parcel Distribution.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Households",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-183-food-pantry-parcels-app",
+          "table": "households",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "ref_code": "ref_code",
+            "household_size": "household_size",
+            "dietary_tags": "dietary_tags",
+            "preferred_pickup_day": "preferred_pickup_day",
+            "suburb_postcode": "suburb_postcode",
+            "contact_name": "contact_name",
+            "phone_or_email": "phone_or_email",
+            "referral_agency": "referral_agency",
+            "owner_user_id": "owner_user_id",
+            "status": "status",
+            "notes": "notes",
+            "internal_notes": "internal_notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-183 · Food Pantry Parcel Distribution application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Households",
+          "description": "Read-only reporting view bound to SQLite table \"households\" in FL-183 · Food Pantry Parcel Distribution. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "ref_code",
+          "type": "short_text",
+          "label": "Ref Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "household_size",
+          "type": "number",
+          "label": "Household Size",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "dietary_tags",
+          "type": "short_text",
+          "label": "Dietary Tags",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "preferred_pickup_day",
+          "type": "short_text",
+          "label": "Preferred Pickup Day",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "suburb_postcode",
+          "type": "short_text",
+          "label": "Suburb Postcode",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_name",
+          "type": "short_text",
+          "label": "Contact Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "phone_or_email",
+          "type": "email",
+          "label": "Phone Or Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "referral_agency",
+          "type": "short_text",
+          "label": "Referral Agency",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Households",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:households",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Households by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:households",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Households",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:households",
+                "titleField": "ref_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "supplies",
+      "title": "Supplies",
+      "icon": "Package",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"supplies\" in FL-183 · Food Pantry Parcel Distribution.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Supplies",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-183-food-pantry-parcels-app",
+          "table": "supplies",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "item_code": "item_code",
+            "name": "name",
+            "category": "category",
+            "unit": "unit",
+            "unit_weight_g": "unit_weight_g",
+            "unit_cost_cents": "unit_cost_cents",
+            "on_hand_qty": "on_hand_qty",
+            "reserved_qty": "reserved_qty",
+            "reorder_threshold": "reorder_threshold",
+            "expiry_date": "expiry_date",
+            "allergen_flags": "allergen_flags",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "supplier_url": "supplier_url"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-183 · Food Pantry Parcel Distribution application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Supplies",
+          "description": "Read-only reporting view bound to SQLite table \"supplies\" in FL-183 · Food Pantry Parcel Distribution. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "item_code",
+          "type": "short_text",
+          "label": "Item Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "unit",
+          "type": "short_text",
+          "label": "Unit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_weight_g",
+          "type": "number",
+          "label": "Unit Weight G",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_cost_cents",
+          "type": "number",
+          "label": "Unit Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "on_hand_qty",
+          "type": "number",
+          "label": "On Hand Qty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reserved_qty",
+          "type": "number",
+          "label": "Reserved Qty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reorder_threshold",
+          "type": "number",
+          "label": "Reorder Threshold",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "expiry_date",
+          "type": "date",
+          "label": "Expiry Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "allergen_flags",
+          "type": "short_text",
+          "label": "Allergen Flags",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "supplier_url",
+          "type": "url",
+          "label": "Supplier URL",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Supplies",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:supplies",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Supplies by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:supplies",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Supplies",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:supplies",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "appointments",
+      "title": "Appointments",
+      "icon": "Package",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"appointments\" in FL-183 · Food Pantry Parcel Distribution.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Appointments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-183-food-pantry-parcels-app",
+          "table": "appointments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "appointment_code": "appointment_code",
+            "household_id": "household_id",
+            "pickup_date": "pickup_date",
+            "pickup_window": "pickup_window",
+            "template_name": "template_name",
+            "status": "status",
+            "unfilled_note": "unfilled_note",
+            "cancel_reason": "cancel_reason",
+            "cancelled_at": "cancelled_at",
+            "collected_at": "collected_at",
+            "owner_user_id_snapshot": "owner_user_id_snapshot",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "pickup_notes": "pickup_notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-183 · Food Pantry Parcel Distribution application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Appointments",
+          "description": "Read-only reporting view bound to SQLite table \"appointments\" in FL-183 · Food Pantry Parcel Distribution. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "appointment_code",
+          "type": "short_text",
+          "label": "Appointment Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "household_id",
+          "type": "linked_record",
+          "label": "Household",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:households",
+            "displayFieldIds": [
+              "ref_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "pickup_date",
+          "type": "date",
+          "label": "Pickup Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "pickup_window",
+          "type": "short_text",
+          "label": "Pickup Window",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "template_name",
+          "type": "short_text",
+          "label": "Template Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unfilled_note",
+          "type": "short_text",
+          "label": "Unfilled Note",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancel_reason",
+          "type": "long_text",
+          "label": "Cancel Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancelled_at",
+          "type": "short_text",
+          "label": "Cancelled At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "collected_at",
+          "type": "short_text",
+          "label": "Collected At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id_snapshot",
+          "type": "short_text",
+          "label": "Owner User Id Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pickup_notes",
+          "type": "long_text",
+          "label": "Pickup Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Appointments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:appointments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Appointments by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:appointments",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Appointments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:appointments",
+                "titleField": "appointment_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "parcels",
+      "title": "Parcels",
+      "icon": "Package",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"parcels\" in FL-183 · Food Pantry Parcel Distribution.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Parcels",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-183-food-pantry-parcels-app",
+          "table": "parcels",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "parcel_code": "parcel_code",
+            "appointment_id": "appointment_id",
+            "household_id": "household_id",
+            "template_name": "template_name",
+            "pack_status": "pack_status",
+            "packed_by": "packed_by",
+            "packed_at": "packed_at",
+            "issued_at": "issued_at",
+            "total_weight_g": "total_weight_g",
+            "owner_user_id_snapshot": "owner_user_id_snapshot",
+            "notes": "notes",
+            "swap_count": "swap_count"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-183 · Food Pantry Parcel Distribution application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Parcels",
+          "description": "Read-only reporting view bound to SQLite table \"parcels\" in FL-183 · Food Pantry Parcel Distribution. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "parcel_code",
+          "type": "short_text",
+          "label": "Parcel Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "appointment_id",
+          "type": "linked_record",
+          "label": "Appointment",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:appointments",
+            "displayFieldIds": [
+              "appointment_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "household_id",
+          "type": "linked_record",
+          "label": "Household",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:households",
+            "displayFieldIds": [
+              "ref_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "template_name",
+          "type": "short_text",
+          "label": "Template Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pack_status",
+          "type": "short_text",
+          "label": "Pack Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "packed_by",
+          "type": "short_text",
+          "label": "Packed By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "packed_at",
+          "type": "short_text",
+          "label": "Packed At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "issued_at",
+          "type": "short_text",
+          "label": "Issued At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_weight_g",
+          "type": "number",
+          "label": "Total Weight G",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id_snapshot",
+          "type": "short_text",
+          "label": "Owner User Id Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "swap_count",
+          "type": "number",
+          "label": "Swap Count",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Parcels",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:parcels",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Parcels",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:parcels",
+                "titleField": "parcel_code",
+                "limit": 10,
+                "subtitleField": "template_name"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "contents",
+      "title": "Contents",
+      "icon": "Package",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"contents\" in FL-183 · Food Pantry Parcel Distribution.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Contents",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-183-food-pantry-parcels-app",
+          "table": "contents",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "parcel_id": "parcel_id",
+            "supply_id": "supply_id",
+            "original_supply_id": "original_supply_id",
+            "requested_qty": "requested_qty",
+            "reserved_qty": "reserved_qty",
+            "issued_qty": "issued_qty",
+            "unfilled_qty": "unfilled_qty",
+            "line_status": "line_status",
+            "swap_reason": "swap_reason",
+            "notes": "notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-183 · Food Pantry Parcel Distribution application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Contents",
+          "description": "Read-only reporting view bound to SQLite table \"contents\" in FL-183 · Food Pantry Parcel Distribution. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "parcel_id",
+          "type": "linked_record",
+          "label": "Parcel",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:parcels",
+            "displayFieldIds": [
+              "parcel_code",
+              "template_name"
+            ]
+          }
+        },
+        {
+          "id": "supply_id",
+          "type": "linked_record",
+          "label": "Supply",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:supplies",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "original_supply_id",
+          "type": "short_text",
+          "label": "Original Supply",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "requested_qty",
+          "type": "number",
+          "label": "Requested Qty",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "reserved_qty",
+          "type": "number",
+          "label": "Reserved Qty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "issued_qty",
+          "type": "number",
+          "label": "Issued Qty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unfilled_qty",
+          "type": "number",
+          "label": "Unfilled Qty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "line_status",
+          "type": "short_text",
+          "label": "Line Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "swap_reason",
+          "type": "long_text",
+          "label": "Swap Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Contents",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:contents",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Contents",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:contents",
+                "titleField": "requested_qty",
+                "limit": 10,
+                "subtitleField": "reserved_qty"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "issues",
+      "title": "Issues",
+      "icon": "Package",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"issues\" in FL-183 · Food Pantry Parcel Distribution.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Issues",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-183-food-pantry-parcels-app",
+          "table": "issues",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "supply_id": "supply_id",
+            "parcel_id": "parcel_id",
+            "appointment_id": "appointment_id",
+            "content_id": "content_id",
+            "movement_type": "movement_type",
+            "on_hand_delta": "on_hand_delta",
+            "reserved_delta": "reserved_delta",
+            "available_delta": "available_delta",
+            "reason": "reason",
+            "recorded_by": "recorded_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-183 · Food Pantry Parcel Distribution application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Issues",
+          "description": "Read-only reporting view bound to SQLite table \"issues\" in FL-183 · Food Pantry Parcel Distribution. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "supply_id",
+          "type": "linked_record",
+          "label": "Supply",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:supplies",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "parcel_id",
+          "type": "linked_record",
+          "label": "Parcel",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:parcels",
+            "displayFieldIds": [
+              "parcel_code",
+              "template_name"
+            ]
+          }
+        },
+        {
+          "id": "appointment_id",
+          "type": "linked_record",
+          "label": "Appointment",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:appointments",
+            "displayFieldIds": [
+              "appointment_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "content_id",
+          "type": "linked_record",
+          "label": "Content",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:contents",
+            "displayFieldIds": [
+              "requested_qty",
+              "reserved_qty"
+            ]
+          }
+        },
+        {
+          "id": "movement_type",
+          "type": "short_text",
+          "label": "Movement Type",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "on_hand_delta",
+          "type": "number",
+          "label": "On Hand Delta",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reserved_delta",
+          "type": "number",
+          "label": "Reserved Delta",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "available_delta",
+          "type": "number",
+          "label": "Available Delta",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reason",
+          "type": "long_text",
+          "label": "Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Issues",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:issues",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Issues",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:issues",
+                "titleField": "movement_type",
+                "limit": 10,
+                "subtitleField": "on_hand_delta"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "unfilled-requests",
+      "title": "Unfilled Requests",
+      "icon": "Package",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"unfilled_requests\" in FL-183 · Food Pantry Parcel Distribution.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Unfilled Requests",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-183-food-pantry-parcels-app",
+          "table": "unfilled_requests",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "appointment_id": "appointment_id",
+            "household_ref_code": "household_ref_code",
+            "category": "category",
+            "item_label": "item_label",
+            "requested_qty": "requested_qty",
+            "unit": "unit",
+            "reason": "reason",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-183 · Food Pantry Parcel Distribution application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Unfilled Requests",
+          "description": "Read-only reporting view bound to SQLite table \"unfilled_requests\" in FL-183 · Food Pantry Parcel Distribution. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "appointment_id",
+          "type": "linked_record",
+          "label": "Appointment",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:appointments",
+            "displayFieldIds": [
+              "appointment_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "household_ref_code",
+          "type": "short_text",
+          "label": "Household Ref Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "item_label",
+          "type": "short_text",
+          "label": "Item Label",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "requested_qty",
+          "type": "number",
+          "label": "Requested Qty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit",
+          "type": "short_text",
+          "label": "Unit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reason",
+          "type": "long_text",
+          "label": "Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Unfilled Requests",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:unfilled-requests",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Unfilled Requests by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:unfilled-requests",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Unfilled Requests",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:unfilled-requests",
+                "titleField": "household_ref_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "funding-entries",
+      "title": "Funding Entries",
+      "icon": "Package",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"funding_entries\" in FL-183 · Food Pantry Parcel Distribution.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Funding Entries",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-183-food-pantry-parcels-app",
+          "table": "funding_entries",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "entry_code": "entry_code",
+            "entry_type": "entry_type",
+            "donor_or_vendor": "donor_or_vendor",
+            "amount_cents": "amount_cents",
+            "paid_cents": "paid_cents",
+            "payment_status": "payment_status",
+            "payment_method": "payment_method",
+            "payment_ref": "payment_ref",
+            "paid_date": "paid_date",
+            "recorded_date": "recorded_date",
+            "notes": "notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-183 · Food Pantry Parcel Distribution application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Funding Entries",
+          "description": "Read-only reporting view bound to SQLite table \"funding_entries\" in FL-183 · Food Pantry Parcel Distribution. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "entry_code",
+          "type": "short_text",
+          "label": "Entry Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "entry_type",
+          "type": "short_text",
+          "label": "Entry Type",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "donor_or_vendor",
+          "type": "short_text",
+          "label": "Donor Or Vendor",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "paid_cents",
+          "type": "number",
+          "label": "Paid (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_status",
+          "type": "short_text",
+          "label": "Payment Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_ref",
+          "type": "short_text",
+          "label": "Payment Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_date",
+          "type": "date",
+          "label": "Paid Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_date",
+          "type": "date",
+          "label": "Recorded Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Funding Entries",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:funding-entries",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Funding Entries by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:funding-entries",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Funding Entries",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:funding-entries",
+                "titleField": "payment_ref",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-183-food-pantry-parcels-app",
+      "name": "FL-183 · Food Pantry Parcel Distribution",
+      "description": "Coordinate community food pantry collections using privacy-first household reference codes, reserve and pack parcels with quantity-preserving item swaps, return cancelled collection stock atomically, and generate de-identified demand reports.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-183-food-pantry-parcels-forms",
+      "name": "FL-183 · Food Pantry Parcel Distribution Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-183 · Food Pantry Parcel Distribution's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-183-food-pantry-parcels-app",
+        "linkedSoftnAppId": "@packApp:fl-183-food-pantry-parcels-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "households",
+          "displayName": "Households",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "supplies",
+          "displayName": "Supplies",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "appointments",
+          "displayName": "Appointments",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "parcels",
+          "displayName": "Parcels",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "contents",
+          "displayName": "Contents",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "issues",
+          "displayName": "Issues",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "unfilled-requests",
+          "displayName": "Unfilled Requests",
+          "sortOrder": 6,
+          "isVisible": true
+        },
+        {
+          "packFormId": "funding-entries",
+          "displayName": "Funding Entries",
+          "sortOrder": 7,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_households",
+          "kind": "chart",
+          "name": "Total Households",
+          "spec": {
+            "formId": "@pack:households",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_households",
+          "kind": "chart",
+          "name": "Households by Status",
+          "spec": {
+            "formId": "@pack:households",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_supplies",
+          "kind": "chart",
+          "name": "Total Supplies",
+          "spec": {
+            "formId": "@pack:supplies",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_supplies",
+          "kind": "chart",
+          "name": "Supplies by Category",
+          "spec": {
+            "formId": "@pack:supplies",
+            "viz": "bar",
+            "groupBy": {
+              "field": "category",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_appointments",
+          "kind": "chart",
+          "name": "Total Appointments",
+          "spec": {
+            "formId": "@pack:appointments",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_parcels",
+          "kind": "chart",
+          "name": "Total Parcels",
+          "spec": {
+            "formId": "@pack:parcels",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Households",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:households",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Households by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:households",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Supplies",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:supplies",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Supplies by Category",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:supplies",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Appointments",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:appointments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Parcels",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:parcels",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "households",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "households",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "supplies",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "supplies",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "appointments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "appointments",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "parcels",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "parcels",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "contents",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "contents",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "issues",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "issues",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "unfilled-requests",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "unfilled-requests",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "funding-entries",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "funding-entries",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "households",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "households",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "supplies",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "supplies",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "appointments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "appointments",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "parcels",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "parcels",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "contents",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "contents",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "issues",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "issues",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "unfilled-requests",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "unfilled-requests",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "funding-entries",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "funding-entries",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

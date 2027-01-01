@@ -13,11 +13,11 @@
     "wholesale price lists",
     "customer order portal"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-099-wholesale-price-lists-portal.softn",
-  "softnArchiveSha256": "deedd6e002f33d662691c0200b1a6111c34fa350266b908cca9ee9b48597c1b2",
+  "softnArchiveSha256": "2901bde48852b39c9fea2234a95257d606488be5369127442c70690b5f447099",
   "softnPackAppId": "fl-099-wholesale-price-lists-portal-app",
   "formsPackAppId": "fl-099-wholesale-price-lists-portal-forms",
   "priceCents": 0,

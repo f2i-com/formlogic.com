@@ -11,11 +11,11 @@
     "pool cleaning",
     "water test log"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-011-pool-service-rounds.softn",
-  "softnArchiveSha256": "f685f5dc23a17e3e9dcf910e4301c9c390be27236507ec5971c560ecd2c0be5f",
+  "softnArchiveSha256": "2b207314e765c0d14ff320005971b01fd6f2a1e5664e7f2ad4a24f256772f1e1",
   "softnPackAppId": "fl-011-pool-service-rounds-app",
   "formsPackAppId": "fl-011-pool-service-rounds-forms",
   "priceCents": 0,

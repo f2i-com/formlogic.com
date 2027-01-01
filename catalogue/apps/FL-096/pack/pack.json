@@ -11,11 +11,11 @@
     "label proofs",
     "packaging artwork"
   ],
-  "version": "1.0.1",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-096-packaging-label-version-control.softn",
-  "softnArchiveSha256": "24eabb66167a31c200531f440b77bff6c2288dc12a8c08bdc0d0ea75fffae068",
+  "softnArchiveSha256": "c3eb6157c000c5e03b560ee06919d61e00b403e44b86866e3fd2fc2f539dfc58",
   "softnPackAppId": "fl-096-packaging-label-version-control-app",
   "formsPackAppId": "fl-096-packaging-label-version-control-forms",
   "priceCents": 0,

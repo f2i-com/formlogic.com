@@ -1,2075 +1,2075 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-180-sports-equipment-issue",
-        "name": "FL-180 · Community Sports Equipment & Uniform Issue (SoftN + Reports)",
-        "description": "Issue numbered team jerseys, training bags and shared gear, track mid-season swaps, and verify return desk custody so reassigned kit is owed only by the current holder. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-180",
-            "FL-180",
-            "team kit",
-            "jersey allocation",
-            "equipment issue",
-            "returns desk",
-            "uniforms",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "teams",
-            "title": "Teams",
-            "icon": "Shield",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"teams\" in FL-180 · Community Sports Equipment & Uniform Issue.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Teams",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-180-sports-equipment-issue-app",
-                    "table": "teams",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "team_code": "team_code",
-                        "name": "name",
-                        "sport": "sport",
-                        "age_group": "age_group",
-                        "season_label": "season_label",
-                        "squad_size": "squad_size",
-                        "equipment_set": "equipment_set",
-                        "captain_name": "captain_name",
-                        "kit_colour": "kit_colour",
-                        "kit_policy_url": "kit_policy_url",
-                        "internal_notes": "internal_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-180 · Community Sports Equipment & Uniform Issue application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Teams",
-                    "description": "Read-only reporting view bound to SQLite table \"teams\" in FL-180 · Community Sports Equipment & Uniform Issue. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "team_code",
-                    "type": "short_text",
-                    "label": "Team Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "sport",
-                    "type": "short_text",
-                    "label": "Sport",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "age_group",
-                    "type": "short_text",
-                    "label": "Age Group",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "season_label",
-                    "type": "short_text",
-                    "label": "Season Label",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "squad_size",
-                    "type": "number",
-                    "label": "Squad Size",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "equipment_set",
-                    "type": "short_text",
-                    "label": "Equipment Set",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "captain_name",
-                    "type": "short_text",
-                    "label": "Captain Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "kit_colour",
-                    "type": "short_text",
-                    "label": "Kit Colour",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "kit_policy_url",
-                    "type": "url",
-                    "label": "Kit Policy URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Teams",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:teams",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Teams by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:teams",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Teams",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:teams",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "players",
-            "title": "Players",
-            "icon": "Shield",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"players\" in FL-180 · Community Sports Equipment & Uniform Issue.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Players",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-180-sports-equipment-issue-app",
-                    "table": "players",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "player_code": "player_code",
-                        "team_id": "team_id",
-                        "display_name": "display_name",
-                        "preferred_size": "preferred_size",
-                        "preferred_number": "preferred_number",
-                        "owner_user_id": "owner_user_id",
-                        "contact_phone": "contact_phone",
-                        "contact_email": "contact_email",
-                        "guardian_contact": "guardian_contact",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "member_ref": "member_ref"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-180 · Community Sports Equipment & Uniform Issue application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Players",
-                    "description": "Read-only reporting view bound to SQLite table \"players\" in FL-180 · Community Sports Equipment & Uniform Issue. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "player_code",
-                    "type": "short_text",
-                    "label": "Player Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "team_id",
-                    "type": "linked_record",
-                    "label": "Team",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:teams",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "display_name",
-                    "type": "short_text",
-                    "label": "Display Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "preferred_size",
-                    "type": "short_text",
-                    "label": "Preferred Size",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "preferred_number",
-                    "type": "short_text",
-                    "label": "Preferred Number",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_phone",
-                    "type": "phone",
-                    "label": "Contact Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_email",
-                    "type": "email",
-                    "label": "Contact Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "guardian_contact",
-                    "type": "short_text",
-                    "label": "Guardian Contact",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "member_ref",
-                    "type": "short_text",
-                    "label": "Member Ref",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Players",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:players",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Players by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:players",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Players",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:players",
-                                "titleField": "player_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "stock",
-            "title": "Stock",
-            "icon": "Shield",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"stock\" in FL-180 · Community Sports Equipment & Uniform Issue.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Stock",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-180-sports-equipment-issue-app",
-                    "table": "stock",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "item_code": "item_code",
-                        "team_id": "team_id",
-                        "item_type": "item_type",
-                        "label": "label",
-                        "jersey_number": "jersey_number",
-                        "size_code": "size_code",
-                        "condition_grade": "condition_grade",
-                        "status": "status",
-                        "current_holder_id": "current_holder_id",
-                        "current_issue_id": "current_issue_id",
-                        "unit_cost_cents": "unit_cost_cents",
-                        "replacement_fee_cents": "replacement_fee_cents",
-                        "internal_notes": "internal_notes",
-                        "laundry_status": "laundry_status",
-                        "last_inspected_date": "last_inspected_date"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-180 · Community Sports Equipment & Uniform Issue application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Stock",
-                    "description": "Read-only reporting view bound to SQLite table \"stock\" in FL-180 · Community Sports Equipment & Uniform Issue. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "item_code",
-                    "type": "short_text",
-                    "label": "Item Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "team_id",
-                    "type": "linked_record",
-                    "label": "Team",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:teams",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "item_type",
-                    "type": "short_text",
-                    "label": "Item Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "label",
-                    "type": "short_text",
-                    "label": "Label",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "jersey_number",
-                    "type": "short_text",
-                    "label": "Jersey Number",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "size_code",
-                    "type": "short_text",
-                    "label": "Size Code",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "condition_grade",
-                    "type": "short_text",
-                    "label": "Condition Grade",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "current_holder_id",
-                    "type": "short_text",
-                    "label": "Current Holder",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "current_issue_id",
-                    "type": "short_text",
-                    "label": "Current Issue",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_cost_cents",
-                    "type": "number",
-                    "label": "Unit Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "replacement_fee_cents",
-                    "type": "number",
-                    "label": "Replacement Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "laundry_status",
-                    "type": "short_text",
-                    "label": "Laundry Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "last_inspected_date",
-                    "type": "date",
-                    "label": "Last Inspected Date",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Stock",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:stock",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Stock by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:stock",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Stock",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:stock",
-                                "titleField": "item_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "issues",
-            "title": "Issues",
-            "icon": "Shield",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"issues\" in FL-180 · Community Sports Equipment & Uniform Issue.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Issues",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-180-sports-equipment-issue-app",
-                    "table": "issues",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "issue_code": "issue_code",
-                        "team_id": "team_id",
-                        "stock_id": "stock_id",
-                        "player_id": "player_id",
-                        "owner_user_id": "owner_user_id",
-                        "issued_date": "issued_date",
-                        "due_return_date": "due_return_date",
-                        "status": "status",
-                        "acknowledged_at": "acknowledged_at",
-                        "acknowledged_note": "acknowledged_note",
-                        "closed_at": "closed_at",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "condition_out": "condition_out"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-180 · Community Sports Equipment & Uniform Issue application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Issues",
-                    "description": "Read-only reporting view bound to SQLite table \"issues\" in FL-180 · Community Sports Equipment & Uniform Issue. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "issue_code",
-                    "type": "short_text",
-                    "label": "Issue Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "team_id",
-                    "type": "linked_record",
-                    "label": "Team",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:teams",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "stock_id",
-                    "type": "linked_record",
-                    "label": "Stock",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:stock",
-                        "displayFieldIds": [
-                            "item_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "player_id",
-                    "type": "linked_record",
-                    "label": "Player",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:players",
-                        "displayFieldIds": [
-                            "player_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "issued_date",
-                    "type": "date",
-                    "label": "Issued Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "due_return_date",
-                    "type": "date",
-                    "label": "Due Return Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "acknowledged_at",
-                    "type": "short_text",
-                    "label": "Acknowledged At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "acknowledged_note",
-                    "type": "short_text",
-                    "label": "Acknowledged Note",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "closed_at",
-                    "type": "short_text",
-                    "label": "Closed At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "condition_out",
-                    "type": "short_text",
-                    "label": "Condition Out",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Issues",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:issues",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Issues by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:issues",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Issues",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:issues",
-                                "titleField": "issue_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "returns",
-            "title": "Returns",
-            "icon": "Shield",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"returns\" in FL-180 · Community Sports Equipment & Uniform Issue.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Returns",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-180-sports-equipment-issue-app",
-                    "table": "returns",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "return_code": "return_code",
-                        "issue_id": "issue_id",
-                        "stock_id": "stock_id",
-                        "team_id": "team_id",
-                        "player_id": "player_id",
-                        "owner_user_id": "owner_user_id",
-                        "returned_date": "returned_date",
-                        "condition_in": "condition_in",
-                        "checked_by": "checked_by",
-                        "notes": "notes",
-                        "status": "status",
-                        "voided_at": "voided_at",
-                        "void_reason": "void_reason",
-                        "wash_required": "wash_required"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-180 · Community Sports Equipment & Uniform Issue application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Returns",
-                    "description": "Read-only reporting view bound to SQLite table \"returns\" in FL-180 · Community Sports Equipment & Uniform Issue. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "return_code",
-                    "type": "short_text",
-                    "label": "Return Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "issue_id",
-                    "type": "linked_record",
-                    "label": "Issue",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:issues",
-                        "displayFieldIds": [
-                            "issue_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "stock_id",
-                    "type": "linked_record",
-                    "label": "Stock",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:stock",
-                        "displayFieldIds": [
-                            "item_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "team_id",
-                    "type": "linked_record",
-                    "label": "Team",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:teams",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "player_id",
-                    "type": "linked_record",
-                    "label": "Player",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:players",
-                        "displayFieldIds": [
-                            "player_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "returned_date",
-                    "type": "date",
-                    "label": "Returned Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "condition_in",
-                    "type": "short_text",
-                    "label": "Condition In",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "checked_by",
-                    "type": "short_text",
-                    "label": "Checked By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided_at",
-                    "type": "short_text",
-                    "label": "Voided At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "wash_required",
-                    "type": "number",
-                    "label": "Wash Required",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Returns",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:returns",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Returns by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:returns",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Returns",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:returns",
-                                "titleField": "return_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "swaps",
-            "title": "Swaps",
-            "icon": "Shield",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"swaps\" in FL-180 · Community Sports Equipment & Uniform Issue.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Swaps",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-180-sports-equipment-issue-app",
-                    "table": "swaps",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "swap_code": "swap_code",
-                        "team_id": "team_id",
-                        "player_id": "player_id",
-                        "owner_user_id": "owner_user_id",
-                        "old_issue_id": "old_issue_id",
-                        "old_stock_id": "old_stock_id",
-                        "new_issue_id": "new_issue_id",
-                        "new_stock_id": "new_stock_id",
-                        "swap_date": "swap_date",
-                        "reason": "reason",
-                        "condition_in": "condition_in",
-                        "recorded_by": "recorded_by",
-                        "notes": "notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-180 · Community Sports Equipment & Uniform Issue application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Swaps",
-                    "description": "Read-only reporting view bound to SQLite table \"swaps\" in FL-180 · Community Sports Equipment & Uniform Issue. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "swap_code",
-                    "type": "short_text",
-                    "label": "Swap Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "team_id",
-                    "type": "linked_record",
-                    "label": "Team",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:teams",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "player_id",
-                    "type": "linked_record",
-                    "label": "Player",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:players",
-                        "displayFieldIds": [
-                            "player_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "old_issue_id",
-                    "type": "short_text",
-                    "label": "Old Issue",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "old_stock_id",
-                    "type": "short_text",
-                    "label": "Old Stock",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "new_issue_id",
-                    "type": "short_text",
-                    "label": "New Issue",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "new_stock_id",
-                    "type": "short_text",
-                    "label": "New Stock",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "swap_date",
-                    "type": "date",
-                    "label": "Swap Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "reason",
-                    "type": "long_text",
-                    "label": "Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "condition_in",
-                    "type": "short_text",
-                    "label": "Condition In",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Swaps",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:swaps",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Swaps",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:swaps",
-                                "titleField": "swap_code",
-                                "limit": 10,
-                                "subtitleField": "swap_date"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "bonds",
-            "title": "Bonds",
-            "icon": "Shield",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"bonds\" in FL-180 · Community Sports Equipment & Uniform Issue.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Bonds",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-180-sports-equipment-issue-app",
-                    "table": "bonds",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "bond_code": "bond_code",
-                        "team_id": "team_id",
-                        "player_id": "player_id",
-                        "issue_id": "issue_id",
-                        "owner_user_id": "owner_user_id",
-                        "charge_type": "charge_type",
-                        "amount_cents": "amount_cents",
-                        "paid_cents": "paid_cents",
-                        "payment_status": "payment_status",
-                        "paid_date": "paid_date",
-                        "refunded_date": "refunded_date",
-                        "payment_method": "payment_method",
-                        "payment_ref": "payment_ref",
-                        "notes": "notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-180 · Community Sports Equipment & Uniform Issue application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Bonds",
-                    "description": "Read-only reporting view bound to SQLite table \"bonds\" in FL-180 · Community Sports Equipment & Uniform Issue. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bond_code",
-                    "type": "short_text",
-                    "label": "Bond Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "team_id",
-                    "type": "linked_record",
-                    "label": "Team",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:teams",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "player_id",
-                    "type": "linked_record",
-                    "label": "Player",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:players",
-                        "displayFieldIds": [
-                            "player_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "issue_id",
-                    "type": "linked_record",
-                    "label": "Issue",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:issues",
-                        "displayFieldIds": [
-                            "issue_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "charge_type",
-                    "type": "short_text",
-                    "label": "Charge Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_cents",
-                    "type": "number",
-                    "label": "Paid (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_status",
-                    "type": "short_text",
-                    "label": "Payment Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_date",
-                    "type": "date",
-                    "label": "Paid Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "refunded_date",
-                    "type": "date",
-                    "label": "Refunded Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_method",
-                    "type": "short_text",
-                    "label": "Payment Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_ref",
-                    "type": "short_text",
-                    "label": "Payment Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Bonds",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:bonds",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Bonds by Charge Type",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:bonds",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "charge_type",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Bonds",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:bonds",
-                                "titleField": "bond_code",
-                                "limit": 10,
-                                "subtitleField": "charge_type"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-180-sports-equipment-issue-app",
-            "name": "FL-180 · Community Sports Equipment & Uniform Issue",
-            "description": "Issue numbered team jerseys, training bags and shared gear, track mid-season swaps, and verify return desk custody so reassigned kit is owed only by the current holder.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-180-sports-equipment-issue-forms",
-            "name": "FL-180 · Community Sports Equipment & Uniform Issue Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-180 · Community Sports Equipment & Uniform Issue's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-180-sports-equipment-issue-app",
-                "linkedSoftnAppId": "@packApp:fl-180-sports-equipment-issue-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "teams",
-                    "displayName": "Teams",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "players",
-                    "displayName": "Players",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "stock",
-                    "displayName": "Stock",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "issues",
-                    "displayName": "Issues",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "returns",
-                    "displayName": "Returns",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "swaps",
-                    "displayName": "Swaps",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "bonds",
-                    "displayName": "Bonds",
-                    "sortOrder": 6,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_teams",
-                    "kind": "chart",
-                    "name": "Total Teams",
-                    "spec": {
-                        "formId": "@pack:teams",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_teams",
-                    "kind": "chart",
-                    "name": "Teams by Status",
-                    "spec": {
-                        "formId": "@pack:teams",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_players",
-                    "kind": "chart",
-                    "name": "Total Players",
-                    "spec": {
-                        "formId": "@pack:players",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_players",
-                    "kind": "chart",
-                    "name": "Players by Status",
-                    "spec": {
-                        "formId": "@pack:players",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_stock",
-                    "kind": "chart",
-                    "name": "Total Stock",
-                    "spec": {
-                        "formId": "@pack:stock",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_issues",
-                    "kind": "chart",
-                    "name": "Total Issues",
-                    "spec": {
-                        "formId": "@pack:issues",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Teams",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:teams",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Teams by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:teams",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Players",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:players",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Players by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:players",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Stock",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:stock",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Issues",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:issues",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "teams",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "teams",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "players",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "players",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "stock",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "stock",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "issues",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "issues",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "returns",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "returns",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "swaps",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "swaps",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "bonds",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "bonds",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "teams",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "teams",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "players",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "players",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "stock",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "stock",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "issues",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "issues",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "returns",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "returns",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "swaps",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "swaps",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "bonds",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "bonds",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-180-sports-equipment-issue",
+    "name": "FL-180 · Community Sports Equipment & Uniform Issue (SoftN + Reports)",
+    "description": "Issue numbered team jerseys, training bags and shared gear, track mid-season swaps, and verify return desk custody so reassigned kit is owed only by the current holder. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-180",
+      "FL-180",
+      "team kit",
+      "jersey allocation",
+      "equipment issue",
+      "returns desk",
+      "uniforms",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "teams",
+      "title": "Teams",
+      "icon": "Shield",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"teams\" in FL-180 · Community Sports Equipment & Uniform Issue.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Teams",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-180-sports-equipment-issue-app",
+          "table": "teams",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "team_code": "team_code",
+            "name": "name",
+            "sport": "sport",
+            "age_group": "age_group",
+            "season_label": "season_label",
+            "squad_size": "squad_size",
+            "equipment_set": "equipment_set",
+            "captain_name": "captain_name",
+            "kit_colour": "kit_colour",
+            "kit_policy_url": "kit_policy_url",
+            "internal_notes": "internal_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-180 · Community Sports Equipment & Uniform Issue application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Teams",
+          "description": "Read-only reporting view bound to SQLite table \"teams\" in FL-180 · Community Sports Equipment & Uniform Issue. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "team_code",
+          "type": "short_text",
+          "label": "Team Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "sport",
+          "type": "short_text",
+          "label": "Sport",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "age_group",
+          "type": "short_text",
+          "label": "Age Group",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "season_label",
+          "type": "short_text",
+          "label": "Season Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "squad_size",
+          "type": "number",
+          "label": "Squad Size",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "equipment_set",
+          "type": "short_text",
+          "label": "Equipment Set",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "captain_name",
+          "type": "short_text",
+          "label": "Captain Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "kit_colour",
+          "type": "short_text",
+          "label": "Kit Colour",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "kit_policy_url",
+          "type": "url",
+          "label": "Kit Policy URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Teams",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:teams",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Teams by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:teams",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Teams",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:teams",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "players",
+      "title": "Players",
+      "icon": "Shield",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"players\" in FL-180 · Community Sports Equipment & Uniform Issue.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Players",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-180-sports-equipment-issue-app",
+          "table": "players",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "player_code": "player_code",
+            "team_id": "team_id",
+            "display_name": "display_name",
+            "preferred_size": "preferred_size",
+            "preferred_number": "preferred_number",
+            "owner_user_id": "owner_user_id",
+            "contact_phone": "contact_phone",
+            "contact_email": "contact_email",
+            "guardian_contact": "guardian_contact",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "member_ref": "member_ref"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-180 · Community Sports Equipment & Uniform Issue application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Players",
+          "description": "Read-only reporting view bound to SQLite table \"players\" in FL-180 · Community Sports Equipment & Uniform Issue. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "player_code",
+          "type": "short_text",
+          "label": "Player Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "team_id",
+          "type": "linked_record",
+          "label": "Team",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:teams",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "display_name",
+          "type": "short_text",
+          "label": "Display Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "preferred_size",
+          "type": "short_text",
+          "label": "Preferred Size",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "preferred_number",
+          "type": "short_text",
+          "label": "Preferred Number",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_phone",
+          "type": "phone",
+          "label": "Contact Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_email",
+          "type": "email",
+          "label": "Contact Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "guardian_contact",
+          "type": "short_text",
+          "label": "Guardian Contact",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "member_ref",
+          "type": "short_text",
+          "label": "Member Ref",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Players",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:players",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Players by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:players",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Players",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:players",
+                "titleField": "player_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "stock",
+      "title": "Stock",
+      "icon": "Shield",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"stock\" in FL-180 · Community Sports Equipment & Uniform Issue.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Stock",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-180-sports-equipment-issue-app",
+          "table": "stock",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "item_code": "item_code",
+            "team_id": "team_id",
+            "item_type": "item_type",
+            "label": "label",
+            "jersey_number": "jersey_number",
+            "size_code": "size_code",
+            "condition_grade": "condition_grade",
+            "status": "status",
+            "current_holder_id": "current_holder_id",
+            "current_issue_id": "current_issue_id",
+            "unit_cost_cents": "unit_cost_cents",
+            "replacement_fee_cents": "replacement_fee_cents",
+            "internal_notes": "internal_notes",
+            "laundry_status": "laundry_status",
+            "last_inspected_date": "last_inspected_date"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-180 · Community Sports Equipment & Uniform Issue application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Stock",
+          "description": "Read-only reporting view bound to SQLite table \"stock\" in FL-180 · Community Sports Equipment & Uniform Issue. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "item_code",
+          "type": "short_text",
+          "label": "Item Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "team_id",
+          "type": "linked_record",
+          "label": "Team",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:teams",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "item_type",
+          "type": "short_text",
+          "label": "Item Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "label",
+          "type": "short_text",
+          "label": "Label",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "jersey_number",
+          "type": "short_text",
+          "label": "Jersey Number",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "size_code",
+          "type": "short_text",
+          "label": "Size Code",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "condition_grade",
+          "type": "short_text",
+          "label": "Condition Grade",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "current_holder_id",
+          "type": "short_text",
+          "label": "Current Holder",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "current_issue_id",
+          "type": "short_text",
+          "label": "Current Issue",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_cost_cents",
+          "type": "number",
+          "label": "Unit Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "replacement_fee_cents",
+          "type": "number",
+          "label": "Replacement Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "laundry_status",
+          "type": "short_text",
+          "label": "Laundry Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "last_inspected_date",
+          "type": "date",
+          "label": "Last Inspected Date",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Stock",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:stock",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Stock by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:stock",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Stock",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:stock",
+                "titleField": "item_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "issues",
+      "title": "Issues",
+      "icon": "Shield",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"issues\" in FL-180 · Community Sports Equipment & Uniform Issue.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Issues",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-180-sports-equipment-issue-app",
+          "table": "issues",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "issue_code": "issue_code",
+            "team_id": "team_id",
+            "stock_id": "stock_id",
+            "player_id": "player_id",
+            "owner_user_id": "owner_user_id",
+            "issued_date": "issued_date",
+            "due_return_date": "due_return_date",
+            "status": "status",
+            "acknowledged_at": "acknowledged_at",
+            "acknowledged_note": "acknowledged_note",
+            "closed_at": "closed_at",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "condition_out": "condition_out"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-180 · Community Sports Equipment & Uniform Issue application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Issues",
+          "description": "Read-only reporting view bound to SQLite table \"issues\" in FL-180 · Community Sports Equipment & Uniform Issue. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "issue_code",
+          "type": "short_text",
+          "label": "Issue Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "team_id",
+          "type": "linked_record",
+          "label": "Team",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:teams",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "stock_id",
+          "type": "linked_record",
+          "label": "Stock",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:stock",
+            "displayFieldIds": [
+              "item_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "player_id",
+          "type": "linked_record",
+          "label": "Player",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:players",
+            "displayFieldIds": [
+              "player_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "issued_date",
+          "type": "date",
+          "label": "Issued Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "due_return_date",
+          "type": "date",
+          "label": "Due Return Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "acknowledged_at",
+          "type": "short_text",
+          "label": "Acknowledged At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "acknowledged_note",
+          "type": "short_text",
+          "label": "Acknowledged Note",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "closed_at",
+          "type": "short_text",
+          "label": "Closed At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "condition_out",
+          "type": "short_text",
+          "label": "Condition Out",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Issues",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:issues",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Issues by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:issues",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Issues",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:issues",
+                "titleField": "issue_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "returns",
+      "title": "Returns",
+      "icon": "Shield",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"returns\" in FL-180 · Community Sports Equipment & Uniform Issue.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Returns",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-180-sports-equipment-issue-app",
+          "table": "returns",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "return_code": "return_code",
+            "issue_id": "issue_id",
+            "stock_id": "stock_id",
+            "team_id": "team_id",
+            "player_id": "player_id",
+            "owner_user_id": "owner_user_id",
+            "returned_date": "returned_date",
+            "condition_in": "condition_in",
+            "checked_by": "checked_by",
+            "notes": "notes",
+            "status": "status",
+            "voided_at": "voided_at",
+            "void_reason": "void_reason",
+            "wash_required": "wash_required"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-180 · Community Sports Equipment & Uniform Issue application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Returns",
+          "description": "Read-only reporting view bound to SQLite table \"returns\" in FL-180 · Community Sports Equipment & Uniform Issue. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "return_code",
+          "type": "short_text",
+          "label": "Return Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "issue_id",
+          "type": "linked_record",
+          "label": "Issue",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:issues",
+            "displayFieldIds": [
+              "issue_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "stock_id",
+          "type": "linked_record",
+          "label": "Stock",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:stock",
+            "displayFieldIds": [
+              "item_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "team_id",
+          "type": "linked_record",
+          "label": "Team",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:teams",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "player_id",
+          "type": "linked_record",
+          "label": "Player",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:players",
+            "displayFieldIds": [
+              "player_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "returned_date",
+          "type": "date",
+          "label": "Returned Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "condition_in",
+          "type": "short_text",
+          "label": "Condition In",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "checked_by",
+          "type": "short_text",
+          "label": "Checked By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_at",
+          "type": "short_text",
+          "label": "Voided At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "wash_required",
+          "type": "number",
+          "label": "Wash Required",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Returns",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:returns",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Returns by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:returns",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Returns",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:returns",
+                "titleField": "return_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "swaps",
+      "title": "Swaps",
+      "icon": "Shield",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"swaps\" in FL-180 · Community Sports Equipment & Uniform Issue.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Swaps",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-180-sports-equipment-issue-app",
+          "table": "swaps",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "swap_code": "swap_code",
+            "team_id": "team_id",
+            "player_id": "player_id",
+            "owner_user_id": "owner_user_id",
+            "old_issue_id": "old_issue_id",
+            "old_stock_id": "old_stock_id",
+            "new_issue_id": "new_issue_id",
+            "new_stock_id": "new_stock_id",
+            "swap_date": "swap_date",
+            "reason": "reason",
+            "condition_in": "condition_in",
+            "recorded_by": "recorded_by",
+            "notes": "notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-180 · Community Sports Equipment & Uniform Issue application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Swaps",
+          "description": "Read-only reporting view bound to SQLite table \"swaps\" in FL-180 · Community Sports Equipment & Uniform Issue. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "swap_code",
+          "type": "short_text",
+          "label": "Swap Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "team_id",
+          "type": "linked_record",
+          "label": "Team",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:teams",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "player_id",
+          "type": "linked_record",
+          "label": "Player",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:players",
+            "displayFieldIds": [
+              "player_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "old_issue_id",
+          "type": "short_text",
+          "label": "Old Issue",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "old_stock_id",
+          "type": "short_text",
+          "label": "Old Stock",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "new_issue_id",
+          "type": "short_text",
+          "label": "New Issue",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "new_stock_id",
+          "type": "short_text",
+          "label": "New Stock",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "swap_date",
+          "type": "date",
+          "label": "Swap Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "reason",
+          "type": "long_text",
+          "label": "Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "condition_in",
+          "type": "short_text",
+          "label": "Condition In",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Swaps",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:swaps",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Swaps",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:swaps",
+                "titleField": "swap_code",
+                "limit": 10,
+                "subtitleField": "swap_date"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "bonds",
+      "title": "Bonds",
+      "icon": "Shield",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"bonds\" in FL-180 · Community Sports Equipment & Uniform Issue.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Bonds",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-180-sports-equipment-issue-app",
+          "table": "bonds",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "bond_code": "bond_code",
+            "team_id": "team_id",
+            "player_id": "player_id",
+            "issue_id": "issue_id",
+            "owner_user_id": "owner_user_id",
+            "charge_type": "charge_type",
+            "amount_cents": "amount_cents",
+            "paid_cents": "paid_cents",
+            "payment_status": "payment_status",
+            "paid_date": "paid_date",
+            "refunded_date": "refunded_date",
+            "payment_method": "payment_method",
+            "payment_ref": "payment_ref",
+            "notes": "notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-180 · Community Sports Equipment & Uniform Issue application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Bonds",
+          "description": "Read-only reporting view bound to SQLite table \"bonds\" in FL-180 · Community Sports Equipment & Uniform Issue. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bond_code",
+          "type": "short_text",
+          "label": "Bond Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "team_id",
+          "type": "linked_record",
+          "label": "Team",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:teams",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "player_id",
+          "type": "linked_record",
+          "label": "Player",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:players",
+            "displayFieldIds": [
+              "player_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "issue_id",
+          "type": "linked_record",
+          "label": "Issue",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:issues",
+            "displayFieldIds": [
+              "issue_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "charge_type",
+          "type": "short_text",
+          "label": "Charge Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_cents",
+          "type": "number",
+          "label": "Paid (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_status",
+          "type": "short_text",
+          "label": "Payment Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_date",
+          "type": "date",
+          "label": "Paid Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "refunded_date",
+          "type": "date",
+          "label": "Refunded Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_ref",
+          "type": "short_text",
+          "label": "Payment Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Bonds",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:bonds",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Bonds by Charge Type",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:bonds",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "charge_type",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Bonds",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:bonds",
+                "titleField": "bond_code",
+                "limit": 10,
+                "subtitleField": "charge_type"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-180-sports-equipment-issue-app",
+      "name": "FL-180 · Community Sports Equipment & Uniform Issue",
+      "description": "Issue numbered team jerseys, training bags and shared gear, track mid-season swaps, and verify return desk custody so reassigned kit is owed only by the current holder.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-180-sports-equipment-issue-forms",
+      "name": "FL-180 · Community Sports Equipment & Uniform Issue Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-180 · Community Sports Equipment & Uniform Issue's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-180-sports-equipment-issue-app",
+        "linkedSoftnAppId": "@packApp:fl-180-sports-equipment-issue-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "teams",
+          "displayName": "Teams",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "players",
+          "displayName": "Players",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "stock",
+          "displayName": "Stock",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "issues",
+          "displayName": "Issues",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "returns",
+          "displayName": "Returns",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "swaps",
+          "displayName": "Swaps",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "bonds",
+          "displayName": "Bonds",
+          "sortOrder": 6,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_teams",
+          "kind": "chart",
+          "name": "Total Teams",
+          "spec": {
+            "formId": "@pack:teams",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_teams",
+          "kind": "chart",
+          "name": "Teams by Status",
+          "spec": {
+            "formId": "@pack:teams",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_players",
+          "kind": "chart",
+          "name": "Total Players",
+          "spec": {
+            "formId": "@pack:players",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_players",
+          "kind": "chart",
+          "name": "Players by Status",
+          "spec": {
+            "formId": "@pack:players",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_stock",
+          "kind": "chart",
+          "name": "Total Stock",
+          "spec": {
+            "formId": "@pack:stock",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_issues",
+          "kind": "chart",
+          "name": "Total Issues",
+          "spec": {
+            "formId": "@pack:issues",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Teams",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:teams",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Teams by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:teams",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Players",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:players",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Players by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:players",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Stock",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:stock",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Issues",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:issues",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "teams",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "teams",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "players",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "players",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "stock",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "stock",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "issues",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "issues",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "returns",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "returns",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "swaps",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "swaps",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "bonds",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "bonds",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "teams",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "teams",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "players",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "players",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "stock",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "stock",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "issues",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "issues",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "returns",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "returns",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "swaps",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "swaps",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "bonds",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "bonds",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

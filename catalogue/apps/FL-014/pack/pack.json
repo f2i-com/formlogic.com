@@ -11,11 +11,11 @@
     "exterminator",
     "pest inspection"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-014-pest-control-visits.softn",
-  "softnArchiveSha256": "a0cda4e3bf66e2c8dda4b52b564edd1be868c47242fe7653ce5d63891c468cbb",
+  "softnArchiveSha256": "20938452b5d9cf38803ec91e5f185c0a7678efdf62bb19db1a0989afb9af1178",
   "softnPackAppId": "fl-014-pest-control-visits-app",
   "formsPackAppId": "fl-014-pest-control-visits-forms",
   "priceCents": 0,

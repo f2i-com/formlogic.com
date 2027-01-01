@@ -4,7 +4,7 @@
     "id": "fl-096-packaging-label-version-control",
     "name": "FL-096 · Packaging Label Version Control (SoftN + Reports)",
     "description": "Packaging label artwork version control by product, size variant, language, and print run. Reviewers compare artwork revisions through configured approval stages, release only approved language-and-size combinations into the print queue, and track remaining superseded warehouse label stock for manager disposition before the next print run. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-    "version": "1.0.1",
+    "version": "1.1.0",
     "author": "FormLogic",
     "tags": [
       "fl-096",

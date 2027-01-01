@@ -11,11 +11,11 @@
     "food bank",
     "community pantry"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-183-food-pantry-parcels.softn",
-  "softnArchiveSha256": "0f8100860d7f049c82df4537123384f01d2f200493e2797e5f33e77be3cc37cd",
+  "softnArchiveSha256": "93f868abbef4975024be356fa157fbe37532bf523d89175ece8aa4d769b35f0c",
   "softnPackAppId": "fl-183-food-pantry-parcels-app",
   "formsPackAppId": "fl-183-food-pantry-parcels-forms",
   "priceCents": 0,
