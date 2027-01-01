@@ -22,7 +22,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-260-unbilled-work-invoice-coverage.softn",
-    "softnArchiveSha256": "4ea671b6c3de2100cc32f4b98365da889e08397bd60a9ceb97d26d99232c7e3c",
+    "softnArchiveSha256": "7bf75c057fc7d3cc8e5b05c132bc2f56891ffd10409b70dccb06600c63ea2784",
     "softnPackAppId": "fl-260-unbilled-work-invoice-coverage-app",
     "formsPackAppId": "fl-260-unbilled-work-invoice-coverage-forms",
     "priceCents": 0,
