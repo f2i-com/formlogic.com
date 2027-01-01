@@ -11,11 +11,11 @@
     "storage pods",
     "container moves"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-038-mobile-storage-containers.softn",
-  "softnArchiveSha256": "1266ff24baa094e0c1cb4ce9c9d45764a4bfc20769ca068aa8f9240f1ffd79f8",
+  "softnArchiveSha256": "878b7f4112dcf4ecc5c6af2cac453d1cd45463743262956432bb60c7697de72a",
   "softnPackAppId": "fl-038-mobile-storage-containers-app",
   "formsPackAppId": "fl-038-mobile-storage-containers-forms",
   "priceCents": 0,

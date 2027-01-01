@@ -11,11 +11,11 @@
     "deconstruction",
     "reclaimed materials"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-123-reusable-building-salvage.softn",
-  "softnArchiveSha256": "870a3ebce7b4769f3997961158540f734f1d8d9f4a063b97dbccf6732bf8615e",
+  "softnArchiveSha256": "d946d5af81c2d9a093b80e098623665e53ac09d81ea5b7c493adc2c819f3195c",
   "softnPackAppId": "fl-123-reusable-building-salvage-app",
   "formsPackAppId": "fl-123-reusable-building-salvage-forms",
   "priceCents": 0,

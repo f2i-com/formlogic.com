@@ -15,11 +15,11 @@
     "pronunciation notes",
     "take selector"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-207-voiceover-script-pickups.softn",
-  "softnArchiveSha256": "af08015c3cde74961e22320ed2f3549114c8f9cac0638e4f417d574f9bd6ffe6",
+  "softnArchiveSha256": "f1b340998c23f8f9d694f25af08a3189c564d21bcdbdff61b8008af7d60d13e9",
   "softnPackAppId": "fl-207-voiceover-script-pickups-app",
   "formsPackAppId": "fl-207-voiceover-script-pickups-forms",
   "priceCents": 0,
