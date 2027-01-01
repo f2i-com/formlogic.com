@@ -11,11 +11,11 @@
     "gauge register",
     "instrument calibration"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-100-factory-tooling-calibration.softn",
-  "softnArchiveSha256": "ae3b4788c996026fdf5102a93ead61a89ac32149e2b2076ba7f7a50720d4b614",
+  "softnArchiveSha256": "50393d19772b01afc611afb1e681125ccbfdf07698ed0cd521a5a0a2d5679ce9",
   "softnPackAppId": "fl-100-factory-tooling-calibration-app",
   "formsPackAppId": "fl-100-factory-tooling-calibration-forms",
   "priceCents": 0,

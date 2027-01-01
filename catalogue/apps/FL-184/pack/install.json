@@ -1,2498 +1,2498 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-184-community-grant-review",
-        "name": "FL-184 · Community Grant Applications & Review (SoftN + Reports)",
-        "description": "Grant administrators open a round with eligibility questions, a budget and scored criteria. Reviewers declare conflicts before accessing assigned applications. A decision meeting view combines completed scores, records panel reasons and shows remaining funds as awards are approved. Includes the standalone SoftN v2 application plus 9 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-184",
-            "FL-184",
-            "funding round",
-            "grant assessment",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "rounds",
-            "title": "Rounds",
-            "icon": "Award",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"rounds\" in FL-184 · Community Grant Applications & Review.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Rounds",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-184-community-grant-review-app",
-                    "table": "rounds",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "round_code": "round_code",
-                        "title": "title",
-                        "fiscal_year": "fiscal_year",
-                        "open_date": "open_date",
-                        "close_date": "close_date",
-                        "decision_date": "decision_date",
-                        "budget_cents": "budget_cents",
-                        "max_grant_cents": "max_grant_cents",
-                        "eligibility_questions_json": "eligibility_questions_json",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-184 · Community Grant Applications & Review application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Rounds",
-                    "description": "Read-only reporting view bound to SQLite table \"rounds\" in FL-184 · Community Grant Applications & Review. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "round_code",
-                    "type": "short_text",
-                    "label": "Round Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "fiscal_year",
-                    "type": "short_text",
-                    "label": "Fiscal Year",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "open_date",
-                    "type": "date",
-                    "label": "Open Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "close_date",
-                    "type": "date",
-                    "label": "Close Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "decision_date",
-                    "type": "date",
-                    "label": "Decision Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "budget_cents",
-                    "type": "number",
-                    "label": "Budget (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "max_grant_cents",
-                    "type": "number",
-                    "label": "Max Grant (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "eligibility_questions_json",
-                    "type": "long_text",
-                    "label": "Eligibility Questions Json",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Rounds",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:rounds",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Rounds by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:rounds",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Rounds",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:rounds",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "criteria",
-            "title": "Criteria",
-            "icon": "Award",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"criteria\" in FL-184 · Community Grant Applications & Review.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Criteria",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-184-community-grant-review-app",
-                    "table": "criteria",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "criterion_code": "criterion_code",
-                        "round_id": "round_id",
-                        "name": "name",
-                        "description": "description",
-                        "weight_pct": "weight_pct",
-                        "max_score": "max_score",
-                        "display_order": "display_order",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-184 · Community Grant Applications & Review application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Criteria",
-                    "description": "Read-only reporting view bound to SQLite table \"criteria\" in FL-184 · Community Grant Applications & Review. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "criterion_code",
-                    "type": "short_text",
-                    "label": "Criterion Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "round_id",
-                    "type": "linked_record",
-                    "label": "Round",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:rounds",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "description",
-                    "type": "long_text",
-                    "label": "Description",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "weight_pct",
-                    "type": "number",
-                    "label": "Weight Pct",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "max_score",
-                    "type": "number",
-                    "label": "Max Score",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "display_order",
-                    "type": "number",
-                    "label": "Display Order",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Criteria",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:criteria",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Criteria by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:criteria",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Criteria",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:criteria",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "reviewers",
-            "title": "Reviewers",
-            "icon": "Award",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"reviewers\" in FL-184 · Community Grant Applications & Review.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Reviewers",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-184-community-grant-review-app",
-                    "table": "reviewers",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "reviewer_code": "reviewer_code",
-                        "full_name": "full_name",
-                        "panel_role": "panel_role",
-                        "expertise_area": "expertise_area",
-                        "affiliations": "affiliations",
-                        "email": "email",
-                        "phone": "phone",
-                        "owner_user_id": "owner_user_id",
-                        "internal_notes": "internal_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-184 · Community Grant Applications & Review application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Reviewers",
-                    "description": "Read-only reporting view bound to SQLite table \"reviewers\" in FL-184 · Community Grant Applications & Review. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reviewer_code",
-                    "type": "short_text",
-                    "label": "Reviewer Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "full_name",
-                    "type": "short_text",
-                    "label": "Full Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "panel_role",
-                    "type": "short_text",
-                    "label": "Panel Role",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "expertise_area",
-                    "type": "short_text",
-                    "label": "Expertise Area",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "affiliations",
-                    "type": "short_text",
-                    "label": "Affiliations",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "email",
-                    "type": "email",
-                    "label": "Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "phone",
-                    "type": "phone",
-                    "label": "Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Reviewers",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:reviewers",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Reviewers by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:reviewers",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Reviewers",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:reviewers",
-                                "titleField": "full_name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "applicants",
-            "title": "Applicants",
-            "icon": "Award",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"applicants\" in FL-184 · Community Grant Applications & Review.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Applicants",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-184-community-grant-review-app",
-                    "table": "applicants",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "applicant_code": "applicant_code",
-                        "organisation_name": "organisation_name",
-                        "contact_name": "contact_name",
-                        "org_type": "org_type",
-                        "abn": "abn",
-                        "catchment_radius_m": "catchment_radius_m",
-                        "contact_email": "contact_email",
-                        "contact_phone": "contact_phone",
-                        "bank_bsb": "bank_bsb",
-                        "bank_account_no": "bank_account_no",
-                        "bank_account_name": "bank_account_name",
-                        "owner_user_id": "owner_user_id",
-                        "internal_notes": "internal_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-184 · Community Grant Applications & Review application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Applicants",
-                    "description": "Read-only reporting view bound to SQLite table \"applicants\" in FL-184 · Community Grant Applications & Review. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "applicant_code",
-                    "type": "short_text",
-                    "label": "Applicant Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "organisation_name",
-                    "type": "short_text",
-                    "label": "Organisation Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_name",
-                    "type": "short_text",
-                    "label": "Contact Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "org_type",
-                    "type": "short_text",
-                    "label": "Org Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "abn",
-                    "type": "short_text",
-                    "label": "ABN",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "catchment_radius_m",
-                    "type": "number",
-                    "label": "Catchment Radius M",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_email",
-                    "type": "email",
-                    "label": "Contact Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_phone",
-                    "type": "phone",
-                    "label": "Contact Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bank_bsb",
-                    "type": "short_text",
-                    "label": "Bank Bsb",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bank_account_no",
-                    "type": "short_text",
-                    "label": "Bank Account No",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bank_account_name",
-                    "type": "short_text",
-                    "label": "Bank Account Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Applicants",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:applicants",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Applicants by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:applicants",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Applicants",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:applicants",
-                                "titleField": "applicant_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "applications",
-            "title": "Applications",
-            "icon": "Award",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"applications\" in FL-184 · Community Grant Applications & Review.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Applications",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-184-community-grant-review-app",
-                    "table": "applications",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "application_code": "application_code",
-                        "round_id": "round_id",
-                        "applicant_id": "applicant_id",
-                        "owner_user_id_snapshot": "owner_user_id_snapshot",
-                        "project_title": "project_title",
-                        "category": "category",
-                        "summary": "summary",
-                        "eligibility_confirmed": "eligibility_confirmed",
-                        "eligibility_answers_json": "eligibility_answers_json",
-                        "requested_cents": "requested_cents",
-                        "submitted_date": "submitted_date",
-                        "supporting_url": "supporting_url",
-                        "weighted_score_bps": "weighted_score_bps",
-                        "valid_score_count": "valid_score_count",
-                        "panel_reason": "panel_reason",
-                        "chair_notes": "chair_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-184 · Community Grant Applications & Review application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Applications",
-                    "description": "Read-only reporting view bound to SQLite table \"applications\" in FL-184 · Community Grant Applications & Review. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "application_code",
-                    "type": "short_text",
-                    "label": "Application Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "round_id",
-                    "type": "linked_record",
-                    "label": "Round",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:rounds",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "applicant_id",
-                    "type": "linked_record",
-                    "label": "Applicant",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:applicants",
-                        "displayFieldIds": [
-                            "applicant_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id_snapshot",
-                    "type": "short_text",
-                    "label": "Owner User Id Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "project_title",
-                    "type": "short_text",
-                    "label": "Project Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "category",
-                    "type": "short_text",
-                    "label": "Category",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "summary",
-                    "type": "long_text",
-                    "label": "Summary",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "eligibility_confirmed",
-                    "type": "number",
-                    "label": "Eligibility Confirmed",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "eligibility_answers_json",
-                    "type": "long_text",
-                    "label": "Eligibility Answers Json",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "requested_cents",
-                    "type": "number",
-                    "label": "Requested (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "submitted_date",
-                    "type": "date",
-                    "label": "Submitted Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "supporting_url",
-                    "type": "url",
-                    "label": "Supporting URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "weighted_score_bps",
-                    "type": "number",
-                    "label": "Weighted Score Bps",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "valid_score_count",
-                    "type": "number",
-                    "label": "Valid Score Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "panel_reason",
-                    "type": "long_text",
-                    "label": "Panel Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "chair_notes",
-                    "type": "long_text",
-                    "label": "Chair Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Applications",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:applications",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Applications by Category",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:applications",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Applications",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:applications",
-                                "titleField": "application_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "conflicts",
-            "title": "Conflicts",
-            "icon": "Award",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"conflicts\" in FL-184 · Community Grant Applications & Review.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Conflicts",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-184-community-grant-review-app",
-                    "table": "conflicts",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "conflict_code": "conflict_code",
-                        "application_id": "application_id",
-                        "reviewer_id": "reviewer_id",
-                        "conflict_type": "conflict_type",
-                        "details": "details",
-                        "status": "status",
-                        "declared_date": "declared_date",
-                        "declared_by": "declared_by",
-                        "resolution_reason": "resolution_reason",
-                        "resolved_by": "resolved_by",
-                        "resolved_at": "resolved_at"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-184 · Community Grant Applications & Review application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Conflicts",
-                    "description": "Read-only reporting view bound to SQLite table \"conflicts\" in FL-184 · Community Grant Applications & Review. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "conflict_code",
-                    "type": "short_text",
-                    "label": "Conflict Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "application_id",
-                    "type": "linked_record",
-                    "label": "Application",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:applications",
-                        "displayFieldIds": [
-                            "application_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "reviewer_id",
-                    "type": "linked_record",
-                    "label": "Reviewer",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:reviewers",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "conflict_type",
-                    "type": "short_text",
-                    "label": "Conflict Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "details",
-                    "type": "long_text",
-                    "label": "Details",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "declared_date",
-                    "type": "date",
-                    "label": "Declared Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "declared_by",
-                    "type": "short_text",
-                    "label": "Declared By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "resolution_reason",
-                    "type": "long_text",
-                    "label": "Resolution Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "resolved_by",
-                    "type": "short_text",
-                    "label": "Resolved By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "resolved_at",
-                    "type": "short_text",
-                    "label": "Resolved At",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Conflicts",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:conflicts",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Conflicts by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:conflicts",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Conflicts",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:conflicts",
-                                "titleField": "conflict_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "scores",
-            "title": "Scores",
-            "icon": "Award",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"scores\" in FL-184 · Community Grant Applications & Review.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Scores",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-184-community-grant-review-app",
-                    "table": "scores",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "score_code": "score_code",
-                        "application_id": "application_id",
-                        "reviewer_id": "reviewer_id",
-                        "criterion_id": "criterion_id",
-                        "score_value": "score_value",
-                        "max_score_snapshot": "max_score_snapshot",
-                        "weight_pct_snapshot": "weight_pct_snapshot",
-                        "rationale": "rationale",
-                        "scored_date": "scored_date",
-                        "is_excluded_coi": "is_excluded_coi"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-184 · Community Grant Applications & Review application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Scores",
-                    "description": "Read-only reporting view bound to SQLite table \"scores\" in FL-184 · Community Grant Applications & Review. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "score_code",
-                    "type": "short_text",
-                    "label": "Score Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "application_id",
-                    "type": "linked_record",
-                    "label": "Application",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:applications",
-                        "displayFieldIds": [
-                            "application_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "reviewer_id",
-                    "type": "linked_record",
-                    "label": "Reviewer",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:reviewers",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "criterion_id",
-                    "type": "short_text",
-                    "label": "Criterion",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "score_value",
-                    "type": "number",
-                    "label": "Score Value",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "max_score_snapshot",
-                    "type": "number",
-                    "label": "Max Score Snapshot",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "weight_pct_snapshot",
-                    "type": "number",
-                    "label": "Weight Pct Snapshot",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "rationale",
-                    "type": "short_text",
-                    "label": "Rationale",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "scored_date",
-                    "type": "date",
-                    "label": "Scored Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "is_excluded_coi",
-                    "type": "number",
-                    "label": "Is Excluded Coi",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Scores",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:scores",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Scores",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:scores",
-                                "titleField": "score_code",
-                                "limit": 10,
-                                "subtitleField": "score_value"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "awards",
-            "title": "Awards",
-            "icon": "Award",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"awards\" in FL-184 · Community Grant Applications & Review.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Awards",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-184-community-grant-review-app",
-                    "table": "awards",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "award_code": "award_code",
-                        "round_id": "round_id",
-                        "application_id": "application_id",
-                        "applicant_id": "applicant_id",
-                        "owner_user_id_snapshot": "owner_user_id_snapshot",
-                        "approved_cents": "approved_cents",
-                        "decision_date": "decision_date",
-                        "panel_reason": "panel_reason",
-                        "conditions": "conditions",
-                        "chair_notes": "chair_notes",
-                        "status": "status",
-                        "revoked_reason": "revoked_reason",
-                        "disbursed_cents": "disbursed_cents",
-                        "payment_status": "payment_status",
-                        "paid_date": "paid_date",
-                        "payment_method": "payment_method",
-                        "payment_ref": "payment_ref"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-184 · Community Grant Applications & Review application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Awards",
-                    "description": "Read-only reporting view bound to SQLite table \"awards\" in FL-184 · Community Grant Applications & Review. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "award_code",
-                    "type": "short_text",
-                    "label": "Award Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "round_id",
-                    "type": "linked_record",
-                    "label": "Round",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:rounds",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "application_id",
-                    "type": "linked_record",
-                    "label": "Application",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:applications",
-                        "displayFieldIds": [
-                            "application_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "applicant_id",
-                    "type": "linked_record",
-                    "label": "Applicant",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:applicants",
-                        "displayFieldIds": [
-                            "applicant_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id_snapshot",
-                    "type": "short_text",
-                    "label": "Owner User Id Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "approved_cents",
-                    "type": "number",
-                    "label": "Approved (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "decision_date",
-                    "type": "date",
-                    "label": "Decision Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "panel_reason",
-                    "type": "long_text",
-                    "label": "Panel Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "conditions",
-                    "type": "short_text",
-                    "label": "Conditions",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "chair_notes",
-                    "type": "long_text",
-                    "label": "Chair Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "revoked_reason",
-                    "type": "long_text",
-                    "label": "Revoked Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "disbursed_cents",
-                    "type": "number",
-                    "label": "Disbursed (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_status",
-                    "type": "short_text",
-                    "label": "Payment Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_date",
-                    "type": "date",
-                    "label": "Paid Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_method",
-                    "type": "short_text",
-                    "label": "Payment Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_ref",
-                    "type": "short_text",
-                    "label": "Payment Ref",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Awards",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:awards",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Awards by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:awards",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Awards",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:awards",
-                                "titleField": "award_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "grant-disbursements",
-            "title": "Grant Disbursements",
-            "icon": "Award",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"grant_disbursements\" in FL-184 · Community Grant Applications & Review.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Grant Disbursements",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-184-community-grant-review-app",
-                    "table": "grant_disbursements",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "disbursement_code": "disbursement_code",
-                        "award_id": "award_id",
-                        "round_id": "round_id",
-                        "applicant_id": "applicant_id",
-                        "owner_user_id_snapshot": "owner_user_id_snapshot",
-                        "amount_cents": "amount_cents",
-                        "payment_method": "payment_method",
-                        "payment_ref": "payment_ref",
-                        "paid_date": "paid_date",
-                        "notes": "notes",
-                        "status": "status",
-                        "void_reason": "void_reason",
-                        "voided_by": "voided_by",
-                        "voided_at": "voided_at",
-                        "recorded_by": "recorded_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-184 · Community Grant Applications & Review application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Grant Disbursements",
-                    "description": "Read-only reporting view bound to SQLite table \"grant_disbursements\" in FL-184 · Community Grant Applications & Review. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "disbursement_code",
-                    "type": "short_text",
-                    "label": "Disbursement Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "award_id",
-                    "type": "linked_record",
-                    "label": "Award",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:awards",
-                        "displayFieldIds": [
-                            "award_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "round_id",
-                    "type": "linked_record",
-                    "label": "Round",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:rounds",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "applicant_id",
-                    "type": "linked_record",
-                    "label": "Applicant",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:applicants",
-                        "displayFieldIds": [
-                            "applicant_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id_snapshot",
-                    "type": "short_text",
-                    "label": "Owner User Id Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_method",
-                    "type": "short_text",
-                    "label": "Payment Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_ref",
-                    "type": "short_text",
-                    "label": "Payment Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_date",
-                    "type": "date",
-                    "label": "Paid Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided_by",
-                    "type": "short_text",
-                    "label": "Voided By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided_at",
-                    "type": "short_text",
-                    "label": "Voided At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Grant Disbursements",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:grant-disbursements",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Grant Disbursements by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:grant-disbursements",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Grant Disbursements",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:grant-disbursements",
-                                "titleField": "disbursement_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-184-community-grant-review-app",
-            "name": "FL-184 · Community Grant Applications & Review",
-            "description": "Grant administrators open a round with eligibility questions, a budget and scored criteria. Reviewers declare conflicts before accessing assigned applications. A decision meeting view combines completed scores, records panel reasons and shows remaining funds as awards are approved.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-184-community-grant-review-forms",
-            "name": "FL-184 · Community Grant Applications & Review Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-184 · Community Grant Applications & Review's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-184-community-grant-review-app",
-                "linkedSoftnAppId": "@packApp:fl-184-community-grant-review-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "rounds",
-                    "displayName": "Rounds",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "criteria",
-                    "displayName": "Criteria",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "reviewers",
-                    "displayName": "Reviewers",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "applicants",
-                    "displayName": "Applicants",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "applications",
-                    "displayName": "Applications",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "conflicts",
-                    "displayName": "Conflicts",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "scores",
-                    "displayName": "Scores",
-                    "sortOrder": 6,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "awards",
-                    "displayName": "Awards",
-                    "sortOrder": 7,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "grant-disbursements",
-                    "displayName": "Grant Disbursements",
-                    "sortOrder": 8,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_rounds",
-                    "kind": "chart",
-                    "name": "Total Rounds",
-                    "spec": {
-                        "formId": "@pack:rounds",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_rounds",
-                    "kind": "chart",
-                    "name": "Rounds by Status",
-                    "spec": {
-                        "formId": "@pack:rounds",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_criteria",
-                    "kind": "chart",
-                    "name": "Total Criteria",
-                    "spec": {
-                        "formId": "@pack:criteria",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_criteria",
-                    "kind": "chart",
-                    "name": "Criteria by Status",
-                    "spec": {
-                        "formId": "@pack:criteria",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_reviewers",
-                    "kind": "chart",
-                    "name": "Total Reviewers",
-                    "spec": {
-                        "formId": "@pack:reviewers",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_applicants",
-                    "kind": "chart",
-                    "name": "Total Applicants",
-                    "spec": {
-                        "formId": "@pack:applicants",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Rounds",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:rounds",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Rounds by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:rounds",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Criteria",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:criteria",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Criteria by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:criteria",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Reviewers",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:reviewers",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Applicants",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:applicants",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "rounds",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "rounds",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "criteria",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "criteria",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "reviewers",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "reviewers",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "applicants",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "applicants",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "applications",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "applications",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "conflicts",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "conflicts",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "scores",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "scores",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "awards",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "awards",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "grant-disbursements",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "grant-disbursements",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "rounds",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "rounds",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "criteria",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "criteria",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "reviewers",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "reviewers",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "applicants",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "applicants",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "applications",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "applications",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "conflicts",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "conflicts",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "scores",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "scores",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "awards",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "awards",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "grant-disbursements",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "grant-disbursements",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-184-community-grant-review",
+    "name": "FL-184 · Community Grant Applications & Review (SoftN + Reports)",
+    "description": "Grant administrators open a round with eligibility questions, a budget and scored criteria. Reviewers declare conflicts before accessing assigned applications. A decision meeting view combines completed scores, records panel reasons and shows remaining funds as awards are approved. Includes the standalone SoftN v2 application plus 9 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-184",
+      "FL-184",
+      "funding round",
+      "grant assessment",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "rounds",
+      "title": "Rounds",
+      "icon": "Award",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"rounds\" in FL-184 · Community Grant Applications & Review.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Rounds",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-184-community-grant-review-app",
+          "table": "rounds",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "round_code": "round_code",
+            "title": "title",
+            "fiscal_year": "fiscal_year",
+            "open_date": "open_date",
+            "close_date": "close_date",
+            "decision_date": "decision_date",
+            "budget_cents": "budget_cents",
+            "max_grant_cents": "max_grant_cents",
+            "eligibility_questions_json": "eligibility_questions_json",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-184 · Community Grant Applications & Review application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Rounds",
+          "description": "Read-only reporting view bound to SQLite table \"rounds\" in FL-184 · Community Grant Applications & Review. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "round_code",
+          "type": "short_text",
+          "label": "Round Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "fiscal_year",
+          "type": "short_text",
+          "label": "Fiscal Year",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "open_date",
+          "type": "date",
+          "label": "Open Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "close_date",
+          "type": "date",
+          "label": "Close Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "decision_date",
+          "type": "date",
+          "label": "Decision Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "budget_cents",
+          "type": "number",
+          "label": "Budget (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "max_grant_cents",
+          "type": "number",
+          "label": "Max Grant (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "eligibility_questions_json",
+          "type": "long_text",
+          "label": "Eligibility Questions Json",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Rounds",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:rounds",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Rounds by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:rounds",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Rounds",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:rounds",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "criteria",
+      "title": "Criteria",
+      "icon": "Award",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"criteria\" in FL-184 · Community Grant Applications & Review.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Criteria",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-184-community-grant-review-app",
+          "table": "criteria",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "criterion_code": "criterion_code",
+            "round_id": "round_id",
+            "name": "name",
+            "description": "description",
+            "weight_pct": "weight_pct",
+            "max_score": "max_score",
+            "display_order": "display_order",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-184 · Community Grant Applications & Review application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Criteria",
+          "description": "Read-only reporting view bound to SQLite table \"criteria\" in FL-184 · Community Grant Applications & Review. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "criterion_code",
+          "type": "short_text",
+          "label": "Criterion Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "round_id",
+          "type": "linked_record",
+          "label": "Round",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:rounds",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "description",
+          "type": "long_text",
+          "label": "Description",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "weight_pct",
+          "type": "number",
+          "label": "Weight Pct",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "max_score",
+          "type": "number",
+          "label": "Max Score",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "display_order",
+          "type": "number",
+          "label": "Display Order",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Criteria",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:criteria",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Criteria by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:criteria",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Criteria",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:criteria",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "reviewers",
+      "title": "Reviewers",
+      "icon": "Award",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"reviewers\" in FL-184 · Community Grant Applications & Review.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Reviewers",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-184-community-grant-review-app",
+          "table": "reviewers",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "reviewer_code": "reviewer_code",
+            "full_name": "full_name",
+            "panel_role": "panel_role",
+            "expertise_area": "expertise_area",
+            "affiliations": "affiliations",
+            "email": "email",
+            "phone": "phone",
+            "owner_user_id": "owner_user_id",
+            "internal_notes": "internal_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-184 · Community Grant Applications & Review application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Reviewers",
+          "description": "Read-only reporting view bound to SQLite table \"reviewers\" in FL-184 · Community Grant Applications & Review. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reviewer_code",
+          "type": "short_text",
+          "label": "Reviewer Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "full_name",
+          "type": "short_text",
+          "label": "Full Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "panel_role",
+          "type": "short_text",
+          "label": "Panel Role",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "expertise_area",
+          "type": "short_text",
+          "label": "Expertise Area",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "affiliations",
+          "type": "short_text",
+          "label": "Affiliations",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "email",
+          "type": "email",
+          "label": "Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "phone",
+          "type": "phone",
+          "label": "Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Reviewers",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:reviewers",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Reviewers by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:reviewers",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Reviewers",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:reviewers",
+                "titleField": "full_name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "applicants",
+      "title": "Applicants",
+      "icon": "Award",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"applicants\" in FL-184 · Community Grant Applications & Review.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Applicants",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-184-community-grant-review-app",
+          "table": "applicants",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "applicant_code": "applicant_code",
+            "organisation_name": "organisation_name",
+            "contact_name": "contact_name",
+            "org_type": "org_type",
+            "abn": "abn",
+            "catchment_radius_m": "catchment_radius_m",
+            "contact_email": "contact_email",
+            "contact_phone": "contact_phone",
+            "bank_bsb": "bank_bsb",
+            "bank_account_no": "bank_account_no",
+            "bank_account_name": "bank_account_name",
+            "owner_user_id": "owner_user_id",
+            "internal_notes": "internal_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-184 · Community Grant Applications & Review application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Applicants",
+          "description": "Read-only reporting view bound to SQLite table \"applicants\" in FL-184 · Community Grant Applications & Review. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "applicant_code",
+          "type": "short_text",
+          "label": "Applicant Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "organisation_name",
+          "type": "short_text",
+          "label": "Organisation Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "contact_name",
+          "type": "short_text",
+          "label": "Contact Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "org_type",
+          "type": "short_text",
+          "label": "Org Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "abn",
+          "type": "short_text",
+          "label": "ABN",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "catchment_radius_m",
+          "type": "number",
+          "label": "Catchment Radius M",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_email",
+          "type": "email",
+          "label": "Contact Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_phone",
+          "type": "phone",
+          "label": "Contact Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bank_bsb",
+          "type": "short_text",
+          "label": "Bank Bsb",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bank_account_no",
+          "type": "short_text",
+          "label": "Bank Account No",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bank_account_name",
+          "type": "short_text",
+          "label": "Bank Account Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Applicants",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:applicants",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Applicants by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:applicants",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Applicants",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:applicants",
+                "titleField": "applicant_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "applications",
+      "title": "Applications",
+      "icon": "Award",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"applications\" in FL-184 · Community Grant Applications & Review.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Applications",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-184-community-grant-review-app",
+          "table": "applications",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "application_code": "application_code",
+            "round_id": "round_id",
+            "applicant_id": "applicant_id",
+            "owner_user_id_snapshot": "owner_user_id_snapshot",
+            "project_title": "project_title",
+            "category": "category",
+            "summary": "summary",
+            "eligibility_confirmed": "eligibility_confirmed",
+            "eligibility_answers_json": "eligibility_answers_json",
+            "requested_cents": "requested_cents",
+            "submitted_date": "submitted_date",
+            "supporting_url": "supporting_url",
+            "weighted_score_bps": "weighted_score_bps",
+            "valid_score_count": "valid_score_count",
+            "panel_reason": "panel_reason",
+            "chair_notes": "chair_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-184 · Community Grant Applications & Review application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Applications",
+          "description": "Read-only reporting view bound to SQLite table \"applications\" in FL-184 · Community Grant Applications & Review. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "application_code",
+          "type": "short_text",
+          "label": "Application Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "round_id",
+          "type": "linked_record",
+          "label": "Round",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:rounds",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "applicant_id",
+          "type": "linked_record",
+          "label": "Applicant",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:applicants",
+            "displayFieldIds": [
+              "applicant_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id_snapshot",
+          "type": "short_text",
+          "label": "Owner User Id Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "project_title",
+          "type": "short_text",
+          "label": "Project Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "summary",
+          "type": "long_text",
+          "label": "Summary",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "eligibility_confirmed",
+          "type": "number",
+          "label": "Eligibility Confirmed",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "eligibility_answers_json",
+          "type": "long_text",
+          "label": "Eligibility Answers Json",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "requested_cents",
+          "type": "number",
+          "label": "Requested (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "submitted_date",
+          "type": "date",
+          "label": "Submitted Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "supporting_url",
+          "type": "url",
+          "label": "Supporting URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "weighted_score_bps",
+          "type": "number",
+          "label": "Weighted Score Bps",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "valid_score_count",
+          "type": "number",
+          "label": "Valid Score Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "panel_reason",
+          "type": "long_text",
+          "label": "Panel Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "chair_notes",
+          "type": "long_text",
+          "label": "Chair Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Applications",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:applications",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Applications by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:applications",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Applications",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:applications",
+                "titleField": "application_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "conflicts",
+      "title": "Conflicts",
+      "icon": "Award",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"conflicts\" in FL-184 · Community Grant Applications & Review.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Conflicts",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-184-community-grant-review-app",
+          "table": "conflicts",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "conflict_code": "conflict_code",
+            "application_id": "application_id",
+            "reviewer_id": "reviewer_id",
+            "conflict_type": "conflict_type",
+            "details": "details",
+            "status": "status",
+            "declared_date": "declared_date",
+            "declared_by": "declared_by",
+            "resolution_reason": "resolution_reason",
+            "resolved_by": "resolved_by",
+            "resolved_at": "resolved_at"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-184 · Community Grant Applications & Review application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Conflicts",
+          "description": "Read-only reporting view bound to SQLite table \"conflicts\" in FL-184 · Community Grant Applications & Review. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "conflict_code",
+          "type": "short_text",
+          "label": "Conflict Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "application_id",
+          "type": "linked_record",
+          "label": "Application",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:applications",
+            "displayFieldIds": [
+              "application_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "reviewer_id",
+          "type": "linked_record",
+          "label": "Reviewer",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:reviewers",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "conflict_type",
+          "type": "short_text",
+          "label": "Conflict Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "details",
+          "type": "long_text",
+          "label": "Details",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "declared_date",
+          "type": "date",
+          "label": "Declared Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "declared_by",
+          "type": "short_text",
+          "label": "Declared By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "resolution_reason",
+          "type": "long_text",
+          "label": "Resolution Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "resolved_by",
+          "type": "short_text",
+          "label": "Resolved By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "resolved_at",
+          "type": "short_text",
+          "label": "Resolved At",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Conflicts",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:conflicts",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Conflicts by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:conflicts",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Conflicts",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:conflicts",
+                "titleField": "conflict_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "scores",
+      "title": "Scores",
+      "icon": "Award",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"scores\" in FL-184 · Community Grant Applications & Review.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Scores",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-184-community-grant-review-app",
+          "table": "scores",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "score_code": "score_code",
+            "application_id": "application_id",
+            "reviewer_id": "reviewer_id",
+            "criterion_id": "criterion_id",
+            "score_value": "score_value",
+            "max_score_snapshot": "max_score_snapshot",
+            "weight_pct_snapshot": "weight_pct_snapshot",
+            "rationale": "rationale",
+            "scored_date": "scored_date",
+            "is_excluded_coi": "is_excluded_coi"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-184 · Community Grant Applications & Review application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Scores",
+          "description": "Read-only reporting view bound to SQLite table \"scores\" in FL-184 · Community Grant Applications & Review. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "score_code",
+          "type": "short_text",
+          "label": "Score Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "application_id",
+          "type": "linked_record",
+          "label": "Application",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:applications",
+            "displayFieldIds": [
+              "application_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "reviewer_id",
+          "type": "linked_record",
+          "label": "Reviewer",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:reviewers",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "criterion_id",
+          "type": "short_text",
+          "label": "Criterion",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "score_value",
+          "type": "number",
+          "label": "Score Value",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "max_score_snapshot",
+          "type": "number",
+          "label": "Max Score Snapshot",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "weight_pct_snapshot",
+          "type": "number",
+          "label": "Weight Pct Snapshot",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "rationale",
+          "type": "short_text",
+          "label": "Rationale",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "scored_date",
+          "type": "date",
+          "label": "Scored Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "is_excluded_coi",
+          "type": "number",
+          "label": "Is Excluded Coi",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Scores",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:scores",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Scores",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:scores",
+                "titleField": "score_code",
+                "limit": 10,
+                "subtitleField": "score_value"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "awards",
+      "title": "Awards",
+      "icon": "Award",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"awards\" in FL-184 · Community Grant Applications & Review.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Awards",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-184-community-grant-review-app",
+          "table": "awards",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "award_code": "award_code",
+            "round_id": "round_id",
+            "application_id": "application_id",
+            "applicant_id": "applicant_id",
+            "owner_user_id_snapshot": "owner_user_id_snapshot",
+            "approved_cents": "approved_cents",
+            "decision_date": "decision_date",
+            "panel_reason": "panel_reason",
+            "conditions": "conditions",
+            "chair_notes": "chair_notes",
+            "status": "status",
+            "revoked_reason": "revoked_reason",
+            "disbursed_cents": "disbursed_cents",
+            "payment_status": "payment_status",
+            "paid_date": "paid_date",
+            "payment_method": "payment_method",
+            "payment_ref": "payment_ref"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-184 · Community Grant Applications & Review application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Awards",
+          "description": "Read-only reporting view bound to SQLite table \"awards\" in FL-184 · Community Grant Applications & Review. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "award_code",
+          "type": "short_text",
+          "label": "Award Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "round_id",
+          "type": "linked_record",
+          "label": "Round",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:rounds",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "application_id",
+          "type": "linked_record",
+          "label": "Application",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:applications",
+            "displayFieldIds": [
+              "application_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "applicant_id",
+          "type": "linked_record",
+          "label": "Applicant",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:applicants",
+            "displayFieldIds": [
+              "applicant_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id_snapshot",
+          "type": "short_text",
+          "label": "Owner User Id Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "approved_cents",
+          "type": "number",
+          "label": "Approved (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "decision_date",
+          "type": "date",
+          "label": "Decision Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "panel_reason",
+          "type": "long_text",
+          "label": "Panel Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "conditions",
+          "type": "short_text",
+          "label": "Conditions",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "chair_notes",
+          "type": "long_text",
+          "label": "Chair Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "revoked_reason",
+          "type": "long_text",
+          "label": "Revoked Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "disbursed_cents",
+          "type": "number",
+          "label": "Disbursed (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_status",
+          "type": "short_text",
+          "label": "Payment Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_date",
+          "type": "date",
+          "label": "Paid Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_ref",
+          "type": "short_text",
+          "label": "Payment Ref",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Awards",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:awards",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Awards by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:awards",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Awards",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:awards",
+                "titleField": "award_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "grant-disbursements",
+      "title": "Grant Disbursements",
+      "icon": "Award",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"grant_disbursements\" in FL-184 · Community Grant Applications & Review.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Grant Disbursements",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-184-community-grant-review-app",
+          "table": "grant_disbursements",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "disbursement_code": "disbursement_code",
+            "award_id": "award_id",
+            "round_id": "round_id",
+            "applicant_id": "applicant_id",
+            "owner_user_id_snapshot": "owner_user_id_snapshot",
+            "amount_cents": "amount_cents",
+            "payment_method": "payment_method",
+            "payment_ref": "payment_ref",
+            "paid_date": "paid_date",
+            "notes": "notes",
+            "status": "status",
+            "void_reason": "void_reason",
+            "voided_by": "voided_by",
+            "voided_at": "voided_at",
+            "recorded_by": "recorded_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-184 · Community Grant Applications & Review application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Grant Disbursements",
+          "description": "Read-only reporting view bound to SQLite table \"grant_disbursements\" in FL-184 · Community Grant Applications & Review. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "disbursement_code",
+          "type": "short_text",
+          "label": "Disbursement Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "award_id",
+          "type": "linked_record",
+          "label": "Award",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:awards",
+            "displayFieldIds": [
+              "award_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "round_id",
+          "type": "linked_record",
+          "label": "Round",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:rounds",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "applicant_id",
+          "type": "linked_record",
+          "label": "Applicant",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:applicants",
+            "displayFieldIds": [
+              "applicant_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id_snapshot",
+          "type": "short_text",
+          "label": "Owner User Id Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_ref",
+          "type": "short_text",
+          "label": "Payment Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_date",
+          "type": "date",
+          "label": "Paid Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_by",
+          "type": "short_text",
+          "label": "Voided By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_at",
+          "type": "short_text",
+          "label": "Voided At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Grant Disbursements",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:grant-disbursements",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Grant Disbursements by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:grant-disbursements",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Grant Disbursements",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:grant-disbursements",
+                "titleField": "disbursement_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-184-community-grant-review-app",
+      "name": "FL-184 · Community Grant Applications & Review",
+      "description": "Grant administrators open a round with eligibility questions, a budget and scored criteria. Reviewers declare conflicts before accessing assigned applications. A decision meeting view combines completed scores, records panel reasons and shows remaining funds as awards are approved.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-184-community-grant-review-forms",
+      "name": "FL-184 · Community Grant Applications & Review Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-184 · Community Grant Applications & Review's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-184-community-grant-review-app",
+        "linkedSoftnAppId": "@packApp:fl-184-community-grant-review-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "rounds",
+          "displayName": "Rounds",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "criteria",
+          "displayName": "Criteria",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "reviewers",
+          "displayName": "Reviewers",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "applicants",
+          "displayName": "Applicants",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "applications",
+          "displayName": "Applications",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "conflicts",
+          "displayName": "Conflicts",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "scores",
+          "displayName": "Scores",
+          "sortOrder": 6,
+          "isVisible": true
+        },
+        {
+          "packFormId": "awards",
+          "displayName": "Awards",
+          "sortOrder": 7,
+          "isVisible": true
+        },
+        {
+          "packFormId": "grant-disbursements",
+          "displayName": "Grant Disbursements",
+          "sortOrder": 8,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_rounds",
+          "kind": "chart",
+          "name": "Total Rounds",
+          "spec": {
+            "formId": "@pack:rounds",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_rounds",
+          "kind": "chart",
+          "name": "Rounds by Status",
+          "spec": {
+            "formId": "@pack:rounds",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_criteria",
+          "kind": "chart",
+          "name": "Total Criteria",
+          "spec": {
+            "formId": "@pack:criteria",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_criteria",
+          "kind": "chart",
+          "name": "Criteria by Status",
+          "spec": {
+            "formId": "@pack:criteria",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_reviewers",
+          "kind": "chart",
+          "name": "Total Reviewers",
+          "spec": {
+            "formId": "@pack:reviewers",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_applicants",
+          "kind": "chart",
+          "name": "Total Applicants",
+          "spec": {
+            "formId": "@pack:applicants",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Rounds",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:rounds",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Rounds by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:rounds",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Criteria",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:criteria",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Criteria by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:criteria",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Reviewers",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:reviewers",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Applicants",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:applicants",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "rounds",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "rounds",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "criteria",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "criteria",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "reviewers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "reviewers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "applicants",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "applicants",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "applications",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "applications",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "conflicts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "conflicts",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "scores",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "scores",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "awards",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "awards",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "grant-disbursements",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "grant-disbursements",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "rounds",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "rounds",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "criteria",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "criteria",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "reviewers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "reviewers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "applicants",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "applicants",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "applications",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "applications",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "conflicts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "conflicts",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "scores",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "scores",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "awards",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "awards",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "grant-disbursements",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "grant-disbursements",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

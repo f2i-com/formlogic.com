@@ -1,1914 +1,1914 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-100-factory-tooling-calibration",
-        "name": "FL-100 · Factory Tooling & Calibration Register (SoftN + Reports)",
-        "description": "Quality gauge register with calibration checks, NATA certificates, tool crib workstation loans, overdue tracking, quarantine holds that block further issues while retaining usage history, and work-order traceability. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-100",
-            "FL-100",
-            "gauge register",
-            "instrument calibration",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "schema-meta",
-            "title": "Schema Meta",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"schema_meta\" in FL-100 · Factory Tooling & Calibration Register.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Schema Meta",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-100-factory-tooling-calibration-app",
-                    "table": "schema_meta",
-                    "primaryKey": [
-                        "key"
-                    ],
-                    "columns": {
-                        "key": "key",
-                        "value_1": "value"
-                    },
-                    "createdAtColumn": null,
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-100 · Factory Tooling & Calibration Register application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Schema Meta",
-                    "description": "Read-only reporting view bound to SQLite table \"schema_meta\" in FL-100 · Factory Tooling & Calibration Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "key",
-                    "type": "short_text",
-                    "label": "Key",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "value_1",
-                    "type": "short_text",
-                    "label": "Value",
-                    "required": true,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Schema Meta",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:schema-meta",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Schema Meta",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:schema-meta",
-                                "titleField": "key",
-                                "limit": 10,
-                                "subtitleField": "value_1"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "gauges",
-            "title": "Gauges",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"gauges\" in FL-100 · Factory Tooling & Calibration Register.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Gauges",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-100-factory-tooling-calibration-app",
-                    "table": "gauges",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "gauge_code": "gauge_code",
-                        "label_name": "label_name",
-                        "category": "category",
-                        "serial_number": "serial_number",
-                        "manufacturer": "manufacturer",
-                        "model_number": "model_number",
-                        "measurement_range": "measurement_range",
-                        "measurement_unit": "measurement_unit",
-                        "tolerance_spec": "tolerance_spec",
-                        "crib_location": "crib_location",
-                        "service_provider": "service_provider",
-                        "review_interval_days": "review_interval_days",
-                        "last_check_date": "last_check_date",
-                        "next_due_date": "next_due_date",
-                        "status": "status",
-                        "active_hold_id": "active_hold_id",
-                        "active_loan_id": "active_loan_id",
-                        "replacement_value_cents": "replacement_value_cents",
-                        "internal_notes": "internal_notes",
-                        "owner_user_id": "owner_user_id",
-                        "calibration_lab_ref": "calibration_lab_ref",
-                        "asset_tag": "asset_tag"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-100 · Factory Tooling & Calibration Register application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Gauges",
-                    "description": "Read-only reporting view bound to SQLite table \"gauges\" in FL-100 · Factory Tooling & Calibration Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "gauge_code",
-                    "type": "short_text",
-                    "label": "Gauge Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "label_name",
-                    "type": "short_text",
-                    "label": "Label Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "category",
-                    "type": "short_text",
-                    "label": "Category",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "serial_number",
-                    "type": "short_text",
-                    "label": "Serial Number",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "manufacturer",
-                    "type": "short_text",
-                    "label": "Manufacturer",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "model_number",
-                    "type": "short_text",
-                    "label": "Model Number",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "measurement_range",
-                    "type": "short_text",
-                    "label": "Measurement Range",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "measurement_unit",
-                    "type": "short_text",
-                    "label": "Measurement Unit",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "tolerance_spec",
-                    "type": "short_text",
-                    "label": "Tolerance Spec",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "crib_location",
-                    "type": "short_text",
-                    "label": "Crib Location",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "service_provider",
-                    "type": "short_text",
-                    "label": "Service Provider",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "review_interval_days",
-                    "type": "number",
-                    "label": "Review Interval Days",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "last_check_date",
-                    "type": "date",
-                    "label": "Last Check Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "next_due_date",
-                    "type": "date",
-                    "label": "Next Due Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "active_hold_id",
-                    "type": "short_text",
-                    "label": "Active Hold",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "active_loan_id",
-                    "type": "short_text",
-                    "label": "Active Loan",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "replacement_value_cents",
-                    "type": "number",
-                    "label": "Replacement Value (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "calibration_lab_ref",
-                    "type": "short_text",
-                    "label": "Calibration Lab Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "asset_tag",
-                    "type": "short_text",
-                    "label": "Asset Tag",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Gauges",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:gauges",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Gauges by Category",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:gauges",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Gauges",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:gauges",
-                                "titleField": "serial_number",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "checks",
-            "title": "Checks",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"checks\" in FL-100 · Factory Tooling & Calibration Register.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Checks",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-100-factory-tooling-calibration-app",
-                    "table": "checks",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "check_code": "check_code",
-                        "gauge_id": "gauge_id",
-                        "check_type": "check_type",
-                        "checked_date": "checked_date",
-                        "next_due_date": "next_due_date",
-                        "result": "result",
-                        "service_provider": "service_provider",
-                        "performed_by": "performed_by",
-                        "as_found_reading": "as_found_reading",
-                        "as_left_reading": "as_left_reading",
-                        "measurement_unit": "measurement_unit",
-                        "calibration_cost_cents": "calibration_cost_cents",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "auto_hold_id": "auto_hold_id",
-                        "owner_user_id": "owner_user_id"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-100 · Factory Tooling & Calibration Register application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Checks",
-                    "description": "Read-only reporting view bound to SQLite table \"checks\" in FL-100 · Factory Tooling & Calibration Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "check_code",
-                    "type": "short_text",
-                    "label": "Check Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "gauge_id",
-                    "type": "linked_record",
-                    "label": "Gauge",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:gauges",
-                        "displayFieldIds": [
-                            "serial_number",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "check_type",
-                    "type": "short_text",
-                    "label": "Check Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "checked_date",
-                    "type": "date",
-                    "label": "Checked Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "next_due_date",
-                    "type": "date",
-                    "label": "Next Due Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "result",
-                    "type": "short_text",
-                    "label": "Result",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "service_provider",
-                    "type": "short_text",
-                    "label": "Service Provider",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "performed_by",
-                    "type": "short_text",
-                    "label": "Performed By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "as_found_reading",
-                    "type": "short_text",
-                    "label": "As Found Reading",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "as_left_reading",
-                    "type": "short_text",
-                    "label": "As Left Reading",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "measurement_unit",
-                    "type": "short_text",
-                    "label": "Measurement Unit",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "calibration_cost_cents",
-                    "type": "number",
-                    "label": "Calibration Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "auto_hold_id",
-                    "type": "short_text",
-                    "label": "Auto Hold",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Checks",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:checks",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Checks",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:checks",
-                                "titleField": "check_code",
-                                "limit": 10,
-                                "subtitleField": "check_type"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "certificates",
-            "title": "Certificates",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"certificates\" in FL-100 · Factory Tooling & Calibration Register.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Certificates",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-100-factory-tooling-calibration-app",
-                    "table": "certificates",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "certificate_number": "certificate_number",
-                        "gauge_id": "gauge_id",
-                        "check_id": "check_id",
-                        "service_provider": "service_provider",
-                        "accreditation_ref": "accreditation_ref",
-                        "issued_date": "issued_date",
-                        "expiry_date": "expiry_date",
-                        "certificate_url": "certificate_url",
-                        "traceability_standard": "traceability_standard",
-                        "status": "status",
-                        "notes": "notes",
-                        "owner_user_id": "owner_user_id"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-100 · Factory Tooling & Calibration Register application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Certificates",
-                    "description": "Read-only reporting view bound to SQLite table \"certificates\" in FL-100 · Factory Tooling & Calibration Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "certificate_number",
-                    "type": "short_text",
-                    "label": "Certificate Number",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "gauge_id",
-                    "type": "linked_record",
-                    "label": "Gauge",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:gauges",
-                        "displayFieldIds": [
-                            "serial_number",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "check_id",
-                    "type": "linked_record",
-                    "label": "Check",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:checks",
-                        "displayFieldIds": [
-                            "check_code",
-                            "check_type"
-                        ]
-                    }
-                },
-                {
-                    "id": "service_provider",
-                    "type": "short_text",
-                    "label": "Service Provider",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "accreditation_ref",
-                    "type": "short_text",
-                    "label": "Accreditation Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "issued_date",
-                    "type": "date",
-                    "label": "Issued Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "expiry_date",
-                    "type": "date",
-                    "label": "Expiry Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "certificate_url",
-                    "type": "url",
-                    "label": "Certificate URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "traceability_standard",
-                    "type": "short_text",
-                    "label": "Traceability Standard",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Certificates",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:certificates",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Certificates by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:certificates",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Certificates",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:certificates",
-                                "titleField": "certificate_number",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "loans",
-            "title": "Loans",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"loans\" in FL-100 · Factory Tooling & Calibration Register.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Loans",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-100-factory-tooling-calibration-app",
-                    "table": "loans",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "loan_code": "loan_code",
-                        "gauge_id": "gauge_id",
-                        "workstation_code": "workstation_code",
-                        "operator_name": "operator_name",
-                        "purpose": "purpose",
-                        "issued_at": "issued_at",
-                        "due_return_at": "due_return_at",
-                        "returned_at": "returned_at",
-                        "return_condition": "return_condition",
-                        "status": "status",
-                        "notes": "notes",
-                        "owner_user_id": "owner_user_id"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-100 · Factory Tooling & Calibration Register application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Loans",
-                    "description": "Read-only reporting view bound to SQLite table \"loans\" in FL-100 · Factory Tooling & Calibration Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "loan_code",
-                    "type": "short_text",
-                    "label": "Loan Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "gauge_id",
-                    "type": "linked_record",
-                    "label": "Gauge",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:gauges",
-                        "displayFieldIds": [
-                            "serial_number",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "workstation_code",
-                    "type": "short_text",
-                    "label": "Workstation Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "operator_name",
-                    "type": "short_text",
-                    "label": "Operator Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "purpose",
-                    "type": "short_text",
-                    "label": "Purpose",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "issued_at",
-                    "type": "short_text",
-                    "label": "Issued At",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "due_return_at",
-                    "type": "short_text",
-                    "label": "Due Return At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "returned_at",
-                    "type": "short_text",
-                    "label": "Returned At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "return_condition",
-                    "type": "short_text",
-                    "label": "Return Condition",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Loans",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:loans",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Loans by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:loans",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Loans",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:loans",
-                                "titleField": "loan_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "work-refs",
-            "title": "Work Refs",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"work_refs\" in FL-100 · Factory Tooling & Calibration Register.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Work Refs",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-100-factory-tooling-calibration-app",
-                    "table": "work_refs",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "work_order_ref": "work_order_ref",
-                        "gauge_id": "gauge_id",
-                        "loan_id": "loan_id",
-                        "workstation_code": "workstation_code",
-                        "part_number": "part_number",
-                        "batch_lot_number": "batch_lot_number",
-                        "used_date": "used_date",
-                        "recorded_by": "recorded_by",
-                        "inspection_outcome": "inspection_outcome",
-                        "notes": "notes",
-                        "owner_user_id": "owner_user_id",
-                        "containment_status": "containment_status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-100 · Factory Tooling & Calibration Register application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Work Refs",
-                    "description": "Read-only reporting view bound to SQLite table \"work_refs\" in FL-100 · Factory Tooling & Calibration Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "work_order_ref",
-                    "type": "short_text",
-                    "label": "Work Order Ref",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "gauge_id",
-                    "type": "linked_record",
-                    "label": "Gauge",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:gauges",
-                        "displayFieldIds": [
-                            "serial_number",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "loan_id",
-                    "type": "linked_record",
-                    "label": "Loan",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:loans",
-                        "displayFieldIds": [
-                            "loan_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "workstation_code",
-                    "type": "short_text",
-                    "label": "Workstation Code",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "part_number",
-                    "type": "short_text",
-                    "label": "Part Number",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "batch_lot_number",
-                    "type": "short_text",
-                    "label": "Batch Lot Number",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "used_date",
-                    "type": "date",
-                    "label": "Used Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "inspection_outcome",
-                    "type": "short_text",
-                    "label": "Inspection Outcome",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "containment_status",
-                    "type": "short_text",
-                    "label": "Containment Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Work Refs",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:work-refs",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Work Refs",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:work-refs",
-                                "titleField": "work_order_ref",
-                                "limit": 10,
-                                "subtitleField": "workstation_code"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "holds",
-            "title": "Holds",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"holds\" in FL-100 · Factory Tooling & Calibration Register.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Holds",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-100-factory-tooling-calibration-app",
-                    "table": "holds",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "hold_code": "hold_code",
-                        "gauge_id": "gauge_id",
-                        "reason_code": "reason_code",
-                        "reason_detail": "reason_detail",
-                        "placed_at": "placed_at",
-                        "placed_by": "placed_by",
-                        "trace_from_date": "trace_from_date",
-                        "trace_to_date": "trace_to_date",
-                        "status": "status",
-                        "released_at": "released_at",
-                        "released_by": "released_by",
-                        "release_notes": "release_notes",
-                        "release_check_id": "release_check_id",
-                        "owner_user_id": "owner_user_id",
-                        "impacted_work_order_count": "impacted_work_order_count"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-100 · Factory Tooling & Calibration Register application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Holds",
-                    "description": "Read-only reporting view bound to SQLite table \"holds\" in FL-100 · Factory Tooling & Calibration Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "hold_code",
-                    "type": "short_text",
-                    "label": "Hold Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "gauge_id",
-                    "type": "linked_record",
-                    "label": "Gauge",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:gauges",
-                        "displayFieldIds": [
-                            "serial_number",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "reason_code",
-                    "type": "long_text",
-                    "label": "Reason Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "reason_detail",
-                    "type": "long_text",
-                    "label": "Reason Detail",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "placed_at",
-                    "type": "short_text",
-                    "label": "Placed At",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "placed_by",
-                    "type": "short_text",
-                    "label": "Placed By",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "trace_from_date",
-                    "type": "date",
-                    "label": "Trace From Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "trace_to_date",
-                    "type": "date",
-                    "label": "Trace To Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "released_at",
-                    "type": "short_text",
-                    "label": "Released At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "released_by",
-                    "type": "short_text",
-                    "label": "Released By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "release_notes",
-                    "type": "long_text",
-                    "label": "Release Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "release_check_id",
-                    "type": "short_text",
-                    "label": "Release Check",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "impacted_work_order_count",
-                    "type": "number",
-                    "label": "Impacted Work Order Count",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Holds",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:holds",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Holds by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:holds",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Holds",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:holds",
-                                "titleField": "hold_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-100-factory-tooling-calibration-app",
-            "name": "FL-100 · Factory Tooling & Calibration Register",
-            "description": "Quality gauge register with calibration checks, NATA certificates, tool crib workstation loans, overdue tracking, quarantine holds that block further issues while retaining usage history, and work-order traceability.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-100-factory-tooling-calibration-forms",
-            "name": "FL-100 · Factory Tooling & Calibration Register Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-100 · Factory Tooling & Calibration Register's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-100-factory-tooling-calibration-app",
-                "linkedSoftnAppId": "@packApp:fl-100-factory-tooling-calibration-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "schema-meta",
-                    "displayName": "Schema Meta",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "gauges",
-                    "displayName": "Gauges",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "checks",
-                    "displayName": "Checks",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "certificates",
-                    "displayName": "Certificates",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "loans",
-                    "displayName": "Loans",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "work-refs",
-                    "displayName": "Work Refs",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "holds",
-                    "displayName": "Holds",
-                    "sortOrder": 6,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_schema_meta",
-                    "kind": "chart",
-                    "name": "Total Schema Meta",
-                    "spec": {
-                        "formId": "@pack:schema-meta",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "kpi_gauges",
-                    "kind": "chart",
-                    "name": "Total Gauges",
-                    "spec": {
-                        "formId": "@pack:gauges",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_gauges",
-                    "kind": "chart",
-                    "name": "Gauges by Category",
-                    "spec": {
-                        "formId": "@pack:gauges",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "category",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_checks",
-                    "kind": "chart",
-                    "name": "Total Checks",
-                    "spec": {
-                        "formId": "@pack:checks",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_certificates",
-                    "kind": "chart",
-                    "name": "Total Certificates",
-                    "spec": {
-                        "formId": "@pack:certificates",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Schema Meta",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:schema-meta",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Gauges",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:gauges",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Gauges by Category",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:gauges",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Checks",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:checks",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Certificates",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:certificates",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "schema-meta",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "schema-meta",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "gauges",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "gauges",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "checks",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "checks",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "certificates",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "certificates",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "loans",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "loans",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "work-refs",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "work-refs",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "holds",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "holds",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "schema-meta",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "schema-meta",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "gauges",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "gauges",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "checks",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "checks",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "certificates",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "certificates",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "loans",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "loans",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "work-refs",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "work-refs",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "holds",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "holds",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-100-factory-tooling-calibration",
+    "name": "FL-100 · Factory Tooling & Calibration Register (SoftN + Reports)",
+    "description": "Quality gauge register with calibration checks, NATA certificates, tool crib workstation loans, overdue tracking, quarantine holds that block further issues while retaining usage history, and work-order traceability. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-100",
+      "FL-100",
+      "gauge register",
+      "instrument calibration",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "schema-meta",
+      "title": "Schema Meta",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"schema_meta\" in FL-100 · Factory Tooling & Calibration Register.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Schema Meta",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-100-factory-tooling-calibration-app",
+          "table": "schema_meta",
+          "primaryKey": [
+            "key"
+          ],
+          "columns": {
+            "key": "key",
+            "value_1": "value"
+          },
+          "createdAtColumn": null,
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-100 · Factory Tooling & Calibration Register application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Schema Meta",
+          "description": "Read-only reporting view bound to SQLite table \"schema_meta\" in FL-100 · Factory Tooling & Calibration Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "key",
+          "type": "short_text",
+          "label": "Key",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "value_1",
+          "type": "short_text",
+          "label": "Value",
+          "required": true,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Schema Meta",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:schema-meta",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Schema Meta",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:schema-meta",
+                "titleField": "key",
+                "limit": 10,
+                "subtitleField": "value_1"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "gauges",
+      "title": "Gauges",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"gauges\" in FL-100 · Factory Tooling & Calibration Register.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Gauges",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-100-factory-tooling-calibration-app",
+          "table": "gauges",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "gauge_code": "gauge_code",
+            "label_name": "label_name",
+            "category": "category",
+            "serial_number": "serial_number",
+            "manufacturer": "manufacturer",
+            "model_number": "model_number",
+            "measurement_range": "measurement_range",
+            "measurement_unit": "measurement_unit",
+            "tolerance_spec": "tolerance_spec",
+            "crib_location": "crib_location",
+            "service_provider": "service_provider",
+            "review_interval_days": "review_interval_days",
+            "last_check_date": "last_check_date",
+            "next_due_date": "next_due_date",
+            "status": "status",
+            "active_hold_id": "active_hold_id",
+            "active_loan_id": "active_loan_id",
+            "replacement_value_cents": "replacement_value_cents",
+            "internal_notes": "internal_notes",
+            "owner_user_id": "owner_user_id",
+            "calibration_lab_ref": "calibration_lab_ref",
+            "asset_tag": "asset_tag"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-100 · Factory Tooling & Calibration Register application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Gauges",
+          "description": "Read-only reporting view bound to SQLite table \"gauges\" in FL-100 · Factory Tooling & Calibration Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gauge_code",
+          "type": "short_text",
+          "label": "Gauge Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "label_name",
+          "type": "short_text",
+          "label": "Label Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "serial_number",
+          "type": "short_text",
+          "label": "Serial Number",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "manufacturer",
+          "type": "short_text",
+          "label": "Manufacturer",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "model_number",
+          "type": "short_text",
+          "label": "Model Number",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "measurement_range",
+          "type": "short_text",
+          "label": "Measurement Range",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "measurement_unit",
+          "type": "short_text",
+          "label": "Measurement Unit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "tolerance_spec",
+          "type": "short_text",
+          "label": "Tolerance Spec",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "crib_location",
+          "type": "short_text",
+          "label": "Crib Location",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "service_provider",
+          "type": "short_text",
+          "label": "Service Provider",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "review_interval_days",
+          "type": "number",
+          "label": "Review Interval Days",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "last_check_date",
+          "type": "date",
+          "label": "Last Check Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "next_due_date",
+          "type": "date",
+          "label": "Next Due Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "active_hold_id",
+          "type": "short_text",
+          "label": "Active Hold",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "active_loan_id",
+          "type": "short_text",
+          "label": "Active Loan",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "replacement_value_cents",
+          "type": "number",
+          "label": "Replacement Value (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "calibration_lab_ref",
+          "type": "short_text",
+          "label": "Calibration Lab Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "asset_tag",
+          "type": "short_text",
+          "label": "Asset Tag",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Gauges",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:gauges",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Gauges by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:gauges",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Gauges",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:gauges",
+                "titleField": "serial_number",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "checks",
+      "title": "Checks",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"checks\" in FL-100 · Factory Tooling & Calibration Register.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Checks",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-100-factory-tooling-calibration-app",
+          "table": "checks",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "check_code": "check_code",
+            "gauge_id": "gauge_id",
+            "check_type": "check_type",
+            "checked_date": "checked_date",
+            "next_due_date": "next_due_date",
+            "result": "result",
+            "service_provider": "service_provider",
+            "performed_by": "performed_by",
+            "as_found_reading": "as_found_reading",
+            "as_left_reading": "as_left_reading",
+            "measurement_unit": "measurement_unit",
+            "calibration_cost_cents": "calibration_cost_cents",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "auto_hold_id": "auto_hold_id",
+            "owner_user_id": "owner_user_id"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-100 · Factory Tooling & Calibration Register application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Checks",
+          "description": "Read-only reporting view bound to SQLite table \"checks\" in FL-100 · Factory Tooling & Calibration Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "check_code",
+          "type": "short_text",
+          "label": "Check Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "gauge_id",
+          "type": "linked_record",
+          "label": "Gauge",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:gauges",
+            "displayFieldIds": [
+              "serial_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "check_type",
+          "type": "short_text",
+          "label": "Check Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "checked_date",
+          "type": "date",
+          "label": "Checked Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "next_due_date",
+          "type": "date",
+          "label": "Next Due Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "result",
+          "type": "short_text",
+          "label": "Result",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "service_provider",
+          "type": "short_text",
+          "label": "Service Provider",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "performed_by",
+          "type": "short_text",
+          "label": "Performed By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "as_found_reading",
+          "type": "short_text",
+          "label": "As Found Reading",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "as_left_reading",
+          "type": "short_text",
+          "label": "As Left Reading",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "measurement_unit",
+          "type": "short_text",
+          "label": "Measurement Unit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "calibration_cost_cents",
+          "type": "number",
+          "label": "Calibration Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "auto_hold_id",
+          "type": "short_text",
+          "label": "Auto Hold",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Checks",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:checks",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Checks",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:checks",
+                "titleField": "check_code",
+                "limit": 10,
+                "subtitleField": "check_type"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "certificates",
+      "title": "Certificates",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"certificates\" in FL-100 · Factory Tooling & Calibration Register.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Certificates",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-100-factory-tooling-calibration-app",
+          "table": "certificates",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "certificate_number": "certificate_number",
+            "gauge_id": "gauge_id",
+            "check_id": "check_id",
+            "service_provider": "service_provider",
+            "accreditation_ref": "accreditation_ref",
+            "issued_date": "issued_date",
+            "expiry_date": "expiry_date",
+            "certificate_url": "certificate_url",
+            "traceability_standard": "traceability_standard",
+            "status": "status",
+            "notes": "notes",
+            "owner_user_id": "owner_user_id"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-100 · Factory Tooling & Calibration Register application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Certificates",
+          "description": "Read-only reporting view bound to SQLite table \"certificates\" in FL-100 · Factory Tooling & Calibration Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "certificate_number",
+          "type": "short_text",
+          "label": "Certificate Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "gauge_id",
+          "type": "linked_record",
+          "label": "Gauge",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:gauges",
+            "displayFieldIds": [
+              "serial_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "check_id",
+          "type": "linked_record",
+          "label": "Check",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:checks",
+            "displayFieldIds": [
+              "check_code",
+              "check_type"
+            ]
+          }
+        },
+        {
+          "id": "service_provider",
+          "type": "short_text",
+          "label": "Service Provider",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "accreditation_ref",
+          "type": "short_text",
+          "label": "Accreditation Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "issued_date",
+          "type": "date",
+          "label": "Issued Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "expiry_date",
+          "type": "date",
+          "label": "Expiry Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "certificate_url",
+          "type": "url",
+          "label": "Certificate URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "traceability_standard",
+          "type": "short_text",
+          "label": "Traceability Standard",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Certificates",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:certificates",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Certificates by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:certificates",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Certificates",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:certificates",
+                "titleField": "certificate_number",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "loans",
+      "title": "Loans",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"loans\" in FL-100 · Factory Tooling & Calibration Register.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Loans",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-100-factory-tooling-calibration-app",
+          "table": "loans",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "loan_code": "loan_code",
+            "gauge_id": "gauge_id",
+            "workstation_code": "workstation_code",
+            "operator_name": "operator_name",
+            "purpose": "purpose",
+            "issued_at": "issued_at",
+            "due_return_at": "due_return_at",
+            "returned_at": "returned_at",
+            "return_condition": "return_condition",
+            "status": "status",
+            "notes": "notes",
+            "owner_user_id": "owner_user_id"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-100 · Factory Tooling & Calibration Register application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Loans",
+          "description": "Read-only reporting view bound to SQLite table \"loans\" in FL-100 · Factory Tooling & Calibration Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "loan_code",
+          "type": "short_text",
+          "label": "Loan Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "gauge_id",
+          "type": "linked_record",
+          "label": "Gauge",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:gauges",
+            "displayFieldIds": [
+              "serial_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "workstation_code",
+          "type": "short_text",
+          "label": "Workstation Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "operator_name",
+          "type": "short_text",
+          "label": "Operator Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "purpose",
+          "type": "short_text",
+          "label": "Purpose",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "issued_at",
+          "type": "short_text",
+          "label": "Issued At",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "due_return_at",
+          "type": "short_text",
+          "label": "Due Return At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "returned_at",
+          "type": "short_text",
+          "label": "Returned At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "return_condition",
+          "type": "short_text",
+          "label": "Return Condition",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Loans",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:loans",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Loans by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:loans",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Loans",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:loans",
+                "titleField": "loan_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "work-refs",
+      "title": "Work Refs",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"work_refs\" in FL-100 · Factory Tooling & Calibration Register.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Work Refs",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-100-factory-tooling-calibration-app",
+          "table": "work_refs",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "work_order_ref": "work_order_ref",
+            "gauge_id": "gauge_id",
+            "loan_id": "loan_id",
+            "workstation_code": "workstation_code",
+            "part_number": "part_number",
+            "batch_lot_number": "batch_lot_number",
+            "used_date": "used_date",
+            "recorded_by": "recorded_by",
+            "inspection_outcome": "inspection_outcome",
+            "notes": "notes",
+            "owner_user_id": "owner_user_id",
+            "containment_status": "containment_status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-100 · Factory Tooling & Calibration Register application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Work Refs",
+          "description": "Read-only reporting view bound to SQLite table \"work_refs\" in FL-100 · Factory Tooling & Calibration Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "work_order_ref",
+          "type": "short_text",
+          "label": "Work Order Ref",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "gauge_id",
+          "type": "linked_record",
+          "label": "Gauge",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:gauges",
+            "displayFieldIds": [
+              "serial_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "loan_id",
+          "type": "linked_record",
+          "label": "Loan",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:loans",
+            "displayFieldIds": [
+              "loan_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "workstation_code",
+          "type": "short_text",
+          "label": "Workstation Code",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "part_number",
+          "type": "short_text",
+          "label": "Part Number",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "batch_lot_number",
+          "type": "short_text",
+          "label": "Batch Lot Number",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "used_date",
+          "type": "date",
+          "label": "Used Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "inspection_outcome",
+          "type": "short_text",
+          "label": "Inspection Outcome",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "containment_status",
+          "type": "short_text",
+          "label": "Containment Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Work Refs",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:work-refs",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Work Refs",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:work-refs",
+                "titleField": "work_order_ref",
+                "limit": 10,
+                "subtitleField": "workstation_code"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "holds",
+      "title": "Holds",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"holds\" in FL-100 · Factory Tooling & Calibration Register.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Holds",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-100-factory-tooling-calibration-app",
+          "table": "holds",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "hold_code": "hold_code",
+            "gauge_id": "gauge_id",
+            "reason_code": "reason_code",
+            "reason_detail": "reason_detail",
+            "placed_at": "placed_at",
+            "placed_by": "placed_by",
+            "trace_from_date": "trace_from_date",
+            "trace_to_date": "trace_to_date",
+            "status": "status",
+            "released_at": "released_at",
+            "released_by": "released_by",
+            "release_notes": "release_notes",
+            "release_check_id": "release_check_id",
+            "owner_user_id": "owner_user_id",
+            "impacted_work_order_count": "impacted_work_order_count"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-100 · Factory Tooling & Calibration Register application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Holds",
+          "description": "Read-only reporting view bound to SQLite table \"holds\" in FL-100 · Factory Tooling & Calibration Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "hold_code",
+          "type": "short_text",
+          "label": "Hold Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "gauge_id",
+          "type": "linked_record",
+          "label": "Gauge",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:gauges",
+            "displayFieldIds": [
+              "serial_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "reason_code",
+          "type": "long_text",
+          "label": "Reason Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "reason_detail",
+          "type": "long_text",
+          "label": "Reason Detail",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "placed_at",
+          "type": "short_text",
+          "label": "Placed At",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "placed_by",
+          "type": "short_text",
+          "label": "Placed By",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "trace_from_date",
+          "type": "date",
+          "label": "Trace From Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "trace_to_date",
+          "type": "date",
+          "label": "Trace To Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "released_at",
+          "type": "short_text",
+          "label": "Released At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "released_by",
+          "type": "short_text",
+          "label": "Released By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "release_notes",
+          "type": "long_text",
+          "label": "Release Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "release_check_id",
+          "type": "short_text",
+          "label": "Release Check",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "impacted_work_order_count",
+          "type": "number",
+          "label": "Impacted Work Order Count",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Holds",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:holds",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Holds by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:holds",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Holds",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:holds",
+                "titleField": "hold_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-100-factory-tooling-calibration-app",
+      "name": "FL-100 · Factory Tooling & Calibration Register",
+      "description": "Quality gauge register with calibration checks, NATA certificates, tool crib workstation loans, overdue tracking, quarantine holds that block further issues while retaining usage history, and work-order traceability.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-100-factory-tooling-calibration-forms",
+      "name": "FL-100 · Factory Tooling & Calibration Register Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-100 · Factory Tooling & Calibration Register's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-100-factory-tooling-calibration-app",
+        "linkedSoftnAppId": "@packApp:fl-100-factory-tooling-calibration-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "schema-meta",
+          "displayName": "Schema Meta",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "gauges",
+          "displayName": "Gauges",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "checks",
+          "displayName": "Checks",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "certificates",
+          "displayName": "Certificates",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "loans",
+          "displayName": "Loans",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "work-refs",
+          "displayName": "Work Refs",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "holds",
+          "displayName": "Holds",
+          "sortOrder": 6,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_schema_meta",
+          "kind": "chart",
+          "name": "Total Schema Meta",
+          "spec": {
+            "formId": "@pack:schema-meta",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "kpi_gauges",
+          "kind": "chart",
+          "name": "Total Gauges",
+          "spec": {
+            "formId": "@pack:gauges",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_gauges",
+          "kind": "chart",
+          "name": "Gauges by Category",
+          "spec": {
+            "formId": "@pack:gauges",
+            "viz": "bar",
+            "groupBy": {
+              "field": "category",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_checks",
+          "kind": "chart",
+          "name": "Total Checks",
+          "spec": {
+            "formId": "@pack:checks",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_certificates",
+          "kind": "chart",
+          "name": "Total Certificates",
+          "spec": {
+            "formId": "@pack:certificates",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Schema Meta",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:schema-meta",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Gauges",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:gauges",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Gauges by Category",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:gauges",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Checks",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:checks",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Certificates",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:certificates",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "schema-meta",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "schema-meta",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "gauges",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "gauges",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "checks",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "checks",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "certificates",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "certificates",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "loans",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "loans",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "work-refs",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "work-refs",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "holds",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "holds",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "schema-meta",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "schema-meta",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "gauges",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "gauges",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "checks",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "checks",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "certificates",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "certificates",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "loans",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "loans",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "work-refs",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "work-refs",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "holds",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "holds",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

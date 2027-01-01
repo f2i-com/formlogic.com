@@ -11,11 +11,11 @@
     "glass cleaning",
     "storefront rounds"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-015-window-cleaning-quotes.softn",
-  "softnArchiveSha256": "0fc5d62690b6e698ae85838148348537c694bae088a4e445033c37567af12443",
+  "softnArchiveSha256": "1b0eab4cbeaa0867f10519f9885d9ce9283e7f70de1dcdaffa253fd084c86fe8",
   "softnPackAppId": "fl-015-window-cleaning-quotes-app",
   "formsPackAppId": "fl-015-window-cleaning-quotes-forms",
   "priceCents": 0,

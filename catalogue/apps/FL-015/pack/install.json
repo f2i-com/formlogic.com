@@ -1,2155 +1,2155 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-015-window-cleaning-quotes",
-        "name": "FL-015 · Window Cleaning Quotes & Recurring Jobs (SoftN + Reports)",
-        "description": "Window cleaning elevation pane counter, multi-option external vs internal quote builder, recurring storefront round scheduler with automatic exterior-only internal-labour removal across repeat visits, actual-vs-estimated time tracking, and manual payment management. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-015",
-            "FL-015",
-            "glass cleaning",
-            "storefront rounds",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "properties",
-            "title": "Properties",
-            "icon": "Sparkles",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"properties\" in FL-015 · Window Cleaning Quotes & Recurring Jobs.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Properties",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-015-window-cleaning-quotes-app",
-                    "table": "properties",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "property_code": "property_code",
-                        "external_ref_id": "external_ref_id",
-                        "property_name": "property_name",
-                        "property_type": "property_type",
-                        "client_name": "client_name",
-                        "contact_name": "contact_name",
-                        "contact_phone": "contact_phone",
-                        "address": "address",
-                        "suburb": "suburb",
-                        "owner_user_id": "owner_user_id",
-                        "access_notes": "access_notes",
-                        "photo_url": "photo_url",
-                        "status": "status",
-                        "billing_email": "billing_email"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-015 · Window Cleaning Quotes & Recurring Jobs application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Properties",
-                    "description": "Read-only reporting view bound to SQLite table \"properties\" in FL-015 · Window Cleaning Quotes & Recurring Jobs. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "property_code",
-                    "type": "short_text",
-                    "label": "Property Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "external_ref_id",
-                    "type": "short_text",
-                    "label": "External Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "property_name",
-                    "type": "short_text",
-                    "label": "Property Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "property_type",
-                    "type": "short_text",
-                    "label": "Property Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "client_name",
-                    "type": "short_text",
-                    "label": "Client Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_name",
-                    "type": "short_text",
-                    "label": "Contact Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_phone",
-                    "type": "phone",
-                    "label": "Contact Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "address",
-                    "type": "long_text",
-                    "label": "Address",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "suburb",
-                    "type": "short_text",
-                    "label": "Suburb",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "access_notes",
-                    "type": "long_text",
-                    "label": "Access Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "photo_url",
-                    "type": "url",
-                    "label": "Photo URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "billing_email",
-                    "type": "email",
-                    "label": "Billing Email",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Properties",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:properties",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Properties by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:properties",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Properties",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:properties",
-                                "titleField": "property_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "elevations",
-            "title": "Elevations",
-            "icon": "Sparkles",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"elevations\" in FL-015 · Window Cleaning Quotes & Recurring Jobs.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Elevations",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-015-window-cleaning-quotes-app",
-                    "table": "elevations",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "property_id": "property_id",
-                        "elevation_name": "elevation_name",
-                        "floor_level": "floor_level",
-                        "sort_order": "sort_order",
-                        "notes": "notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-015 · Window Cleaning Quotes & Recurring Jobs application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Elevations",
-                    "description": "Read-only reporting view bound to SQLite table \"elevations\" in FL-015 · Window Cleaning Quotes & Recurring Jobs. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "property_id",
-                    "type": "linked_record",
-                    "label": "Property",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:properties",
-                        "displayFieldIds": [
-                            "property_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "elevation_name",
-                    "type": "short_text",
-                    "label": "Elevation Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "floor_level",
-                    "type": "number",
-                    "label": "Floor Level",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "sort_order",
-                    "type": "number",
-                    "label": "Sort Order",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Elevations",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:elevations",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Elevations",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:elevations",
-                                "titleField": "elevation_name",
-                                "limit": 10,
-                                "subtitleField": "floor_level"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "panes",
-            "title": "Panes",
-            "icon": "Sparkles",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"panes\" in FL-015 · Window Cleaning Quotes & Recurring Jobs.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Panes",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-015-window-cleaning-quotes-app",
-                    "table": "panes",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "property_id": "property_id",
-                        "elevation_id": "elevation_id",
-                        "pane_type": "pane_type",
-                        "pane_count": "pane_count",
-                        "unit": "unit",
-                        "floor_level": "floor_level",
-                        "access_method": "access_method",
-                        "include_internal": "include_internal",
-                        "flyscreen_count": "flyscreen_count",
-                        "track_sill_count": "track_sill_count",
-                        "ext_unit_rate_override_cents": "ext_unit_rate_override_cents",
-                        "int_unit_rate_override_cents": "int_unit_rate_override_cents",
-                        "notes": "notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-015 · Window Cleaning Quotes & Recurring Jobs application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Panes",
-                    "description": "Read-only reporting view bound to SQLite table \"panes\" in FL-015 · Window Cleaning Quotes & Recurring Jobs. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "property_id",
-                    "type": "linked_record",
-                    "label": "Property",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:properties",
-                        "displayFieldIds": [
-                            "property_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "elevation_id",
-                    "type": "linked_record",
-                    "label": "Elevation",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:elevations",
-                        "displayFieldIds": [
-                            "elevation_name",
-                            "floor_level"
-                        ]
-                    }
-                },
-                {
-                    "id": "pane_type",
-                    "type": "short_text",
-                    "label": "Pane Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pane_count",
-                    "type": "number",
-                    "label": "Pane Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit",
-                    "type": "short_text",
-                    "label": "Unit",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "floor_level",
-                    "type": "number",
-                    "label": "Floor Level",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "access_method",
-                    "type": "short_text",
-                    "label": "Access Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "include_internal",
-                    "type": "number",
-                    "label": "Include Internal",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "flyscreen_count",
-                    "type": "number",
-                    "label": "Flyscreen Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "track_sill_count",
-                    "type": "number",
-                    "label": "Track Sill Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "ext_unit_rate_override_cents",
-                    "type": "number",
-                    "label": "Ext Unit Rate Override (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "int_unit_rate_override_cents",
-                    "type": "number",
-                    "label": "Int Unit Rate Override (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Panes",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:panes",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Panes",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:panes",
-                                "titleField": "pane_type",
-                                "limit": 10,
-                                "subtitleField": "pane_count"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "quotes",
-            "title": "Quotes",
-            "icon": "Sparkles",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"quotes\" in FL-015 · Window Cleaning Quotes & Recurring Jobs.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Quotes",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-015-window-cleaning-quotes-app",
-                    "table": "quotes",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "quote_number": "quote_number",
-                        "property_id": "property_id",
-                        "quote_date": "quote_date",
-                        "valid_until": "valid_until",
-                        "selected_scope": "selected_scope",
-                        "include_flyscreens": "include_flyscreens",
-                        "include_tracks": "include_tracks",
-                        "exterior_labour_cents": "exterior_labour_cents",
-                        "interior_labour_cents": "interior_labour_cents",
-                        "extras_cents": "extras_cents",
-                        "callout_topup_cents": "callout_topup_cents",
-                        "subtotal_cents": "subtotal_cents",
-                        "gst_cents": "gst_cents",
-                        "total_inc_gst_cents": "total_inc_gst_cents",
-                        "exterior_est_minutes": "exterior_est_minutes",
-                        "interior_est_minutes": "interior_est_minutes",
-                        "extras_est_minutes": "extras_est_minutes",
-                        "total_est_minutes": "total_est_minutes",
-                        "options_json": "options_json",
-                        "line_breakdown_json": "line_breakdown_json",
-                        "status": "status",
-                        "accepted_at": "accepted_at",
-                        "accepted_by": "accepted_by",
-                        "notes": "notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-015 · Window Cleaning Quotes & Recurring Jobs application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Quotes",
-                    "description": "Read-only reporting view bound to SQLite table \"quotes\" in FL-015 · Window Cleaning Quotes & Recurring Jobs. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "quote_number",
-                    "type": "short_text",
-                    "label": "Quote Number",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "property_id",
-                    "type": "linked_record",
-                    "label": "Property",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:properties",
-                        "displayFieldIds": [
-                            "property_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "quote_date",
-                    "type": "date",
-                    "label": "Quote Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "valid_until",
-                    "type": "short_text",
-                    "label": "Valid Until",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "selected_scope",
-                    "type": "short_text",
-                    "label": "Selected Scope",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "include_flyscreens",
-                    "type": "number",
-                    "label": "Include Flyscreens",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "include_tracks",
-                    "type": "number",
-                    "label": "Include Tracks",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "exterior_labour_cents",
-                    "type": "number",
-                    "label": "Exterior Labour (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "interior_labour_cents",
-                    "type": "number",
-                    "label": "Interior Labour (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "extras_cents",
-                    "type": "number",
-                    "label": "Extras (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "callout_topup_cents",
-                    "type": "number",
-                    "label": "Callout Topup (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "subtotal_cents",
-                    "type": "number",
-                    "label": "Subtotal (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "gst_cents",
-                    "type": "number",
-                    "label": "GST (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "total_inc_gst_cents",
-                    "type": "number",
-                    "label": "Total Inc GST (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "exterior_est_minutes",
-                    "type": "number",
-                    "label": "Exterior Est Minutes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "interior_est_minutes",
-                    "type": "number",
-                    "label": "Interior Est Minutes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "extras_est_minutes",
-                    "type": "number",
-                    "label": "Extras Est Minutes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "total_est_minutes",
-                    "type": "number",
-                    "label": "Total Est Minutes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "options_json",
-                    "type": "long_text",
-                    "label": "Options Json",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "line_breakdown_json",
-                    "type": "long_text",
-                    "label": "Line Breakdown Json",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "accepted_at",
-                    "type": "short_text",
-                    "label": "Accepted At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "accepted_by",
-                    "type": "short_text",
-                    "label": "Accepted By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Quotes",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:quotes",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Quotes by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:quotes",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Quotes",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:quotes",
-                                "titleField": "quote_number",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "rounds",
-            "title": "Rounds",
-            "icon": "Sparkles",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"rounds\" in FL-015 · Window Cleaning Quotes & Recurring Jobs.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Rounds",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-015-window-cleaning-quotes-app",
-                    "table": "rounds",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "round_code": "round_code",
-                        "property_id": "property_id",
-                        "quote_id": "quote_id",
-                        "round_name": "round_name",
-                        "frequency": "frequency",
-                        "interval_days": "interval_days",
-                        "service_scope": "service_scope",
-                        "include_flyscreens": "include_flyscreens",
-                        "include_tracks": "include_tracks",
-                        "start_date": "start_date",
-                        "next_visit_date": "next_visit_date",
-                        "preferred_day": "preferred_day",
-                        "assigned_cleaner": "assigned_cleaner",
-                        "exterior_labour_cents": "exterior_labour_cents",
-                        "interior_labour_cents": "interior_labour_cents",
-                        "extras_cents": "extras_cents",
-                        "callout_topup_cents": "callout_topup_cents",
-                        "visit_subtotal_cents": "visit_subtotal_cents",
-                        "visit_gst_cents": "visit_gst_cents",
-                        "visit_total_inc_gst_cents": "visit_total_inc_gst_cents",
-                        "exterior_est_minutes": "exterior_est_minutes",
-                        "interior_est_minutes": "interior_est_minutes",
-                        "extras_est_minutes": "extras_est_minutes",
-                        "visit_est_minutes": "visit_est_minutes",
-                        "status": "status",
-                        "notes": "notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-015 · Window Cleaning Quotes & Recurring Jobs application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Rounds",
-                    "description": "Read-only reporting view bound to SQLite table \"rounds\" in FL-015 · Window Cleaning Quotes & Recurring Jobs. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "round_code",
-                    "type": "short_text",
-                    "label": "Round Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "property_id",
-                    "type": "linked_record",
-                    "label": "Property",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:properties",
-                        "displayFieldIds": [
-                            "property_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "quote_id",
-                    "type": "linked_record",
-                    "label": "Quote",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:quotes",
-                        "displayFieldIds": [
-                            "quote_number",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "round_name",
-                    "type": "short_text",
-                    "label": "Round Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "frequency",
-                    "type": "short_text",
-                    "label": "Frequency",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "interval_days",
-                    "type": "number",
-                    "label": "Interval Days",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "service_scope",
-                    "type": "short_text",
-                    "label": "Service Scope",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "include_flyscreens",
-                    "type": "number",
-                    "label": "Include Flyscreens",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "include_tracks",
-                    "type": "number",
-                    "label": "Include Tracks",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "start_date",
-                    "type": "date",
-                    "label": "Start Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "next_visit_date",
-                    "type": "date",
-                    "label": "Next Visit Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "preferred_day",
-                    "type": "short_text",
-                    "label": "Preferred Day",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "assigned_cleaner",
-                    "type": "short_text",
-                    "label": "Assigned Cleaner",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "exterior_labour_cents",
-                    "type": "number",
-                    "label": "Exterior Labour (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "interior_labour_cents",
-                    "type": "number",
-                    "label": "Interior Labour (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "extras_cents",
-                    "type": "number",
-                    "label": "Extras (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "callout_topup_cents",
-                    "type": "number",
-                    "label": "Callout Topup (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "visit_subtotal_cents",
-                    "type": "number",
-                    "label": "Visit Subtotal (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "visit_gst_cents",
-                    "type": "number",
-                    "label": "Visit GST (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "visit_total_inc_gst_cents",
-                    "type": "number",
-                    "label": "Visit Total Inc GST (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "exterior_est_minutes",
-                    "type": "number",
-                    "label": "Exterior Est Minutes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "interior_est_minutes",
-                    "type": "number",
-                    "label": "Interior Est Minutes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "extras_est_minutes",
-                    "type": "number",
-                    "label": "Extras Est Minutes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "visit_est_minutes",
-                    "type": "number",
-                    "label": "Visit Est Minutes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Rounds",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:rounds",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Rounds by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:rounds",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Rounds",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:rounds",
-                                "titleField": "round_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "visits",
-            "title": "Visits",
-            "icon": "Sparkles",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"visits\" in FL-015 · Window Cleaning Quotes & Recurring Jobs.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Visits",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-015-window-cleaning-quotes-app",
-                    "table": "visits",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "visit_code": "visit_code",
-                        "round_id": "round_id",
-                        "property_id": "property_id",
-                        "sequence_no": "sequence_no",
-                        "scheduled_date": "scheduled_date",
-                        "completed_date": "completed_date",
-                        "service_scope": "service_scope",
-                        "include_flyscreens": "include_flyscreens",
-                        "include_tracks": "include_tracks",
-                        "assigned_cleaner": "assigned_cleaner",
-                        "exterior_labour_cents": "exterior_labour_cents",
-                        "interior_labour_cents": "interior_labour_cents",
-                        "extras_cents": "extras_cents",
-                        "callout_topup_cents": "callout_topup_cents",
-                        "subtotal_cents": "subtotal_cents",
-                        "gst_cents": "gst_cents",
-                        "total_inc_gst_cents": "total_inc_gst_cents",
-                        "est_exterior_minutes": "est_exterior_minutes",
-                        "est_interior_minutes": "est_interior_minutes",
-                        "est_total_minutes": "est_total_minutes",
-                        "actual_minutes": "actual_minutes",
-                        "scope_lines_json": "scope_lines_json",
-                        "status": "status",
-                        "completion_notes": "completion_notes",
-                        "photo_evidence_url": "photo_evidence_url",
-                        "weather_condition": "weather_condition",
-                        "invoice_reference": "invoice_reference"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-015 · Window Cleaning Quotes & Recurring Jobs application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Visits",
-                    "description": "Read-only reporting view bound to SQLite table \"visits\" in FL-015 · Window Cleaning Quotes & Recurring Jobs. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "visit_code",
-                    "type": "short_text",
-                    "label": "Visit Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "round_id",
-                    "type": "linked_record",
-                    "label": "Round",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:rounds",
-                        "displayFieldIds": [
-                            "round_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "property_id",
-                    "type": "linked_record",
-                    "label": "Property",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:properties",
-                        "displayFieldIds": [
-                            "property_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "sequence_no",
-                    "type": "number",
-                    "label": "Sequence No",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "scheduled_date",
-                    "type": "date",
-                    "label": "Scheduled Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "completed_date",
-                    "type": "date",
-                    "label": "Completed Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "service_scope",
-                    "type": "short_text",
-                    "label": "Service Scope",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "include_flyscreens",
-                    "type": "number",
-                    "label": "Include Flyscreens",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "include_tracks",
-                    "type": "number",
-                    "label": "Include Tracks",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "assigned_cleaner",
-                    "type": "short_text",
-                    "label": "Assigned Cleaner",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "exterior_labour_cents",
-                    "type": "number",
-                    "label": "Exterior Labour (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "interior_labour_cents",
-                    "type": "number",
-                    "label": "Interior Labour (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "extras_cents",
-                    "type": "number",
-                    "label": "Extras (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "callout_topup_cents",
-                    "type": "number",
-                    "label": "Callout Topup (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "subtotal_cents",
-                    "type": "number",
-                    "label": "Subtotal (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "gst_cents",
-                    "type": "number",
-                    "label": "GST (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "total_inc_gst_cents",
-                    "type": "number",
-                    "label": "Total Inc GST (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "est_exterior_minutes",
-                    "type": "number",
-                    "label": "Est Exterior Minutes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "est_interior_minutes",
-                    "type": "number",
-                    "label": "Est Interior Minutes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "est_total_minutes",
-                    "type": "number",
-                    "label": "Est Total Minutes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "actual_minutes",
-                    "type": "number",
-                    "label": "Actual Minutes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "scope_lines_json",
-                    "type": "long_text",
-                    "label": "Scope Lines Json",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "completion_notes",
-                    "type": "long_text",
-                    "label": "Completion Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "photo_evidence_url",
-                    "type": "url",
-                    "label": "Photo Evidence URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "weather_condition",
-                    "type": "short_text",
-                    "label": "Weather Condition",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "invoice_reference",
-                    "type": "short_text",
-                    "label": "Invoice Reference",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Visits",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:visits",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Visits by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:visits",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Visits",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:visits",
-                                "titleField": "visit_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "payments",
-            "title": "Payments",
-            "icon": "Sparkles",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-015 · Window Cleaning Quotes & Recurring Jobs.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Payments",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-015-window-cleaning-quotes-app",
-                    "table": "payments",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "visit_id": "visit_id",
-                        "property_id": "property_id",
-                        "payment_date": "payment_date",
-                        "amount_cents": "amount_cents",
-                        "method": "method",
-                        "reference": "reference",
-                        "notes": "notes",
-                        "voided": "voided",
-                        "void_reason": "void_reason",
-                        "recorded_by": "recorded_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-015 · Window Cleaning Quotes & Recurring Jobs application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Payments",
-                    "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-015 · Window Cleaning Quotes & Recurring Jobs. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "visit_id",
-                    "type": "linked_record",
-                    "label": "Visit",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:visits",
-                        "displayFieldIds": [
-                            "visit_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "property_id",
-                    "type": "linked_record",
-                    "label": "Property",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:properties",
-                        "displayFieldIds": [
-                            "property_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "payment_date",
-                    "type": "date",
-                    "label": "Payment Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "method",
-                    "type": "short_text",
-                    "label": "Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reference",
-                    "type": "short_text",
-                    "label": "Reference",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided",
-                    "type": "number",
-                    "label": "Voided",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:payments",
-                                "titleField": "reference",
-                                "limit": 10
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-015-window-cleaning-quotes-app",
-            "name": "FL-015 · Window Cleaning Quotes & Recurring Jobs",
-            "description": "Window cleaning elevation pane counter, multi-option external vs internal quote builder, recurring storefront round scheduler with automatic exterior-only internal-labour removal across repeat visits, actual-vs-estimated time tracking, and manual payment management.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-015-window-cleaning-quotes-forms",
-            "name": "FL-015 · Window Cleaning Quotes & Recurring Jobs Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-015 · Window Cleaning Quotes & Recurring Jobs's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-015-window-cleaning-quotes-app",
-                "linkedSoftnAppId": "@packApp:fl-015-window-cleaning-quotes-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "properties",
-                    "displayName": "Properties",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "elevations",
-                    "displayName": "Elevations",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "panes",
-                    "displayName": "Panes",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "quotes",
-                    "displayName": "Quotes",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "rounds",
-                    "displayName": "Rounds",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "visits",
-                    "displayName": "Visits",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "payments",
-                    "displayName": "Payments",
-                    "sortOrder": 6,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_properties",
-                    "kind": "chart",
-                    "name": "Total Properties",
-                    "spec": {
-                        "formId": "@pack:properties",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_properties",
-                    "kind": "chart",
-                    "name": "Properties by Status",
-                    "spec": {
-                        "formId": "@pack:properties",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_elevations",
-                    "kind": "chart",
-                    "name": "Total Elevations",
-                    "spec": {
-                        "formId": "@pack:elevations",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "kpi_panes",
-                    "kind": "chart",
-                    "name": "Total Panes",
-                    "spec": {
-                        "formId": "@pack:panes",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_quotes",
-                    "kind": "chart",
-                    "name": "Total Quotes",
-                    "spec": {
-                        "formId": "@pack:quotes",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Properties",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:properties",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Properties by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:properties",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Elevations",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:elevations",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Panes",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:panes",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Quotes",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:quotes",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "properties",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "properties",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "elevations",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "elevations",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "panes",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "panes",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "quotes",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "quotes",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "rounds",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "rounds",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "visits",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "visits",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "properties",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "properties",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "elevations",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "elevations",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "panes",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "panes",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "quotes",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "quotes",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "rounds",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "rounds",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "visits",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "visits",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-015-window-cleaning-quotes",
+    "name": "FL-015 · Window Cleaning Quotes & Recurring Jobs (SoftN + Reports)",
+    "description": "Window cleaning elevation pane counter, multi-option external vs internal quote builder, recurring storefront round scheduler with automatic exterior-only internal-labour removal across repeat visits, actual-vs-estimated time tracking, and manual payment management. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-015",
+      "FL-015",
+      "glass cleaning",
+      "storefront rounds",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "properties",
+      "title": "Properties",
+      "icon": "Sparkles",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"properties\" in FL-015 · Window Cleaning Quotes & Recurring Jobs.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Properties",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-015-window-cleaning-quotes-app",
+          "table": "properties",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "property_code": "property_code",
+            "external_ref_id": "external_ref_id",
+            "property_name": "property_name",
+            "property_type": "property_type",
+            "client_name": "client_name",
+            "contact_name": "contact_name",
+            "contact_phone": "contact_phone",
+            "address": "address",
+            "suburb": "suburb",
+            "owner_user_id": "owner_user_id",
+            "access_notes": "access_notes",
+            "photo_url": "photo_url",
+            "status": "status",
+            "billing_email": "billing_email"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-015 · Window Cleaning Quotes & Recurring Jobs application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Properties",
+          "description": "Read-only reporting view bound to SQLite table \"properties\" in FL-015 · Window Cleaning Quotes & Recurring Jobs. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "property_code",
+          "type": "short_text",
+          "label": "Property Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "external_ref_id",
+          "type": "short_text",
+          "label": "External Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "property_name",
+          "type": "short_text",
+          "label": "Property Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "property_type",
+          "type": "short_text",
+          "label": "Property Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "client_name",
+          "type": "short_text",
+          "label": "Client Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "contact_name",
+          "type": "short_text",
+          "label": "Contact Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_phone",
+          "type": "phone",
+          "label": "Contact Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "address",
+          "type": "long_text",
+          "label": "Address",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "suburb",
+          "type": "short_text",
+          "label": "Suburb",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "access_notes",
+          "type": "long_text",
+          "label": "Access Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "photo_url",
+          "type": "url",
+          "label": "Photo URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "billing_email",
+          "type": "email",
+          "label": "Billing Email",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Properties",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:properties",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Properties by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:properties",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Properties",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:properties",
+                "titleField": "property_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "elevations",
+      "title": "Elevations",
+      "icon": "Sparkles",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"elevations\" in FL-015 · Window Cleaning Quotes & Recurring Jobs.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Elevations",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-015-window-cleaning-quotes-app",
+          "table": "elevations",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "property_id": "property_id",
+            "elevation_name": "elevation_name",
+            "floor_level": "floor_level",
+            "sort_order": "sort_order",
+            "notes": "notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-015 · Window Cleaning Quotes & Recurring Jobs application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Elevations",
+          "description": "Read-only reporting view bound to SQLite table \"elevations\" in FL-015 · Window Cleaning Quotes & Recurring Jobs. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "property_id",
+          "type": "linked_record",
+          "label": "Property",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:properties",
+            "displayFieldIds": [
+              "property_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "elevation_name",
+          "type": "short_text",
+          "label": "Elevation Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "floor_level",
+          "type": "number",
+          "label": "Floor Level",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "sort_order",
+          "type": "number",
+          "label": "Sort Order",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Elevations",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:elevations",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Elevations",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:elevations",
+                "titleField": "elevation_name",
+                "limit": 10,
+                "subtitleField": "floor_level"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "panes",
+      "title": "Panes",
+      "icon": "Sparkles",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"panes\" in FL-015 · Window Cleaning Quotes & Recurring Jobs.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Panes",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-015-window-cleaning-quotes-app",
+          "table": "panes",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "property_id": "property_id",
+            "elevation_id": "elevation_id",
+            "pane_type": "pane_type",
+            "pane_count": "pane_count",
+            "unit": "unit",
+            "floor_level": "floor_level",
+            "access_method": "access_method",
+            "include_internal": "include_internal",
+            "flyscreen_count": "flyscreen_count",
+            "track_sill_count": "track_sill_count",
+            "ext_unit_rate_override_cents": "ext_unit_rate_override_cents",
+            "int_unit_rate_override_cents": "int_unit_rate_override_cents",
+            "notes": "notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-015 · Window Cleaning Quotes & Recurring Jobs application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Panes",
+          "description": "Read-only reporting view bound to SQLite table \"panes\" in FL-015 · Window Cleaning Quotes & Recurring Jobs. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "property_id",
+          "type": "linked_record",
+          "label": "Property",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:properties",
+            "displayFieldIds": [
+              "property_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "elevation_id",
+          "type": "linked_record",
+          "label": "Elevation",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:elevations",
+            "displayFieldIds": [
+              "elevation_name",
+              "floor_level"
+            ]
+          }
+        },
+        {
+          "id": "pane_type",
+          "type": "short_text",
+          "label": "Pane Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pane_count",
+          "type": "number",
+          "label": "Pane Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit",
+          "type": "short_text",
+          "label": "Unit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "floor_level",
+          "type": "number",
+          "label": "Floor Level",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "access_method",
+          "type": "short_text",
+          "label": "Access Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "include_internal",
+          "type": "number",
+          "label": "Include Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "flyscreen_count",
+          "type": "number",
+          "label": "Flyscreen Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "track_sill_count",
+          "type": "number",
+          "label": "Track Sill Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "ext_unit_rate_override_cents",
+          "type": "number",
+          "label": "Ext Unit Rate Override (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "int_unit_rate_override_cents",
+          "type": "number",
+          "label": "Int Unit Rate Override (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Panes",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:panes",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Panes",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:panes",
+                "titleField": "pane_type",
+                "limit": 10,
+                "subtitleField": "pane_count"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "quotes",
+      "title": "Quotes",
+      "icon": "Sparkles",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"quotes\" in FL-015 · Window Cleaning Quotes & Recurring Jobs.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Quotes",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-015-window-cleaning-quotes-app",
+          "table": "quotes",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "quote_number": "quote_number",
+            "property_id": "property_id",
+            "quote_date": "quote_date",
+            "valid_until": "valid_until",
+            "selected_scope": "selected_scope",
+            "include_flyscreens": "include_flyscreens",
+            "include_tracks": "include_tracks",
+            "exterior_labour_cents": "exterior_labour_cents",
+            "interior_labour_cents": "interior_labour_cents",
+            "extras_cents": "extras_cents",
+            "callout_topup_cents": "callout_topup_cents",
+            "subtotal_cents": "subtotal_cents",
+            "gst_cents": "gst_cents",
+            "total_inc_gst_cents": "total_inc_gst_cents",
+            "exterior_est_minutes": "exterior_est_minutes",
+            "interior_est_minutes": "interior_est_minutes",
+            "extras_est_minutes": "extras_est_minutes",
+            "total_est_minutes": "total_est_minutes",
+            "options_json": "options_json",
+            "line_breakdown_json": "line_breakdown_json",
+            "status": "status",
+            "accepted_at": "accepted_at",
+            "accepted_by": "accepted_by",
+            "notes": "notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-015 · Window Cleaning Quotes & Recurring Jobs application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Quotes",
+          "description": "Read-only reporting view bound to SQLite table \"quotes\" in FL-015 · Window Cleaning Quotes & Recurring Jobs. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "quote_number",
+          "type": "short_text",
+          "label": "Quote Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "property_id",
+          "type": "linked_record",
+          "label": "Property",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:properties",
+            "displayFieldIds": [
+              "property_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "quote_date",
+          "type": "date",
+          "label": "Quote Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "valid_until",
+          "type": "short_text",
+          "label": "Valid Until",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "selected_scope",
+          "type": "short_text",
+          "label": "Selected Scope",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "include_flyscreens",
+          "type": "number",
+          "label": "Include Flyscreens",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "include_tracks",
+          "type": "number",
+          "label": "Include Tracks",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "exterior_labour_cents",
+          "type": "number",
+          "label": "Exterior Labour (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "interior_labour_cents",
+          "type": "number",
+          "label": "Interior Labour (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "extras_cents",
+          "type": "number",
+          "label": "Extras (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "callout_topup_cents",
+          "type": "number",
+          "label": "Callout Topup (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "subtotal_cents",
+          "type": "number",
+          "label": "Subtotal (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gst_cents",
+          "type": "number",
+          "label": "GST (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_inc_gst_cents",
+          "type": "number",
+          "label": "Total Inc GST (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "exterior_est_minutes",
+          "type": "number",
+          "label": "Exterior Est Minutes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "interior_est_minutes",
+          "type": "number",
+          "label": "Interior Est Minutes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "extras_est_minutes",
+          "type": "number",
+          "label": "Extras Est Minutes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_est_minutes",
+          "type": "number",
+          "label": "Total Est Minutes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "options_json",
+          "type": "long_text",
+          "label": "Options Json",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "line_breakdown_json",
+          "type": "long_text",
+          "label": "Line Breakdown Json",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "accepted_at",
+          "type": "short_text",
+          "label": "Accepted At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "accepted_by",
+          "type": "short_text",
+          "label": "Accepted By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Quotes",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:quotes",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Quotes by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:quotes",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Quotes",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:quotes",
+                "titleField": "quote_number",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "rounds",
+      "title": "Rounds",
+      "icon": "Sparkles",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"rounds\" in FL-015 · Window Cleaning Quotes & Recurring Jobs.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Rounds",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-015-window-cleaning-quotes-app",
+          "table": "rounds",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "round_code": "round_code",
+            "property_id": "property_id",
+            "quote_id": "quote_id",
+            "round_name": "round_name",
+            "frequency": "frequency",
+            "interval_days": "interval_days",
+            "service_scope": "service_scope",
+            "include_flyscreens": "include_flyscreens",
+            "include_tracks": "include_tracks",
+            "start_date": "start_date",
+            "next_visit_date": "next_visit_date",
+            "preferred_day": "preferred_day",
+            "assigned_cleaner": "assigned_cleaner",
+            "exterior_labour_cents": "exterior_labour_cents",
+            "interior_labour_cents": "interior_labour_cents",
+            "extras_cents": "extras_cents",
+            "callout_topup_cents": "callout_topup_cents",
+            "visit_subtotal_cents": "visit_subtotal_cents",
+            "visit_gst_cents": "visit_gst_cents",
+            "visit_total_inc_gst_cents": "visit_total_inc_gst_cents",
+            "exterior_est_minutes": "exterior_est_minutes",
+            "interior_est_minutes": "interior_est_minutes",
+            "extras_est_minutes": "extras_est_minutes",
+            "visit_est_minutes": "visit_est_minutes",
+            "status": "status",
+            "notes": "notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-015 · Window Cleaning Quotes & Recurring Jobs application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Rounds",
+          "description": "Read-only reporting view bound to SQLite table \"rounds\" in FL-015 · Window Cleaning Quotes & Recurring Jobs. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "round_code",
+          "type": "short_text",
+          "label": "Round Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "property_id",
+          "type": "linked_record",
+          "label": "Property",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:properties",
+            "displayFieldIds": [
+              "property_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "quote_id",
+          "type": "linked_record",
+          "label": "Quote",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:quotes",
+            "displayFieldIds": [
+              "quote_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "round_name",
+          "type": "short_text",
+          "label": "Round Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "frequency",
+          "type": "short_text",
+          "label": "Frequency",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "interval_days",
+          "type": "number",
+          "label": "Interval Days",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "service_scope",
+          "type": "short_text",
+          "label": "Service Scope",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "include_flyscreens",
+          "type": "number",
+          "label": "Include Flyscreens",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "include_tracks",
+          "type": "number",
+          "label": "Include Tracks",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "start_date",
+          "type": "date",
+          "label": "Start Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "next_visit_date",
+          "type": "date",
+          "label": "Next Visit Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "preferred_day",
+          "type": "short_text",
+          "label": "Preferred Day",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "assigned_cleaner",
+          "type": "short_text",
+          "label": "Assigned Cleaner",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "exterior_labour_cents",
+          "type": "number",
+          "label": "Exterior Labour (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "interior_labour_cents",
+          "type": "number",
+          "label": "Interior Labour (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "extras_cents",
+          "type": "number",
+          "label": "Extras (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "callout_topup_cents",
+          "type": "number",
+          "label": "Callout Topup (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "visit_subtotal_cents",
+          "type": "number",
+          "label": "Visit Subtotal (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "visit_gst_cents",
+          "type": "number",
+          "label": "Visit GST (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "visit_total_inc_gst_cents",
+          "type": "number",
+          "label": "Visit Total Inc GST (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "exterior_est_minutes",
+          "type": "number",
+          "label": "Exterior Est Minutes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "interior_est_minutes",
+          "type": "number",
+          "label": "Interior Est Minutes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "extras_est_minutes",
+          "type": "number",
+          "label": "Extras Est Minutes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "visit_est_minutes",
+          "type": "number",
+          "label": "Visit Est Minutes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Rounds",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:rounds",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Rounds by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:rounds",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Rounds",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:rounds",
+                "titleField": "round_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "visits",
+      "title": "Visits",
+      "icon": "Sparkles",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"visits\" in FL-015 · Window Cleaning Quotes & Recurring Jobs.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Visits",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-015-window-cleaning-quotes-app",
+          "table": "visits",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "visit_code": "visit_code",
+            "round_id": "round_id",
+            "property_id": "property_id",
+            "sequence_no": "sequence_no",
+            "scheduled_date": "scheduled_date",
+            "completed_date": "completed_date",
+            "service_scope": "service_scope",
+            "include_flyscreens": "include_flyscreens",
+            "include_tracks": "include_tracks",
+            "assigned_cleaner": "assigned_cleaner",
+            "exterior_labour_cents": "exterior_labour_cents",
+            "interior_labour_cents": "interior_labour_cents",
+            "extras_cents": "extras_cents",
+            "callout_topup_cents": "callout_topup_cents",
+            "subtotal_cents": "subtotal_cents",
+            "gst_cents": "gst_cents",
+            "total_inc_gst_cents": "total_inc_gst_cents",
+            "est_exterior_minutes": "est_exterior_minutes",
+            "est_interior_minutes": "est_interior_minutes",
+            "est_total_minutes": "est_total_minutes",
+            "actual_minutes": "actual_minutes",
+            "scope_lines_json": "scope_lines_json",
+            "status": "status",
+            "completion_notes": "completion_notes",
+            "photo_evidence_url": "photo_evidence_url",
+            "weather_condition": "weather_condition",
+            "invoice_reference": "invoice_reference"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-015 · Window Cleaning Quotes & Recurring Jobs application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Visits",
+          "description": "Read-only reporting view bound to SQLite table \"visits\" in FL-015 · Window Cleaning Quotes & Recurring Jobs. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "visit_code",
+          "type": "short_text",
+          "label": "Visit Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "round_id",
+          "type": "linked_record",
+          "label": "Round",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:rounds",
+            "displayFieldIds": [
+              "round_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "property_id",
+          "type": "linked_record",
+          "label": "Property",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:properties",
+            "displayFieldIds": [
+              "property_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "sequence_no",
+          "type": "number",
+          "label": "Sequence No",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "scheduled_date",
+          "type": "date",
+          "label": "Scheduled Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "completed_date",
+          "type": "date",
+          "label": "Completed Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "service_scope",
+          "type": "short_text",
+          "label": "Service Scope",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "include_flyscreens",
+          "type": "number",
+          "label": "Include Flyscreens",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "include_tracks",
+          "type": "number",
+          "label": "Include Tracks",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "assigned_cleaner",
+          "type": "short_text",
+          "label": "Assigned Cleaner",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "exterior_labour_cents",
+          "type": "number",
+          "label": "Exterior Labour (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "interior_labour_cents",
+          "type": "number",
+          "label": "Interior Labour (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "extras_cents",
+          "type": "number",
+          "label": "Extras (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "callout_topup_cents",
+          "type": "number",
+          "label": "Callout Topup (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "subtotal_cents",
+          "type": "number",
+          "label": "Subtotal (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gst_cents",
+          "type": "number",
+          "label": "GST (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_inc_gst_cents",
+          "type": "number",
+          "label": "Total Inc GST (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "est_exterior_minutes",
+          "type": "number",
+          "label": "Est Exterior Minutes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "est_interior_minutes",
+          "type": "number",
+          "label": "Est Interior Minutes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "est_total_minutes",
+          "type": "number",
+          "label": "Est Total Minutes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "actual_minutes",
+          "type": "number",
+          "label": "Actual Minutes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "scope_lines_json",
+          "type": "long_text",
+          "label": "Scope Lines Json",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "completion_notes",
+          "type": "long_text",
+          "label": "Completion Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "photo_evidence_url",
+          "type": "url",
+          "label": "Photo Evidence URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "weather_condition",
+          "type": "short_text",
+          "label": "Weather Condition",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "invoice_reference",
+          "type": "short_text",
+          "label": "Invoice Reference",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Visits",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:visits",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Visits by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:visits",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Visits",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:visits",
+                "titleField": "visit_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "payments",
+      "title": "Payments",
+      "icon": "Sparkles",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-015 · Window Cleaning Quotes & Recurring Jobs.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Payments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-015-window-cleaning-quotes-app",
+          "table": "payments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "visit_id": "visit_id",
+            "property_id": "property_id",
+            "payment_date": "payment_date",
+            "amount_cents": "amount_cents",
+            "method": "method",
+            "reference": "reference",
+            "notes": "notes",
+            "voided": "voided",
+            "void_reason": "void_reason",
+            "recorded_by": "recorded_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-015 · Window Cleaning Quotes & Recurring Jobs application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Payments",
+          "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-015 · Window Cleaning Quotes & Recurring Jobs. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "visit_id",
+          "type": "linked_record",
+          "label": "Visit",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:visits",
+            "displayFieldIds": [
+              "visit_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "property_id",
+          "type": "linked_record",
+          "label": "Property",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:properties",
+            "displayFieldIds": [
+              "property_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "payment_date",
+          "type": "date",
+          "label": "Payment Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "method",
+          "type": "short_text",
+          "label": "Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reference",
+          "type": "short_text",
+          "label": "Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided",
+          "type": "number",
+          "label": "Voided",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Payments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Payments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:payments",
+                "titleField": "reference",
+                "limit": 10
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-015-window-cleaning-quotes-app",
+      "name": "FL-015 · Window Cleaning Quotes & Recurring Jobs",
+      "description": "Window cleaning elevation pane counter, multi-option external vs internal quote builder, recurring storefront round scheduler with automatic exterior-only internal-labour removal across repeat visits, actual-vs-estimated time tracking, and manual payment management.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-015-window-cleaning-quotes-forms",
+      "name": "FL-015 · Window Cleaning Quotes & Recurring Jobs Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-015 · Window Cleaning Quotes & Recurring Jobs's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-015-window-cleaning-quotes-app",
+        "linkedSoftnAppId": "@packApp:fl-015-window-cleaning-quotes-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "properties",
+          "displayName": "Properties",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "elevations",
+          "displayName": "Elevations",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "panes",
+          "displayName": "Panes",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "quotes",
+          "displayName": "Quotes",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "rounds",
+          "displayName": "Rounds",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "visits",
+          "displayName": "Visits",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "payments",
+          "displayName": "Payments",
+          "sortOrder": 6,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_properties",
+          "kind": "chart",
+          "name": "Total Properties",
+          "spec": {
+            "formId": "@pack:properties",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_properties",
+          "kind": "chart",
+          "name": "Properties by Status",
+          "spec": {
+            "formId": "@pack:properties",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_elevations",
+          "kind": "chart",
+          "name": "Total Elevations",
+          "spec": {
+            "formId": "@pack:elevations",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "kpi_panes",
+          "kind": "chart",
+          "name": "Total Panes",
+          "spec": {
+            "formId": "@pack:panes",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_quotes",
+          "kind": "chart",
+          "name": "Total Quotes",
+          "spec": {
+            "formId": "@pack:quotes",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Properties",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:properties",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Properties by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:properties",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Elevations",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:elevations",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Panes",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:panes",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Quotes",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:quotes",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "properties",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "properties",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "elevations",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "elevations",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "panes",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "panes",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "quotes",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "quotes",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "rounds",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "rounds",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "visits",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "visits",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "properties",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "properties",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "elevations",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "elevations",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "panes",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "panes",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "quotes",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "quotes",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "rounds",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "rounds",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "visits",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "visits",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }
