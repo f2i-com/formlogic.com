@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-440-theatre-subscription-seat-renewals.softn",
-    "softnArchiveSha256": "6ce176d09ffba8cbcbf85e31a7946b8d3aec827f84ce662bfd70bc59c7a078fe",
+    "softnArchiveSha256": "6acbf430f7cf0a0ff6a39970e3a4fe66e7e4be2aaf7cfc92df00e9ec2a70c72a",
     "softnPackAppId": "fl-440-theatre-subscription-seat-renewals-app",
     "formsPackAppId": "fl-440-theatre-subscription-seat-renewals-forms",
     "priceCents": 0,

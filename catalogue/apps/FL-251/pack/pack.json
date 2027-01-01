@@ -22,7 +22,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-251-supplier-invoice-matching.softn",
-    "softnArchiveSha256": "8e974b0383250167d81eb1e91bd320a4c18f5247896cd03b2035294a91304c52",
+    "softnArchiveSha256": "f82c3f4412ee275434b36ed16c2c348b97aea6e9f72994284c46ba79e8e19f1d",
     "softnPackAppId": "fl-251-supplier-invoice-matching-app",
     "formsPackAppId": "fl-251-supplier-invoice-matching-forms",
     "priceCents": 0,

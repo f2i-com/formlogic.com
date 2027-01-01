@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-351-customer-remittance-matching.softn",
-    "softnArchiveSha256": "1e704eede4edc055dd7af57e05764ac4bf598281e6b7d6ea93410b749e62d74d",
+    "softnArchiveSha256": "753b6b0b460febd57f25104a8dd9e68a9e36aa92accabccf7945991a778797cc",
     "softnPackAppId": "fl-351-customer-remittance-matching-app",
     "formsPackAppId": "fl-351-customer-remittance-matching-forms",
     "priceCents": 0,

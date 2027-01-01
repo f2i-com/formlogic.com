@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-428-rainwater-tank-storage-demand-planner.softn",
-    "softnArchiveSha256": "07be344d881a69621028c84bbbce53f44a7855f758e65c75a43c85c5eeaef610",
+    "softnArchiveSha256": "60e8aa5698c986278a25c25254be4d7776ce01404923d53a111f1c0d6da7348f",
     "softnPackAppId": "fl-428-rainwater-tank-storage-demand-planner-app",
     "formsPackAppId": "fl-428-rainwater-tank-storage-demand-planner-forms",
     "priceCents": 0,

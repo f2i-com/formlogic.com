@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-302-property-repair-spending-approvals.softn",
-    "softnArchiveSha256": "c1c604e5c00955e50f177f3085bd2b75e0a6ec0b4bb4d8df404a2639cdaf70f2",
+    "softnArchiveSha256": "4f961165131005c423ff99afaeaa69c2ea6487a0d9fc153f7f8243175c2f714f",
     "softnPackAppId": "fl-302-property-repair-spending-approvals-app",
     "formsPackAppId": "fl-302-property-repair-spending-approvals-forms",
     "priceCents": 0,

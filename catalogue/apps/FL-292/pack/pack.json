@@ -23,7 +23,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-292-website-redirect-migration-checks.softn",
-    "softnArchiveSha256": "2bc4c705973305acecc280c62b204a0812546ded98c5c72896c2b69785e4c0e2",
+    "softnArchiveSha256": "6c3dfe50756fa0d31caf36cb699944d115b4116fd8cfceff542adda10cd859dd",
     "softnPackAppId": "fl-292-website-redirect-migration-checks-app",
     "formsPackAppId": "fl-292-website-redirect-migration-checks-forms",
     "priceCents": 0,

@@ -23,7 +23,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-303-service-plan-visit-entitlements.softn",
-    "softnArchiveSha256": "3eb785427b4bef7c19f8cc44f51ba24313366bfa1f0543a8cdb16abc750093f7",
+    "softnArchiveSha256": "1834d8c9109669e6ef0a0b91cae99d5c9f7ead9ee5773af579201ce0e2d5fd6f",
     "softnPackAppId": "fl-303-service-plan-visit-entitlements-app",
     "formsPackAppId": "fl-303-service-plan-visit-entitlements-forms",
     "priceCents": 0,

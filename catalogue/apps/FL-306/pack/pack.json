@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-306-vehicle-dismantling-salvaged-parts-inventory.softn",
-    "softnArchiveSha256": "fefaf4e6d447b4739a24152b0929547f55f9d2b92aa0d6a194206aa5d1497e53",
+    "softnArchiveSha256": "36e3e7586be48df8fd0da4b26d895d69027679c2ed58b000c8b80bd779d39d68",
     "softnPackAppId": "fl-306-vehicle-dismantling-salvaged-parts-inventory-app",
     "formsPackAppId": "fl-306-vehicle-dismantling-salvaged-parts-inventory-forms",
     "priceCents": 0,

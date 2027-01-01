@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-370-training-placement-hours-host-capacity.softn",
-    "softnArchiveSha256": "ee264f10b9fbf253d9c18947fe68c2ea0ad39277bad6719dbc09ee00b7cd3d8a",
+    "softnArchiveSha256": "a4dd0b20102c145fa27a3a2d2dcccc076ebb378029724599d18dd97c47d8c0db",
     "softnPackAppId": "fl-370-training-placement-hours-host-capacity-app",
     "formsPackAppId": "fl-370-training-placement-hours-host-capacity-forms",
     "priceCents": 0,

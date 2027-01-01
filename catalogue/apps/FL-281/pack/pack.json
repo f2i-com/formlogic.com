@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-281-vending-machine-refill-cash-reconciliation.softn",
-    "softnArchiveSha256": "f1904b976a82967af20b09b9001236197bfc26260011452d19eb4191e0fb2c1e",
+    "softnArchiveSha256": "f83cef360bf86758f1a26a3fafa622e787b82a69eebc6d14d33e124826ae5e69",
     "softnPackAppId": "fl-281-vending-machine-refill-cash-reconciliation-app",
     "formsPackAppId": "fl-281-vending-machine-refill-cash-reconciliation-forms",
     "priceCents": 0,

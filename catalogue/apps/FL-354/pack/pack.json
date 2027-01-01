@@ -23,7 +23,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-354-invoice-disputes-payment-promises.softn",
-    "softnArchiveSha256": "ad67b697840f7c63cb378b57d89e1605c964ba8c22acfd68f7ea3a7e0a7b4a42",
+    "softnArchiveSha256": "d1a05ca59cae19c4e6497ec72cf92a23735679393b71f7dafc17a3e4298b67fc",
     "softnPackAppId": "fl-354-invoice-disputes-payment-promises-app",
     "formsPackAppId": "fl-354-invoice-disputes-payment-promises-forms",
     "priceCents": 0,

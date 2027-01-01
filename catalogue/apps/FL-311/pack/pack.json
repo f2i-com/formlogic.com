@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-311-hotel-room-block-pickup-release.softn",
-    "softnArchiveSha256": "1eedd5bb9d59f4414fb9699d0b9f388a9457d6fc22017971f2904ad1a33cd48c",
+    "softnArchiveSha256": "4c38f7e1dfa1ad56377b4518004a2577a13bf6a04d5246e2ae7977b296e8ce37",
     "softnPackAppId": "fl-311-hotel-room-block-pickup-release-app",
     "formsPackAppId": "fl-311-hotel-room-block-pickup-release-forms",
     "priceCents": 0,

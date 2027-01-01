@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-451-advertising-cost-per-completed-booking.softn",
-    "softnArchiveSha256": "8e475b16eddb563c602bd480b0d5000728365c7a9327ac33c865d9b92d13a6d5",
+    "softnArchiveSha256": "ed9295830b4da0f5ab45a7e97b3ba62a2f89e5558f6fdb218b5a1c0ad8a0b8c9",
     "softnPackAppId": "fl-451-advertising-cost-per-completed-booking-app",
     "formsPackAppId": "fl-451-advertising-cost-per-completed-booking-forms",
     "priceCents": 0,

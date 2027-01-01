@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-355-tender-win-loss-debriefs.softn",
-    "softnArchiveSha256": "3a209c847b25eb16949984f9ba990cb0fccd720a079f9e6f99fe7c0713bfd9b6",
+    "softnArchiveSha256": "42d3f4c8431e7ba21b80e680b3f28b52c3860ffa528a8cf274e03c7343d920e7",
     "softnPackAppId": "fl-355-tender-win-loss-debriefs-app",
     "formsPackAppId": "fl-355-tender-win-loss-debriefs-forms",
     "priceCents": 0,

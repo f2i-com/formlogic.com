@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-315-travel-credit-cancelled-trip-rebooking.softn",
-    "softnArchiveSha256": "bc6ff5ded68a1b7d0ab1764548813a0c65a099f62c37308140662b6df3970f8c",
+    "softnArchiveSha256": "c3967e05bcfe9c33639931566642343b69b652d555061cb283148cc70d6a8f3c",
     "softnPackAppId": "fl-315-travel-credit-cancelled-trip-rebooking-app",
     "formsPackAppId": "fl-315-travel-credit-cancelled-trip-rebooking-forms",
     "priceCents": 0,

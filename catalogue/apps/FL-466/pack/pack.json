@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-466-subscription-plan-change-preview.softn",
-    "softnArchiveSha256": "e2748e23c544f66624720923070de1f26f0e94ca806100ad7b4d134e0725c397",
+    "softnArchiveSha256": "86a54a87d066c02137de1275ee7811988448d4603f790641a6e432cb7086dba4",
     "softnPackAppId": "fl-466-subscription-plan-change-preview-app",
     "formsPackAppId": "fl-466-subscription-plan-change-preview-forms",
     "priceCents": 0,

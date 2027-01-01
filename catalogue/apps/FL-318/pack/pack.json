@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-318-commercial-kitchen-station-reservations.softn",
-    "softnArchiveSha256": "2c9a282006bec1db426bf567a77ce032241c70616117b647c877199e44704ad5",
+    "softnArchiveSha256": "0d1de5ac90794245340576b154fa1d493acdfc1e1629e9396aa8148e89604fde",
     "softnPackAppId": "fl-318-commercial-kitchen-station-reservations-app",
     "formsPackAppId": "fl-318-commercial-kitchen-station-reservations-forms",
     "priceCents": 0,

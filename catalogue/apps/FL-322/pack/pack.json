@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-322-preorder-campaigns-minimum-order-quantities.softn",
-    "softnArchiveSha256": "b4b39ae3f80c1626817a46dbef5b4ecd1cfaeeaa8cc035ccc33dc99225a8fd09",
+    "softnArchiveSha256": "c1961ac2cdfbc123c98b7cd7f0a9dd5828a0b4ddd53b72bfd19946a5ec5abd3a",
     "softnPackAppId": "fl-322-preorder-campaigns-minimum-order-quantities-app",
     "formsPackAppId": "fl-322-preorder-campaigns-minimum-order-quantities-forms",
     "priceCents": 0,

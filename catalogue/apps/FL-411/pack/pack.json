@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-411-construction-lookahead-blocker-register.softn",
-    "softnArchiveSha256": "29004d9100c07f8632a212ab0333a74158288b804c685ab6c1f4e75fa72200eb",
+    "softnArchiveSha256": "ed151e6681a8debc2bacad40d5a9f3c5be6c2d6aab020459cc2770d5ebc9de12",
     "softnPackAppId": "fl-411-construction-lookahead-blocker-register-app",
     "formsPackAppId": "fl-411-construction-lookahead-blocker-register-forms",
     "priceCents": 0,

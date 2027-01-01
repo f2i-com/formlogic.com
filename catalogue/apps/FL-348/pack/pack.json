@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-348-quarry-customer-tonnage-reservations.softn",
-    "softnArchiveSha256": "51f7042b5b381e151fc5c2cc44050cc082c90a8335c0539f7aba5847aec48c85",
+    "softnArchiveSha256": "dddf8bc08a659a829e5c30fb5023a346f2622d5315b55accf00842ae0fe877c8",
     "softnPackAppId": "fl-348-quarry-customer-tonnage-reservations-app",
     "formsPackAppId": "fl-348-quarry-customer-tonnage-reservations-forms",
     "priceCents": 0,

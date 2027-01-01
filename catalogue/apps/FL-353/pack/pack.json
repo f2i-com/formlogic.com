@@ -23,7 +23,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-353-contract-price-adjustment-calendar.softn",
-    "softnArchiveSha256": "c5f48cc2262cbc0e4fc90e1a56ad6962b259133ace2dafa6cdc32005d319c108",
+    "softnArchiveSha256": "e006cfa8919b54f0f8991f8cedb3cb1b55b9e94e314aa83f451b75cd8b5b098e",
     "softnPackAppId": "fl-353-contract-price-adjustment-calendar-app",
     "formsPackAppId": "fl-353-contract-price-adjustment-calendar-forms",
     "priceCents": 0,

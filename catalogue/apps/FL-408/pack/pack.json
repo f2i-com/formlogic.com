@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-408-community-carpool-cost-sharing.softn",
-    "softnArchiveSha256": "86890e086486f971b5843561f2b6eff19f946e52a5b83a5e3f4c7c3171a060e3",
+    "softnArchiveSha256": "833d7f55290fed9b5063f18af2aa39a5ef1f193205aac4300827277675d29d21",
     "softnPackAppId": "fl-408-community-carpool-cost-sharing-app",
     "formsPackAppId": "fl-408-community-carpool-cost-sharing-forms",
     "priceCents": 0,

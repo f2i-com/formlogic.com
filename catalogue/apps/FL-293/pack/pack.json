@@ -23,7 +23,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-293-cloud-cost-allocation-by-client.softn",
-    "softnArchiveSha256": "66c0b25f21f1c1315ca95ef6b893a0c220383018c618de1ddc4bfe68da638057",
+    "softnArchiveSha256": "30c914f37d2b66b326c8406e6478688ef8fba193258902d85f29c74828a11710",
     "softnPackAppId": "fl-293-cloud-cost-allocation-by-client-app",
     "formsPackAppId": "fl-293-cloud-cost-allocation-by-client-forms",
     "priceCents": 0,

@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-291-client-software-licence-rebilling.softn",
-    "softnArchiveSha256": "e1df8de823a35554fd4f3ee962248da6ca7e247e0ebf1069e24eaa0e2b9482eb",
+    "softnArchiveSha256": "8388ad24a3caf8308a5329194444fbec606d970469971dd9ed495d7fe3c17bd9",
     "softnPackAppId": "fl-291-client-software-licence-rebilling-app",
     "formsPackAppId": "fl-291-client-software-licence-rebilling-forms",
     "priceCents": 0,

@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-386-fabric-roll-faults-dye-lot-matching.softn",
-    "softnArchiveSha256": "05c4e18fe5f529662149046f7230d04ca5731812de439a2a8eb0f79f94161f3c",
+    "softnArchiveSha256": "5c54011b6073e69572639936a2ad8d20dc5cc192e21527162ef5558a7f0801ba",
     "softnPackAppId": "fl-386-fabric-roll-faults-dye-lot-matching-app",
     "formsPackAppId": "fl-386-fabric-roll-faults-dye-lot-matching-forms",
     "priceCents": 0,
