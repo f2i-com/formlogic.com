@@ -1,2153 +1,2153 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-056-open-home-follow-up",
-        "name": "FL-056 · Real Estate Open Home Follow-Up (SoftN + Reports)",
-        "description": "Property-specific open home check-in kiosk, strict buyer contact consent enforcement, post-open callback queue, and anonymised vendor inspection feedback summaries. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-056",
-            "FL-056",
-            "open house",
-            "buyer inspections",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "listings",
-            "title": "Listings",
-            "icon": "Home",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"listings\" in FL-056 · Real Estate Open Home Follow-Up.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Listings",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-056-open-home-follow-up-app",
-                    "table": "listings",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "listing_code": "listing_code",
-                        "external_crm_ref": "external_crm_ref",
-                        "owner_user_id": "owner_user_id",
-                        "property_address": "property_address",
-                        "suburb": "suburb",
-                        "postcode": "postcode",
-                        "property_type": "property_type",
-                        "bedrooms": "bedrooms",
-                        "bathrooms": "bathrooms",
-                        "car_spaces": "car_spaces",
-                        "land_area_sqm": "land_area_sqm",
-                        "price_guide_min_cents": "price_guide_min_cents",
-                        "price_guide_max_cents": "price_guide_max_cents",
-                        "vendor_reserve_cents": "vendor_reserve_cents",
-                        "commission_rate_bps": "commission_rate_bps",
-                        "vendor_name": "vendor_name",
-                        "vendor_phone": "vendor_phone",
-                        "internal_agent_notes": "internal_agent_notes",
-                        "checkin_code": "checkin_code",
-                        "listing_photo_url": "listing_photo_url",
-                        "status": "status",
-                        "marketing_budget_cents": "marketing_budget_cents"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-056 · Real Estate Open Home Follow-Up application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Listings",
-                    "description": "Read-only reporting view bound to SQLite table \"listings\" in FL-056 · Real Estate Open Home Follow-Up. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "listing_code",
-                    "type": "short_text",
-                    "label": "Listing Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "external_crm_ref",
-                    "type": "short_text",
-                    "label": "External Crm Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "property_address",
-                    "type": "long_text",
-                    "label": "Property Address",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "suburb",
-                    "type": "short_text",
-                    "label": "Suburb",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "postcode",
-                    "type": "short_text",
-                    "label": "Postcode",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "property_type",
-                    "type": "short_text",
-                    "label": "Property Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bedrooms",
-                    "type": "number",
-                    "label": "Bedrooms",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bathrooms",
-                    "type": "number",
-                    "label": "Bathrooms",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "car_spaces",
-                    "type": "number",
-                    "label": "Car Spaces",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "land_area_sqm",
-                    "type": "number",
-                    "label": "Land Area Sqm",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "price_guide_min_cents",
-                    "type": "number",
-                    "label": "Price Guide Min (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "price_guide_max_cents",
-                    "type": "number",
-                    "label": "Price Guide Max (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "vendor_reserve_cents",
-                    "type": "number",
-                    "label": "Vendor Reserve (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "commission_rate_bps",
-                    "type": "number",
-                    "label": "Commission Rate Bps",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "vendor_name",
-                    "type": "short_text",
-                    "label": "Vendor Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "vendor_phone",
-                    "type": "phone",
-                    "label": "Vendor Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_agent_notes",
-                    "type": "long_text",
-                    "label": "Internal Agent Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "checkin_code",
-                    "type": "short_text",
-                    "label": "Checkin Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "listing_photo_url",
-                    "type": "url",
-                    "label": "Listing Photo URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "marketing_budget_cents",
-                    "type": "number",
-                    "label": "Marketing Budget (Cents)",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Listings",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:listings",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Listings by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:listings",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Listings",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:listings",
-                                "titleField": "listing_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "inspections",
-            "title": "Inspections",
-            "icon": "Home",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"inspections\" in FL-056 · Real Estate Open Home Follow-Up.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Inspections",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-056-open-home-follow-up-app",
-                    "table": "inspections",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "inspection_code": "inspection_code",
-                        "listing_id": "listing_id",
-                        "owner_user_id": "owner_user_id",
-                        "inspection_date": "inspection_date",
-                        "start_time": "start_time",
-                        "end_time": "end_time",
-                        "lead_agent_name": "lead_agent_name",
-                        "co_agent_name": "co_agent_name",
-                        "weather_note": "weather_note",
-                        "status": "status",
-                        "notes": "notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-056 · Real Estate Open Home Follow-Up application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Inspections",
-                    "description": "Read-only reporting view bound to SQLite table \"inspections\" in FL-056 · Real Estate Open Home Follow-Up. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "inspection_code",
-                    "type": "short_text",
-                    "label": "Inspection Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "listing_id",
-                    "type": "linked_record",
-                    "label": "Listing",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:listings",
-                        "displayFieldIds": [
-                            "listing_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "inspection_date",
-                    "type": "date",
-                    "label": "Inspection Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "start_time",
-                    "type": "time",
-                    "label": "Start Time",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "end_time",
-                    "type": "time",
-                    "label": "End Time",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "lead_agent_name",
-                    "type": "short_text",
-                    "label": "Lead Agent Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "co_agent_name",
-                    "type": "short_text",
-                    "label": "Co Agent Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "weather_note",
-                    "type": "short_text",
-                    "label": "Weather Note",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Inspections",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:inspections",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Inspections by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:inspections",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Inspections",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:inspections",
-                                "titleField": "inspection_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "visitors",
-            "title": "Visitors",
-            "icon": "Home",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"visitors\" in FL-056 · Real Estate Open Home Follow-Up.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Visitors",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-056-open-home-follow-up-app",
-                    "table": "visitors",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "visitor_code": "visitor_code",
-                        "full_name": "full_name",
-                        "phone": "phone",
-                        "email": "email",
-                        "suburb": "suburb",
-                        "buyer_type": "buyer_type",
-                        "finance_status": "finance_status",
-                        "global_do_not_contact": "global_do_not_contact",
-                        "dnc_reason": "dnc_reason",
-                        "dnc_at": "dnc_at",
-                        "notes": "notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-056 · Real Estate Open Home Follow-Up application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Visitors",
-                    "description": "Read-only reporting view bound to SQLite table \"visitors\" in FL-056 · Real Estate Open Home Follow-Up. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "visitor_code",
-                    "type": "short_text",
-                    "label": "Visitor Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "full_name",
-                    "type": "short_text",
-                    "label": "Full Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "phone",
-                    "type": "phone",
-                    "label": "Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "email",
-                    "type": "email",
-                    "label": "Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "suburb",
-                    "type": "short_text",
-                    "label": "Suburb",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "buyer_type",
-                    "type": "short_text",
-                    "label": "Buyer Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "finance_status",
-                    "type": "short_text",
-                    "label": "Finance Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "global_do_not_contact",
-                    "type": "number",
-                    "label": "Global Do Not Contact",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "dnc_reason",
-                    "type": "long_text",
-                    "label": "Dnc Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "dnc_at",
-                    "type": "short_text",
-                    "label": "Dnc At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Visitors",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:visitors",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Visitors by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:visitors",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Visitors",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:visitors",
-                                "titleField": "full_name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "attendances",
-            "title": "Attendances",
-            "icon": "Home",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"attendances\" in FL-056 · Real Estate Open Home Follow-Up.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Attendances",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-056-open-home-follow-up-app",
-                    "table": "attendances",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "inspection_id": "inspection_id",
-                        "listing_id": "listing_id",
-                        "visitor_id": "visitor_id",
-                        "owner_user_id": "owner_user_id",
-                        "checked_in_at": "checked_in_at",
-                        "checkin_channel": "checkin_channel",
-                        "contact_opt_in": "contact_opt_in",
-                        "contact_preference": "contact_preference",
-                        "requested_options_json": "requested_options_json",
-                        "declined_at": "declined_at",
-                        "decline_reason": "decline_reason",
-                        "interest_level": "interest_level",
-                        "status": "status",
-                        "reopted_in_at": "reopted_in_at",
-                        "reopt_in_note": "reopt_in_note"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-056 · Real Estate Open Home Follow-Up application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Attendances",
-                    "description": "Read-only reporting view bound to SQLite table \"attendances\" in FL-056 · Real Estate Open Home Follow-Up. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "inspection_id",
-                    "type": "linked_record",
-                    "label": "Inspection",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:inspections",
-                        "displayFieldIds": [
-                            "inspection_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "listing_id",
-                    "type": "linked_record",
-                    "label": "Listing",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:listings",
-                        "displayFieldIds": [
-                            "listing_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "visitor_id",
-                    "type": "linked_record",
-                    "label": "Visitor",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:visitors",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "checked_in_at",
-                    "type": "short_text",
-                    "label": "Checked In At",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "checkin_channel",
-                    "type": "short_text",
-                    "label": "Checkin Channel",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_opt_in",
-                    "type": "number",
-                    "label": "Contact Opt In",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_preference",
-                    "type": "short_text",
-                    "label": "Contact Preference",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "requested_options_json",
-                    "type": "long_text",
-                    "label": "Requested Options Json",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "declined_at",
-                    "type": "short_text",
-                    "label": "Declined At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "decline_reason",
-                    "type": "long_text",
-                    "label": "Decline Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "interest_level",
-                    "type": "short_text",
-                    "label": "Interest Level",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reopted_in_at",
-                    "type": "short_text",
-                    "label": "Reopted In At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reopt_in_note",
-                    "type": "short_text",
-                    "label": "Reopt In Note",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Attendances",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:attendances",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Attendances by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:attendances",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Attendances",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:attendances",
-                                "titleField": "checked_in_at",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "feedback",
-            "title": "Feedback",
-            "icon": "Home",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"feedback\" in FL-056 · Real Estate Open Home Follow-Up.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Feedback",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-056-open-home-follow-up-app",
-                    "table": "feedback",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "attendance_id": "attendance_id",
-                        "inspection_id": "inspection_id",
-                        "listing_id": "listing_id",
-                        "visitor_id": "visitor_id",
-                        "owner_user_id": "owner_user_id",
-                        "price_opinion_cents": "price_opinion_cents",
-                        "rating_1_to_5": "rating_1_to_5",
-                        "liked_points": "liked_points",
-                        "concerns": "concerns",
-                        "private_agent_notes": "private_agent_notes",
-                        "wants_contract_review": "wants_contract_review",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-056 · Real Estate Open Home Follow-Up application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Feedback",
-                    "description": "Read-only reporting view bound to SQLite table \"feedback\" in FL-056 · Real Estate Open Home Follow-Up. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "attendance_id",
-                    "type": "linked_record",
-                    "label": "Attendance",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:attendances",
-                        "displayFieldIds": [
-                            "checked_in_at",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "inspection_id",
-                    "type": "linked_record",
-                    "label": "Inspection",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:inspections",
-                        "displayFieldIds": [
-                            "inspection_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "listing_id",
-                    "type": "linked_record",
-                    "label": "Listing",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:listings",
-                        "displayFieldIds": [
-                            "listing_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "visitor_id",
-                    "type": "linked_record",
-                    "label": "Visitor",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:visitors",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "price_opinion_cents",
-                    "type": "number",
-                    "label": "Price Opinion (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "rating_1_to_5",
-                    "type": "number",
-                    "label": "Rating 1 To 5",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "liked_points",
-                    "type": "short_text",
-                    "label": "Liked Points",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "concerns",
-                    "type": "short_text",
-                    "label": "Concerns",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "private_agent_notes",
-                    "type": "long_text",
-                    "label": "Private Agent Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "wants_contract_review",
-                    "type": "number",
-                    "label": "Wants Contract Review",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Feedback",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:feedback",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Feedback by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:feedback",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Feedback",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:feedback",
-                                "titleField": "attendance_id",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "callbacks",
-            "title": "Callbacks",
-            "icon": "Home",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"callbacks\" in FL-056 · Real Estate Open Home Follow-Up.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Callbacks",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-056-open-home-follow-up-app",
-                    "table": "callbacks",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "callback_code": "callback_code",
-                        "attendance_id": "attendance_id",
-                        "inspection_id": "inspection_id",
-                        "listing_id": "listing_id",
-                        "visitor_id": "visitor_id",
-                        "owner_user_id": "owner_user_id",
-                        "assigned_agent": "assigned_agent",
-                        "priority": "priority",
-                        "due_at": "due_at",
-                        "channel": "channel",
-                        "status": "status",
-                        "attempt_count": "attempt_count",
-                        "last_attempt_at": "last_attempt_at",
-                        "outcome_notes": "outcome_notes",
-                        "completed_at": "completed_at"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-056 · Real Estate Open Home Follow-Up application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Callbacks",
-                    "description": "Read-only reporting view bound to SQLite table \"callbacks\" in FL-056 · Real Estate Open Home Follow-Up. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "callback_code",
-                    "type": "short_text",
-                    "label": "Callback Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "attendance_id",
-                    "type": "linked_record",
-                    "label": "Attendance",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:attendances",
-                        "displayFieldIds": [
-                            "checked_in_at",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "inspection_id",
-                    "type": "linked_record",
-                    "label": "Inspection",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:inspections",
-                        "displayFieldIds": [
-                            "inspection_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "listing_id",
-                    "type": "linked_record",
-                    "label": "Listing",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:listings",
-                        "displayFieldIds": [
-                            "listing_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "visitor_id",
-                    "type": "linked_record",
-                    "label": "Visitor",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:visitors",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "assigned_agent",
-                    "type": "short_text",
-                    "label": "Assigned Agent",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "priority",
-                    "type": "short_text",
-                    "label": "Priority",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "due_at",
-                    "type": "short_text",
-                    "label": "Due At",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "channel",
-                    "type": "short_text",
-                    "label": "Channel",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "attempt_count",
-                    "type": "number",
-                    "label": "Attempt Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "last_attempt_at",
-                    "type": "short_text",
-                    "label": "Last Attempt At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "outcome_notes",
-                    "type": "long_text",
-                    "label": "Outcome Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "completed_at",
-                    "type": "short_text",
-                    "label": "Completed At",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Callbacks",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:callbacks",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Callbacks by Priority",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:callbacks",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "priority",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Callbacks",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:callbacks",
-                                "titleField": "callback_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "vendor-summaries",
-            "title": "Vendor Summaries",
-            "icon": "Home",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"vendor_summaries\" in FL-056 · Real Estate Open Home Follow-Up.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Vendor Summaries",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-056-open-home-follow-up-app",
-                    "table": "vendor_summaries",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "summary_code": "summary_code",
-                        "listing_id": "listing_id",
-                        "inspection_id": "inspection_id",
-                        "owner_user_id": "owner_user_id",
-                        "period_label": "period_label",
-                        "total_groups": "total_groups",
-                        "opted_in_count": "opted_in_count",
-                        "declined_count": "declined_count",
-                        "hot_count": "hot_count",
-                        "warm_count": "warm_count",
-                        "avg_price_opinion_cents": "avg_price_opinion_cents",
-                        "agent_commentary": "agent_commentary",
-                        "published_at": "published_at",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-056 · Real Estate Open Home Follow-Up application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Vendor Summaries",
-                    "description": "Read-only reporting view bound to SQLite table \"vendor_summaries\" in FL-056 · Real Estate Open Home Follow-Up. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "summary_code",
-                    "type": "long_text",
-                    "label": "Summary Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "listing_id",
-                    "type": "linked_record",
-                    "label": "Listing",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:listings",
-                        "displayFieldIds": [
-                            "listing_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "inspection_id",
-                    "type": "linked_record",
-                    "label": "Inspection",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:inspections",
-                        "displayFieldIds": [
-                            "inspection_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "period_label",
-                    "type": "short_text",
-                    "label": "Period Label",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "total_groups",
-                    "type": "number",
-                    "label": "Total Groups",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "opted_in_count",
-                    "type": "number",
-                    "label": "Opted In Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "declined_count",
-                    "type": "number",
-                    "label": "Declined Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "hot_count",
-                    "type": "number",
-                    "label": "Hot Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "warm_count",
-                    "type": "number",
-                    "label": "Warm Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "avg_price_opinion_cents",
-                    "type": "number",
-                    "label": "Avg Price Opinion (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "agent_commentary",
-                    "type": "short_text",
-                    "label": "Agent Commentary",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "published_at",
-                    "type": "short_text",
-                    "label": "Published At",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Vendor Summaries",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:vendor-summaries",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Vendor Summaries by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:vendor-summaries",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Vendor Summaries",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:vendor-summaries",
-                                "titleField": "summary_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-056-open-home-follow-up-app",
-            "name": "FL-056 · Real Estate Open Home Follow-Up",
-            "description": "Property-specific open home check-in kiosk, strict buyer contact consent enforcement, post-open callback queue, and anonymised vendor inspection feedback summaries.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-056-open-home-follow-up-forms",
-            "name": "FL-056 · Real Estate Open Home Follow-Up Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-056 · Real Estate Open Home Follow-Up's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-056-open-home-follow-up-app",
-                "linkedSoftnAppId": "@packApp:fl-056-open-home-follow-up-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "listings",
-                    "displayName": "Listings",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "inspections",
-                    "displayName": "Inspections",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "visitors",
-                    "displayName": "Visitors",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "attendances",
-                    "displayName": "Attendances",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "feedback",
-                    "displayName": "Feedback",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "callbacks",
-                    "displayName": "Callbacks",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "vendor-summaries",
-                    "displayName": "Vendor Summaries",
-                    "sortOrder": 6,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_listings",
-                    "kind": "chart",
-                    "name": "Total Listings",
-                    "spec": {
-                        "formId": "@pack:listings",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_listings",
-                    "kind": "chart",
-                    "name": "Listings by Status",
-                    "spec": {
-                        "formId": "@pack:listings",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_inspections",
-                    "kind": "chart",
-                    "name": "Total Inspections",
-                    "spec": {
-                        "formId": "@pack:inspections",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_inspections",
-                    "kind": "chart",
-                    "name": "Inspections by Status",
-                    "spec": {
-                        "formId": "@pack:inspections",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_visitors",
-                    "kind": "chart",
-                    "name": "Total Visitors",
-                    "spec": {
-                        "formId": "@pack:visitors",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_attendances",
-                    "kind": "chart",
-                    "name": "Total Attendances",
-                    "spec": {
-                        "formId": "@pack:attendances",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Listings",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:listings",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Listings by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:listings",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Inspections",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:inspections",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Inspections by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:inspections",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Visitors",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:visitors",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Attendances",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:attendances",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "listings",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "listings",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "inspections",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "inspections",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "visitors",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "visitors",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "attendances",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "attendances",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "feedback",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "feedback",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "callbacks",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "callbacks",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "vendor-summaries",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "vendor-summaries",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "listings",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "listings",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "inspections",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "inspections",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "visitors",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "visitors",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "attendances",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "attendances",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "feedback",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "feedback",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "callbacks",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "callbacks",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "vendor-summaries",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "vendor-summaries",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-056-open-home-follow-up",
+    "name": "FL-056 · Real Estate Open Home Follow-Up (SoftN + Reports)",
+    "description": "Property-specific open home check-in kiosk, strict buyer contact consent enforcement, post-open callback queue, and anonymised vendor inspection feedback summaries. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-056",
+      "FL-056",
+      "open house",
+      "buyer inspections",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "listings",
+      "title": "Listings",
+      "icon": "Home",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"listings\" in FL-056 · Real Estate Open Home Follow-Up.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Listings",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-056-open-home-follow-up-app",
+          "table": "listings",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "listing_code": "listing_code",
+            "external_crm_ref": "external_crm_ref",
+            "owner_user_id": "owner_user_id",
+            "property_address": "property_address",
+            "suburb": "suburb",
+            "postcode": "postcode",
+            "property_type": "property_type",
+            "bedrooms": "bedrooms",
+            "bathrooms": "bathrooms",
+            "car_spaces": "car_spaces",
+            "land_area_sqm": "land_area_sqm",
+            "price_guide_min_cents": "price_guide_min_cents",
+            "price_guide_max_cents": "price_guide_max_cents",
+            "vendor_reserve_cents": "vendor_reserve_cents",
+            "commission_rate_bps": "commission_rate_bps",
+            "vendor_name": "vendor_name",
+            "vendor_phone": "vendor_phone",
+            "internal_agent_notes": "internal_agent_notes",
+            "checkin_code": "checkin_code",
+            "listing_photo_url": "listing_photo_url",
+            "status": "status",
+            "marketing_budget_cents": "marketing_budget_cents"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-056 · Real Estate Open Home Follow-Up application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Listings",
+          "description": "Read-only reporting view bound to SQLite table \"listings\" in FL-056 · Real Estate Open Home Follow-Up. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "listing_code",
+          "type": "short_text",
+          "label": "Listing Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "external_crm_ref",
+          "type": "short_text",
+          "label": "External Crm Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "property_address",
+          "type": "long_text",
+          "label": "Property Address",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "suburb",
+          "type": "short_text",
+          "label": "Suburb",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "postcode",
+          "type": "short_text",
+          "label": "Postcode",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "property_type",
+          "type": "short_text",
+          "label": "Property Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bedrooms",
+          "type": "number",
+          "label": "Bedrooms",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bathrooms",
+          "type": "number",
+          "label": "Bathrooms",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "car_spaces",
+          "type": "number",
+          "label": "Car Spaces",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "land_area_sqm",
+          "type": "number",
+          "label": "Land Area Sqm",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "price_guide_min_cents",
+          "type": "number",
+          "label": "Price Guide Min (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "price_guide_max_cents",
+          "type": "number",
+          "label": "Price Guide Max (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "vendor_reserve_cents",
+          "type": "number",
+          "label": "Vendor Reserve (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "commission_rate_bps",
+          "type": "number",
+          "label": "Commission Rate Bps",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "vendor_name",
+          "type": "short_text",
+          "label": "Vendor Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "vendor_phone",
+          "type": "phone",
+          "label": "Vendor Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_agent_notes",
+          "type": "long_text",
+          "label": "Internal Agent Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "checkin_code",
+          "type": "short_text",
+          "label": "Checkin Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "listing_photo_url",
+          "type": "url",
+          "label": "Listing Photo URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "marketing_budget_cents",
+          "type": "number",
+          "label": "Marketing Budget (Cents)",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Listings",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:listings",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Listings by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:listings",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Listings",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:listings",
+                "titleField": "listing_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "inspections",
+      "title": "Inspections",
+      "icon": "Home",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"inspections\" in FL-056 · Real Estate Open Home Follow-Up.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Inspections",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-056-open-home-follow-up-app",
+          "table": "inspections",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "inspection_code": "inspection_code",
+            "listing_id": "listing_id",
+            "owner_user_id": "owner_user_id",
+            "inspection_date": "inspection_date",
+            "start_time": "start_time",
+            "end_time": "end_time",
+            "lead_agent_name": "lead_agent_name",
+            "co_agent_name": "co_agent_name",
+            "weather_note": "weather_note",
+            "status": "status",
+            "notes": "notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-056 · Real Estate Open Home Follow-Up application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Inspections",
+          "description": "Read-only reporting view bound to SQLite table \"inspections\" in FL-056 · Real Estate Open Home Follow-Up. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "inspection_code",
+          "type": "short_text",
+          "label": "Inspection Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "listing_id",
+          "type": "linked_record",
+          "label": "Listing",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:listings",
+            "displayFieldIds": [
+              "listing_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "inspection_date",
+          "type": "date",
+          "label": "Inspection Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "start_time",
+          "type": "time",
+          "label": "Start Time",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_time",
+          "type": "time",
+          "label": "End Time",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "lead_agent_name",
+          "type": "short_text",
+          "label": "Lead Agent Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "co_agent_name",
+          "type": "short_text",
+          "label": "Co Agent Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "weather_note",
+          "type": "short_text",
+          "label": "Weather Note",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Inspections",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:inspections",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Inspections by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:inspections",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Inspections",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:inspections",
+                "titleField": "inspection_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "visitors",
+      "title": "Visitors",
+      "icon": "Home",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"visitors\" in FL-056 · Real Estate Open Home Follow-Up.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Visitors",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-056-open-home-follow-up-app",
+          "table": "visitors",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "visitor_code": "visitor_code",
+            "full_name": "full_name",
+            "phone": "phone",
+            "email": "email",
+            "suburb": "suburb",
+            "buyer_type": "buyer_type",
+            "finance_status": "finance_status",
+            "global_do_not_contact": "global_do_not_contact",
+            "dnc_reason": "dnc_reason",
+            "dnc_at": "dnc_at",
+            "notes": "notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-056 · Real Estate Open Home Follow-Up application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Visitors",
+          "description": "Read-only reporting view bound to SQLite table \"visitors\" in FL-056 · Real Estate Open Home Follow-Up. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "visitor_code",
+          "type": "short_text",
+          "label": "Visitor Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "full_name",
+          "type": "short_text",
+          "label": "Full Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "phone",
+          "type": "phone",
+          "label": "Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "email",
+          "type": "email",
+          "label": "Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "suburb",
+          "type": "short_text",
+          "label": "Suburb",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "buyer_type",
+          "type": "short_text",
+          "label": "Buyer Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "finance_status",
+          "type": "short_text",
+          "label": "Finance Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "global_do_not_contact",
+          "type": "number",
+          "label": "Global Do Not Contact",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "dnc_reason",
+          "type": "long_text",
+          "label": "Dnc Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "dnc_at",
+          "type": "short_text",
+          "label": "Dnc At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Visitors",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:visitors",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Visitors by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:visitors",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Visitors",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:visitors",
+                "titleField": "full_name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "attendances",
+      "title": "Attendances",
+      "icon": "Home",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"attendances\" in FL-056 · Real Estate Open Home Follow-Up.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Attendances",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-056-open-home-follow-up-app",
+          "table": "attendances",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "inspection_id": "inspection_id",
+            "listing_id": "listing_id",
+            "visitor_id": "visitor_id",
+            "owner_user_id": "owner_user_id",
+            "checked_in_at": "checked_in_at",
+            "checkin_channel": "checkin_channel",
+            "contact_opt_in": "contact_opt_in",
+            "contact_preference": "contact_preference",
+            "requested_options_json": "requested_options_json",
+            "declined_at": "declined_at",
+            "decline_reason": "decline_reason",
+            "interest_level": "interest_level",
+            "status": "status",
+            "reopted_in_at": "reopted_in_at",
+            "reopt_in_note": "reopt_in_note"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-056 · Real Estate Open Home Follow-Up application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Attendances",
+          "description": "Read-only reporting view bound to SQLite table \"attendances\" in FL-056 · Real Estate Open Home Follow-Up. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "inspection_id",
+          "type": "linked_record",
+          "label": "Inspection",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:inspections",
+            "displayFieldIds": [
+              "inspection_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "listing_id",
+          "type": "linked_record",
+          "label": "Listing",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:listings",
+            "displayFieldIds": [
+              "listing_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "visitor_id",
+          "type": "linked_record",
+          "label": "Visitor",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:visitors",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "checked_in_at",
+          "type": "short_text",
+          "label": "Checked In At",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "checkin_channel",
+          "type": "short_text",
+          "label": "Checkin Channel",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_opt_in",
+          "type": "number",
+          "label": "Contact Opt In",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_preference",
+          "type": "short_text",
+          "label": "Contact Preference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "requested_options_json",
+          "type": "long_text",
+          "label": "Requested Options Json",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "declined_at",
+          "type": "short_text",
+          "label": "Declined At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "decline_reason",
+          "type": "long_text",
+          "label": "Decline Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "interest_level",
+          "type": "short_text",
+          "label": "Interest Level",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reopted_in_at",
+          "type": "short_text",
+          "label": "Reopted In At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reopt_in_note",
+          "type": "short_text",
+          "label": "Reopt In Note",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Attendances",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:attendances",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Attendances by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:attendances",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Attendances",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:attendances",
+                "titleField": "checked_in_at",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "feedback",
+      "title": "Feedback",
+      "icon": "Home",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"feedback\" in FL-056 · Real Estate Open Home Follow-Up.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Feedback",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-056-open-home-follow-up-app",
+          "table": "feedback",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "attendance_id": "attendance_id",
+            "inspection_id": "inspection_id",
+            "listing_id": "listing_id",
+            "visitor_id": "visitor_id",
+            "owner_user_id": "owner_user_id",
+            "price_opinion_cents": "price_opinion_cents",
+            "rating_1_to_5": "rating_1_to_5",
+            "liked_points": "liked_points",
+            "concerns": "concerns",
+            "private_agent_notes": "private_agent_notes",
+            "wants_contract_review": "wants_contract_review",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-056 · Real Estate Open Home Follow-Up application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Feedback",
+          "description": "Read-only reporting view bound to SQLite table \"feedback\" in FL-056 · Real Estate Open Home Follow-Up. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "attendance_id",
+          "type": "linked_record",
+          "label": "Attendance",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:attendances",
+            "displayFieldIds": [
+              "checked_in_at",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "inspection_id",
+          "type": "linked_record",
+          "label": "Inspection",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:inspections",
+            "displayFieldIds": [
+              "inspection_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "listing_id",
+          "type": "linked_record",
+          "label": "Listing",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:listings",
+            "displayFieldIds": [
+              "listing_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "visitor_id",
+          "type": "linked_record",
+          "label": "Visitor",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:visitors",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "price_opinion_cents",
+          "type": "number",
+          "label": "Price Opinion (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rating_1_to_5",
+          "type": "number",
+          "label": "Rating 1 To 5",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "liked_points",
+          "type": "short_text",
+          "label": "Liked Points",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "concerns",
+          "type": "short_text",
+          "label": "Concerns",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "private_agent_notes",
+          "type": "long_text",
+          "label": "Private Agent Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "wants_contract_review",
+          "type": "number",
+          "label": "Wants Contract Review",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Feedback",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:feedback",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Feedback by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:feedback",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Feedback",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:feedback",
+                "titleField": "attendance_id",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "callbacks",
+      "title": "Callbacks",
+      "icon": "Home",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"callbacks\" in FL-056 · Real Estate Open Home Follow-Up.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Callbacks",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-056-open-home-follow-up-app",
+          "table": "callbacks",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "callback_code": "callback_code",
+            "attendance_id": "attendance_id",
+            "inspection_id": "inspection_id",
+            "listing_id": "listing_id",
+            "visitor_id": "visitor_id",
+            "owner_user_id": "owner_user_id",
+            "assigned_agent": "assigned_agent",
+            "priority": "priority",
+            "due_at": "due_at",
+            "channel": "channel",
+            "status": "status",
+            "attempt_count": "attempt_count",
+            "last_attempt_at": "last_attempt_at",
+            "outcome_notes": "outcome_notes",
+            "completed_at": "completed_at"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-056 · Real Estate Open Home Follow-Up application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Callbacks",
+          "description": "Read-only reporting view bound to SQLite table \"callbacks\" in FL-056 · Real Estate Open Home Follow-Up. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "callback_code",
+          "type": "short_text",
+          "label": "Callback Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "attendance_id",
+          "type": "linked_record",
+          "label": "Attendance",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:attendances",
+            "displayFieldIds": [
+              "checked_in_at",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "inspection_id",
+          "type": "linked_record",
+          "label": "Inspection",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:inspections",
+            "displayFieldIds": [
+              "inspection_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "listing_id",
+          "type": "linked_record",
+          "label": "Listing",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:listings",
+            "displayFieldIds": [
+              "listing_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "visitor_id",
+          "type": "linked_record",
+          "label": "Visitor",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:visitors",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "assigned_agent",
+          "type": "short_text",
+          "label": "Assigned Agent",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "priority",
+          "type": "short_text",
+          "label": "Priority",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "due_at",
+          "type": "short_text",
+          "label": "Due At",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "channel",
+          "type": "short_text",
+          "label": "Channel",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "attempt_count",
+          "type": "number",
+          "label": "Attempt Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "last_attempt_at",
+          "type": "short_text",
+          "label": "Last Attempt At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "outcome_notes",
+          "type": "long_text",
+          "label": "Outcome Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "completed_at",
+          "type": "short_text",
+          "label": "Completed At",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Callbacks",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:callbacks",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Callbacks by Priority",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:callbacks",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "priority",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Callbacks",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:callbacks",
+                "titleField": "callback_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "vendor-summaries",
+      "title": "Vendor Summaries",
+      "icon": "Home",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"vendor_summaries\" in FL-056 · Real Estate Open Home Follow-Up.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Vendor Summaries",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-056-open-home-follow-up-app",
+          "table": "vendor_summaries",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "summary_code": "summary_code",
+            "listing_id": "listing_id",
+            "inspection_id": "inspection_id",
+            "owner_user_id": "owner_user_id",
+            "period_label": "period_label",
+            "total_groups": "total_groups",
+            "opted_in_count": "opted_in_count",
+            "declined_count": "declined_count",
+            "hot_count": "hot_count",
+            "warm_count": "warm_count",
+            "avg_price_opinion_cents": "avg_price_opinion_cents",
+            "agent_commentary": "agent_commentary",
+            "published_at": "published_at",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-056 · Real Estate Open Home Follow-Up application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Vendor Summaries",
+          "description": "Read-only reporting view bound to SQLite table \"vendor_summaries\" in FL-056 · Real Estate Open Home Follow-Up. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "summary_code",
+          "type": "long_text",
+          "label": "Summary Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "listing_id",
+          "type": "linked_record",
+          "label": "Listing",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:listings",
+            "displayFieldIds": [
+              "listing_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "inspection_id",
+          "type": "linked_record",
+          "label": "Inspection",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:inspections",
+            "displayFieldIds": [
+              "inspection_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "period_label",
+          "type": "short_text",
+          "label": "Period Label",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "total_groups",
+          "type": "number",
+          "label": "Total Groups",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "opted_in_count",
+          "type": "number",
+          "label": "Opted In Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "declined_count",
+          "type": "number",
+          "label": "Declined Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "hot_count",
+          "type": "number",
+          "label": "Hot Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "warm_count",
+          "type": "number",
+          "label": "Warm Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "avg_price_opinion_cents",
+          "type": "number",
+          "label": "Avg Price Opinion (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "agent_commentary",
+          "type": "short_text",
+          "label": "Agent Commentary",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "published_at",
+          "type": "short_text",
+          "label": "Published At",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Vendor Summaries",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:vendor-summaries",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Vendor Summaries by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:vendor-summaries",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Vendor Summaries",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:vendor-summaries",
+                "titleField": "summary_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-056-open-home-follow-up-app",
+      "name": "FL-056 · Real Estate Open Home Follow-Up",
+      "description": "Property-specific open home check-in kiosk, strict buyer contact consent enforcement, post-open callback queue, and anonymised vendor inspection feedback summaries.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-056-open-home-follow-up-forms",
+      "name": "FL-056 · Real Estate Open Home Follow-Up Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-056 · Real Estate Open Home Follow-Up's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-056-open-home-follow-up-app",
+        "linkedSoftnAppId": "@packApp:fl-056-open-home-follow-up-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "listings",
+          "displayName": "Listings",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "inspections",
+          "displayName": "Inspections",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "visitors",
+          "displayName": "Visitors",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "attendances",
+          "displayName": "Attendances",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "feedback",
+          "displayName": "Feedback",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "callbacks",
+          "displayName": "Callbacks",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "vendor-summaries",
+          "displayName": "Vendor Summaries",
+          "sortOrder": 6,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_listings",
+          "kind": "chart",
+          "name": "Total Listings",
+          "spec": {
+            "formId": "@pack:listings",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_listings",
+          "kind": "chart",
+          "name": "Listings by Status",
+          "spec": {
+            "formId": "@pack:listings",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_inspections",
+          "kind": "chart",
+          "name": "Total Inspections",
+          "spec": {
+            "formId": "@pack:inspections",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_inspections",
+          "kind": "chart",
+          "name": "Inspections by Status",
+          "spec": {
+            "formId": "@pack:inspections",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_visitors",
+          "kind": "chart",
+          "name": "Total Visitors",
+          "spec": {
+            "formId": "@pack:visitors",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_attendances",
+          "kind": "chart",
+          "name": "Total Attendances",
+          "spec": {
+            "formId": "@pack:attendances",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Listings",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:listings",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Listings by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:listings",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Inspections",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:inspections",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Inspections by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:inspections",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Visitors",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:visitors",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Attendances",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:attendances",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "listings",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "listings",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "inspections",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "inspections",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "visitors",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "visitors",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "attendances",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "attendances",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "feedback",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "feedback",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "callbacks",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "callbacks",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "vendor-summaries",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "vendor-summaries",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "listings",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "listings",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "inspections",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "inspections",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "visitors",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "visitors",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "attendances",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "attendances",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "feedback",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "feedback",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "callbacks",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "callbacks",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "vendor-summaries",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "vendor-summaries",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

@@ -1,2277 +1,2277 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-226-research-interview-management",
-        "name": "FL-226 · Independent Research Interview Management (SoftN + Reports)",
-        "description": "Independent qualitative research interview manager with participant schedule and granular permission matrix, separation of restricted contact details from coded session notes, automatic exclusion of withdrawn participants from all subsequent anonymised working exports, immutable withdrawal compliance log, restricted participant reimbursement tracking, participant portal, and formula-safe CSV exports. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-226",
-            "FL-226",
-            "qualitative research",
-            "participant scheduling",
-            "consent matrix",
-            "interview notes",
-            "reimbursements",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "studies",
-            "title": "Studies",
-            "icon": "ClipboardCheck",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"studies\" in FL-226 · Independent Research Interview Management.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Studies",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-226-research-interview-management-app",
-                    "table": "studies",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "study_code": "study_code",
-                        "title": "title",
-                        "client_sponsor": "client_sponsor",
-                        "lead_researcher": "lead_researcher",
-                        "ethics_protocol_ref": "ethics_protocol_ref",
-                        "consent_version": "consent_version",
-                        "study_groups_json": "study_groups_json",
-                        "target_participants": "target_participants",
-                        "default_reimbursement_cents": "default_reimbursement_cents",
-                        "status": "status",
-                        "pre_archive_status": "pre_archive_status",
-                        "archived_by_role": "archived_by_role",
-                        "is_internal": "is_internal",
-                        "owner_user_id": "owner_user_id",
-                        "internal_notes": "internal_notes",
-                        "ethics_approval_ref": "ethics_approval_ref"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-226 · Independent Research Interview Management application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Studies",
-                    "description": "Read-only reporting view bound to SQLite table \"studies\" in FL-226 · Independent Research Interview Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "study_code",
-                    "type": "short_text",
-                    "label": "Study Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "client_sponsor",
-                    "type": "short_text",
-                    "label": "Client Sponsor",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "lead_researcher",
-                    "type": "short_text",
-                    "label": "Lead Researcher",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "ethics_protocol_ref",
-                    "type": "short_text",
-                    "label": "Ethics Protocol Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "consent_version",
-                    "type": "short_text",
-                    "label": "Consent Version",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "study_groups_json",
-                    "type": "long_text",
-                    "label": "Study Groups Json",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "target_participants",
-                    "type": "number",
-                    "label": "Target Participants",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "default_reimbursement_cents",
-                    "type": "number",
-                    "label": "Default Reimbursement (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pre_archive_status",
-                    "type": "short_text",
-                    "label": "Pre Archive Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "archived_by_role",
-                    "type": "short_text",
-                    "label": "Archived By Role",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_internal",
-                    "type": "number",
-                    "label": "Is Internal",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "ethics_approval_ref",
-                    "type": "short_text",
-                    "label": "Ethics Approval Ref",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Studies",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:studies",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Studies by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:studies",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Studies",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:studies",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "participants",
-            "title": "Participants",
-            "icon": "ClipboardCheck",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"participants\" in FL-226 · Independent Research Interview Management.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Participants",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-226-research-interview-management-app",
-                    "table": "participants",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "study_id": "study_id",
-                        "participant_code": "participant_code",
-                        "study_group": "study_group",
-                        "segment_label": "segment_label",
-                        "recruitment_channel": "recruitment_channel",
-                        "consent_version": "consent_version",
-                        "consent_status": "consent_status",
-                        "status": "status",
-                        "pre_archive_status": "pre_archive_status",
-                        "archived_by_role": "archived_by_role",
-                        "withdrawn_at": "withdrawn_at",
-                        "withdrawal_reason": "withdrawal_reason",
-                        "withdrawal_recorded_by": "withdrawal_recorded_by",
-                        "contact_name": "contact_name",
-                        "contact_email": "contact_email",
-                        "contact_phone": "contact_phone",
-                        "preferred_channel": "preferred_channel",
-                        "contact_notes": "contact_notes",
-                        "reimbursement_method_ref": "reimbursement_method_ref",
-                        "is_internal": "is_internal",
-                        "owner_user_id": "owner_user_id",
-                        "internal_notes": "internal_notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-226 · Independent Research Interview Management application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Participants",
-                    "description": "Read-only reporting view bound to SQLite table \"participants\" in FL-226 · Independent Research Interview Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "study_id",
-                    "type": "linked_record",
-                    "label": "Study",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:studies",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "participant_code",
-                    "type": "short_text",
-                    "label": "Participant Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "study_group",
-                    "type": "short_text",
-                    "label": "Study Group",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "segment_label",
-                    "type": "short_text",
-                    "label": "Segment Label",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recruitment_channel",
-                    "type": "short_text",
-                    "label": "Recruitment Channel",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "consent_version",
-                    "type": "short_text",
-                    "label": "Consent Version",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "consent_status",
-                    "type": "short_text",
-                    "label": "Consent Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pre_archive_status",
-                    "type": "short_text",
-                    "label": "Pre Archive Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "archived_by_role",
-                    "type": "short_text",
-                    "label": "Archived By Role",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "withdrawn_at",
-                    "type": "short_text",
-                    "label": "Withdrawn At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "withdrawal_reason",
-                    "type": "long_text",
-                    "label": "Withdrawal Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "withdrawal_recorded_by",
-                    "type": "short_text",
-                    "label": "Withdrawal Recorded By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_name",
-                    "type": "short_text",
-                    "label": "Contact Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_email",
-                    "type": "email",
-                    "label": "Contact Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_phone",
-                    "type": "phone",
-                    "label": "Contact Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "preferred_channel",
-                    "type": "short_text",
-                    "label": "Preferred Channel",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_notes",
-                    "type": "long_text",
-                    "label": "Contact Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reimbursement_method_ref",
-                    "type": "short_text",
-                    "label": "Reimbursement Method Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_internal",
-                    "type": "number",
-                    "label": "Is Internal",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Participants",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:participants",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Participants by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:participants",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Participants",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:participants",
-                                "titleField": "participant_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "permissions",
-            "title": "Permissions",
-            "icon": "ClipboardCheck",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"permissions\" in FL-226 · Independent Research Interview Management.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Permissions",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-226-research-interview-management-app",
-                    "table": "permissions",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "permission_code": "permission_code",
-                        "study_id": "study_id",
-                        "participant_id": "participant_id",
-                        "permission_key": "permission_key",
-                        "permission_label": "permission_label",
-                        "status": "status",
-                        "consent_version": "consent_version",
-                        "recorded_at": "recorded_at",
-                        "expires_on": "expires_on",
-                        "restriction_note": "restriction_note",
-                        "is_internal": "is_internal",
-                        "owner_user_id": "owner_user_id",
-                        "internal_notes": "internal_notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-226 · Independent Research Interview Management application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Permissions",
-                    "description": "Read-only reporting view bound to SQLite table \"permissions\" in FL-226 · Independent Research Interview Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "permission_code",
-                    "type": "short_text",
-                    "label": "Permission Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "study_id",
-                    "type": "linked_record",
-                    "label": "Study",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:studies",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "participant_id",
-                    "type": "linked_record",
-                    "label": "Participant",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:participants",
-                        "displayFieldIds": [
-                            "participant_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "permission_key",
-                    "type": "short_text",
-                    "label": "Permission Key",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "permission_label",
-                    "type": "short_text",
-                    "label": "Permission Label",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "consent_version",
-                    "type": "short_text",
-                    "label": "Consent Version",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_at",
-                    "type": "short_text",
-                    "label": "Recorded At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "expires_on",
-                    "type": "short_text",
-                    "label": "Expires On",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "restriction_note",
-                    "type": "short_text",
-                    "label": "Restriction Note",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_internal",
-                    "type": "number",
-                    "label": "Is Internal",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Permissions",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:permissions",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Permissions by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:permissions",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Permissions",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:permissions",
-                                "titleField": "permission_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "sessions",
-            "title": "Sessions",
-            "icon": "ClipboardCheck",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"sessions\" in FL-226 · Independent Research Interview Management.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Sessions",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-226-research-interview-management-app",
-                    "table": "sessions",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "session_code": "session_code",
-                        "study_id": "study_id",
-                        "participant_id": "participant_id",
-                        "session_title": "session_title",
-                        "interviewer_name": "interviewer_name",
-                        "scheduled_date": "scheduled_date",
-                        "scheduled_time": "scheduled_time",
-                        "duration_minutes": "duration_minutes",
-                        "duration_unit": "duration_unit",
-                        "channel": "channel",
-                        "meeting_url": "meeting_url",
-                        "location_label": "location_label",
-                        "recording_permitted": "recording_permitted",
-                        "transcript_ref": "transcript_ref",
-                        "status": "status",
-                        "pre_archive_status": "pre_archive_status",
-                        "archived_by_role": "archived_by_role",
-                        "completed_at": "completed_at",
-                        "is_internal": "is_internal",
-                        "owner_user_id": "owner_user_id",
-                        "internal_notes": "internal_notes",
-                        "recording_storage_ref": "recording_storage_ref"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-226 · Independent Research Interview Management application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Sessions",
-                    "description": "Read-only reporting view bound to SQLite table \"sessions\" in FL-226 · Independent Research Interview Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "session_code",
-                    "type": "short_text",
-                    "label": "Session Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "study_id",
-                    "type": "linked_record",
-                    "label": "Study",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:studies",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "participant_id",
-                    "type": "linked_record",
-                    "label": "Participant",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:participants",
-                        "displayFieldIds": [
-                            "participant_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "session_title",
-                    "type": "short_text",
-                    "label": "Session Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "interviewer_name",
-                    "type": "short_text",
-                    "label": "Interviewer Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "scheduled_date",
-                    "type": "date",
-                    "label": "Scheduled Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "scheduled_time",
-                    "type": "time",
-                    "label": "Scheduled Time",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "duration_minutes",
-                    "type": "number",
-                    "label": "Duration Minutes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "duration_unit",
-                    "type": "short_text",
-                    "label": "Duration Unit",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "channel",
-                    "type": "short_text",
-                    "label": "Channel",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "meeting_url",
-                    "type": "url",
-                    "label": "Meeting URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "location_label",
-                    "type": "short_text",
-                    "label": "Location Label",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recording_permitted",
-                    "type": "number",
-                    "label": "Recording Permitted",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "transcript_ref",
-                    "type": "short_text",
-                    "label": "Transcript Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pre_archive_status",
-                    "type": "short_text",
-                    "label": "Pre Archive Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "archived_by_role",
-                    "type": "short_text",
-                    "label": "Archived By Role",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "completed_at",
-                    "type": "short_text",
-                    "label": "Completed At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_internal",
-                    "type": "number",
-                    "label": "Is Internal",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recording_storage_ref",
-                    "type": "short_text",
-                    "label": "Recording Storage Ref",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Sessions",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:sessions",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Sessions by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:sessions",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Sessions",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:sessions",
-                                "titleField": "session_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "notes",
-            "title": "Notes",
-            "icon": "ClipboardCheck",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"notes\" in FL-226 · Independent Research Interview Management.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Notes",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-226-research-interview-management-app",
-                    "table": "notes",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "note_code": "note_code",
-                        "study_id": "study_id",
-                        "session_id": "session_id",
-                        "participant_id": "participant_id",
-                        "participant_code_snapshot": "participant_code_snapshot",
-                        "theme_tag": "theme_tag",
-                        "note_type": "note_type",
-                        "timestamp_marker": "timestamp_marker",
-                        "content": "content",
-                        "status": "status",
-                        "pre_archive_status": "pre_archive_status",
-                        "archived_by_role": "archived_by_role",
-                        "is_internal": "is_internal",
-                        "owner_user_id": "owner_user_id",
-                        "internal_notes": "internal_notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-226 · Independent Research Interview Management application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Notes",
-                    "description": "Read-only reporting view bound to SQLite table \"notes\" in FL-226 · Independent Research Interview Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "note_code",
-                    "type": "short_text",
-                    "label": "Note Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "study_id",
-                    "type": "linked_record",
-                    "label": "Study",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:studies",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "session_id",
-                    "type": "linked_record",
-                    "label": "Session",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:sessions",
-                        "displayFieldIds": [
-                            "session_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "participant_id",
-                    "type": "linked_record",
-                    "label": "Participant",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:participants",
-                        "displayFieldIds": [
-                            "participant_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "participant_code_snapshot",
-                    "type": "short_text",
-                    "label": "Participant Code Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "theme_tag",
-                    "type": "short_text",
-                    "label": "Theme Tag",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "note_type",
-                    "type": "short_text",
-                    "label": "Note Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "timestamp_marker",
-                    "type": "short_text",
-                    "label": "Timestamp Marker",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "content",
-                    "type": "short_text",
-                    "label": "Content",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pre_archive_status",
-                    "type": "short_text",
-                    "label": "Pre Archive Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "archived_by_role",
-                    "type": "short_text",
-                    "label": "Archived By Role",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_internal",
-                    "type": "number",
-                    "label": "Is Internal",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Notes",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:notes",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Notes by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:notes",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Notes",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:notes",
-                                "titleField": "note_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "payments",
-            "title": "Payments",
-            "icon": "ClipboardCheck",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-226 · Independent Research Interview Management.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Payments",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-226-research-interview-management-app",
-                    "table": "payments",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "payment_code": "payment_code",
-                        "study_id": "study_id",
-                        "participant_id": "participant_id",
-                        "session_id": "session_id",
-                        "description": "description",
-                        "amount_cents": "amount_cents",
-                        "currency": "currency",
-                        "payment_method": "payment_method",
-                        "status": "status",
-                        "pre_archive_status": "pre_archive_status",
-                        "archived_by_role": "archived_by_role",
-                        "due_date": "due_date",
-                        "paid_at": "paid_at",
-                        "payment_reference": "payment_reference",
-                        "paid_by_name": "paid_by_name",
-                        "voided_at": "voided_at",
-                        "void_reason": "void_reason",
-                        "is_internal": "is_internal",
-                        "owner_user_id": "owner_user_id",
-                        "internal_notes": "internal_notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-226 · Independent Research Interview Management application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Payments",
-                    "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-226 · Independent Research Interview Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_code",
-                    "type": "short_text",
-                    "label": "Payment Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "study_id",
-                    "type": "linked_record",
-                    "label": "Study",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:studies",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "participant_id",
-                    "type": "linked_record",
-                    "label": "Participant",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:participants",
-                        "displayFieldIds": [
-                            "participant_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "session_id",
-                    "type": "linked_record",
-                    "label": "Session",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:sessions",
-                        "displayFieldIds": [
-                            "session_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "description",
-                    "type": "long_text",
-                    "label": "Description",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "currency",
-                    "type": "short_text",
-                    "label": "Currency",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_method",
-                    "type": "short_text",
-                    "label": "Payment Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pre_archive_status",
-                    "type": "short_text",
-                    "label": "Pre Archive Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "archived_by_role",
-                    "type": "short_text",
-                    "label": "Archived By Role",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "due_date",
-                    "type": "date",
-                    "label": "Due Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_at",
-                    "type": "short_text",
-                    "label": "Paid At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_reference",
-                    "type": "short_text",
-                    "label": "Payment Reference",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_by_name",
-                    "type": "short_text",
-                    "label": "Paid By Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided_at",
-                    "type": "short_text",
-                    "label": "Voided At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_internal",
-                    "type": "number",
-                    "label": "Is Internal",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Payments by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payments",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:payments",
-                                "titleField": "payment_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "withdrawal-logs",
-            "title": "Withdrawal Logs",
-            "icon": "ClipboardCheck",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"withdrawal_logs\" in FL-226 · Independent Research Interview Management.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Withdrawal Logs",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-226-research-interview-management-app",
-                    "table": "withdrawal_logs",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "log_code": "log_code",
-                        "study_id": "study_id",
-                        "participant_id": "participant_id",
-                        "participant_code": "participant_code",
-                        "withdrawn_at": "withdrawn_at",
-                        "reason": "reason",
-                        "recorded_by": "recorded_by",
-                        "recorded_by_role": "recorded_by_role",
-                        "revoked_permissions_count": "revoked_permissions_count",
-                        "cancelled_sessions_count": "cancelled_sessions_count",
-                        "excluded_notes_count": "excluded_notes_count",
-                        "voided_payments_count": "voided_payments_count"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-226 · Independent Research Interview Management application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Withdrawal Logs",
-                    "description": "Read-only reporting view bound to SQLite table \"withdrawal_logs\" in FL-226 · Independent Research Interview Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "log_code",
-                    "type": "short_text",
-                    "label": "Log Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "study_id",
-                    "type": "linked_record",
-                    "label": "Study",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:studies",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "participant_id",
-                    "type": "linked_record",
-                    "label": "Participant",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:participants",
-                        "displayFieldIds": [
-                            "participant_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "participant_code",
-                    "type": "short_text",
-                    "label": "Participant Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "withdrawn_at",
-                    "type": "short_text",
-                    "label": "Withdrawn At",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "reason",
-                    "type": "long_text",
-                    "label": "Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by_role",
-                    "type": "short_text",
-                    "label": "Recorded By Role",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "revoked_permissions_count",
-                    "type": "number",
-                    "label": "Revoked Permissions Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancelled_sessions_count",
-                    "type": "number",
-                    "label": "Cancelled Sessions Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "excluded_notes_count",
-                    "type": "number",
-                    "label": "Excluded Notes Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided_payments_count",
-                    "type": "number",
-                    "label": "Voided Payments Count",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Withdrawal Logs",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:withdrawal-logs",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Withdrawal Logs",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:withdrawal-logs",
-                                "titleField": "log_code",
-                                "limit": 10,
-                                "subtitleField": "participant_code"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-226-research-interview-management-app",
-            "name": "FL-226 · Independent Research Interview Management",
-            "description": "Independent qualitative research interview manager with participant schedule and granular permission matrix, separation of restricted contact details from coded session notes, automatic exclusion of withdrawn participants from all subsequent anonymised working exports, immutable withdrawal compliance log, restricted participant reimbursement tracking, participant portal, and formula-safe CSV exports.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-226-research-interview-management-forms",
-            "name": "FL-226 · Independent Research Interview Management Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-226 · Independent Research Interview Management's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-226-research-interview-management-app",
-                "linkedSoftnAppId": "@packApp:fl-226-research-interview-management-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "studies",
-                    "displayName": "Studies",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "participants",
-                    "displayName": "Participants",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "permissions",
-                    "displayName": "Permissions",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "sessions",
-                    "displayName": "Sessions",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "notes",
-                    "displayName": "Notes",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "payments",
-                    "displayName": "Payments",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "withdrawal-logs",
-                    "displayName": "Withdrawal Logs",
-                    "sortOrder": 6,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_studies",
-                    "kind": "chart",
-                    "name": "Total Studies",
-                    "spec": {
-                        "formId": "@pack:studies",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_studies",
-                    "kind": "chart",
-                    "name": "Studies by Status",
-                    "spec": {
-                        "formId": "@pack:studies",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_participants",
-                    "kind": "chart",
-                    "name": "Total Participants",
-                    "spec": {
-                        "formId": "@pack:participants",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_participants",
-                    "kind": "chart",
-                    "name": "Participants by Status",
-                    "spec": {
-                        "formId": "@pack:participants",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_permissions",
-                    "kind": "chart",
-                    "name": "Total Permissions",
-                    "spec": {
-                        "formId": "@pack:permissions",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_sessions",
-                    "kind": "chart",
-                    "name": "Total Sessions",
-                    "spec": {
-                        "formId": "@pack:sessions",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Studies",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:studies",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Studies by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:studies",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Participants",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:participants",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Participants by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:participants",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Permissions",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:permissions",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Sessions",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:sessions",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "studies",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "studies",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "participants",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "participants",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "permissions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "permissions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "sessions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "sessions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "notes",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "notes",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "withdrawal-logs",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "withdrawal-logs",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "studies",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "studies",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "participants",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "participants",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "permissions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "permissions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "sessions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "sessions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "notes",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "notes",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "withdrawal-logs",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "withdrawal-logs",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-226-research-interview-management",
+    "name": "FL-226 · Independent Research Interview Management (SoftN + Reports)",
+    "description": "Independent qualitative research interview manager with participant schedule and granular permission matrix, separation of restricted contact details from coded session notes, automatic exclusion of withdrawn participants from all subsequent anonymised working exports, immutable withdrawal compliance log, restricted participant reimbursement tracking, participant portal, and formula-safe CSV exports. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-226",
+      "FL-226",
+      "qualitative research",
+      "participant scheduling",
+      "consent matrix",
+      "interview notes",
+      "reimbursements",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "studies",
+      "title": "Studies",
+      "icon": "ClipboardCheck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"studies\" in FL-226 · Independent Research Interview Management.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Studies",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-226-research-interview-management-app",
+          "table": "studies",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "study_code": "study_code",
+            "title": "title",
+            "client_sponsor": "client_sponsor",
+            "lead_researcher": "lead_researcher",
+            "ethics_protocol_ref": "ethics_protocol_ref",
+            "consent_version": "consent_version",
+            "study_groups_json": "study_groups_json",
+            "target_participants": "target_participants",
+            "default_reimbursement_cents": "default_reimbursement_cents",
+            "status": "status",
+            "pre_archive_status": "pre_archive_status",
+            "archived_by_role": "archived_by_role",
+            "is_internal": "is_internal",
+            "owner_user_id": "owner_user_id",
+            "internal_notes": "internal_notes",
+            "ethics_approval_ref": "ethics_approval_ref"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-226 · Independent Research Interview Management application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Studies",
+          "description": "Read-only reporting view bound to SQLite table \"studies\" in FL-226 · Independent Research Interview Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "study_code",
+          "type": "short_text",
+          "label": "Study Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "client_sponsor",
+          "type": "short_text",
+          "label": "Client Sponsor",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "lead_researcher",
+          "type": "short_text",
+          "label": "Lead Researcher",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "ethics_protocol_ref",
+          "type": "short_text",
+          "label": "Ethics Protocol Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "consent_version",
+          "type": "short_text",
+          "label": "Consent Version",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "study_groups_json",
+          "type": "long_text",
+          "label": "Study Groups Json",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "target_participants",
+          "type": "number",
+          "label": "Target Participants",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "default_reimbursement_cents",
+          "type": "number",
+          "label": "Default Reimbursement (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pre_archive_status",
+          "type": "short_text",
+          "label": "Pre Archive Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "archived_by_role",
+          "type": "short_text",
+          "label": "Archived By Role",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "ethics_approval_ref",
+          "type": "short_text",
+          "label": "Ethics Approval Ref",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Studies",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:studies",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Studies by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:studies",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Studies",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:studies",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "participants",
+      "title": "Participants",
+      "icon": "ClipboardCheck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"participants\" in FL-226 · Independent Research Interview Management.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Participants",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-226-research-interview-management-app",
+          "table": "participants",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "study_id": "study_id",
+            "participant_code": "participant_code",
+            "study_group": "study_group",
+            "segment_label": "segment_label",
+            "recruitment_channel": "recruitment_channel",
+            "consent_version": "consent_version",
+            "consent_status": "consent_status",
+            "status": "status",
+            "pre_archive_status": "pre_archive_status",
+            "archived_by_role": "archived_by_role",
+            "withdrawn_at": "withdrawn_at",
+            "withdrawal_reason": "withdrawal_reason",
+            "withdrawal_recorded_by": "withdrawal_recorded_by",
+            "contact_name": "contact_name",
+            "contact_email": "contact_email",
+            "contact_phone": "contact_phone",
+            "preferred_channel": "preferred_channel",
+            "contact_notes": "contact_notes",
+            "reimbursement_method_ref": "reimbursement_method_ref",
+            "is_internal": "is_internal",
+            "owner_user_id": "owner_user_id",
+            "internal_notes": "internal_notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-226 · Independent Research Interview Management application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Participants",
+          "description": "Read-only reporting view bound to SQLite table \"participants\" in FL-226 · Independent Research Interview Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "study_id",
+          "type": "linked_record",
+          "label": "Study",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:studies",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "participant_code",
+          "type": "short_text",
+          "label": "Participant Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "study_group",
+          "type": "short_text",
+          "label": "Study Group",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "segment_label",
+          "type": "short_text",
+          "label": "Segment Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recruitment_channel",
+          "type": "short_text",
+          "label": "Recruitment Channel",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "consent_version",
+          "type": "short_text",
+          "label": "Consent Version",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "consent_status",
+          "type": "short_text",
+          "label": "Consent Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pre_archive_status",
+          "type": "short_text",
+          "label": "Pre Archive Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "archived_by_role",
+          "type": "short_text",
+          "label": "Archived By Role",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "withdrawn_at",
+          "type": "short_text",
+          "label": "Withdrawn At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "withdrawal_reason",
+          "type": "long_text",
+          "label": "Withdrawal Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "withdrawal_recorded_by",
+          "type": "short_text",
+          "label": "Withdrawal Recorded By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_name",
+          "type": "short_text",
+          "label": "Contact Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_email",
+          "type": "email",
+          "label": "Contact Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_phone",
+          "type": "phone",
+          "label": "Contact Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "preferred_channel",
+          "type": "short_text",
+          "label": "Preferred Channel",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_notes",
+          "type": "long_text",
+          "label": "Contact Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reimbursement_method_ref",
+          "type": "short_text",
+          "label": "Reimbursement Method Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Participants",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:participants",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Participants by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:participants",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Participants",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:participants",
+                "titleField": "participant_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "permissions",
+      "title": "Permissions",
+      "icon": "ClipboardCheck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"permissions\" in FL-226 · Independent Research Interview Management.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Permissions",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-226-research-interview-management-app",
+          "table": "permissions",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "permission_code": "permission_code",
+            "study_id": "study_id",
+            "participant_id": "participant_id",
+            "permission_key": "permission_key",
+            "permission_label": "permission_label",
+            "status": "status",
+            "consent_version": "consent_version",
+            "recorded_at": "recorded_at",
+            "expires_on": "expires_on",
+            "restriction_note": "restriction_note",
+            "is_internal": "is_internal",
+            "owner_user_id": "owner_user_id",
+            "internal_notes": "internal_notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-226 · Independent Research Interview Management application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Permissions",
+          "description": "Read-only reporting view bound to SQLite table \"permissions\" in FL-226 · Independent Research Interview Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "permission_code",
+          "type": "short_text",
+          "label": "Permission Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "study_id",
+          "type": "linked_record",
+          "label": "Study",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:studies",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "participant_id",
+          "type": "linked_record",
+          "label": "Participant",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:participants",
+            "displayFieldIds": [
+              "participant_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "permission_key",
+          "type": "short_text",
+          "label": "Permission Key",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "permission_label",
+          "type": "short_text",
+          "label": "Permission Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "consent_version",
+          "type": "short_text",
+          "label": "Consent Version",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_at",
+          "type": "short_text",
+          "label": "Recorded At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "expires_on",
+          "type": "short_text",
+          "label": "Expires On",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "restriction_note",
+          "type": "short_text",
+          "label": "Restriction Note",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Permissions",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:permissions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Permissions by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:permissions",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Permissions",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:permissions",
+                "titleField": "permission_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "sessions",
+      "title": "Sessions",
+      "icon": "ClipboardCheck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"sessions\" in FL-226 · Independent Research Interview Management.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Sessions",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-226-research-interview-management-app",
+          "table": "sessions",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "session_code": "session_code",
+            "study_id": "study_id",
+            "participant_id": "participant_id",
+            "session_title": "session_title",
+            "interviewer_name": "interviewer_name",
+            "scheduled_date": "scheduled_date",
+            "scheduled_time": "scheduled_time",
+            "duration_minutes": "duration_minutes",
+            "duration_unit": "duration_unit",
+            "channel": "channel",
+            "meeting_url": "meeting_url",
+            "location_label": "location_label",
+            "recording_permitted": "recording_permitted",
+            "transcript_ref": "transcript_ref",
+            "status": "status",
+            "pre_archive_status": "pre_archive_status",
+            "archived_by_role": "archived_by_role",
+            "completed_at": "completed_at",
+            "is_internal": "is_internal",
+            "owner_user_id": "owner_user_id",
+            "internal_notes": "internal_notes",
+            "recording_storage_ref": "recording_storage_ref"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-226 · Independent Research Interview Management application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Sessions",
+          "description": "Read-only reporting view bound to SQLite table \"sessions\" in FL-226 · Independent Research Interview Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "session_code",
+          "type": "short_text",
+          "label": "Session Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "study_id",
+          "type": "linked_record",
+          "label": "Study",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:studies",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "participant_id",
+          "type": "linked_record",
+          "label": "Participant",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:participants",
+            "displayFieldIds": [
+              "participant_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "session_title",
+          "type": "short_text",
+          "label": "Session Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "interviewer_name",
+          "type": "short_text",
+          "label": "Interviewer Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "scheduled_date",
+          "type": "date",
+          "label": "Scheduled Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "scheduled_time",
+          "type": "time",
+          "label": "Scheduled Time",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "duration_minutes",
+          "type": "number",
+          "label": "Duration Minutes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "duration_unit",
+          "type": "short_text",
+          "label": "Duration Unit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "channel",
+          "type": "short_text",
+          "label": "Channel",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "meeting_url",
+          "type": "url",
+          "label": "Meeting URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "location_label",
+          "type": "short_text",
+          "label": "Location Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recording_permitted",
+          "type": "number",
+          "label": "Recording Permitted",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "transcript_ref",
+          "type": "short_text",
+          "label": "Transcript Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pre_archive_status",
+          "type": "short_text",
+          "label": "Pre Archive Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "archived_by_role",
+          "type": "short_text",
+          "label": "Archived By Role",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "completed_at",
+          "type": "short_text",
+          "label": "Completed At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recording_storage_ref",
+          "type": "short_text",
+          "label": "Recording Storage Ref",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Sessions",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:sessions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Sessions by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:sessions",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Sessions",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:sessions",
+                "titleField": "session_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "notes",
+      "title": "Notes",
+      "icon": "ClipboardCheck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"notes\" in FL-226 · Independent Research Interview Management.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Notes",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-226-research-interview-management-app",
+          "table": "notes",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "note_code": "note_code",
+            "study_id": "study_id",
+            "session_id": "session_id",
+            "participant_id": "participant_id",
+            "participant_code_snapshot": "participant_code_snapshot",
+            "theme_tag": "theme_tag",
+            "note_type": "note_type",
+            "timestamp_marker": "timestamp_marker",
+            "content": "content",
+            "status": "status",
+            "pre_archive_status": "pre_archive_status",
+            "archived_by_role": "archived_by_role",
+            "is_internal": "is_internal",
+            "owner_user_id": "owner_user_id",
+            "internal_notes": "internal_notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-226 · Independent Research Interview Management application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Notes",
+          "description": "Read-only reporting view bound to SQLite table \"notes\" in FL-226 · Independent Research Interview Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "note_code",
+          "type": "short_text",
+          "label": "Note Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "study_id",
+          "type": "linked_record",
+          "label": "Study",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:studies",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "session_id",
+          "type": "linked_record",
+          "label": "Session",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sessions",
+            "displayFieldIds": [
+              "session_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "participant_id",
+          "type": "linked_record",
+          "label": "Participant",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:participants",
+            "displayFieldIds": [
+              "participant_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "participant_code_snapshot",
+          "type": "short_text",
+          "label": "Participant Code Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "theme_tag",
+          "type": "short_text",
+          "label": "Theme Tag",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "note_type",
+          "type": "short_text",
+          "label": "Note Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "timestamp_marker",
+          "type": "short_text",
+          "label": "Timestamp Marker",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "content",
+          "type": "short_text",
+          "label": "Content",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pre_archive_status",
+          "type": "short_text",
+          "label": "Pre Archive Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "archived_by_role",
+          "type": "short_text",
+          "label": "Archived By Role",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Notes",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:notes",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Notes by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:notes",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Notes",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:notes",
+                "titleField": "note_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "payments",
+      "title": "Payments",
+      "icon": "ClipboardCheck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-226 · Independent Research Interview Management.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Payments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-226-research-interview-management-app",
+          "table": "payments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "payment_code": "payment_code",
+            "study_id": "study_id",
+            "participant_id": "participant_id",
+            "session_id": "session_id",
+            "description": "description",
+            "amount_cents": "amount_cents",
+            "currency": "currency",
+            "payment_method": "payment_method",
+            "status": "status",
+            "pre_archive_status": "pre_archive_status",
+            "archived_by_role": "archived_by_role",
+            "due_date": "due_date",
+            "paid_at": "paid_at",
+            "payment_reference": "payment_reference",
+            "paid_by_name": "paid_by_name",
+            "voided_at": "voided_at",
+            "void_reason": "void_reason",
+            "is_internal": "is_internal",
+            "owner_user_id": "owner_user_id",
+            "internal_notes": "internal_notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-226 · Independent Research Interview Management application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Payments",
+          "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-226 · Independent Research Interview Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_code",
+          "type": "short_text",
+          "label": "Payment Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "study_id",
+          "type": "linked_record",
+          "label": "Study",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:studies",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "participant_id",
+          "type": "linked_record",
+          "label": "Participant",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:participants",
+            "displayFieldIds": [
+              "participant_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "session_id",
+          "type": "linked_record",
+          "label": "Session",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:sessions",
+            "displayFieldIds": [
+              "session_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "description",
+          "type": "long_text",
+          "label": "Description",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "currency",
+          "type": "short_text",
+          "label": "Currency",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pre_archive_status",
+          "type": "short_text",
+          "label": "Pre Archive Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "archived_by_role",
+          "type": "short_text",
+          "label": "Archived By Role",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "due_date",
+          "type": "date",
+          "label": "Due Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_at",
+          "type": "short_text",
+          "label": "Paid At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_reference",
+          "type": "short_text",
+          "label": "Payment Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_by_name",
+          "type": "short_text",
+          "label": "Paid By Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_at",
+          "type": "short_text",
+          "label": "Voided At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Payments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Payments by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Payments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:payments",
+                "titleField": "payment_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "withdrawal-logs",
+      "title": "Withdrawal Logs",
+      "icon": "ClipboardCheck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"withdrawal_logs\" in FL-226 · Independent Research Interview Management.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Withdrawal Logs",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-226-research-interview-management-app",
+          "table": "withdrawal_logs",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "log_code": "log_code",
+            "study_id": "study_id",
+            "participant_id": "participant_id",
+            "participant_code": "participant_code",
+            "withdrawn_at": "withdrawn_at",
+            "reason": "reason",
+            "recorded_by": "recorded_by",
+            "recorded_by_role": "recorded_by_role",
+            "revoked_permissions_count": "revoked_permissions_count",
+            "cancelled_sessions_count": "cancelled_sessions_count",
+            "excluded_notes_count": "excluded_notes_count",
+            "voided_payments_count": "voided_payments_count"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-226 · Independent Research Interview Management application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Withdrawal Logs",
+          "description": "Read-only reporting view bound to SQLite table \"withdrawal_logs\" in FL-226 · Independent Research Interview Management. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "log_code",
+          "type": "short_text",
+          "label": "Log Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "study_id",
+          "type": "linked_record",
+          "label": "Study",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:studies",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "participant_id",
+          "type": "linked_record",
+          "label": "Participant",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:participants",
+            "displayFieldIds": [
+              "participant_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "participant_code",
+          "type": "short_text",
+          "label": "Participant Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "withdrawn_at",
+          "type": "short_text",
+          "label": "Withdrawn At",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "reason",
+          "type": "long_text",
+          "label": "Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by_role",
+          "type": "short_text",
+          "label": "Recorded By Role",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "revoked_permissions_count",
+          "type": "number",
+          "label": "Revoked Permissions Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancelled_sessions_count",
+          "type": "number",
+          "label": "Cancelled Sessions Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "excluded_notes_count",
+          "type": "number",
+          "label": "Excluded Notes Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_payments_count",
+          "type": "number",
+          "label": "Voided Payments Count",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Withdrawal Logs",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:withdrawal-logs",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Withdrawal Logs",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:withdrawal-logs",
+                "titleField": "log_code",
+                "limit": 10,
+                "subtitleField": "participant_code"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-226-research-interview-management-app",
+      "name": "FL-226 · Independent Research Interview Management",
+      "description": "Independent qualitative research interview manager with participant schedule and granular permission matrix, separation of restricted contact details from coded session notes, automatic exclusion of withdrawn participants from all subsequent anonymised working exports, immutable withdrawal compliance log, restricted participant reimbursement tracking, participant portal, and formula-safe CSV exports.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-226-research-interview-management-forms",
+      "name": "FL-226 · Independent Research Interview Management Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-226 · Independent Research Interview Management's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-226-research-interview-management-app",
+        "linkedSoftnAppId": "@packApp:fl-226-research-interview-management-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "studies",
+          "displayName": "Studies",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "participants",
+          "displayName": "Participants",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "permissions",
+          "displayName": "Permissions",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "sessions",
+          "displayName": "Sessions",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "notes",
+          "displayName": "Notes",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "payments",
+          "displayName": "Payments",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "withdrawal-logs",
+          "displayName": "Withdrawal Logs",
+          "sortOrder": 6,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_studies",
+          "kind": "chart",
+          "name": "Total Studies",
+          "spec": {
+            "formId": "@pack:studies",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_studies",
+          "kind": "chart",
+          "name": "Studies by Status",
+          "spec": {
+            "formId": "@pack:studies",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_participants",
+          "kind": "chart",
+          "name": "Total Participants",
+          "spec": {
+            "formId": "@pack:participants",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_participants",
+          "kind": "chart",
+          "name": "Participants by Status",
+          "spec": {
+            "formId": "@pack:participants",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_permissions",
+          "kind": "chart",
+          "name": "Total Permissions",
+          "spec": {
+            "formId": "@pack:permissions",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_sessions",
+          "kind": "chart",
+          "name": "Total Sessions",
+          "spec": {
+            "formId": "@pack:sessions",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Studies",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:studies",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Studies by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:studies",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Participants",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:participants",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Participants by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:participants",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Permissions",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:permissions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Sessions",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:sessions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "studies",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "studies",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "participants",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "participants",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "permissions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "permissions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "sessions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "sessions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "notes",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "notes",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "withdrawal-logs",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "withdrawal-logs",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "studies",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "studies",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "participants",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "participants",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "permissions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "permissions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "sessions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "sessions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "notes",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "notes",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "withdrawal-logs",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "withdrawal-logs",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

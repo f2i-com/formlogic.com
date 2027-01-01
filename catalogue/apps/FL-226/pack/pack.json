@@ -14,11 +14,11 @@
     "interview notes",
     "reimbursements"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-226-research-interview-management.softn",
-  "softnArchiveSha256": "eff600c0f2f0de440861bd73941f0ae94632276f3fa2b466fb92ebf349f3ae52",
+  "softnArchiveSha256": "163b91cf594f304d0eb0056ff4e3e8cf9f831e6e75f55bf11f24a7ad123dab68",
   "softnPackAppId": "fl-226-research-interview-management-app",
   "formsPackAppId": "fl-226-research-interview-management-forms",
   "priceCents": 0,

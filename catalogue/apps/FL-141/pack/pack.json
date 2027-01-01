@@ -11,11 +11,11 @@
     "therapy referrals",
     "appointment vacancies"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-141-allied-health-waitlist.softn",
-  "softnArchiveSha256": "e9d36283a539b7e4ff7bc9cbfbadfc39f176f82487b6b015f9bc0baf6d91fb8f",
+  "softnArchiveSha256": "8b0271997cec106a2ea26a1d7a4e3fb5aeac7943ccae315cec8eeebb739bac58",
   "softnPackAppId": "fl-141-allied-health-waitlist-app",
   "formsPackAppId": "fl-141-allied-health-waitlist-forms",
   "priceCents": 0,

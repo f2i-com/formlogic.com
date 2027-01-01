@@ -11,11 +11,11 @@
     "open house",
     "buyer inspections"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-056-open-home-follow-up.softn",
-  "softnArchiveSha256": "bc39efc62eff04464c62ed0f5f68997ca36f781dadc4990e67a90db9890cd76c",
+  "softnArchiveSha256": "5dd340cde2519f7630c7a59aa93366e079f647a863df354156bc4d7067022e3c",
   "softnPackAppId": "fl-056-open-home-follow-up-app",
   "formsPackAppId": "fl-056-open-home-follow-up-forms",
   "priceCents": 0,
