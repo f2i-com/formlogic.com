@@ -27,7 +27,7 @@ on:
   workflow_dispatch:
     inputs:
       softn-release:
-        description: SoftN release tag to build with (e.g. v0.0.70). Leave blank to resolve the latest release once for the whole run.
+        description: SoftN release tag to build with (e.g. v0.0.71). Leave blank to resolve the latest release once for the whole run.
         required: false
         default: ''
         type: string

@@ -2,10 +2,10 @@
 
 ## Install and verify
 
-Use the Node version in [`.node-version`](../../.node-version). Run the commands below from the repository root. The [compatibility manifest](compatibility-manifest.json) records **SoftN v0.0.70** and **ZIPP v0.0.58**. This example selects that SoftN release in Bash.
+Use the Node version in [`.node-version`](../../.node-version). Run the commands below from the repository root. The [compatibility manifest](compatibility-manifest.json) records **SoftN v0.0.71** and **ZIPP v0.0.58**. This example selects that SoftN release in Bash.
 
 ```sh
-SOFTN_RELEASE=v0.0.70 node scripts/fetch-softn-release.mjs
+SOFTN_RELEASE=v0.0.71 node scripts/fetch-softn-release.mjs
 node scripts/fetch-softn-release.mjs --check
 node scripts/ecosystem-manifest.mjs --check
 ```
@@ -363,7 +363,7 @@ scripts install the latest release and the check stays compatibility-only.
 
 The CI workflow also accepts `oaiy-cli-release`. The script parity job
 installs that CLI and runs the JavaScript and Python test cases against it.
-Choose an OAIY CLI built with the site's ZIPP release. For SoftN `v0.0.70`
+Choose an OAIY CLI built with the site's ZIPP release. For SoftN `v0.0.71`
 without a site override, look for `engine.release` equal to `v0.0.58` in
 the CLI's `oaiy-cli.json`.
 Leaving either input blank selects that project's latest published release.

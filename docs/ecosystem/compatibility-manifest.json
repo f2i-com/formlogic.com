@@ -1,11 +1,11 @@
 {
   "kind": "formlogic.ecosystemCompatibilityManifest",
   "formatVersion": 1,
-  "generatedAt": "2026-12-31T05:28:22.186Z",
+  "generatedAt": "2027-01-01T01:28:17.716Z",
   "note": "Source revisions and digests of files present in the tree at generation time. Release workflows must recompute digests of the artifacts they actually ship; provenance is not verification of downloaded bytes.",
   "components": {
     "formlogic": {
-      "revision": "28ce3b96f2d4b210eea5aa0f209ef3add89ea9c5",
+      "revision": "2e56ed594a74741a027a82ed869d6c6909676461",
       "backupFormat": {
         "current": 2,
         "importable": [
@@ -17,16 +17,16 @@
     },
     "softn": {
       "pinnedBy": "latest GitHub release of f2i-com/softn.com (scripts/fetch-softn-release.mjs); SOFTN_RELEASE pins a tag; a release run freezes one record (--resolve-only) that every job installs (--frozen) and the release gate checks with --exact",
-      "release": "v0.0.70",
-      "revision": "2307d4a52d8e00dbfddbfb17793689eb2e3dfc15",
-      "archiveSha256": "febf42276b4fd0b80a2f2dcec01f27a2e7483eea89bba298faac4bd38a455eab",
+      "release": "v0.0.71",
+      "revision": "69282b59fed155e7b9d30f077ad20dfa4fdbb3f5",
+      "archiveSha256": "2d04c87d7b907b779029e292d3852ab928abf76b9d9dad297d528a4633d46b95",
       "frozen": {
-        "tag": "v0.0.70",
-        "tagCommit": "2307d4a52d8e00dbfddbfb17793689eb2e3dfc15",
-        "assetId": 968320706,
-        "assetName": "softn-formlogic-runtime-v0.0.70.zip",
-        "archiveSha256": "febf42276b4fd0b80a2f2dcec01f27a2e7483eea89bba298faac4bd38a455eab",
-        "resolvedAt": "2026-12-31T05:28:18.790Z"
+        "tag": "v0.0.71",
+        "tagCommit": "69282b59fed155e7b9d30f077ad20dfa4fdbb3f5",
+        "assetId": 980943964,
+        "assetName": "softn-formlogic-runtime-v0.0.71.zip",
+        "archiveSha256": "2d04c87d7b907b779029e292d3852ab928abf76b9d9dad297d528a4633d46b95",
+        "resolvedAt": "2027-01-01T01:28:11.481Z"
       },
       "nativeProtocol": 1,
       "recordEvents": 1,
