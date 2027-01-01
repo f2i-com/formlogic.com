@@ -14,11 +14,11 @@
     "employee handover",
     "it assets"
   ],
-  "version": "1.0.2",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-215-computer-deployment-handover.softn",
-  "softnArchiveSha256": "58ecb42c8cb196c2a375f5b957bc557f175ebb2f587768e086ba667f9be510bd",
+  "softnArchiveSha256": "9f666f1bde7732b83253cf5a446a308cd20d0c8d5102330c8c1b21bd7248c5f0",
   "softnPackAppId": "fl-215-computer-deployment-handover-app",
   "formsPackAppId": "fl-215-computer-deployment-handover-forms",
   "priceCents": 0,

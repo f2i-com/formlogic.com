@@ -4,7 +4,7 @@
     "id": "fl-045-windscreen-replacement",
     "name": "FL-045 · Windscreen Replacement & Mobile Fitting (SoftN + Reports)",
     "description": "Collect vehicle glass variants, damage photos and ADAS options before reserving glass panes for mobile fitting vans, preventing two vans from reserving the same final pane, with area-grouped van pick lists, on-site mismatch reorder requests, urethane safe-drive-away tracking, and insurer excess vs private billing. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-    "version": "1.0.1",
+    "version": "1.1.0",
     "author": "FormLogic",
     "tags": [
       "fl-045",

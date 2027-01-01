@@ -4,7 +4,7 @@
     "id": "fl-215-computer-deployment-handover",
     "name": "FL-215 · Computer Deployment & Employee Handover (SoftN + Reports)",
     "description": "IT workstation rollout and employee handover console featuring deployment pipeline stages, mandatory pre-issue preparation checklists, atomic replacement handovers that keep prior devices explicitly outstanding until returned, bundled accessory tracking, employee self-service receipt acknowledgement portal, manual damaged/missing equipment charges, and pure-PHP formula-safe CSV exports. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-    "version": "1.0.2",
+    "version": "1.1.0",
     "author": "FormLogic",
     "tags": [
       "fl-215",

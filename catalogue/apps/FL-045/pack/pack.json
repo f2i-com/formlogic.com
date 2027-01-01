@@ -11,11 +11,11 @@
     "auto glass",
     "windshield repair"
   ],
-  "version": "1.0.1",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-045-windscreen-replacement.softn",
-  "softnArchiveSha256": "5011b1169cdd93004489d8efa9baf82aa19cca970072ad66417d63bbd2d2c29a",
+  "softnArchiveSha256": "c9eef30545257e0739692e8476afa139977ca451a3d358950ae59b68b11f083d",
   "softnPackAppId": "fl-045-windscreen-replacement-app",
   "formsPackAppId": "fl-045-windscreen-replacement-forms",
   "priceCents": 0,

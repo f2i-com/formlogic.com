@@ -15,11 +15,11 @@
     "parts recovery",
     "test and tag"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-130-appliance-reuse-donation.softn",
-  "softnArchiveSha256": "4597b79a4feccb8e71a600f80ae0c184f4606d19614ecffbff6a28eb39d820c5",
+  "softnArchiveSha256": "5c4975d5562dd983492d3ae80e6370f4eff1d5047a3cb082ed98db64c2ba6bf2",
   "softnPackAppId": "fl-130-appliance-reuse-donation-app",
   "formsPackAppId": "fl-130-appliance-reuse-donation-forms",
   "priceCents": 0,
