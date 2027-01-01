@@ -1,1935 +1,1935 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-061-caravan-park-reservations",
-        "name": "FL-061 · Caravan Park & Campsite Reservations (SoftN + Reports)",
-        "description": "Australian caravan park and campsite reservation register featuring an interactive SVG park plan linked to a multi-day occupancy grid, strict caravan/rig length and amenity fit enforcement in PHP and SQLite triggers, seasonal tariffs, guest adjacent-site requests, and printable arrivals sheets with outstanding balances. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-061",
-            "FL-061",
-            "RV park",
-            "campground bookings",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "sites",
-            "title": "Sites",
-            "icon": "Compass",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"sites\" in FL-061 · Caravan Park & Campsite Reservations.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Sites",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-061-caravan-park-reservations-app",
-                    "table": "sites",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "site_code": "site_code",
-                        "site_name": "site_name",
-                        "zone": "zone",
-                        "site_type": "site_type",
-                        "max_length_cm": "max_length_cm",
-                        "max_width_cm": "max_width_cm",
-                        "power_amps": "power_amps",
-                        "has_water": "has_water",
-                        "has_sullage": "has_sullage",
-                        "is_drive_through": "is_drive_through",
-                        "pet_friendly": "pet_friendly",
-                        "max_guests": "max_guests",
-                        "map_x": "map_x",
-                        "map_y": "map_y",
-                        "adjacent_site_codes": "adjacent_site_codes",
-                        "base_nightly_cents": "base_nightly_cents",
-                        "internal_maintenance_cost_cents": "internal_maintenance_cost_cents",
-                        "internal_site_notes": "internal_site_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-061 · Caravan Park & Campsite Reservations application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Sites",
-                    "description": "Read-only reporting view bound to SQLite table \"sites\" in FL-061 · Caravan Park & Campsite Reservations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "site_code",
-                    "type": "short_text",
-                    "label": "Site Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "site_name",
-                    "type": "short_text",
-                    "label": "Site Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "zone",
-                    "type": "short_text",
-                    "label": "Zone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "site_type",
-                    "type": "short_text",
-                    "label": "Site Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "max_length_cm",
-                    "type": "number",
-                    "label": "Max Length Cm",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "max_width_cm",
-                    "type": "number",
-                    "label": "Max Width Cm",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "power_amps",
-                    "type": "number",
-                    "label": "Power Amps",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "has_water",
-                    "type": "number",
-                    "label": "Has Water",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "has_sullage",
-                    "type": "number",
-                    "label": "Has Sullage",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_drive_through",
-                    "type": "number",
-                    "label": "Is Drive Through",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pet_friendly",
-                    "type": "number",
-                    "label": "Pet Friendly",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "max_guests",
-                    "type": "number",
-                    "label": "Max Guests",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "map_x",
-                    "type": "number",
-                    "label": "Map X",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "map_y",
-                    "type": "number",
-                    "label": "Map Y",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "adjacent_site_codes",
-                    "type": "short_text",
-                    "label": "Adjacent Site Codes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "base_nightly_cents",
-                    "type": "number",
-                    "label": "Base Nightly (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_maintenance_cost_cents",
-                    "type": "number",
-                    "label": "Internal Maintenance Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_site_notes",
-                    "type": "long_text",
-                    "label": "Internal Site Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Sites",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:sites",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Sites by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:sites",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Sites",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:sites",
-                                "titleField": "site_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "rates",
-            "title": "Rates",
-            "icon": "Compass",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"rates\" in FL-061 · Caravan Park & Campsite Reservations.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Rates",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-061-caravan-park-reservations-app",
-                    "table": "rates",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "rate_code": "rate_code",
-                        "rate_name": "rate_name",
-                        "site_type": "site_type",
-                        "season_type": "season_type",
-                        "start_date": "start_date",
-                        "end_date": "end_date",
-                        "nightly_rate_cents": "nightly_rate_cents",
-                        "extra_adult_cents": "extra_adult_cents",
-                        "extra_child_cents": "extra_child_cents",
-                        "pet_fee_cents": "pet_fee_cents",
-                        "min_nights": "min_nights",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-061 · Caravan Park & Campsite Reservations application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Rates",
-                    "description": "Read-only reporting view bound to SQLite table \"rates\" in FL-061 · Caravan Park & Campsite Reservations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "rate_code",
-                    "type": "short_text",
-                    "label": "Rate Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "rate_name",
-                    "type": "short_text",
-                    "label": "Rate Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "site_type",
-                    "type": "short_text",
-                    "label": "Site Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "season_type",
-                    "type": "short_text",
-                    "label": "Season Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "start_date",
-                    "type": "date",
-                    "label": "Start Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "end_date",
-                    "type": "date",
-                    "label": "End Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "nightly_rate_cents",
-                    "type": "number",
-                    "label": "Nightly Rate (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "extra_adult_cents",
-                    "type": "number",
-                    "label": "Extra Adult (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "extra_child_cents",
-                    "type": "number",
-                    "label": "Extra Child (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pet_fee_cents",
-                    "type": "number",
-                    "label": "Pet Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "min_nights",
-                    "type": "number",
-                    "label": "Min Nights",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Rates",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:rates",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Rates by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:rates",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Rates",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:rates",
-                                "titleField": "rate_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "guests",
-            "title": "Guests",
-            "icon": "Compass",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"guests\" in FL-061 · Caravan Park & Campsite Reservations.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Guests",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-061-caravan-park-reservations-app",
-                    "table": "guests",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "guest_code": "guest_code",
-                        "external_ref_id": "external_ref_id",
-                        "full_name": "full_name",
-                        "email": "email",
-                        "phone": "phone",
-                        "vehicle_rego": "vehicle_rego",
-                        "rig_type": "rig_type",
-                        "rig_length_cm": "rig_length_cm",
-                        "rig_width_cm": "rig_width_cm",
-                        "has_pets": "has_pets",
-                        "needs_power": "needs_power",
-                        "photo_url": "photo_url",
-                        "internal_staff_notes": "internal_staff_notes",
-                        "owner_user_id": "owner_user_id",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-061 · Caravan Park & Campsite Reservations application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Guests",
-                    "description": "Read-only reporting view bound to SQLite table \"guests\" in FL-061 · Caravan Park & Campsite Reservations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "guest_code",
-                    "type": "short_text",
-                    "label": "Guest Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "external_ref_id",
-                    "type": "short_text",
-                    "label": "External Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "full_name",
-                    "type": "short_text",
-                    "label": "Full Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "email",
-                    "type": "email",
-                    "label": "Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "phone",
-                    "type": "phone",
-                    "label": "Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "vehicle_rego",
-                    "type": "short_text",
-                    "label": "Vehicle Rego",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "rig_type",
-                    "type": "short_text",
-                    "label": "Rig Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "rig_length_cm",
-                    "type": "number",
-                    "label": "Rig Length Cm",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "rig_width_cm",
-                    "type": "number",
-                    "label": "Rig Width Cm",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "has_pets",
-                    "type": "number",
-                    "label": "Has Pets",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "needs_power",
-                    "type": "number",
-                    "label": "Needs Power",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "photo_url",
-                    "type": "url",
-                    "label": "Photo URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_staff_notes",
-                    "type": "long_text",
-                    "label": "Internal Staff Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Guests",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:guests",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Guests by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:guests",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Guests",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:guests",
-                                "titleField": "full_name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "bookings",
-            "title": "Bookings",
-            "icon": "Compass",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"bookings\" in FL-061 · Caravan Park & Campsite Reservations.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Bookings",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-061-caravan-park-reservations-app",
-                    "table": "bookings",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "booking_number": "booking_number",
-                        "site_id": "site_id",
-                        "guest_id": "guest_id",
-                        "rate_id": "rate_id",
-                        "check_in_date": "check_in_date",
-                        "check_out_date": "check_out_date",
-                        "nights": "nights",
-                        "adults": "adults",
-                        "children": "children",
-                        "pets": "pets",
-                        "rig_type": "rig_type",
-                        "rig_length_cm": "rig_length_cm",
-                        "rig_width_cm": "rig_width_cm",
-                        "needs_power": "needs_power",
-                        "site_code_snapshot": "site_code_snapshot",
-                        "guest_name_snapshot": "guest_name_snapshot",
-                        "nightly_rate_cents_snapshot": "nightly_rate_cents_snapshot",
-                        "extras_cents_snapshot": "extras_cents_snapshot",
-                        "subtotal_cents": "subtotal_cents",
-                        "gst_cents": "gst_cents",
-                        "total_cents": "total_cents",
-                        "deposit_due_cents": "deposit_due_cents",
-                        "paid_cents": "paid_cents",
-                        "status": "status",
-                        "checked_in_at": "checked_in_at",
-                        "checked_out_at": "checked_out_at",
-                        "cancelled_at": "cancelled_at",
-                        "cancel_reason": "cancel_reason",
-                        "guest_notes": "guest_notes",
-                        "internal_staff_notes": "internal_staff_notes",
-                        "linked_booking_id": "linked_booking_id",
-                        "gate_code_issued": "gate_code_issued"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-061 · Caravan Park & Campsite Reservations application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Bookings",
-                    "description": "Read-only reporting view bound to SQLite table \"bookings\" in FL-061 · Caravan Park & Campsite Reservations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "booking_number",
-                    "type": "short_text",
-                    "label": "Booking Number",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "site_id",
-                    "type": "linked_record",
-                    "label": "Site",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:sites",
-                        "displayFieldIds": [
-                            "site_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "guest_id",
-                    "type": "linked_record",
-                    "label": "Guest",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:guests",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "rate_id",
-                    "type": "linked_record",
-                    "label": "Rate",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:rates",
-                        "displayFieldIds": [
-                            "rate_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "check_in_date",
-                    "type": "date",
-                    "label": "Check In Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "check_out_date",
-                    "type": "date",
-                    "label": "Check Out Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "nights",
-                    "type": "number",
-                    "label": "Nights",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "adults",
-                    "type": "number",
-                    "label": "Adults",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "children",
-                    "type": "number",
-                    "label": "Children",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pets",
-                    "type": "number",
-                    "label": "Pets",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "rig_type",
-                    "type": "short_text",
-                    "label": "Rig Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "rig_length_cm",
-                    "type": "number",
-                    "label": "Rig Length Cm",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "rig_width_cm",
-                    "type": "number",
-                    "label": "Rig Width Cm",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "needs_power",
-                    "type": "number",
-                    "label": "Needs Power",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "site_code_snapshot",
-                    "type": "short_text",
-                    "label": "Site Code Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "guest_name_snapshot",
-                    "type": "short_text",
-                    "label": "Guest Name Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "nightly_rate_cents_snapshot",
-                    "type": "number",
-                    "label": "Nightly Rate (Cents) Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "extras_cents_snapshot",
-                    "type": "number",
-                    "label": "Extras (Cents) Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "subtotal_cents",
-                    "type": "number",
-                    "label": "Subtotal (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "gst_cents",
-                    "type": "number",
-                    "label": "GST (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "total_cents",
-                    "type": "number",
-                    "label": "Total (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "deposit_due_cents",
-                    "type": "number",
-                    "label": "Deposit Due (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_cents",
-                    "type": "number",
-                    "label": "Paid (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "checked_in_at",
-                    "type": "short_text",
-                    "label": "Checked In At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "checked_out_at",
-                    "type": "short_text",
-                    "label": "Checked Out At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancelled_at",
-                    "type": "short_text",
-                    "label": "Cancelled At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancel_reason",
-                    "type": "long_text",
-                    "label": "Cancel Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "guest_notes",
-                    "type": "long_text",
-                    "label": "Guest Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_staff_notes",
-                    "type": "long_text",
-                    "label": "Internal Staff Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "linked_booking_id",
-                    "type": "short_text",
-                    "label": "Linked Booking",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "gate_code_issued",
-                    "type": "number",
-                    "label": "Gate Code Issued",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Bookings",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:bookings",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Bookings by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:bookings",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Bookings",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:bookings",
-                                "titleField": "booking_number",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "requests",
-            "title": "Requests",
-            "icon": "Compass",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"requests\" in FL-061 · Caravan Park & Campsite Reservations.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Requests",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-061-caravan-park-reservations-app",
-                    "table": "requests",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "booking_id": "booking_id",
-                        "guest_id": "guest_id",
-                        "requested_site_id": "requested_site_id",
-                        "adjacent_to_booking_id": "adjacent_to_booking_id",
-                        "request_type": "request_type",
-                        "notes": "notes",
-                        "status": "status",
-                        "staff_response": "staff_response"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-061 · Caravan Park & Campsite Reservations application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Requests",
-                    "description": "Read-only reporting view bound to SQLite table \"requests\" in FL-061 · Caravan Park & Campsite Reservations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "booking_id",
-                    "type": "linked_record",
-                    "label": "Booking",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:bookings",
-                        "displayFieldIds": [
-                            "booking_number",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "guest_id",
-                    "type": "linked_record",
-                    "label": "Guest",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:guests",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "requested_site_id",
-                    "type": "short_text",
-                    "label": "Requested Site",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "adjacent_to_booking_id",
-                    "type": "short_text",
-                    "label": "Adjacent To Booking",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "request_type",
-                    "type": "short_text",
-                    "label": "Request Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "staff_response",
-                    "type": "short_text",
-                    "label": "Staff Response",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Requests",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:requests",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Requests by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:requests",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Requests",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:requests",
-                                "titleField": "request_type",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "balances",
-            "title": "Balances",
-            "icon": "Compass",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"balances\" in FL-061 · Caravan Park & Campsite Reservations.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Balances",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-061-caravan-park-reservations-app",
-                    "table": "balances",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "booking_id": "booking_id",
-                        "guest_id": "guest_id",
-                        "entry_type": "entry_type",
-                        "description": "description",
-                        "amount_cents": "amount_cents",
-                        "payment_method": "payment_method",
-                        "payment_ref": "payment_ref",
-                        "status": "status",
-                        "void_reason": "void_reason",
-                        "recorded_by": "recorded_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-061 · Caravan Park & Campsite Reservations application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Balances",
-                    "description": "Read-only reporting view bound to SQLite table \"balances\" in FL-061 · Caravan Park & Campsite Reservations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "booking_id",
-                    "type": "linked_record",
-                    "label": "Booking",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:bookings",
-                        "displayFieldIds": [
-                            "booking_number",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "guest_id",
-                    "type": "linked_record",
-                    "label": "Guest",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:guests",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "entry_type",
-                    "type": "short_text",
-                    "label": "Entry Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "description",
-                    "type": "long_text",
-                    "label": "Description",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_method",
-                    "type": "short_text",
-                    "label": "Payment Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_ref",
-                    "type": "short_text",
-                    "label": "Payment Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Balances",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:balances",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Balances by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:balances",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Balances",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:balances",
-                                "titleField": "payment_ref",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-061-caravan-park-reservations-app",
-            "name": "FL-061 · Caravan Park & Campsite Reservations",
-            "description": "Australian caravan park and campsite reservation register featuring an interactive SVG park plan linked to a multi-day occupancy grid, strict caravan/rig length and amenity fit enforcement in PHP and SQLite triggers, seasonal tariffs, guest adjacent-site requests, and printable arrivals sheets with outstanding balances.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-061-caravan-park-reservations-forms",
-            "name": "FL-061 · Caravan Park & Campsite Reservations Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-061 · Caravan Park & Campsite Reservations's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-061-caravan-park-reservations-app",
-                "linkedSoftnAppId": "@packApp:fl-061-caravan-park-reservations-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "sites",
-                    "displayName": "Sites",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "rates",
-                    "displayName": "Rates",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "guests",
-                    "displayName": "Guests",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "bookings",
-                    "displayName": "Bookings",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "requests",
-                    "displayName": "Requests",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "balances",
-                    "displayName": "Balances",
-                    "sortOrder": 5,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_sites",
-                    "kind": "chart",
-                    "name": "Total Sites",
-                    "spec": {
-                        "formId": "@pack:sites",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_sites",
-                    "kind": "chart",
-                    "name": "Sites by Status",
-                    "spec": {
-                        "formId": "@pack:sites",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_rates",
-                    "kind": "chart",
-                    "name": "Total Rates",
-                    "spec": {
-                        "formId": "@pack:rates",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_rates",
-                    "kind": "chart",
-                    "name": "Rates by Status",
-                    "spec": {
-                        "formId": "@pack:rates",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_guests",
-                    "kind": "chart",
-                    "name": "Total Guests",
-                    "spec": {
-                        "formId": "@pack:guests",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_bookings",
-                    "kind": "chart",
-                    "name": "Total Bookings",
-                    "spec": {
-                        "formId": "@pack:bookings",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Sites",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:sites",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Sites by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:sites",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Rates",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:rates",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Rates by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:rates",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Guests",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:guests",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Bookings",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:bookings",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "sites",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "sites",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "rates",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "rates",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "guests",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "guests",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "bookings",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "bookings",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "requests",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "requests",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "balances",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "balances",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "sites",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "sites",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "rates",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "rates",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "guests",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "guests",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "bookings",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "bookings",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "requests",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "requests",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "balances",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "balances",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-061-caravan-park-reservations",
+    "name": "FL-061 · Caravan Park & Campsite Reservations (SoftN + Reports)",
+    "description": "Australian caravan park and campsite reservation register featuring an interactive SVG park plan linked to a multi-day occupancy grid, strict caravan/rig length and amenity fit enforcement in PHP and SQLite triggers, seasonal tariffs, guest adjacent-site requests, and printable arrivals sheets with outstanding balances. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-061",
+      "FL-061",
+      "RV park",
+      "campground bookings",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "sites",
+      "title": "Sites",
+      "icon": "Compass",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"sites\" in FL-061 · Caravan Park & Campsite Reservations.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Sites",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-061-caravan-park-reservations-app",
+          "table": "sites",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "site_code": "site_code",
+            "site_name": "site_name",
+            "zone": "zone",
+            "site_type": "site_type",
+            "max_length_cm": "max_length_cm",
+            "max_width_cm": "max_width_cm",
+            "power_amps": "power_amps",
+            "has_water": "has_water",
+            "has_sullage": "has_sullage",
+            "is_drive_through": "is_drive_through",
+            "pet_friendly": "pet_friendly",
+            "max_guests": "max_guests",
+            "map_x": "map_x",
+            "map_y": "map_y",
+            "adjacent_site_codes": "adjacent_site_codes",
+            "base_nightly_cents": "base_nightly_cents",
+            "internal_maintenance_cost_cents": "internal_maintenance_cost_cents",
+            "internal_site_notes": "internal_site_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-061 · Caravan Park & Campsite Reservations application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Sites",
+          "description": "Read-only reporting view bound to SQLite table \"sites\" in FL-061 · Caravan Park & Campsite Reservations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "site_code",
+          "type": "short_text",
+          "label": "Site Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "site_name",
+          "type": "short_text",
+          "label": "Site Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "zone",
+          "type": "short_text",
+          "label": "Zone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "site_type",
+          "type": "short_text",
+          "label": "Site Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "max_length_cm",
+          "type": "number",
+          "label": "Max Length Cm",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "max_width_cm",
+          "type": "number",
+          "label": "Max Width Cm",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "power_amps",
+          "type": "number",
+          "label": "Power Amps",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "has_water",
+          "type": "number",
+          "label": "Has Water",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "has_sullage",
+          "type": "number",
+          "label": "Has Sullage",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_drive_through",
+          "type": "number",
+          "label": "Is Drive Through",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pet_friendly",
+          "type": "number",
+          "label": "Pet Friendly",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "max_guests",
+          "type": "number",
+          "label": "Max Guests",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "map_x",
+          "type": "number",
+          "label": "Map X",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "map_y",
+          "type": "number",
+          "label": "Map Y",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "adjacent_site_codes",
+          "type": "short_text",
+          "label": "Adjacent Site Codes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "base_nightly_cents",
+          "type": "number",
+          "label": "Base Nightly (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_maintenance_cost_cents",
+          "type": "number",
+          "label": "Internal Maintenance Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_site_notes",
+          "type": "long_text",
+          "label": "Internal Site Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Sites",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:sites",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Sites by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:sites",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Sites",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:sites",
+                "titleField": "site_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "rates",
+      "title": "Rates",
+      "icon": "Compass",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"rates\" in FL-061 · Caravan Park & Campsite Reservations.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Rates",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-061-caravan-park-reservations-app",
+          "table": "rates",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "rate_code": "rate_code",
+            "rate_name": "rate_name",
+            "site_type": "site_type",
+            "season_type": "season_type",
+            "start_date": "start_date",
+            "end_date": "end_date",
+            "nightly_rate_cents": "nightly_rate_cents",
+            "extra_adult_cents": "extra_adult_cents",
+            "extra_child_cents": "extra_child_cents",
+            "pet_fee_cents": "pet_fee_cents",
+            "min_nights": "min_nights",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-061 · Caravan Park & Campsite Reservations application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Rates",
+          "description": "Read-only reporting view bound to SQLite table \"rates\" in FL-061 · Caravan Park & Campsite Reservations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rate_code",
+          "type": "short_text",
+          "label": "Rate Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "rate_name",
+          "type": "short_text",
+          "label": "Rate Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "site_type",
+          "type": "short_text",
+          "label": "Site Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "season_type",
+          "type": "short_text",
+          "label": "Season Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "start_date",
+          "type": "date",
+          "label": "Start Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_date",
+          "type": "date",
+          "label": "End Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "nightly_rate_cents",
+          "type": "number",
+          "label": "Nightly Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "extra_adult_cents",
+          "type": "number",
+          "label": "Extra Adult (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "extra_child_cents",
+          "type": "number",
+          "label": "Extra Child (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pet_fee_cents",
+          "type": "number",
+          "label": "Pet Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "min_nights",
+          "type": "number",
+          "label": "Min Nights",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Rates",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:rates",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Rates by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:rates",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Rates",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:rates",
+                "titleField": "rate_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "guests",
+      "title": "Guests",
+      "icon": "Compass",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"guests\" in FL-061 · Caravan Park & Campsite Reservations.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Guests",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-061-caravan-park-reservations-app",
+          "table": "guests",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "guest_code": "guest_code",
+            "external_ref_id": "external_ref_id",
+            "full_name": "full_name",
+            "email": "email",
+            "phone": "phone",
+            "vehicle_rego": "vehicle_rego",
+            "rig_type": "rig_type",
+            "rig_length_cm": "rig_length_cm",
+            "rig_width_cm": "rig_width_cm",
+            "has_pets": "has_pets",
+            "needs_power": "needs_power",
+            "photo_url": "photo_url",
+            "internal_staff_notes": "internal_staff_notes",
+            "owner_user_id": "owner_user_id",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-061 · Caravan Park & Campsite Reservations application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Guests",
+          "description": "Read-only reporting view bound to SQLite table \"guests\" in FL-061 · Caravan Park & Campsite Reservations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "guest_code",
+          "type": "short_text",
+          "label": "Guest Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "external_ref_id",
+          "type": "short_text",
+          "label": "External Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "full_name",
+          "type": "short_text",
+          "label": "Full Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "email",
+          "type": "email",
+          "label": "Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "phone",
+          "type": "phone",
+          "label": "Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "vehicle_rego",
+          "type": "short_text",
+          "label": "Vehicle Rego",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rig_type",
+          "type": "short_text",
+          "label": "Rig Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rig_length_cm",
+          "type": "number",
+          "label": "Rig Length Cm",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rig_width_cm",
+          "type": "number",
+          "label": "Rig Width Cm",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "has_pets",
+          "type": "number",
+          "label": "Has Pets",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "needs_power",
+          "type": "number",
+          "label": "Needs Power",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "photo_url",
+          "type": "url",
+          "label": "Photo URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_staff_notes",
+          "type": "long_text",
+          "label": "Internal Staff Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Guests",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:guests",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Guests by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:guests",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Guests",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:guests",
+                "titleField": "full_name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "bookings",
+      "title": "Bookings",
+      "icon": "Compass",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"bookings\" in FL-061 · Caravan Park & Campsite Reservations.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Bookings",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-061-caravan-park-reservations-app",
+          "table": "bookings",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "booking_number": "booking_number",
+            "site_id": "site_id",
+            "guest_id": "guest_id",
+            "rate_id": "rate_id",
+            "check_in_date": "check_in_date",
+            "check_out_date": "check_out_date",
+            "nights": "nights",
+            "adults": "adults",
+            "children": "children",
+            "pets": "pets",
+            "rig_type": "rig_type",
+            "rig_length_cm": "rig_length_cm",
+            "rig_width_cm": "rig_width_cm",
+            "needs_power": "needs_power",
+            "site_code_snapshot": "site_code_snapshot",
+            "guest_name_snapshot": "guest_name_snapshot",
+            "nightly_rate_cents_snapshot": "nightly_rate_cents_snapshot",
+            "extras_cents_snapshot": "extras_cents_snapshot",
+            "subtotal_cents": "subtotal_cents",
+            "gst_cents": "gst_cents",
+            "total_cents": "total_cents",
+            "deposit_due_cents": "deposit_due_cents",
+            "paid_cents": "paid_cents",
+            "status": "status",
+            "checked_in_at": "checked_in_at",
+            "checked_out_at": "checked_out_at",
+            "cancelled_at": "cancelled_at",
+            "cancel_reason": "cancel_reason",
+            "guest_notes": "guest_notes",
+            "internal_staff_notes": "internal_staff_notes",
+            "linked_booking_id": "linked_booking_id",
+            "gate_code_issued": "gate_code_issued"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-061 · Caravan Park & Campsite Reservations application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Bookings",
+          "description": "Read-only reporting view bound to SQLite table \"bookings\" in FL-061 · Caravan Park & Campsite Reservations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "booking_number",
+          "type": "short_text",
+          "label": "Booking Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "site_id",
+          "type": "linked_record",
+          "label": "Site",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sites",
+            "displayFieldIds": [
+              "site_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "guest_id",
+          "type": "linked_record",
+          "label": "Guest",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:guests",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "rate_id",
+          "type": "linked_record",
+          "label": "Rate",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:rates",
+            "displayFieldIds": [
+              "rate_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "check_in_date",
+          "type": "date",
+          "label": "Check In Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "check_out_date",
+          "type": "date",
+          "label": "Check Out Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "nights",
+          "type": "number",
+          "label": "Nights",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "adults",
+          "type": "number",
+          "label": "Adults",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "children",
+          "type": "number",
+          "label": "Children",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pets",
+          "type": "number",
+          "label": "Pets",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rig_type",
+          "type": "short_text",
+          "label": "Rig Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rig_length_cm",
+          "type": "number",
+          "label": "Rig Length Cm",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rig_width_cm",
+          "type": "number",
+          "label": "Rig Width Cm",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "needs_power",
+          "type": "number",
+          "label": "Needs Power",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "site_code_snapshot",
+          "type": "short_text",
+          "label": "Site Code Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "guest_name_snapshot",
+          "type": "short_text",
+          "label": "Guest Name Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "nightly_rate_cents_snapshot",
+          "type": "number",
+          "label": "Nightly Rate (Cents) Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "extras_cents_snapshot",
+          "type": "number",
+          "label": "Extras (Cents) Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "subtotal_cents",
+          "type": "number",
+          "label": "Subtotal (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gst_cents",
+          "type": "number",
+          "label": "GST (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_cents",
+          "type": "number",
+          "label": "Total (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "deposit_due_cents",
+          "type": "number",
+          "label": "Deposit Due (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_cents",
+          "type": "number",
+          "label": "Paid (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "checked_in_at",
+          "type": "short_text",
+          "label": "Checked In At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "checked_out_at",
+          "type": "short_text",
+          "label": "Checked Out At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancelled_at",
+          "type": "short_text",
+          "label": "Cancelled At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancel_reason",
+          "type": "long_text",
+          "label": "Cancel Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "guest_notes",
+          "type": "long_text",
+          "label": "Guest Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_staff_notes",
+          "type": "long_text",
+          "label": "Internal Staff Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "linked_booking_id",
+          "type": "short_text",
+          "label": "Linked Booking",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gate_code_issued",
+          "type": "number",
+          "label": "Gate Code Issued",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Bookings",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:bookings",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Bookings by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:bookings",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Bookings",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:bookings",
+                "titleField": "booking_number",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "requests",
+      "title": "Requests",
+      "icon": "Compass",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"requests\" in FL-061 · Caravan Park & Campsite Reservations.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Requests",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-061-caravan-park-reservations-app",
+          "table": "requests",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "booking_id": "booking_id",
+            "guest_id": "guest_id",
+            "requested_site_id": "requested_site_id",
+            "adjacent_to_booking_id": "adjacent_to_booking_id",
+            "request_type": "request_type",
+            "notes": "notes",
+            "status": "status",
+            "staff_response": "staff_response"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-061 · Caravan Park & Campsite Reservations application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Requests",
+          "description": "Read-only reporting view bound to SQLite table \"requests\" in FL-061 · Caravan Park & Campsite Reservations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "booking_id",
+          "type": "linked_record",
+          "label": "Booking",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:bookings",
+            "displayFieldIds": [
+              "booking_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "guest_id",
+          "type": "linked_record",
+          "label": "Guest",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:guests",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "requested_site_id",
+          "type": "short_text",
+          "label": "Requested Site",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "adjacent_to_booking_id",
+          "type": "short_text",
+          "label": "Adjacent To Booking",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "request_type",
+          "type": "short_text",
+          "label": "Request Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "staff_response",
+          "type": "short_text",
+          "label": "Staff Response",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Requests",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:requests",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Requests by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:requests",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Requests",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:requests",
+                "titleField": "request_type",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "balances",
+      "title": "Balances",
+      "icon": "Compass",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"balances\" in FL-061 · Caravan Park & Campsite Reservations.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Balances",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-061-caravan-park-reservations-app",
+          "table": "balances",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "booking_id": "booking_id",
+            "guest_id": "guest_id",
+            "entry_type": "entry_type",
+            "description": "description",
+            "amount_cents": "amount_cents",
+            "payment_method": "payment_method",
+            "payment_ref": "payment_ref",
+            "status": "status",
+            "void_reason": "void_reason",
+            "recorded_by": "recorded_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-061 · Caravan Park & Campsite Reservations application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Balances",
+          "description": "Read-only reporting view bound to SQLite table \"balances\" in FL-061 · Caravan Park & Campsite Reservations. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "booking_id",
+          "type": "linked_record",
+          "label": "Booking",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:bookings",
+            "displayFieldIds": [
+              "booking_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "guest_id",
+          "type": "linked_record",
+          "label": "Guest",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:guests",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "entry_type",
+          "type": "short_text",
+          "label": "Entry Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "description",
+          "type": "long_text",
+          "label": "Description",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_ref",
+          "type": "short_text",
+          "label": "Payment Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Balances",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:balances",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Balances by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:balances",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Balances",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:balances",
+                "titleField": "payment_ref",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-061-caravan-park-reservations-app",
+      "name": "FL-061 · Caravan Park & Campsite Reservations",
+      "description": "Australian caravan park and campsite reservation register featuring an interactive SVG park plan linked to a multi-day occupancy grid, strict caravan/rig length and amenity fit enforcement in PHP and SQLite triggers, seasonal tariffs, guest adjacent-site requests, and printable arrivals sheets with outstanding balances.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-061-caravan-park-reservations-forms",
+      "name": "FL-061 · Caravan Park & Campsite Reservations Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-061 · Caravan Park & Campsite Reservations's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-061-caravan-park-reservations-app",
+        "linkedSoftnAppId": "@packApp:fl-061-caravan-park-reservations-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "sites",
+          "displayName": "Sites",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "rates",
+          "displayName": "Rates",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "guests",
+          "displayName": "Guests",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "bookings",
+          "displayName": "Bookings",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "requests",
+          "displayName": "Requests",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "balances",
+          "displayName": "Balances",
+          "sortOrder": 5,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_sites",
+          "kind": "chart",
+          "name": "Total Sites",
+          "spec": {
+            "formId": "@pack:sites",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_sites",
+          "kind": "chart",
+          "name": "Sites by Status",
+          "spec": {
+            "formId": "@pack:sites",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_rates",
+          "kind": "chart",
+          "name": "Total Rates",
+          "spec": {
+            "formId": "@pack:rates",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_rates",
+          "kind": "chart",
+          "name": "Rates by Status",
+          "spec": {
+            "formId": "@pack:rates",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_guests",
+          "kind": "chart",
+          "name": "Total Guests",
+          "spec": {
+            "formId": "@pack:guests",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_bookings",
+          "kind": "chart",
+          "name": "Total Bookings",
+          "spec": {
+            "formId": "@pack:bookings",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Sites",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:sites",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Sites by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:sites",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Rates",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:rates",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Rates by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:rates",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Guests",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:guests",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Bookings",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:bookings",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "sites",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "sites",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "rates",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "rates",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "guests",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "guests",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "bookings",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "bookings",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "requests",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "requests",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "balances",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "balances",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "sites",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "sites",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "rates",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "rates",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "guests",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "guests",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "bookings",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "bookings",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "requests",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "requests",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "balances",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "balances",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

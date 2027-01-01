@@ -13,11 +13,11 @@
     "health interpreting",
     "naati"
   ],
-  "version": "1.0.2",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-146-interpreter-health-bookings.softn",
-  "softnArchiveSha256": "162e24a98f0a18ccb15596cbd8e88a05914295d6f0da69b8707ddbfa1b7f09d3",
+  "softnArchiveSha256": "348c26b5552b12bb60f98303c82faa8d25f0e91989f398b6beb606562738c10d",
   "softnPackAppId": "fl-146-interpreter-health-bookings-app",
   "formsPackAppId": "fl-146-interpreter-health-bookings-forms",
   "priceCents": 0,

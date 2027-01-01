@@ -11,11 +11,11 @@
     "rv park",
     "campground bookings"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-061-caravan-park-reservations.softn",
-  "softnArchiveSha256": "82c82f0f8d012a382293b8da03ea703b42b38a406683414074cdf7a8e86c8f61",
+  "softnArchiveSha256": "12b177cdee6e62f2bfc780ba9eda8b6cf906a7f2035018483f54e2f957304699",
   "softnPackAppId": "fl-061-caravan-park-reservations-app",
   "formsPackAppId": "fl-061-caravan-park-reservations-forms",
   "priceCents": 0,

@@ -11,11 +11,11 @@
     "employee scheduling",
     "shift exchange"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-231-staff-rostering-swaps.softn",
-  "softnArchiveSha256": "5e69d099f5b2f71f0c64831d222ade388bd1e5d03e495f8064bec4778598f860",
+  "softnArchiveSha256": "0dbe8d992a4b8cac65e7f21b72368599485f5deaebf2fa43af9a927d14b869e4",
   "softnPackAppId": "fl-231-staff-rostering-swaps-app",
   "formsPackAppId": "fl-231-staff-rostering-swaps-forms",
   "priceCents": 0,
