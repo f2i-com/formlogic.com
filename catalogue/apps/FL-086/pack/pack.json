@@ -11,11 +11,11 @@
     "jeweller",
     "ring resizing"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-086-jewellery-repairs-valuables.softn",
-  "softnArchiveSha256": "7e2d1481b47e31ced8924c44345f2d027b82f9bf4a92c86b5f1ed29df68326a0",
+  "softnArchiveSha256": "b575bfb17fa60d2f46a4f03e36e6a1411deb10f5ff2a86ed07e60490e934bc57",
   "softnPackAppId": "fl-086-jewellery-repairs-valuables-app",
   "formsPackAppId": "fl-086-jewellery-repairs-valuables-forms",
   "priceCents": 0,

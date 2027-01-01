@@ -14,11 +14,11 @@
     "robotics",
     "stem"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-170-school-resource-kits.softn",
-  "softnArchiveSha256": "67e0fe12d73b5901b37a792f36faa270bb2ab48f5a829c3c4b47efef27416a92",
+  "softnArchiveSha256": "2ac2c9debc14fdf431ff3edcb3101095066e5b72746aeb2c81bd9183852f7d5a",
   "softnPackAppId": "fl-170-school-resource-kits-app",
   "formsPackAppId": "fl-170-school-resource-kits-forms",
   "priceCents": 0,

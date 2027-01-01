@@ -13,11 +13,11 @@
     "pet care",
     "aokie"
   ],
-  "version": "1.2.0",
+  "version": "1.3.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "dog-walking.softn",
-  "softnArchiveSha256": "1e7650c354cc24a0492fc04febba9b43b7b657793ce5768fe9029fc240cd89aa",
+  "softnArchiveSha256": "6a88412efdf7e6e8b599eed8a5a355fe2f563d899f985fa02283f13c17d2ead4",
   "softnPackAppId": "dog-walking-app",
   "formsPackAppId": "dog-walking-forms",
   "priceCents": 0,
