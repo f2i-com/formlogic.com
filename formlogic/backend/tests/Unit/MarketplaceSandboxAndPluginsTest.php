@@ -207,7 +207,7 @@ final class MarketplaceSandboxAndPluginsTest extends TestCase
         self::assertStringContainsString('fl-demo:failed', $html['body']);
         self::assertStringContainsString('<meta name="formlogic-preview" content="sandbox">', $html['body']);
         self::assertStringContainsString('"softn:api"', $html['body']);
-        self::assertStringContainsString('["if-match","idempotency-key"]', $html['body']);
+        self::assertStringContainsString('["if-match","idempotency-key","x-local-day"]', $html['body']);
         self::assertStringContainsString('query:api.query,headers:headers,body:body', $html['body']);
         self::assertStringContainsString('__fl_softn_api.mjs', $html['body']);
 

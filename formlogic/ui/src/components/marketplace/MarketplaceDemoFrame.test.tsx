@@ -54,6 +54,18 @@ afterEach(() => {
 });
 
 describe('MarketplaceDemoFrame lifecycle', () => {
+  it('opens the frame with the day it is here, and keeps it when the page is drawn again after midnight', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date(2027, 0, 2, 23, 59));
+    vi.spyOn(api, 'startMarketplaceDemo').mockResolvedValue({ data: session() });
+    await mount(slug, true);
+    const opened = `/api/packs/catalog/${slug}/demo/frame/first/?day=2027-01-02`;
+    expect(host.querySelector('iframe')?.getAttribute('src')).toContain(opened);
+    vi.setSystemTime(new Date(2027, 0, 3, 0, 1));
+    await mount(slug, true);
+    expect(host.querySelector('iframe')?.getAttribute('src')).toContain(opened);
+  });
+
   it('keeps preview colours in the current viewer without replacing the frame or writing to session storage', async () => {
     const start = vi.spyOn(api, 'startMarketplaceDemo').mockResolvedValue({ data: session() });
     const apply = vi.fn().mockResolvedValue(true);

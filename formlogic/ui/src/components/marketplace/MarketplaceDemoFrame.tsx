@@ -4,7 +4,7 @@ import { PreviewViewport } from './PreviewViewport';
 import { ArrowUpRight, ArrowLeftRight, Minimize2, Maximize2, Ellipsis, PanelRightClose, PanelRightOpen, X, ChevronDown, Palette, Lock, Monitor, Play, RefreshCw, ShieldCheck, Smartphone, Sparkles, Database } from 'lucide-react';
 import { Button } from '../ui/Button';
 import { resolveFileUrl, type MarketplaceDemoSession } from '../../lib/api';
-import { sandboxSession, type SandboxIssue } from '../../lib/demoSandboxSession';
+import { sandboxFramePath, sandboxSession, type SandboxIssue } from '../../lib/demoSandboxSession';
 import { currentSessionGeneration, subscribeSessionGeneration } from '../../lib/sessionGeneration';
 import { measurePilot } from '../../lib/pilotMetrics';
 import { subscribeDemoDesign, type DemoDesignPreview } from '../../lib/demoDesign';
@@ -172,7 +172,7 @@ function SandboxViewer({ session, name, busy, reload, replace, fullScreen, exit,
         <iframe
           ref={frame}
           title={name + ' live sandbox'}
-          src={resolveFileUrl(session.framePath)}
+          src={resolveFileUrl(sandboxFramePath(session))}
           onLoad={session.frameSignal === 1 ? undefined : () => measurePilot('sandbox_ready', session.slug)}
           sandbox="allow-scripts allow-forms"
           referrerPolicy="no-referrer"

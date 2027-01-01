@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace FormLogic\Services;
 
+use FormLogic\Database\SqliteSnapshot;
 use FormLogic\Middleware\SecurityHeadersMiddleware;
 use InvalidArgumentException;
 use RuntimeException;
@@ -32,6 +33,8 @@ class MarketplaceSandboxService
 {
     public const SESSION_TTL_SECONDS = 1800;
     private const MAX_SESSIONS = 200;
+    /** How long a preview waits for another visitor's to make the sample of the day. */
+    private const DAY_SAMPLE_WAIT_SECONDS = 15;
     /** Sessions one address holds at once: a busy office's, and a tenth of all there are. */
     private const MAX_SESSIONS_PER_ADDRESS = 20;
     /**
@@ -365,6 +368,29 @@ HTML;
                 'bodyBase64' => base64_encode(json_encode((object) $input, JSON_THROW_ON_ERROR)),
             ] + $address, $ownerIdentity);
         };
+        // The day the sample is about: a later day's visitors get one of their own (bringToDay).
+        file_put_contents($this->templateState($demoAppId) . '-day', gmdate('Y-m-d'));
+        $status = $this->fillWithSample($demoAppId, $send, $plan, $businessName);
+        if ($required && $status === 'ready' && !$plan->sessionSample) {
+            $snapshot = $this->templateState($demoAppId) . '-' . bin2hex(random_bytes(8)) . '.sqlite';
+            try {
+                $this->native->snapshotDatabase($demoAppId, $snapshot);
+                $plan->verifyRows($snapshot);
+            } finally {
+                if (is_file($snapshot)) unlink($snapshot);
+            }
+        }
+        return $status;
+    }
+
+    /**
+     * Set an app up and load its sample, by the calls its own first page makes.
+     *
+     * @param callable(string, array<string, mixed>=): array<string, mixed> $send
+     */
+    private function fillWithSample(string $demoAppId, callable $send, MarketplaceDemoPlan $plan, string $businessName): string
+    {
+        $required = $plan->seed === 'required';
         try {
             $setup = $send($plan->setupPath, $plan->setup($businessName));
             if ($plan->wizardSample || $plan->setupPath === '/api/demo/load') {
@@ -380,15 +406,6 @@ HTML;
             }
             if (!$required && in_array($sample['status'] ?? 0, [404,405], true)) return 'unsupported';
             $this->checkSeedReply($sample, 'sample', $required);
-            if ($required) {
-                $snapshot = $this->templateState($demoAppId) . '-' . bin2hex(random_bytes(8)) . '.sqlite';
-                try {
-                    $this->native->snapshotDatabase($demoAppId, $snapshot);
-                    $plan->verifyRows($snapshot);
-                } finally {
-                    if (is_file($snapshot)) unlink($snapshot);
-                }
-            }
             return 'ready';
         } catch (\Throwable $e) {
             if ($required) throw $e;
@@ -396,6 +413,118 @@ HTML;
             $reason = $e instanceof MarketplaceDemoFailure ? $e->reason : 'failed';
             $this->recordDemoFailure($demoAppId, $reason);
             return $reason === 'sample' ? 'partial' : 'failed';
+        }
+    }
+
+    /**
+     * The day it is where the visitor is, as their page says it. No clock is more than a day away
+     * from the server's (UTC); anything else said is not a day, and the server's own is taken.
+     */
+    private static function visitorDay(?string $said): string
+    {
+        $now = time();
+        $days = array_map(static fn(int $away): string => gmdate('Y-m-d', $now + $away * 86400), [-1, 0, 1]);
+        return in_array($said, $days, true) ? $said : $days[1];
+    }
+
+    /**
+     * Give a visitor's new copy the sample of the day it is for them. An app's sample is about
+     * today: what is due, booked or out on the road now. The template is filled once, so its day
+     * soon was last week's, and in an Australian morning it was yesterday from the start.
+     *
+     * Done once in a copy's life, before its page asks for anything, so what the visitor changed
+     * stays when the frame loads again. Without a sample of the day the copy keeps the template's.
+     *
+     * @param array{demoAppId: string, dir: string, ...} $session
+     * @param array<string, mixed> $catalog
+     */
+    private function bringToDay(array $session, array $catalog, ?string $said, string $publicOrigin): void
+    {
+        if (empty($catalog['_bundledSoftnPack'])) return;
+        $lock = @fopen($session['dir'] . '/day.lock', 'c');
+        if (!$lock) return;
+        try {
+            flock($lock, LOCK_EX);
+            $file = $session['dir'] . '/meta.json';
+            $meta = json_decode((string) @file_get_contents($file), true);
+            if (!is_array($meta) || isset($meta['day'])) return;
+            $day = self::visitorDay($said);
+            try {
+                $sample = $this->sampleOfDay($session['demoAppId'], $catalog, $day, $publicOrigin);
+                if ($sample !== null) {
+                    $database = $session['dir'] . '/private/data/application.sqlite';
+                    foreach (['-wal', '-shm'] as $part) {
+                        if (is_file($database . $part)) unlink($database . $part);
+                    }
+                    if (!copy($sample, $database . '.new') || !rename($database . '.new', $database)) {
+                        throw new MarketplaceDemoFailure('copy');
+                    }
+                }
+            } catch (\Throwable $e) {
+                $this->recordDemoFailure($session['demoAppId'], $e instanceof MarketplaceDemoFailure ? $e->reason : 'day');
+            }
+            file_put_contents($file, json_encode(['day' => $day] + $meta, JSON_THROW_ON_ERROR), LOCK_EX);
+        } finally {
+            flock($lock, LOCK_UN);
+            fclose($lock);
+        }
+    }
+
+    /**
+     * A database filled with the app's sample as of $day, made by its first visitor of that day and
+     * copied for the rest. Null when the template's own is of that day, or it has no sample.
+     *
+     * Kept by the server's day as well as the visitor's: an app that counts by the server's clock
+     * is a day further once that turns, while it is still the same day for the visitor.
+     *
+     * @param array<string, mixed> $catalog
+     */
+    private function sampleOfDay(string $demoAppId, array $catalog, string $day, string $publicOrigin): ?string
+    {
+        $state = $this->templateState($demoAppId);
+        $serverDay = gmdate('Y-m-d');
+        if (!is_file($state) || trim((string) file_get_contents($state)) !== 'ready') return null;
+        if ($day === $serverDay && is_file($state . '-day') && trim((string) file_get_contents($state . '-day')) === $day) return null;
+        $plan = MarketplaceDemoPlan::fromPack((string) $catalog['slug'], $catalog['_archivePath'] ?? null);
+        if ($plan->seed === 'empty') return null;
+
+        $sample = $state . '-' . $day . '-' . $serverDay . '.sqlite';
+        if (is_file($sample)) return $sample;
+        $lock = fopen($state . '-day.lock', 'c');
+        if (!$lock) return null;
+        for ($until = microtime(true) + self::DAY_SAMPLE_WAIT_SECONDS; !flock($lock, LOCK_EX | LOCK_NB); usleep(100000)) {
+            if (microtime(true) >= $until) {
+                fclose($lock);
+                return null;
+            }
+        }
+        // Named as a visitor's copy, so that one left by a stopped request is cleared as they are.
+        $work = $this->sessionDir('sbx' . bin2hex(random_bytes(12)));
+        try {
+            clearstatcache(true, $sample);
+            if (is_file($sample)) return $sample;
+            if (is_file($sample . '.new')) unlink($sample . '.new');
+            $this->ensureDir($work . '/private/data');
+            $this->native->ownedBy($demoAppId, self::DEMO_OWNER);
+            $address = NativeAppService::containerAddress($publicOrigin);
+            $send = fn(string $path, array $input = [], string $method = 'POST'): array => $this->native->sandboxContainerRequest($demoAppId, $work . '/private/data', [
+                'method' => $method, 'path' => $path, 'query' => '',
+                'headers' => $method === 'GET' ? [['x-local-day', $day]] : [['content-type', 'application/json'], ['x-local-day', $day]],
+                'bodyBase64' => $method === 'GET' ? '' : base64_encode(json_encode((object) $input, JSON_THROW_ON_ERROR)),
+            ] + $address, self::guestOwner($demoAppId));
+            $name = (string) ($catalog['name'] ?? $catalog['slug']);
+            if ($this->fillWithSample($demoAppId, $send, $plan, $name) !== 'ready') return null;
+            if ($plan->sessionSample) $this->checkSeedReply($send('/api/demo/load'), 'sample', true);
+            // Its owner joins the team here, as in the template (openTemplate).
+            $send('/api/team', [], 'GET');
+            (new SqliteSnapshot())->snapshot($work . '/private/data/application.sqlite', $sample . '.new');
+            $plan->verifyRows($sample . '.new');
+            return rename($sample . '.new', $sample) ? $sample : null;
+        } finally {
+            if (is_file($sample . '.new')) unlink($sample . '.new');
+            $this->removeDirRecursive($work);
+            flock($lock, LOCK_UN);
+            fclose($lock);
         }
     }
 
@@ -575,6 +704,12 @@ HTML;
             }
         }
         $this->seedSandboxDatabase($session['demoAppId'], $dataDir, $catalog);
+        // The frame loads again after this, and brings the fresh copy to the visitor's day.
+        $meta = json_decode((string) @file_get_contents($sessionDir . '/meta.json'), true);
+        if (is_array($meta) && isset($meta['day'])) {
+            unset($meta['day']);
+            file_put_contents($sessionDir . '/meta.json', json_encode($meta, JSON_THROW_ON_ERROR), LOCK_EX);
+        }
         return [
             'reset' => true,
             'expiresAt' => gmdate('c', $session['expiresAt']),
@@ -583,11 +718,12 @@ HTML;
 
     /**
      * Render a page or safe public asset inside the opaque-origin marketplace sandbox iframe.
+     * $day is the visitor's own, as the page that holds the frame says it (YYYY-MM-DD).
      *
      * @param array<string, mixed> $catalog
      * @return array{status: int, contentType: string, body: string, isHtml: bool}
      */
-    public function renderFrame(array $catalog, string $token, string $subPath, string $publicOrigin): array
+    public function renderFrame(array $catalog, string $token, string $subPath, string $publicOrigin, ?string $day = null): array
     {
         $session = $this->verifySession($catalog, $token);
         $demoAppId = $session['demoAppId'];
@@ -610,6 +746,10 @@ HTML;
                 'body' => $this->buildSoftnApiShimModule($publicOrigin, $slug, $token),
                 'isHtml' => false,
             ];
+        }
+
+        if ($cleanPath === '' || $cleanPath === 'index.html') {
+            $this->bringToDay($session, $catalog, $day, $publicOrigin);
         }
 
         // Mode A: Classic `.ui` + `.logic` — 100% server-side DOM rendering (zero source sent!)
@@ -1287,7 +1427,8 @@ JS;
                 // Keep stale-edit and duplicate-submit protection on the app request.
                 // Never forward browser cookies or credentials to the demo container.
                 . 'var src=new Headers(opts.headers!==undefined?opts.headers:input&&input.headers||{});var headers={};'
-                . 'for(var name of ["if-match","idempotency-key"]){if(src.has(name))headers[name]=src.get(name);}'
+                // The day it is for the visitor goes with every request, as an installed app's page sends it.
+                . 'for(var name of ["if-match","idempotency-key","x-local-day"]){if(src.has(name))headers[name]=src.get(name);}'
                 . 'var body=opts.body!==undefined?opts.body:null;'
                 . 'return origFetch(REQ,{method:"POST",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:JSON.stringify({token:TOK,method:method,path:api.path,query:api.query,headers:headers,body:body})});'
                 . '};'
@@ -1861,6 +2002,10 @@ JS;
                 $used[] = is_file($dir . $file) ? (int) @filemtime($dir . $file) : 0;
             }
             $active[$dir] = ['visitor' => $meta['visitor'] ?? null, 'usedAt' => max($used)];
+        }
+        // A day's samples (sampleOfDay) are of no use once it is over everywhere.
+        foreach (glob($this->sandboxRoot . '/template-*.sqlite') ?: [] as $sample) {
+            if ((int) @filemtime($sample) < $now - 2 * 86400) @unlink($sample);
         }
         return $active;
     }

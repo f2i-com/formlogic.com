@@ -49,6 +49,22 @@ export function readStoredSandboxSession(slug: string): StoredSession | null {
   return null;
 }
 
+/**
+ * Where the preview's frame opens, with the day it is here: the sample in it is about today, and the
+ * server's clock (UTC) is on another day for part of each one. One session keeps the day it opened
+ * with, so a page that is drawn again after midnight doesn't load the frame, and its work, anew.
+ */
+const openedOn = new Map<string, string>();
+export function sandboxFramePath(session: MarketplaceDemoSession): string {
+  let day = openedOn.get(session.token);
+  if (!day) {
+    const now = new Date();
+    day = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map(part => String(part).padStart(2, '0')).join('-');
+    openedOn.set(session.token, day);
+  }
+  return `${session.framePath}?day=${day}`;
+}
+
 export function writeStoredSandboxSession(slug: string, session: StoredSession | null): void {
   const stored = validSession(slug, session) ? { ...session, verifiedAt: session.verifiedAt ?? Date.now() } : null;
   if (stored) memory.set(slug, stored);
