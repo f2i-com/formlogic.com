@@ -15,11 +15,11 @@
     "setup sheet",
     "packing list"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-197-photo-booth-hire.softn",
-  "softnArchiveSha256": "4a4dbf5d9d253efe3525e6a1c49e5f7323b666b64fe958396c7ad47d80e864ad",
+  "softnArchiveSha256": "db61d1203d44fcf7b851300ec759c88f4de932cb141a54687e98c65cff3e1b20",
   "softnPackAppId": "fl-197-photo-booth-hire-app",
   "formsPackAppId": "fl-197-photo-booth-hire-forms",
   "priceCents": 0,

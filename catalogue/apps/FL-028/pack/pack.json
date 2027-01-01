@@ -11,11 +11,11 @@
     "snag list",
     "punch list"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-028-construction-handover.softn",
-  "softnArchiveSha256": "f235a77ab79ed028d585e86ecf191e75efcf79ca26b4c37148cd4839de26bb0f",
+  "softnArchiveSha256": "172ecd45d528660d40f740cff340d15d3f440ea28b46d637837cc924e83f50f7",
   "softnPackAppId": "fl-028-construction-handover-app",
   "formsPackAppId": "fl-028-construction-handover-forms",
   "priceCents": 0,

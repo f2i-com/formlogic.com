@@ -1,2189 +1,2189 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-028-construction-handover",
-        "name": "FL-028 · Construction Handover & Defect Closure (SoftN + Reports)",
-        "description": "Australian construction handover and snag closure manager with interactive room plan defect pins, trade assignments and rectification proof, reviewer reopen workflows that strictly block premature clean completion reports, separated outstanding vs accepted handover packs, sealed SHA-256 Practical Completion certificates, and pure-PHP CSV exports. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-028",
-            "FL-028",
-            "snag list",
-            "punch list",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "trades",
-            "title": "Trades",
-            "icon": "ClipboardCheck",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"trades\" in FL-028 · Construction Handover & Defect Closure.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Trades",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-028-construction-handover-app",
-                    "table": "trades",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "trade_code": "trade_code",
-                        "trade_category": "trade_category",
-                        "company_name": "company_name",
-                        "contact_name": "contact_name",
-                        "phone": "phone",
-                        "email": "email",
-                        "licence_ref": "licence_ref",
-                        "notes": "notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-028 · Construction Handover & Defect Closure application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Trades",
-                    "description": "Read-only reporting view bound to SQLite table \"trades\" in FL-028 · Construction Handover & Defect Closure. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "trade_code",
-                    "type": "short_text",
-                    "label": "Trade Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "trade_category",
-                    "type": "short_text",
-                    "label": "Trade Category",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "company_name",
-                    "type": "short_text",
-                    "label": "Company Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_name",
-                    "type": "short_text",
-                    "label": "Contact Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "phone",
-                    "type": "phone",
-                    "label": "Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "email",
-                    "type": "email",
-                    "label": "Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "licence_ref",
-                    "type": "short_text",
-                    "label": "Licence Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Trades",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:trades",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Trades by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:trades",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Trades",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:trades",
-                                "titleField": "trade_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "properties",
-            "title": "Properties",
-            "icon": "ClipboardCheck",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"properties\" in FL-028 · Construction Handover & Defect Closure.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Properties",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-028-construction-handover-app",
-                    "table": "properties",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "property_code": "property_code",
-                        "project_name": "project_name",
-                        "lot_or_address": "lot_or_address",
-                        "suburb": "suburb",
-                        "state_code": "state_code",
-                        "postcode": "postcode",
-                        "client_name": "client_name",
-                        "client_email": "client_email",
-                        "owner_user_id": "owner_user_id",
-                        "builder_supervisor": "builder_supervisor",
-                        "contract_ref": "contract_ref",
-                        "handover_target_date": "handover_target_date",
-                        "defect_liability_days": "defect_liability_days",
-                        "retention_held_cents": "retention_held_cents",
-                        "notes": "notes",
-                        "status": "status",
-                        "clean_completion_issued_at": "clean_completion_issued_at",
-                        "clean_completion_snapshot_json": "clean_completion_snapshot_json",
-                        "oc_cert_ref": "oc_cert_ref",
-                        "warranty_cert_ref": "warranty_cert_ref"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-028 · Construction Handover & Defect Closure application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Properties",
-                    "description": "Read-only reporting view bound to SQLite table \"properties\" in FL-028 · Construction Handover & Defect Closure. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "property_code",
-                    "type": "short_text",
-                    "label": "Property Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "project_name",
-                    "type": "short_text",
-                    "label": "Project Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "lot_or_address",
-                    "type": "long_text",
-                    "label": "Lot Or Address",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "suburb",
-                    "type": "short_text",
-                    "label": "Suburb",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "state_code",
-                    "type": "short_text",
-                    "label": "State Code",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "postcode",
-                    "type": "short_text",
-                    "label": "Postcode",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "client_name",
-                    "type": "short_text",
-                    "label": "Client Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "client_email",
-                    "type": "email",
-                    "label": "Client Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "builder_supervisor",
-                    "type": "short_text",
-                    "label": "Builder Supervisor",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contract_ref",
-                    "type": "short_text",
-                    "label": "Contract Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "handover_target_date",
-                    "type": "date",
-                    "label": "Handover Target Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "defect_liability_days",
-                    "type": "number",
-                    "label": "Defect Liability Days",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "retention_held_cents",
-                    "type": "number",
-                    "label": "Retention Held (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "clean_completion_issued_at",
-                    "type": "short_text",
-                    "label": "Clean Completion Issued At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "clean_completion_snapshot_json",
-                    "type": "long_text",
-                    "label": "Clean Completion Snapshot Json",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "oc_cert_ref",
-                    "type": "short_text",
-                    "label": "Oc Cert Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "warranty_cert_ref",
-                    "type": "short_text",
-                    "label": "Warranty Cert Ref",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Properties",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:properties",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Properties by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:properties",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Properties",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:properties",
-                                "titleField": "property_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "rooms",
-            "title": "Rooms",
-            "icon": "ClipboardCheck",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"rooms\" in FL-028 · Construction Handover & Defect Closure.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Rooms",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-028-construction-handover-app",
-                    "table": "rooms",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "property_id": "property_id",
-                        "room_code": "room_code",
-                        "room_name": "room_name",
-                        "floor_level": "floor_level",
-                        "room_type": "room_type",
-                        "plan_width_m": "plan_width_m",
-                        "plan_depth_m": "plan_depth_m",
-                        "plan_x": "plan_x",
-                        "plan_y": "plan_y",
-                        "plan_w": "plan_w",
-                        "plan_h": "plan_h",
-                        "checklist_notes": "checklist_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-028 · Construction Handover & Defect Closure application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Rooms",
-                    "description": "Read-only reporting view bound to SQLite table \"rooms\" in FL-028 · Construction Handover & Defect Closure. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "property_id",
-                    "type": "linked_record",
-                    "label": "Property",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:properties",
-                        "displayFieldIds": [
-                            "property_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "room_code",
-                    "type": "short_text",
-                    "label": "Room Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "room_name",
-                    "type": "short_text",
-                    "label": "Room Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "floor_level",
-                    "type": "short_text",
-                    "label": "Floor Level",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "room_type",
-                    "type": "short_text",
-                    "label": "Room Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "plan_width_m",
-                    "type": "short_text",
-                    "label": "Plan Width M",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "plan_depth_m",
-                    "type": "short_text",
-                    "label": "Plan Depth M",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "plan_x",
-                    "type": "number",
-                    "label": "Plan X",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "plan_y",
-                    "type": "number",
-                    "label": "Plan Y",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "plan_w",
-                    "type": "number",
-                    "label": "Plan W",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "plan_h",
-                    "type": "number",
-                    "label": "Plan H",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "checklist_notes",
-                    "type": "long_text",
-                    "label": "Checklist Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Rooms",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:rooms",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Rooms by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:rooms",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Rooms",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:rooms",
-                                "titleField": "room_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "defects",
-            "title": "Defects",
-            "icon": "ClipboardCheck",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"defects\" in FL-028 · Construction Handover & Defect Closure.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Defects",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-028-construction-handover-app",
-                    "table": "defects",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "defect_no": "defect_no",
-                        "property_id": "property_id",
-                        "room_id": "room_id",
-                        "owner_user_id": "owner_user_id",
-                        "title": "title",
-                        "description": "description",
-                        "trade_category": "trade_category",
-                        "severity": "severity",
-                        "status": "status",
-                        "assigned_trade_id": "assigned_trade_id",
-                        "due_date": "due_date",
-                        "reopen_count": "reopen_count",
-                        "last_reopened_at": "last_reopened_at",
-                        "last_reopen_reason": "last_reopen_reason",
-                        "rectified_at": "rectified_at",
-                        "accepted_at": "accepted_at",
-                        "accepted_by": "accepted_by",
-                        "ncc_clause_ref": "ncc_clause_ref"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-028 · Construction Handover & Defect Closure application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Defects",
-                    "description": "Read-only reporting view bound to SQLite table \"defects\" in FL-028 · Construction Handover & Defect Closure. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "defect_no",
-                    "type": "number",
-                    "label": "Defect No",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "property_id",
-                    "type": "linked_record",
-                    "label": "Property",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:properties",
-                        "displayFieldIds": [
-                            "property_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "room_id",
-                    "type": "linked_record",
-                    "label": "Room",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:rooms",
-                        "displayFieldIds": [
-                            "room_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "description",
-                    "type": "long_text",
-                    "label": "Description",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "trade_category",
-                    "type": "short_text",
-                    "label": "Trade Category",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "severity",
-                    "type": "short_text",
-                    "label": "Severity",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "assigned_trade_id",
-                    "type": "short_text",
-                    "label": "Assigned Trade",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "due_date",
-                    "type": "date",
-                    "label": "Due Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reopen_count",
-                    "type": "number",
-                    "label": "Reopen Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "last_reopened_at",
-                    "type": "short_text",
-                    "label": "Last Reopened At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "last_reopen_reason",
-                    "type": "long_text",
-                    "label": "Last Reopen Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "rectified_at",
-                    "type": "short_text",
-                    "label": "Rectified At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "accepted_at",
-                    "type": "short_text",
-                    "label": "Accepted At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "accepted_by",
-                    "type": "short_text",
-                    "label": "Accepted By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "ncc_clause_ref",
-                    "type": "short_text",
-                    "label": "Ncc Clause Ref",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Defects",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:defects",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Defects by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:defects",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Defects",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:defects",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "assignments",
-            "title": "Assignments",
-            "icon": "ClipboardCheck",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"assignments\" in FL-028 · Construction Handover & Defect Closure.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Assignments",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-028-construction-handover-app",
-                    "table": "assignments",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "defect_id": "defect_id",
-                        "property_id": "property_id",
-                        "trade_id": "trade_id",
-                        "trade_name_snapshot": "trade_name_snapshot",
-                        "due_date": "due_date",
-                        "instructions": "instructions",
-                        "status": "status",
-                        "submitted_at": "submitted_at",
-                        "submitted_by": "submitted_by",
-                        "rectification_notes": "rectification_notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-028 · Construction Handover & Defect Closure application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Assignments",
-                    "description": "Read-only reporting view bound to SQLite table \"assignments\" in FL-028 · Construction Handover & Defect Closure. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "defect_id",
-                    "type": "linked_record",
-                    "label": "Defect",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:defects",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "property_id",
-                    "type": "linked_record",
-                    "label": "Property",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:properties",
-                        "displayFieldIds": [
-                            "property_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "trade_id",
-                    "type": "linked_record",
-                    "label": "Trade",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:trades",
-                        "displayFieldIds": [
-                            "trade_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "trade_name_snapshot",
-                    "type": "short_text",
-                    "label": "Trade Name Snapshot",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "due_date",
-                    "type": "date",
-                    "label": "Due Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "instructions",
-                    "type": "short_text",
-                    "label": "Instructions",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "submitted_at",
-                    "type": "short_text",
-                    "label": "Submitted At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "submitted_by",
-                    "type": "short_text",
-                    "label": "Submitted By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "rectification_notes",
-                    "type": "long_text",
-                    "label": "Rectification Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Assignments",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:assignments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Assignments by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:assignments",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Assignments",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:assignments",
-                                "titleField": "due_date",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "evidence",
-            "title": "Evidence",
-            "icon": "ClipboardCheck",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"evidence\" in FL-028 · Construction Handover & Defect Closure.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Evidence",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-028-construction-handover-app",
-                    "table": "evidence",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "defect_id": "defect_id",
-                        "property_id": "property_id",
-                        "category": "category",
-                        "caption": "caption",
-                        "file_ref": "file_ref",
-                        "notes": "notes",
-                        "taken_by": "taken_by",
-                        "taken_at": "taken_at"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-028 · Construction Handover & Defect Closure application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Evidence",
-                    "description": "Read-only reporting view bound to SQLite table \"evidence\" in FL-028 · Construction Handover & Defect Closure. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "defect_id",
-                    "type": "linked_record",
-                    "label": "Defect",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:defects",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "property_id",
-                    "type": "linked_record",
-                    "label": "Property",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:properties",
-                        "displayFieldIds": [
-                            "property_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "category",
-                    "type": "short_text",
-                    "label": "Category",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "caption",
-                    "type": "short_text",
-                    "label": "Caption",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "file_ref",
-                    "type": "short_text",
-                    "label": "File Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "taken_by",
-                    "type": "short_text",
-                    "label": "Taken By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "taken_at",
-                    "type": "short_text",
-                    "label": "Taken At",
-                    "required": true,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Evidence",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:evidence",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Evidence by Category",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:evidence",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Evidence",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:evidence",
-                                "titleField": "category",
-                                "limit": 10,
-                                "subtitleField": "caption"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "reviews",
-            "title": "Reviews",
-            "icon": "ClipboardCheck",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"reviews\" in FL-028 · Construction Handover & Defect Closure.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Reviews",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-028-construction-handover-app",
-                    "table": "reviews",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "defect_id": "defect_id",
-                        "property_id": "property_id",
-                        "decision": "decision",
-                        "reviewer_id": "reviewer_id",
-                        "reviewer_role": "reviewer_role",
-                        "review_date": "review_date",
-                        "reason_or_notes": "reason_or_notes",
-                        "reviewer_licence_ref": "reviewer_licence_ref"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-028 · Construction Handover & Defect Closure application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Reviews",
-                    "description": "Read-only reporting view bound to SQLite table \"reviews\" in FL-028 · Construction Handover & Defect Closure. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "defect_id",
-                    "type": "linked_record",
-                    "label": "Defect",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:defects",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "property_id",
-                    "type": "linked_record",
-                    "label": "Property",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:properties",
-                        "displayFieldIds": [
-                            "property_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "decision",
-                    "type": "short_text",
-                    "label": "Decision",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "reviewer_id",
-                    "type": "short_text",
-                    "label": "Reviewer",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reviewer_role",
-                    "type": "short_text",
-                    "label": "Reviewer Role",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "review_date",
-                    "type": "date",
-                    "label": "Review Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reason_or_notes",
-                    "type": "long_text",
-                    "label": "Reason Or Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reviewer_licence_ref",
-                    "type": "short_text",
-                    "label": "Reviewer Licence Ref",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Reviews",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:reviews",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Reviews",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:reviews",
-                                "titleField": "decision",
-                                "limit": 10,
-                                "subtitleField": "reviewer_role"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "completion-reports",
-            "title": "Completion Reports",
-            "icon": "ClipboardCheck",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"completion_reports\" in FL-028 · Construction Handover & Defect Closure.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Completion Reports",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-028-construction-handover-app",
-                    "table": "completion_reports",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "report_ref": "report_ref",
-                        "property_id": "property_id",
-                        "report_type": "report_type",
-                        "issued_by": "issued_by",
-                        "issued_date": "issued_date",
-                        "outstanding_count": "outstanding_count",
-                        "reopened_count": "reopened_count",
-                        "accepted_count": "accepted_count",
-                        "clean_completion_eligible": "clean_completion_eligible",
-                        "snapshot_json": "snapshot_json",
-                        "notes": "notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-028 · Construction Handover & Defect Closure application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Completion Reports",
-                    "description": "Read-only reporting view bound to SQLite table \"completion_reports\" in FL-028 · Construction Handover & Defect Closure. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "report_ref",
-                    "type": "short_text",
-                    "label": "Report Ref",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "property_id",
-                    "type": "linked_record",
-                    "label": "Property",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:properties",
-                        "displayFieldIds": [
-                            "property_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "report_type",
-                    "type": "short_text",
-                    "label": "Report Type",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "issued_by",
-                    "type": "short_text",
-                    "label": "Issued By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "issued_date",
-                    "type": "date",
-                    "label": "Issued Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "outstanding_count",
-                    "type": "number",
-                    "label": "Outstanding Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reopened_count",
-                    "type": "number",
-                    "label": "Reopened Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "accepted_count",
-                    "type": "number",
-                    "label": "Accepted Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "clean_completion_eligible",
-                    "type": "number",
-                    "label": "Clean Completion Eligible",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "snapshot_json",
-                    "type": "long_text",
-                    "label": "Snapshot Json",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Completion Reports",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:completion-reports",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Completion Reports",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:completion-reports",
-                                "titleField": "report_ref",
-                                "limit": 10,
-                                "subtitleField": "report_type"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-028-construction-handover-app",
-            "name": "FL-028 · Construction Handover & Defect Closure",
-            "description": "Australian construction handover and snag closure manager with interactive room plan defect pins, trade assignments and rectification proof, reviewer reopen workflows that strictly block premature clean completion reports, separated outstanding vs accepted handover packs, sealed SHA-256 Practical Completion certificates, and pure-PHP CSV exports.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-028-construction-handover-forms",
-            "name": "FL-028 · Construction Handover & Defect Closure Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-028 · Construction Handover & Defect Closure's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-028-construction-handover-app",
-                "linkedSoftnAppId": "@packApp:fl-028-construction-handover-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "trades",
-                    "displayName": "Trades",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "properties",
-                    "displayName": "Properties",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "rooms",
-                    "displayName": "Rooms",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "defects",
-                    "displayName": "Defects",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "assignments",
-                    "displayName": "Assignments",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "evidence",
-                    "displayName": "Evidence",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "reviews",
-                    "displayName": "Reviews",
-                    "sortOrder": 6,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "completion-reports",
-                    "displayName": "Completion Reports",
-                    "sortOrder": 7,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_trades",
-                    "kind": "chart",
-                    "name": "Total Trades",
-                    "spec": {
-                        "formId": "@pack:trades",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_trades",
-                    "kind": "chart",
-                    "name": "Trades by Status",
-                    "spec": {
-                        "formId": "@pack:trades",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_properties",
-                    "kind": "chart",
-                    "name": "Total Properties",
-                    "spec": {
-                        "formId": "@pack:properties",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_properties",
-                    "kind": "chart",
-                    "name": "Properties by Status",
-                    "spec": {
-                        "formId": "@pack:properties",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_rooms",
-                    "kind": "chart",
-                    "name": "Total Rooms",
-                    "spec": {
-                        "formId": "@pack:rooms",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_defects",
-                    "kind": "chart",
-                    "name": "Total Defects",
-                    "spec": {
-                        "formId": "@pack:defects",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Trades",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:trades",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Trades by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:trades",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Properties",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:properties",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Properties by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:properties",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Rooms",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:rooms",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Defects",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:defects",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "trades",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "trades",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "properties",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "properties",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "rooms",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "rooms",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "defects",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "defects",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "assignments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "assignments",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "evidence",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "evidence",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "reviews",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "reviews",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "completion-reports",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "completion-reports",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "trades",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "trades",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "properties",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "properties",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "rooms",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "rooms",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "defects",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "defects",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "assignments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "assignments",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "evidence",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "evidence",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "reviews",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "reviews",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "completion-reports",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "completion-reports",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-028-construction-handover",
+    "name": "FL-028 · Construction Handover & Defect Closure (SoftN + Reports)",
+    "description": "Australian construction handover and snag closure manager with interactive room plan defect pins, trade assignments and rectification proof, reviewer reopen workflows that strictly block premature clean completion reports, separated outstanding vs accepted handover packs, sealed SHA-256 Practical Completion certificates, and pure-PHP CSV exports. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-028",
+      "FL-028",
+      "snag list",
+      "punch list",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "trades",
+      "title": "Trades",
+      "icon": "ClipboardCheck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"trades\" in FL-028 · Construction Handover & Defect Closure.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Trades",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-028-construction-handover-app",
+          "table": "trades",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "trade_code": "trade_code",
+            "trade_category": "trade_category",
+            "company_name": "company_name",
+            "contact_name": "contact_name",
+            "phone": "phone",
+            "email": "email",
+            "licence_ref": "licence_ref",
+            "notes": "notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-028 · Construction Handover & Defect Closure application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Trades",
+          "description": "Read-only reporting view bound to SQLite table \"trades\" in FL-028 · Construction Handover & Defect Closure. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "trade_code",
+          "type": "short_text",
+          "label": "Trade Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "trade_category",
+          "type": "short_text",
+          "label": "Trade Category",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "company_name",
+          "type": "short_text",
+          "label": "Company Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "contact_name",
+          "type": "short_text",
+          "label": "Contact Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "phone",
+          "type": "phone",
+          "label": "Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "email",
+          "type": "email",
+          "label": "Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "licence_ref",
+          "type": "short_text",
+          "label": "Licence Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Trades",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:trades",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Trades by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:trades",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Trades",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:trades",
+                "titleField": "trade_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "properties",
+      "title": "Properties",
+      "icon": "ClipboardCheck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"properties\" in FL-028 · Construction Handover & Defect Closure.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Properties",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-028-construction-handover-app",
+          "table": "properties",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "property_code": "property_code",
+            "project_name": "project_name",
+            "lot_or_address": "lot_or_address",
+            "suburb": "suburb",
+            "state_code": "state_code",
+            "postcode": "postcode",
+            "client_name": "client_name",
+            "client_email": "client_email",
+            "owner_user_id": "owner_user_id",
+            "builder_supervisor": "builder_supervisor",
+            "contract_ref": "contract_ref",
+            "handover_target_date": "handover_target_date",
+            "defect_liability_days": "defect_liability_days",
+            "retention_held_cents": "retention_held_cents",
+            "notes": "notes",
+            "status": "status",
+            "clean_completion_issued_at": "clean_completion_issued_at",
+            "clean_completion_snapshot_json": "clean_completion_snapshot_json",
+            "oc_cert_ref": "oc_cert_ref",
+            "warranty_cert_ref": "warranty_cert_ref"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-028 · Construction Handover & Defect Closure application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Properties",
+          "description": "Read-only reporting view bound to SQLite table \"properties\" in FL-028 · Construction Handover & Defect Closure. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "property_code",
+          "type": "short_text",
+          "label": "Property Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "project_name",
+          "type": "short_text",
+          "label": "Project Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "lot_or_address",
+          "type": "long_text",
+          "label": "Lot Or Address",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "suburb",
+          "type": "short_text",
+          "label": "Suburb",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "state_code",
+          "type": "short_text",
+          "label": "State Code",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "postcode",
+          "type": "short_text",
+          "label": "Postcode",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "client_name",
+          "type": "short_text",
+          "label": "Client Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "client_email",
+          "type": "email",
+          "label": "Client Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "builder_supervisor",
+          "type": "short_text",
+          "label": "Builder Supervisor",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contract_ref",
+          "type": "short_text",
+          "label": "Contract Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "handover_target_date",
+          "type": "date",
+          "label": "Handover Target Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "defect_liability_days",
+          "type": "number",
+          "label": "Defect Liability Days",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "retention_held_cents",
+          "type": "number",
+          "label": "Retention Held (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "clean_completion_issued_at",
+          "type": "short_text",
+          "label": "Clean Completion Issued At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "clean_completion_snapshot_json",
+          "type": "long_text",
+          "label": "Clean Completion Snapshot Json",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "oc_cert_ref",
+          "type": "short_text",
+          "label": "Oc Cert Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "warranty_cert_ref",
+          "type": "short_text",
+          "label": "Warranty Cert Ref",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Properties",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:properties",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Properties by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:properties",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Properties",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:properties",
+                "titleField": "property_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "rooms",
+      "title": "Rooms",
+      "icon": "ClipboardCheck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"rooms\" in FL-028 · Construction Handover & Defect Closure.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Rooms",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-028-construction-handover-app",
+          "table": "rooms",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "property_id": "property_id",
+            "room_code": "room_code",
+            "room_name": "room_name",
+            "floor_level": "floor_level",
+            "room_type": "room_type",
+            "plan_width_m": "plan_width_m",
+            "plan_depth_m": "plan_depth_m",
+            "plan_x": "plan_x",
+            "plan_y": "plan_y",
+            "plan_w": "plan_w",
+            "plan_h": "plan_h",
+            "checklist_notes": "checklist_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-028 · Construction Handover & Defect Closure application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Rooms",
+          "description": "Read-only reporting view bound to SQLite table \"rooms\" in FL-028 · Construction Handover & Defect Closure. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "property_id",
+          "type": "linked_record",
+          "label": "Property",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:properties",
+            "displayFieldIds": [
+              "property_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "room_code",
+          "type": "short_text",
+          "label": "Room Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "room_name",
+          "type": "short_text",
+          "label": "Room Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "floor_level",
+          "type": "short_text",
+          "label": "Floor Level",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "room_type",
+          "type": "short_text",
+          "label": "Room Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "plan_width_m",
+          "type": "short_text",
+          "label": "Plan Width M",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "plan_depth_m",
+          "type": "short_text",
+          "label": "Plan Depth M",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "plan_x",
+          "type": "number",
+          "label": "Plan X",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "plan_y",
+          "type": "number",
+          "label": "Plan Y",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "plan_w",
+          "type": "number",
+          "label": "Plan W",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "plan_h",
+          "type": "number",
+          "label": "Plan H",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "checklist_notes",
+          "type": "long_text",
+          "label": "Checklist Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Rooms",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:rooms",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Rooms by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:rooms",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Rooms",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:rooms",
+                "titleField": "room_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "defects",
+      "title": "Defects",
+      "icon": "ClipboardCheck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"defects\" in FL-028 · Construction Handover & Defect Closure.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Defects",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-028-construction-handover-app",
+          "table": "defects",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "defect_no": "defect_no",
+            "property_id": "property_id",
+            "room_id": "room_id",
+            "owner_user_id": "owner_user_id",
+            "title": "title",
+            "description": "description",
+            "trade_category": "trade_category",
+            "severity": "severity",
+            "status": "status",
+            "assigned_trade_id": "assigned_trade_id",
+            "due_date": "due_date",
+            "reopen_count": "reopen_count",
+            "last_reopened_at": "last_reopened_at",
+            "last_reopen_reason": "last_reopen_reason",
+            "rectified_at": "rectified_at",
+            "accepted_at": "accepted_at",
+            "accepted_by": "accepted_by",
+            "ncc_clause_ref": "ncc_clause_ref"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-028 · Construction Handover & Defect Closure application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Defects",
+          "description": "Read-only reporting view bound to SQLite table \"defects\" in FL-028 · Construction Handover & Defect Closure. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "defect_no",
+          "type": "number",
+          "label": "Defect No",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "property_id",
+          "type": "linked_record",
+          "label": "Property",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:properties",
+            "displayFieldIds": [
+              "property_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "room_id",
+          "type": "linked_record",
+          "label": "Room",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:rooms",
+            "displayFieldIds": [
+              "room_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "description",
+          "type": "long_text",
+          "label": "Description",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "trade_category",
+          "type": "short_text",
+          "label": "Trade Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "severity",
+          "type": "short_text",
+          "label": "Severity",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "assigned_trade_id",
+          "type": "short_text",
+          "label": "Assigned Trade",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "due_date",
+          "type": "date",
+          "label": "Due Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reopen_count",
+          "type": "number",
+          "label": "Reopen Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "last_reopened_at",
+          "type": "short_text",
+          "label": "Last Reopened At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "last_reopen_reason",
+          "type": "long_text",
+          "label": "Last Reopen Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rectified_at",
+          "type": "short_text",
+          "label": "Rectified At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "accepted_at",
+          "type": "short_text",
+          "label": "Accepted At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "accepted_by",
+          "type": "short_text",
+          "label": "Accepted By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "ncc_clause_ref",
+          "type": "short_text",
+          "label": "Ncc Clause Ref",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Defects",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:defects",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Defects by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:defects",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Defects",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:defects",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "assignments",
+      "title": "Assignments",
+      "icon": "ClipboardCheck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"assignments\" in FL-028 · Construction Handover & Defect Closure.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Assignments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-028-construction-handover-app",
+          "table": "assignments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "defect_id": "defect_id",
+            "property_id": "property_id",
+            "trade_id": "trade_id",
+            "trade_name_snapshot": "trade_name_snapshot",
+            "due_date": "due_date",
+            "instructions": "instructions",
+            "status": "status",
+            "submitted_at": "submitted_at",
+            "submitted_by": "submitted_by",
+            "rectification_notes": "rectification_notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-028 · Construction Handover & Defect Closure application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Assignments",
+          "description": "Read-only reporting view bound to SQLite table \"assignments\" in FL-028 · Construction Handover & Defect Closure. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "defect_id",
+          "type": "linked_record",
+          "label": "Defect",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:defects",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "property_id",
+          "type": "linked_record",
+          "label": "Property",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:properties",
+            "displayFieldIds": [
+              "property_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "trade_id",
+          "type": "linked_record",
+          "label": "Trade",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:trades",
+            "displayFieldIds": [
+              "trade_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "trade_name_snapshot",
+          "type": "short_text",
+          "label": "Trade Name Snapshot",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "due_date",
+          "type": "date",
+          "label": "Due Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "instructions",
+          "type": "short_text",
+          "label": "Instructions",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "submitted_at",
+          "type": "short_text",
+          "label": "Submitted At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "submitted_by",
+          "type": "short_text",
+          "label": "Submitted By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rectification_notes",
+          "type": "long_text",
+          "label": "Rectification Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Assignments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:assignments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Assignments by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:assignments",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Assignments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:assignments",
+                "titleField": "due_date",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "evidence",
+      "title": "Evidence",
+      "icon": "ClipboardCheck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"evidence\" in FL-028 · Construction Handover & Defect Closure.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Evidence",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-028-construction-handover-app",
+          "table": "evidence",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "defect_id": "defect_id",
+            "property_id": "property_id",
+            "category": "category",
+            "caption": "caption",
+            "file_ref": "file_ref",
+            "notes": "notes",
+            "taken_by": "taken_by",
+            "taken_at": "taken_at"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-028 · Construction Handover & Defect Closure application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Evidence",
+          "description": "Read-only reporting view bound to SQLite table \"evidence\" in FL-028 · Construction Handover & Defect Closure. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "defect_id",
+          "type": "linked_record",
+          "label": "Defect",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:defects",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "property_id",
+          "type": "linked_record",
+          "label": "Property",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:properties",
+            "displayFieldIds": [
+              "property_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "caption",
+          "type": "short_text",
+          "label": "Caption",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "file_ref",
+          "type": "short_text",
+          "label": "File Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "taken_by",
+          "type": "short_text",
+          "label": "Taken By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "taken_at",
+          "type": "short_text",
+          "label": "Taken At",
+          "required": true,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Evidence",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:evidence",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Evidence by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:evidence",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Evidence",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:evidence",
+                "titleField": "category",
+                "limit": 10,
+                "subtitleField": "caption"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "reviews",
+      "title": "Reviews",
+      "icon": "ClipboardCheck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"reviews\" in FL-028 · Construction Handover & Defect Closure.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Reviews",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-028-construction-handover-app",
+          "table": "reviews",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "defect_id": "defect_id",
+            "property_id": "property_id",
+            "decision": "decision",
+            "reviewer_id": "reviewer_id",
+            "reviewer_role": "reviewer_role",
+            "review_date": "review_date",
+            "reason_or_notes": "reason_or_notes",
+            "reviewer_licence_ref": "reviewer_licence_ref"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-028 · Construction Handover & Defect Closure application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Reviews",
+          "description": "Read-only reporting view bound to SQLite table \"reviews\" in FL-028 · Construction Handover & Defect Closure. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "defect_id",
+          "type": "linked_record",
+          "label": "Defect",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:defects",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "property_id",
+          "type": "linked_record",
+          "label": "Property",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:properties",
+            "displayFieldIds": [
+              "property_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "decision",
+          "type": "short_text",
+          "label": "Decision",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "reviewer_id",
+          "type": "short_text",
+          "label": "Reviewer",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reviewer_role",
+          "type": "short_text",
+          "label": "Reviewer Role",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "review_date",
+          "type": "date",
+          "label": "Review Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reason_or_notes",
+          "type": "long_text",
+          "label": "Reason Or Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reviewer_licence_ref",
+          "type": "short_text",
+          "label": "Reviewer Licence Ref",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Reviews",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:reviews",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Reviews",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:reviews",
+                "titleField": "decision",
+                "limit": 10,
+                "subtitleField": "reviewer_role"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "completion-reports",
+      "title": "Completion Reports",
+      "icon": "ClipboardCheck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"completion_reports\" in FL-028 · Construction Handover & Defect Closure.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Completion Reports",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-028-construction-handover-app",
+          "table": "completion_reports",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "report_ref": "report_ref",
+            "property_id": "property_id",
+            "report_type": "report_type",
+            "issued_by": "issued_by",
+            "issued_date": "issued_date",
+            "outstanding_count": "outstanding_count",
+            "reopened_count": "reopened_count",
+            "accepted_count": "accepted_count",
+            "clean_completion_eligible": "clean_completion_eligible",
+            "snapshot_json": "snapshot_json",
+            "notes": "notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-028 · Construction Handover & Defect Closure application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Completion Reports",
+          "description": "Read-only reporting view bound to SQLite table \"completion_reports\" in FL-028 · Construction Handover & Defect Closure. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "report_ref",
+          "type": "short_text",
+          "label": "Report Ref",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "property_id",
+          "type": "linked_record",
+          "label": "Property",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:properties",
+            "displayFieldIds": [
+              "property_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "report_type",
+          "type": "short_text",
+          "label": "Report Type",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "issued_by",
+          "type": "short_text",
+          "label": "Issued By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "issued_date",
+          "type": "date",
+          "label": "Issued Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "outstanding_count",
+          "type": "number",
+          "label": "Outstanding Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reopened_count",
+          "type": "number",
+          "label": "Reopened Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "accepted_count",
+          "type": "number",
+          "label": "Accepted Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "clean_completion_eligible",
+          "type": "number",
+          "label": "Clean Completion Eligible",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "snapshot_json",
+          "type": "long_text",
+          "label": "Snapshot Json",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Completion Reports",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:completion-reports",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Completion Reports",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:completion-reports",
+                "titleField": "report_ref",
+                "limit": 10,
+                "subtitleField": "report_type"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-028-construction-handover-app",
+      "name": "FL-028 · Construction Handover & Defect Closure",
+      "description": "Australian construction handover and snag closure manager with interactive room plan defect pins, trade assignments and rectification proof, reviewer reopen workflows that strictly block premature clean completion reports, separated outstanding vs accepted handover packs, sealed SHA-256 Practical Completion certificates, and pure-PHP CSV exports.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-028-construction-handover-forms",
+      "name": "FL-028 · Construction Handover & Defect Closure Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-028 · Construction Handover & Defect Closure's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-028-construction-handover-app",
+        "linkedSoftnAppId": "@packApp:fl-028-construction-handover-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "trades",
+          "displayName": "Trades",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "properties",
+          "displayName": "Properties",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "rooms",
+          "displayName": "Rooms",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "defects",
+          "displayName": "Defects",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "assignments",
+          "displayName": "Assignments",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "evidence",
+          "displayName": "Evidence",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "reviews",
+          "displayName": "Reviews",
+          "sortOrder": 6,
+          "isVisible": true
+        },
+        {
+          "packFormId": "completion-reports",
+          "displayName": "Completion Reports",
+          "sortOrder": 7,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_trades",
+          "kind": "chart",
+          "name": "Total Trades",
+          "spec": {
+            "formId": "@pack:trades",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_trades",
+          "kind": "chart",
+          "name": "Trades by Status",
+          "spec": {
+            "formId": "@pack:trades",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_properties",
+          "kind": "chart",
+          "name": "Total Properties",
+          "spec": {
+            "formId": "@pack:properties",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_properties",
+          "kind": "chart",
+          "name": "Properties by Status",
+          "spec": {
+            "formId": "@pack:properties",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_rooms",
+          "kind": "chart",
+          "name": "Total Rooms",
+          "spec": {
+            "formId": "@pack:rooms",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_defects",
+          "kind": "chart",
+          "name": "Total Defects",
+          "spec": {
+            "formId": "@pack:defects",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Trades",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:trades",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Trades by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:trades",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Properties",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:properties",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Properties by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:properties",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Rooms",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:rooms",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Defects",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:defects",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "trades",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "trades",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "properties",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "properties",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "rooms",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "rooms",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "defects",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "defects",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "assignments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "assignments",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "evidence",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "evidence",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "reviews",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "reviews",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "completion-reports",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "completion-reports",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "trades",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "trades",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "properties",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "properties",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "rooms",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "rooms",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "defects",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "defects",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "assignments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "assignments",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "evidence",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "evidence",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "reviews",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "reviews",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "completion-reports",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "completion-reports",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

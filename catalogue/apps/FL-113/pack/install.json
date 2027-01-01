@@ -4,7 +4,7 @@
     "id": "fl-113-mining-component-rebuilds",
     "name": "FL-113 · Mining Equipment Component Rebuilds (SoftN + Reports)",
     "description": "Serialised mining component lifecycle tracking: engines and transmissions follow their hours across machines through removal, strip-down, rebuild and refit, with an exchange pool view of spares, cores and outside-workshop units. A component can never be fitted to two machines at once. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-    "version": "1.0.2",
+    "version": "1.1.0",
     "author": "FormLogic",
     "tags": [
       "fl-113",

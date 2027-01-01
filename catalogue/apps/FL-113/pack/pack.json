@@ -16,11 +16,11 @@
     "sqlite",
     "shared-database"
   ],
-  "version": "1.0.2",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-113-mining-component-rebuilds.softn",
-  "softnArchiveSha256": "c4c42b34b5d10ec3d9968969ace840e25efa41b1ae40870c84fc9a78350fa7a5",
+  "softnArchiveSha256": "864ed9492cb6a74267ac8076b22df24677ee92c19f5adc0979e9d8cf498016ae",
   "softnPackAppId": "fl-113-mining-component-rebuilds-app",
   "formsPackAppId": "fl-113-mining-component-rebuilds-forms",
   "priceCents": 0,
