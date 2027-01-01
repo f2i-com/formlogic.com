@@ -4,7 +4,7 @@
         "id": "fl-253-exchange-parts-core-credit-recovery",
         "name": "Exchange Parts & Core Credit Recovery (SoftN + Forms)",
         "description": "Track exchange part core deposit charges, print old-unit return tags, consolidate returns into supplier consignments, and reconcile supplier credit notes against original core charges with aged supplier balances.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-253",

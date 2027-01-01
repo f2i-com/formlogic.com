@@ -10,7 +10,7 @@
     "tags": [
         "fl-340"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-340-referral-partner-commission-review.softn",
-    "softnArchiveSha256": "b26b6a29c628c82cdc4dc1b8bf9f35404b7086b11cd83f6eceb8eb02734ba3ef",
+    "softnArchiveSha256": "f638417cc4f7f4698d0b5dabebe66a2a9b1dcb778b728d6cffbc7e71ded890b6",
     "softnPackAppId": "fl-340-referral-partner-commission-review-app",
     "formsPackAppId": "fl-340-referral-partner-commission-review-forms",
     "priceCents": 0,

@@ -4,7 +4,7 @@
         "id": "fl-325-retail-display-space-supplier-promotions",
         "name": "Retail Display Space & Supplier Promotions (SoftN + Forms)",
         "description": "Map paid shelf bays and end displays by week for independent grocers and specialist retailers. Assign supplier brands, block overlapping bookings, record setup photos, subtract missed days, and generate supplier-facing proof reports.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-325",

@@ -4,7 +4,7 @@
         "id": "fl-464-hire-fleet-utilisation-disposal-review",
         "name": "Hire Fleet Utilisation (SoftN + Forms)",
         "description": "Compare calendar days, unavailable days, paid hire days and contribution by serial number. Explain low utilisation caused by downtime or lack of bookings, flag conflicting intervals, and save manager disposal review notes without auto-retiring assets.",
-        "version": "2.0.0",
+        "version": "2.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-464",

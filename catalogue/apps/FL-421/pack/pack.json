@@ -16,7 +16,7 @@
         "warehouse-supervision",
         "proposed-adjustments"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-421-cycle-count-stock-variance-investigations.softn",
-    "softnArchiveSha256": "b59891b9135565e8dd8483c2fbd130156cbe5ea2cf0e774433726258047a38ca",
+    "softnArchiveSha256": "92fe0da3f4f9fef5129f93e2fc7e309fc0e95a0ef1e116510e36ede51daba722",
     "softnPackAppId": "fl-421-cycle-count-stock-variance-investigations-app",
     "formsPackAppId": "fl-421-cycle-count-stock-variance-investigations-forms",
     "priceCents": 0,

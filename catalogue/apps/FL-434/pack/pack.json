@@ -10,7 +10,7 @@
     "tags": [
         "fl-434"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-434-refurbished-computer-build-configurations.softn",
-    "softnArchiveSha256": "6a15067cf2797eb4a178c4edeaef29e400fd9e514af878bf987957db92916673",
+    "softnArchiveSha256": "72a4523ceaf73ed8067ba2d36bf068aecd92d7802d026750cf4ca865795fcf6c",
     "softnPackAppId": "fl-434-refurbished-computer-build-configurations-app",
     "formsPackAppId": "fl-434-refurbished-computer-build-configurations-forms",
     "priceCents": 0,

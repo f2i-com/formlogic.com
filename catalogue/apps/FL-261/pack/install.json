@@ -4,7 +4,7 @@
         "id": "fl-261-mine-fuel-tank-bowser-reconciliation",
         "name": "Mine Fuel Tank & Bowser Reconciliation (SoftN + Forms)",
         "description": "Balance opening dip, tanker deliveries, pump meters, equipment issues, and closing dip per shift. Trace shortfalls and meter-vs-ticket gaps to the exact shift and dispenser without altering original readings.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-261",

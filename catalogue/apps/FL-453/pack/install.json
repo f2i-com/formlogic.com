@@ -4,7 +4,7 @@
         "id": "fl-453-supplier-advertising-reimbursement-claims",
         "name": "Co-op Ad Claims (SoftN + Forms)",
         "description": "Track supplier pre-promotion advertising approvals, assign eligible media cost lines and apportioned receipts against evidence cutoffs, review and seal claims, and reconcile supplier credits and aged balances offline.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-453",

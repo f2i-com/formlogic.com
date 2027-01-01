@@ -4,7 +4,7 @@
         "id": "fl-342-embroidery-orders-garment-personalisation",
         "name": "Embroidery Orders & Garment Personalisation (SoftN + Forms)",
         "description": "Assign names, logo revisions, colourways and thread choices to individual garments. Freeze customer-approved spelling and produce a sequence for the operator grouped by setup.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-342"

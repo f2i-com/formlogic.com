@@ -15,7 +15,7 @@
         "casing-life",
         "fleet-maintenance"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -23,7 +23,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-263-haul-truck-tyre-life-position-history.softn",
-    "softnArchiveSha256": "24af5352fdbda3fbee72e7dfb0c2d7e6cb1ef817623780ecc58010170a48fd78",
+    "softnArchiveSha256": "d74e5abcb522a1488653a2e456183ee8d3d1446ab7212cda2fd61c308402d44d",
     "softnPackAppId": "fl-263-haul-truck-tyre-life-position-history-app",
     "formsPackAppId": "fl-263-haul-truck-tyre-life-position-history-forms",
     "priceCents": 0,

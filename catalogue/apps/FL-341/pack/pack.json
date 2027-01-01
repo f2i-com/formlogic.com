@@ -16,7 +16,7 @@
         "reprint-queue",
         "additive-manufacturing"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-341-3d-print-farm-queue-filament-allocation.softn",
-    "softnArchiveSha256": "d704a6eee70bfed96ea7c8bc008f2699e5701c83bfc6be7ced152af5084b4f20",
+    "softnArchiveSha256": "5abadb2a059f4290805fb03c696ed72f91db7a56fda6d7150eb7a9b4fe9d48af",
     "softnPackAppId": "fl-341-3d-print-farm-queue-filament-allocation-app",
     "formsPackAppId": "fl-341-3d-print-farm-queue-filament-allocation-forms",
     "priceCents": 0,

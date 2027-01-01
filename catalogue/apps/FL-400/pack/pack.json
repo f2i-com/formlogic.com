@@ -16,7 +16,7 @@
         "panel-repair",
         "marine-operations"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-400-sail-loft-repair-measurement-history.softn",
-    "softnArchiveSha256": "7eef6addceca25a665108c49124ffc17de28175f111d53e560933e86c5639cc1",
+    "softnArchiveSha256": "c1ab77397da381fc14ebf3676188256d8516fa757b8237549f14b4f646b1ea02",
     "softnPackAppId": "fl-400-sail-loft-repair-measurement-history-app",
     "formsPackAppId": "fl-400-sail-loft-repair-measurement-history-forms",
     "priceCents": 0,

@@ -16,7 +16,7 @@
         "source-attribution",
         "trades-salons"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-451-advertising-cost-per-completed-booking.softn",
-    "softnArchiveSha256": "7504fdc82b4cd4bf570b8a082faa34d5752fa731f556f17793cdb7309883c03e",
+    "softnArchiveSha256": "8e475b16eddb563c602bd480b0d5000728365c7a9327ac33c865d9b92d13a6d5",
     "softnPackAppId": "fl-451-advertising-cost-per-completed-booking-app",
     "formsPackAppId": "fl-451-advertising-cost-per-completed-booking-forms",
     "priceCents": 0,

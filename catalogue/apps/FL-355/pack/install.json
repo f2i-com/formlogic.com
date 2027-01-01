@@ -4,7 +4,7 @@
         "id": "fl-355-tender-win-loss-debriefs",
         "name": "Tender Win & Loss Debriefs (SoftN + Forms)",
         "description": "Capture bid effort, decision dates and buyer feedback after submission. Compare wins, losses and bid cost by service line with a separate view for withdrawn responses.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-355"

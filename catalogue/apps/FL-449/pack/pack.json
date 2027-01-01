@@ -16,7 +16,7 @@
         "meter-exchange",
         "hire-hours"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-449-mine-equipment-hour-meter-reconciliation.softn",
-    "softnArchiveSha256": "8cd7e23aa1996d1d99fb40d22c690e08d2d478f90685ac2c84823131639d4425",
+    "softnArchiveSha256": "0e57202391137f4aa8debe49207228797a7e5e836946b1bf475fc6665890e21d",
     "softnPackAppId": "fl-449-mine-equipment-hour-meter-reconciliation-app",
     "formsPackAppId": "fl-449-mine-equipment-hour-meter-reconciliation-forms",
     "priceCents": 0,

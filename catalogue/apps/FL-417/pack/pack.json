@@ -10,7 +10,7 @@
     "tags": [
         "fl-417"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-417-product-bundle-stock-availability.softn",
-    "softnArchiveSha256": "c41871cebe920fcfdfc9d9593a4742cec0d6cc1a17c4ceeddedf56f868ca393f",
+    "softnArchiveSha256": "f6ac7fe8582e6565e6a9f7a0cfd08670f1fb9d614f96ca14254216e56b8ba806",
     "softnPackAppId": "fl-417-product-bundle-stock-availability-app",
     "formsPackAppId": "fl-417-product-bundle-stock-availability-forms",
     "priceCents": 0,

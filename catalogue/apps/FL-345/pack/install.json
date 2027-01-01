@@ -4,7 +4,7 @@
         "id": "fl-345-custom-foam-insert-case-layout-approval",
         "name": "Custom Foam Insert & Case Layout Approval (SoftN + Forms)",
         "description": "Arrange rectangular equipment footprints on numbered foam layers, keep client-supplied clearance zones visible, flag gap and overlap clashes in exact millimetres, and issue revisioned placement diagrams, packing keys, and CNC cut packs.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-345",

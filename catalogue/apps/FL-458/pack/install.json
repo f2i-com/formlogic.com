@@ -4,7 +4,7 @@
         "id": "fl-458-franchise-sales-royalty-statements",
         "name": "Franchise Royalties (SoftN + Forms)",
         "description": "Import branch period sales files, reconcile refunds and agreed exclusions, apply dated staff-entered royalty and marketing fund rates, record traceable adjustments, and issue sealed B2B statements while keeping each operator's sales strictly private.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-458",

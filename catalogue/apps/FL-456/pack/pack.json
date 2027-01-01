@@ -16,7 +16,7 @@
         "handoff-audit",
         "temporary-cover"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-456-franchise-territory-lead-routing.softn",
-    "softnArchiveSha256": "ef8b5196b8e1dceabbc6cd5ce45c45987d94a2c55643c1b4db39841db526a5cc",
+    "softnArchiveSha256": "bc8f514de7668e790de966e2a10fd0dd86b977fa43600221b41dd02d56cfbfdd",
     "softnPackAppId": "fl-456-franchise-territory-lead-routing-app",
     "formsPackAppId": "fl-456-franchise-territory-lead-routing-forms",
     "priceCents": 0,

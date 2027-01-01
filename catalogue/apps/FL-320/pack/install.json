@@ -4,7 +4,7 @@
         "id": "fl-320-takeaway-menu-availability-across-channels",
         "name": "Takeaway Menu Availability Across Channels (SoftN + Forms)",
         "description": "Use one ingredient shortage to generate a channel-by-channel list of affected dishes and listings. Track when staff confirm each removal or reinstatement across counter, online, and phone channels while keeping unaffected variants available.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-320",

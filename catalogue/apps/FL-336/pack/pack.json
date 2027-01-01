@@ -16,7 +16,7 @@
         "event-deduplication",
         "draft-statements"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-336-software-usage-allowances-overage-review.softn",
-    "softnArchiveSha256": "be051a4e602d8c7042286b90245343dc5ff99314ad397871e768450fd7452595",
+    "softnArchiveSha256": "c287596ba276df0032985ae86cd881b87718503e95072e8f0fe630792a9009b6",
     "softnPackAppId": "fl-336-software-usage-allowances-overage-review-app",
     "formsPackAppId": "fl-336-software-usage-allowances-overage-review-forms",
     "priceCents": 0,

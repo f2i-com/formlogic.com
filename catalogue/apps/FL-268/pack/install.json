@@ -4,7 +4,7 @@
         "id": "fl-268-shipping-container-free-days-returns",
         "name": "Shipping Container Free Days & Returns (SoftN + Forms)",
         "description": "Track ocean container availability, pickup, unpack, and empty return against separately configured port demurrage and equipment detention clocks with exact Last Free Dates, tiered rate bands, and disputed charge tracking.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-268",

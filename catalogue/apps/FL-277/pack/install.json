@@ -4,7 +4,7 @@
         "id": "fl-277-stone-slab-layout-remnant-inventory",
         "name": "Stone Slab Layout & Remnant Inventory (SoftN + Forms)",
         "description": "Map numbered stone slabs on a scaled millimetre grid, mark defect exclusion zones, validate rectangular cuts against exact saw kerf gaps and exclusions, and reserve reusable offcut remnants by actual shape for future quotes.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-277",

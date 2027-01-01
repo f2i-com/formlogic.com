@@ -4,7 +4,7 @@
         "id": "fl-384-grave-care-visit-reports",
         "name": "Grave Care Visit Reports (SoftN + Forms)",
         "description": "Group contracted grave care visits by cemetery section, log requested tasks and privacy-attested before-and-after photo references, carry forward inaccessible plots without deducting service credits, and issue immutable family-facing visit summaries.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-384",

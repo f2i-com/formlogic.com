@@ -14,7 +14,7 @@
         "seed-lineage",
         "heirloom-seeds"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -22,7 +22,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-299-community-garden-seed-library.softn",
-    "softnArchiveSha256": "41b8d2bf2e1b022d132d70faed93d148324cb10505b0431528e1417823929960",
+    "softnArchiveSha256": "aabe9fc17be75c319e9e873b524fbdea06f8a4b294766c6ab92a8f9d1a8ed693",
     "softnPackAppId": "fl-299-community-garden-seed-library-app",
     "formsPackAppId": "fl-299-community-garden-seed-library-forms",
     "priceCents": 0,

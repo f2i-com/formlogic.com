@@ -4,7 +4,7 @@
         "id": "fl-444-radio-advertisement-play-reconciliation",
         "name": "Radio Advertisement Play Reconciliation (SoftN + Forms)",
         "description": "Compare sold radio sponsorship spots by programme and time band against supplied broadcast metadata logs, deduplicate repeated log IDs, hold late or missed placements outstanding until sponsor replacements are accepted, and seal immutable sponsor proof sheets.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-444",

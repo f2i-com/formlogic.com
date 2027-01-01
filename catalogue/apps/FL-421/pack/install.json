@@ -4,7 +4,7 @@
         "id": "fl-421-cycle-count-stock-variance-investigations",
         "name": "Cycle Count & Stock Variance Investigations (SoftN + Forms)",
         "description": "Schedule blind bin counts, record in-flight stock movements while counts are under way, assign blind recounts without revealing expected stock to staff, and export SHA-256 sealed proposed stock adjustments only after approval.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-421",

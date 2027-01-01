@@ -14,7 +14,7 @@
         "homeware-retail",
         "independent-retail"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -22,7 +22,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-321-retail-gift-registry-group-contributions.softn",
-    "softnArchiveSha256": "54c1c800463f3f0c42286d046ddd79eec7c230bd5745840485afdbcaa8ff7025",
+    "softnArchiveSha256": "e73117b421f7e514df1f2e7eaa8c68db017773df84416e55768fb52c4968302f",
     "softnPackAppId": "fl-321-retail-gift-registry-group-contributions-app",
     "formsPackAppId": "fl-321-retail-gift-registry-group-contributions-forms",
     "priceCents": 0,

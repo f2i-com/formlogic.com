@@ -4,7 +4,7 @@
         "id": "fl-436-cinema-distributor-box-office-statements",
         "name": "Cinema Distributor Box Office Statements (SoftN + Forms)",
         "description": "Group sold, complimentary and refunded admissions by film title and screening, apply manually entered distributor share terms to the agreed box office base, and issue SHA-256 sealed distributor statements with idempotent screening imports.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-436",

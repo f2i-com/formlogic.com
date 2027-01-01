@@ -17,7 +17,7 @@
         "broadcast-qc",
         "srt-vtt"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -25,7 +25,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-443-caption-timing-reading-speed-review.softn",
-    "softnArchiveSha256": "4e81120cea6deaf1ad67e363bff1bcca9da27fa46f141a468b9aae12b770165a",
+    "softnArchiveSha256": "25d555d41b90b634833d26c63e7a86a4154bf3fe8af46e67e0768ff672762c83",
     "softnPackAppId": "fl-443-caption-timing-reading-speed-review-app",
     "formsPackAppId": "fl-443-caption-timing-reading-speed-review-forms",
     "priceCents": 0,

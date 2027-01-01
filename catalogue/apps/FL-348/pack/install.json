@@ -4,7 +4,7 @@
         "id": "fl-348-quarry-customer-tonnage-reservations",
         "name": "Quarry Customer Tonnage Reservations (SoftN + Forms)",
         "description": "Reserve customer-booked quarry tonnes by aggregate product, quarry site, and dispatch day, deduct weighed weighbridge dockets once, release unused allocations at cutoff, and promote waitlisted customers awaiting capacity.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-348",

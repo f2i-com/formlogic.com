@@ -16,7 +16,7 @@
         "quiet-hours",
         "preference-centre"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-358-customer-contact-preference-centre.softn",
-    "softnArchiveSha256": "1bb87cff8ba2f13b4d901082f3b21d9c7bde45c797b7093292451dd35425412d",
+    "softnArchiveSha256": "e5a96e0e68620e08da66d456b14dd1a4673e7bb16b41c8068a406cade909eae8",
     "softnPackAppId": "fl-358-customer-contact-preference-centre-app",
     "formsPackAppId": "fl-358-customer-contact-preference-centre-forms",
     "priceCents": 0,

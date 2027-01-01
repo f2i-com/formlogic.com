@@ -4,7 +4,7 @@
         "id": "fl-425-warehouse-quarantine-stock-release",
         "name": "Warehouse Quarantine & Stock Release (SoftN + Forms)",
         "description": "Place uncertain deliveries into clearly marked quarantine holds, record staff inspection outcomes per received quantity, route partial and full stock releases to an authorised quality reviewer, confirm returns or scrap dispositions, and retain disputed items separately in locked cages. Controls pre-sale inventory status without inferring product safety.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-425",

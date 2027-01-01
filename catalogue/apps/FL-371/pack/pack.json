@@ -15,7 +15,7 @@
         "programme-budget-split",
         "community-programmes"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -23,7 +23,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-371-volunteer-mileage-shared-trip-expenses.softn",
-    "softnArchiveSha256": "0f953d2d4288c60b591c5974236c0ec08b7bddc8b4e532fd66870cd1d8a72770",
+    "softnArchiveSha256": "9aa5ae0e365fdaafb6c1557a63bbd8549ad7310c95d5c15cbe6dbe8b38c474a5",
     "softnPackAppId": "fl-371-volunteer-mileage-shared-trip-expenses-app",
     "formsPackAppId": "fl-371-volunteer-mileage-shared-trip-expenses-forms",
     "priceCents": 0,

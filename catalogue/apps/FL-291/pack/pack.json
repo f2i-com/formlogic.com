@@ -10,7 +10,7 @@
     "tags": [
         "fl-291"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-291-client-software-licence-rebilling.softn",
-    "softnArchiveSha256": "73e8dce17ea72bf2a0d6107c761b73221005befe946b1f59a9e94fb03ec9a6e7",
+    "softnArchiveSha256": "e1df8de823a35554fd4f3ee962248da6ca7e247e0ebf1069e24eaa0e2b9482eb",
     "softnPackAppId": "fl-291-client-software-licence-rebilling-app",
     "formsPackAppId": "fl-291-client-software-licence-rebilling-forms",
     "priceCents": 0,

@@ -10,7 +10,7 @@
     "tags": [
         "fl-305"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-305-manufacturer-warranty-labour-claims.softn",
-    "softnArchiveSha256": "830beb9d4dec84544d753ed8751fd139e273aea423d0db03d9863870eec55122",
+    "softnArchiveSha256": "5628087caf97703a7567ec17a6652269c1402ee519969d8914739bca9de6277e",
     "softnPackAppId": "fl-305-manufacturer-warranty-labour-claims-app",
     "formsPackAppId": "fl-305-manufacturer-warranty-labour-claims-forms",
     "priceCents": 0,

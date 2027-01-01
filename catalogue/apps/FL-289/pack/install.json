@@ -4,7 +4,7 @@
         "id": "fl-289-festival-wristband-gate-reconciliation",
         "name": "Festival Wristband & Gate Reconciliation (SoftN + Forms)",
         "description": "Issue numbered wristband ranges to festival entry gates, capture first-entry redemptions, replacement bands, spoilage, and unused stock returns, and pinpoint missing bands and exact serial gaps at closing without inflating attendance.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-289",

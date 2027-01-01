@@ -16,7 +16,7 @@
         "registrars",
         "galleries"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-288-museum-object-loans-condition-reports.softn",
-    "softnArchiveSha256": "32de7d0b515c6865f0ab84e239811c7a40af7967391fced30cba00590efb58af",
+    "softnArchiveSha256": "5f4355b2d233f030268bec0c674ac144cf9412e0982f11a12323d6c8bc66a34a",
     "softnPackAppId": "fl-288-museum-object-loans-condition-reports-app",
     "formsPackAppId": "fl-288-museum-object-loans-condition-reports-forms",
     "priceCents": 0,

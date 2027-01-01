@@ -4,7 +4,7 @@
         "id": "fl-251-supplier-invoice-matching",
         "name": "Supplier Invoice Matching (SoftN + Forms)",
         "description": "Put purchase orders, goods receipts, and supplier bills side by side. Allocate received quantities to invoice lines at zero tolerance in integer cents and route variances to reviewers with a printable hold report.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-251",

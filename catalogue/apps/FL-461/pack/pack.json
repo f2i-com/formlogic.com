@@ -16,7 +16,7 @@
         "margin-planner",
         "freight-reconciliation"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-461-cross-hire-availability-margin-planner.softn",
-    "softnArchiveSha256": "50366d6dcbbba027a9dcd85cd3a22ae7fbe99154a494ab00f321ce7bc24434b9",
+    "softnArchiveSha256": "a3d10c10ec17a4fd11178b61230e15c9dc1cb491c8694a95d326cbb6961b59e2",
     "softnPackAppId": "fl-461-cross-hire-availability-margin-planner-app",
     "formsPackAppId": "fl-461-cross-hire-availability-margin-planner-forms",
     "priceCents": 0,

@@ -4,7 +4,7 @@
         "id": "fl-424-warehouse-packaging-material-planner",
         "name": "Warehouse Packaging Material Planner (SoftN + Forms)",
         "description": "Assign approved packaging recipes to open order types, count cartons, inserts, sleeves, tape and labels against packing-station stock, drop cancelled orders automatically, and prepare immutable shift replenishment pick-lists.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-424"

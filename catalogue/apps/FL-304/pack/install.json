@@ -4,7 +4,7 @@
         "id": "fl-304-service-van-stock-refill-lists",
         "name": "Service Van Stock & Refill Lists (SoftN + Forms)",
         "description": "Phone-friendly mobile stock control for field service vans and workshop storekeepers: deduct parts fitted at jobs, record unused returns against original job issues, and generate depot refill pick lists with exact partial fulfilment and shortage visibility.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-304"

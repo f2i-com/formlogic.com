@@ -4,7 +4,7 @@
         "id": "fl-358-customer-contact-preference-centre",
         "name": "Customer Contact Preference Centre (SoftN + Forms)",
         "description": "Record customer contact channel, purpose, and time-window preferences across multiple service desks, preview which pending contact tasks must be held before applying changes, explain every eligibility decision, and seal immutable preference snapshots.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-358",

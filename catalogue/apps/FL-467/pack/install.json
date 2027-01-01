@@ -4,7 +4,7 @@
         "id": "fl-467-support-response-deadline-calculator",
         "name": "Support Response Deadline Calculator (SoftN + Forms)",
         "description": "Calculate auditable acknowledgement and resolution deadlines from priority targets, local IANA support hours, entered closures, and ticket pauses. Inspect counted, paused, closure, and outside-hours segments and simulate deadlines without contacting customers.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-467",

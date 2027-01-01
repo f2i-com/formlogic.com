@@ -4,7 +4,7 @@
         "id": "fl-414-civil-works-resident-notification-planner",
         "name": "Civil Works Resident Notification Planner (SoftN + Forms)",
         "description": "Group street segments into civil work stages, maintain approved draft notice versions, record physical delivery attempts to synthetic affected premises, and create deduplicated follow-up tasks only for premises impacted by a stage date or boundary revision.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-414",

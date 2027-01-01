@@ -4,7 +4,7 @@
         "id": "fl-416-product-variant-listing-completeness",
         "name": "Variant Listing Readiness (SoftN + Forms)",
         "description": "Audit product variants against per-channel required fields and images, highlight missing assets and holds, preview per-channel listing output, and export only ready rows without touching live stores or prices.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-416",

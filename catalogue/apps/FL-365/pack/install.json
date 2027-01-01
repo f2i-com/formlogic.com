@@ -4,7 +4,7 @@
         "id": "fl-365-office-cleaning-contract-changeovers",
         "name": "Office Cleaning Contract Changeovers (SoftN + Forms)",
         "description": "Manage commercial office cleaning contract changeovers between outgoing and incoming service providers. Lock immutable baseline condition reports with photographic references, count customer-owned supplies and key custody items, track outstanding tasks and go-live blockers, and freeze versioned acknowledgements for each party.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-365",

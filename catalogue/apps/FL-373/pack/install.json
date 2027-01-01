@@ -4,7 +4,7 @@
         "id": "fl-373-community-noticeboard-moderation",
         "name": "Community Noticeboard Moderation (SoftN + Forms)",
         "description": "Collect community notices, assign moderation review by venue, reserve scarce physical noticeboard space by size and date range, queue overflow notices until a placement ends, print expired or withdrawn removal lists, and seal privacy-safe board digests without exposing paid ads or private submitter details.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-373",

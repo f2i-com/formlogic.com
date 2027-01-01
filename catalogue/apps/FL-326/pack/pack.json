@@ -10,7 +10,7 @@
     "tags": [
         "fl-326"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-326-book-sales-author-royalty-statements.softn",
-    "softnArchiveSha256": "9be8318d94ff413fab717c8327fb38019dd978c843eec082d093db2d929fed09",
+    "softnArchiveSha256": "4a8a41111a3b7b62ece1c97f3b84fab59b98566364d96ede6009629e2485213a",
     "softnPackAppId": "fl-326-book-sales-author-royalty-statements-app",
     "formsPackAppId": "fl-326-book-sales-author-royalty-statements-forms",
     "priceCents": 0,

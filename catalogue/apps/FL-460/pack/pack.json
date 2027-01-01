@@ -10,7 +10,7 @@
     "tags": [
         "fl-460"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-460-inter-branch-labour-recharges.softn",
-    "softnArchiveSha256": "5b75be2b5bd415ebe579d4b6f173a19189cd2fd6e2e70337cd1ae49d068de970",
+    "softnArchiveSha256": "21d2462a527492b037dff25ba66f356f0c377b15489362815538e76174288f3e",
     "softnPackAppId": "fl-460-inter-branch-labour-recharges-app",
     "formsPackAppId": "fl-460-inter-branch-labour-recharges-forms",
     "priceCents": 0,

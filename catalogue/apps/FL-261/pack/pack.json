@@ -14,7 +14,7 @@
         "bulk-storage",
         "bowser-meters"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -22,7 +22,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-261-mine-fuel-tank-bowser-reconciliation.softn",
-    "softnArchiveSha256": "19f4bc1cacfd4f6993420f30793b105b8f4775aa5ae8b8358106d16cf006c02f",
+    "softnArchiveSha256": "e19ea55cdcef7ca4812056ad9a94a794dcba3ef0b66250edb92aadbab7d7a888",
     "softnPackAppId": "fl-261-mine-fuel-tank-bowser-reconciliation-app",
     "formsPackAppId": "fl-261-mine-fuel-tank-bowser-reconciliation-forms",
     "priceCents": 0,

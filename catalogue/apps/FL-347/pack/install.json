@@ -4,7 +4,7 @@
         "id": "fl-347-shift-production-targets-shortfall-reasons",
         "name": "Shift Production Targets & Shortfall Reasons (SoftN + Forms)",
         "description": "Freeze shift production targets by work area and material at shift start, compare posted actual quantities against original and revised plans, attribute shortfall reasons with Pareto tracking, and hand off unexplained gaps on supervisor sign-off.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-347",

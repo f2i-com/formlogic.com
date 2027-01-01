@@ -10,7 +10,7 @@
     "tags": [
         "fl-349"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-349-mine-conveyor-belt-roll-splice-history.softn",
-    "softnArchiveSha256": "c67325325109e4a7bfddbe4d0548c88342df50cbf2542580ba68237042232d1c",
+    "softnArchiveSha256": "287cc8b3ccc12472f74f486675722232c29620bb1fd6ecf6c4981efba3260043",
     "softnPackAppId": "fl-349-mine-conveyor-belt-roll-splice-history-app",
     "formsPackAppId": "fl-349-mine-conveyor-belt-roll-splice-history-forms",
     "priceCents": 0,

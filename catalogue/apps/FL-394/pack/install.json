@@ -4,7 +4,7 @@
         "id": "fl-394-mural-wall-survey-colour-takeoff",
         "name": "Mural Wall Survey & Colour Takeoff (SoftN + Forms)",
         "description": "Survey mural walls, subtract doors and openings, divide surfaces into coloured regions, calculate paint quantities by colour and coat from entered coverage figures and waste factors, seal immutable takeoffs, and compare estimates against actual site usage.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-394",

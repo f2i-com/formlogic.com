@@ -16,7 +16,7 @@
         "late-checkout",
         "room-turnover"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-313-hotel-early-arrival-late-checkout-requests.softn",
-    "softnArchiveSha256": "5cfc2c6290ca03eaf1562979a5ded03541e2db45a524186c2a230bbd3ff67817",
+    "softnArchiveSha256": "746ebc4b2e6a523d5e5fbc9f29b26bbcacca562c4c3b9992beecbe800d848dd8",
     "softnPackAppId": "fl-313-hotel-early-arrival-late-checkout-requests-app",
     "formsPackAppId": "fl-313-hotel-early-arrival-late-checkout-requests-forms",
     "priceCents": 0,

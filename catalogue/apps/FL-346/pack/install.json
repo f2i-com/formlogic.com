@@ -4,7 +4,7 @@
         "id": "fl-346-haul-cycle-time-queue-analysis",
         "name": "Haul Cycle Time & Queue Analysis (SoftN + Forms)",
         "description": "Import completed haul truck travel, loading, and queue timestamps, break down cycle phases by route, flag missing or out-of-order events, compare exact median queue durations by shift and loading point, and sign off immutable shift analysis packs.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-346"

@@ -4,7 +4,7 @@
         "id": "fl-322-preorder-campaigns-minimum-order-quantities",
         "name": "Preorder Campaigns & MOQ (SoftN + Forms)",
         "description": "Collect revocable buyer expressions of interest by colour and size without charging buyers, track supplier MOQ thresholds per colour or variant, freeze reviewed order snapshots at cutoff, and issue shortfall lists.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-322"

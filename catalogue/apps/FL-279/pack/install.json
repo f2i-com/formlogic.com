@@ -4,7 +4,7 @@
         "id": "fl-279-outsourced-manufacturing-job-returns",
         "name": "Outsourced Manufacturing & Job Returns (SoftN + Forms)",
         "description": "Build send-out manifests from routing steps, record external workshop acknowledgements and idempotent partial return dockets, require supervisor scrap approvals, and track exact stock still off-site by operation and supplier.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-279",

@@ -10,7 +10,7 @@
     "tags": [
         "fl-367"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-367-course-prerequisite-transfer-credit-review.softn",
-    "softnArchiveSha256": "6768564d630566453968dd7e0fc9332d5e714fa86b9cac13985f59066cce09a7",
+    "softnArchiveSha256": "44f32085127c265daa00ccbfba3645bef2069c19f6414d353e1c360d4da2dc81",
     "softnPackAppId": "fl-367-course-prerequisite-transfer-credit-review-app",
     "formsPackAppId": "fl-367-course-prerequisite-transfer-credit-review-forms",
     "priceCents": 0,

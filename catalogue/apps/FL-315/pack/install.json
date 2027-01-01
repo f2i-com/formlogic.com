@@ -4,7 +4,7 @@
         "id": "fl-315-travel-credit-cancelled-trip-rebooking",
         "name": "Travel Credit & Cancelled Trip Rebooking (SoftN + Forms)",
         "description": "Record supplier-issued travel credits from cancelled trips with permitted travellers, providers, expiry deadlines, and fare restrictions; apply portions to replacement itineraries while preserving expired remainders in history and printing clean unused-credit statements.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-315"

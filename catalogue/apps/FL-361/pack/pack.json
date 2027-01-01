@@ -10,7 +10,7 @@
     "tags": [
         "fl-361"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-361-commercial-cleaning-scope-estimator.softn",
-    "softnArchiveSha256": "1f056d9edd98aae735cf583732602c666b7a3da5953c17adc370399d0fd806f7",
+    "softnArchiveSha256": "7ce3ed1ac52ab5d0bf888acc33db35663ac05b7cedcda4e97baae2cc6793db2d",
     "softnPackAppId": "fl-361-commercial-cleaning-scope-estimator-app",
     "formsPackAppId": "fl-361-commercial-cleaning-scope-estimator-forms",
     "priceCents": 0,

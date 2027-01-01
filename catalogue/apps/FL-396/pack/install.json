@@ -4,7 +4,7 @@
         "id": "fl-396-boat-share-usage-owner-rotations",
         "name": "Boat Share Usage & Owner Rotations (SoftN + Forms)",
         "description": "Track syndicate ownership shares, seasonal weekend and peak-period allowances, voluntary two-owner swaps with zero balance drift, shared maintenance closures that block pending swap legs, and a private syndicate cost ledger. Represents ownership allowances across seasons without berth assignment, passenger ticketing, or vessel operation decisions.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-396",

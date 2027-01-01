@@ -4,7 +4,7 @@
         "id": "fl-455-shop-footfall-sales-conversion",
         "name": "Shop Footfall Conversion (SoftN + Forms)",
         "description": "Combine anonymous aggregate entrance counts with eligible till transactions across aligned non-overlapping local-time intervals, exclude missing counter windows and zero-visit sales anomalies from paired conversion rates, compute weighted transactions per 100 visits and sales per visit across branches and shifts, and seal immutable shift comparison dossiers without identifying individuals.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-455",

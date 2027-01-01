@@ -4,7 +4,7 @@
         "id": "fl-419-product-review-issue-trends",
         "name": "Product Review Issue Trends (SoftN + Forms)",
         "description": "Import permitted product review exports, quarantine repeated review IDs separately from distinct reports, tag defect themes by product revision, compare review proportions across revisions, and track corrective actions.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-419",

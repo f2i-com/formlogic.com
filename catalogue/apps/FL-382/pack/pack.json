@@ -10,7 +10,7 @@
     "tags": [
         "fl-382"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-382-memorial-tribute-collection-approval.softn",
-    "softnArchiveSha256": "471c3b5f18203263fae5cc777ff128f99e63bf8cb3cdb32ddde7607925a12d5e",
+    "softnArchiveSha256": "a188dc181bfd6e8df415207c6395aacc1c4f301d32a64b5a5701c75766762b8c",
     "softnPackAppId": "fl-382-memorial-tribute-collection-approval-app",
     "formsPackAppId": "fl-382-memorial-tribute-collection-approval-forms",
     "priceCents": 0,

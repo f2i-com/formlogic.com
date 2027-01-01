@@ -4,7 +4,7 @@
         "id": "fl-264-crusher-run-yield-downtime-costing",
         "name": "Crusher Run Yield & Downtime Costing (SoftN + Forms)",
         "description": "Break each quarry crusher run into feed, saleable output grades, rejects, work in progress, and deduplicated net operating time. Show tonnes per operating hour, unexplained mass, and grade-level process cost beside the shift log.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-264",

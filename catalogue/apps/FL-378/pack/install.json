@@ -4,7 +4,7 @@
         "id": "fl-378-farrier-yard-visit-planner",
         "name": "Farrier Yard Visit Planner (SoftN + Forms)",
         "description": "Group horses by yard and responsible owner, organise farrier visit order, flag unavailable animals, record hoof-care services updating next-due dates, divide shared call-out fees once across attending owners, and issue immutable owner dockets.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-378",

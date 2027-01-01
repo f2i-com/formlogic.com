@@ -4,7 +4,7 @@
         "id": "fl-300-grant-spending-acquittal-reports",
         "name": "Grant Spending & Acquittal Reports (SoftN + Forms)",
         "description": "Built for community organisations managing awarded grants. Track approved budget categories, record dated expenses, split invoices cleanly across grants with strict hard caps, keep missing-proof amounts visible yet excluded from evidenced subtotals, and prepare printable draft end-of-grant acquittal reports for manual lodgement.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-300"

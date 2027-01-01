@@ -4,7 +4,7 @@
         "id": "fl-463-hire-yard-return-turnaround-board",
         "name": "Hire Yard Turnaround (SoftN + Forms)",
         "description": "Track returned hire fleet units through wash bays, missing accessory recovery, safety inspection, and explicit staff release clearance. Compare sequential expected ready time against the next promised pickup, flag shortfall minutes immediately, assemble ranked substitute shortlists, and seal immutable turnaround clearance dossiers.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-463",

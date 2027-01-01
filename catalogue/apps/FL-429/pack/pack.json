@@ -16,7 +16,7 @@
         "contamination-rejections",
         "organiser-reports"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-429-event-waste-diversion-reports.softn",
-    "softnArchiveSha256": "3d694658daf025daf164978864405801f2d20465471855e7c8844a13836c9bfe",
+    "softnArchiveSha256": "a147f11f7ec86dead9103a6e8eb9ef7daf754fd072257a98a7eca5c0014ab75e",
     "softnPackAppId": "fl-429-event-waste-diversion-reports-app",
     "formsPackAppId": "fl-429-event-waste-diversion-reports-forms",
     "priceCents": 0,

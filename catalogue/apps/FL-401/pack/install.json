@@ -4,7 +4,7 @@
         "id": "fl-401-hay-bale-stacks-feed-deliveries",
         "name": "Hay Bale Stacks & Feed Deliveries (SoftN + Forms)",
         "description": "Track baling runs, physical hay stack locations, damaged bales separately from saleable stock, customer commitments by bale size, and confirmed outbound feed deliveries.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-401"

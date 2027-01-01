@@ -10,7 +10,7 @@
     "tags": [
         "fl-322"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-322-preorder-campaigns-minimum-order-quantities.softn",
-    "softnArchiveSha256": "68fcad361418b43e3c01b48e501dce98d86255146227779e447886d8344ed5f5",
+    "softnArchiveSha256": "b4b39ae3f80c1626817a46dbef5b4ecd1cfaeeaa8cc035ccc33dc99225a8fd09",
     "softnPackAppId": "fl-322-preorder-campaigns-minimum-order-quantities-app",
     "formsPackAppId": "fl-322-preorder-campaigns-minimum-order-quantities-forms",
     "priceCents": 0,

@@ -15,7 +15,7 @@
         "proof-report",
         "independent-retail"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -23,7 +23,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-325-retail-display-space-supplier-promotions.softn",
-    "softnArchiveSha256": "66851cb8df297863cae407d98f27e296f36de2815991b3edfcba5fa197fa7051",
+    "softnArchiveSha256": "8d5272b15bbd67829149a05d9579c206cb762ed2f366acb22152e7abb465721d",
     "softnPackAppId": "fl-325-retail-display-space-supplier-promotions-app",
     "formsPackAppId": "fl-325-retail-display-space-supplier-promotions-forms",
     "priceCents": 0,

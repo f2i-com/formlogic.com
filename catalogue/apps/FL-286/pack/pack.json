@@ -15,7 +15,7 @@
         "campaigns",
         "expiry"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -23,7 +23,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-286-image-licensing-usage-expiry.softn",
-    "softnArchiveSha256": "512369013b8edee790fb2f1be5c2c83c721803c1075065e44ed1f7b092ea1609",
+    "softnArchiveSha256": "bc4cd1c45353f1044dc4c8c8d6d486bd0737a4d8902e8aa33fc871b74974b628",
     "softnPackAppId": "fl-286-image-licensing-usage-expiry-app",
     "formsPackAppId": "fl-286-image-licensing-usage-expiry-forms",
     "priceCents": 0,

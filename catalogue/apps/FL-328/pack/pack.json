@@ -10,7 +10,7 @@
     "tags": [
         "fl-328"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-328-personalised-print-data-preflight.softn",
-    "softnArchiveSha256": "a7995e327102da7d116ec78bb0f00db9c54285ddeb516d06a05132541dbd846e",
+    "softnArchiveSha256": "e4a27ef87649d71f1b136f6f344b72a6818314d9c20b7c554dc2bcca489fdd5e",
     "softnPackAppId": "fl-328-personalised-print-data-preflight-app",
     "formsPackAppId": "fl-328-personalised-print-data-preflight-forms",
     "priceCents": 0,

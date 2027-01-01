@@ -4,7 +4,7 @@
         "id": "fl-404-native-plant-revegetation-orders",
         "name": "Native Plant Reveg Orders (SoftN + Forms)",
         "description": "Translate restoration project planting schedules into species, provenance and delivery-stage requirements. Match qualifying nursery lots, track local-provenance shortfalls separately from other-origin stock, and document approved shortfall substitutions.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-404",

@@ -14,7 +14,7 @@
         "freight-allocation",
         "mixed-consignments"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -22,7 +22,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-270-import-shipment-landed-cost-allocation.softn",
-    "softnArchiveSha256": "d62be035322d6f8f04eaa8e8a0217f1a63f78d4ece6bf5b38f8ef8148358d5fb",
+    "softnArchiveSha256": "0adba3d845ce88bcc36f6a0c2671257bdbba864a78fa1c3af40b9dec1d119b22",
     "softnPackAppId": "fl-270-import-shipment-landed-cost-allocation-app",
     "formsPackAppId": "fl-270-import-shipment-landed-cost-allocation-forms",
     "priceCents": 0,

@@ -10,7 +10,7 @@
     "tags": [
         "fl-355"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-355-tender-win-loss-debriefs.softn",
-    "softnArchiveSha256": "6d886dba1eae606251aef4989596c2e68432acc09e461f7033d6544062f43554",
+    "softnArchiveSha256": "3a209c847b25eb16949984f9ba990cb0fccd720a079f9e6f99fe7c0713bfd9b6",
     "softnPackAppId": "fl-355-tender-win-loss-debriefs-app",
     "formsPackAppId": "fl-355-tender-win-loss-debriefs-forms",
     "priceCents": 0,

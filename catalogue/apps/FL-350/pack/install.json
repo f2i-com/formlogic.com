@@ -4,7 +4,7 @@
         "id": "fl-350-rail-consist-wagon-load-reconciliation",
         "name": "Rail Consist & Wagon Load Reconciliation (SoftN + Forms)",
         "description": "Reconcile bulk mine rail consists as ordered groups of individual wagons across origin weighbridge departure weights and destination terminal receipts. Retain every consist revision, separate missing wagons, added wagons, matched shortfalls/overages, and overload exceptions, and freeze immutable release sign-off snapshots.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-350",

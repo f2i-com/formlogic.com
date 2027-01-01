@@ -4,7 +4,7 @@
         "id": "fl-400-sail-loft-repair-measurement-history",
         "name": "Sail Loft Repair & Measurement History (SoftN + Forms)",
         "description": "Identify individual sails across boats, log measured dimensions and marked damage panels, issue repair worksheets, retain panel condition history across replacements, and track successive sail measurements.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-400",

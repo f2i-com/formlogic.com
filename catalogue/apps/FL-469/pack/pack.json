@@ -16,7 +16,7 @@
         "software-selection",
         "gap-analysis"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-469-business-app-finder-suite-planner.softn",
-    "softnArchiveSha256": "fb3290e141cde4b976c149a0361eed40ecc7d7fad59cc6114b355f7779fcc469",
+    "softnArchiveSha256": "1e2867a51b4e43962e76310d82d59b0da444b862f7617487db438693de31feb1",
     "softnPackAppId": "fl-469-business-app-finder-suite-planner-app",
     "formsPackAppId": "fl-469-business-app-finder-suite-planner-forms",
     "priceCents": 0,

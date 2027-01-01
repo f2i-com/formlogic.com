@@ -16,7 +16,7 @@
         "partial-allocation",
         "privacy"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-374-mutual-aid-request-supply-matching.softn",
-    "softnArchiveSha256": "c3f403b6d321becd44a048205eb10470827a2447df1ddd90fd8799feb54f630a",
+    "softnArchiveSha256": "8ff0f6bfb515a5731ee821523fa1334402649bedf33d378a1f7c9b90589c1c20",
     "softnPackAppId": "fl-374-mutual-aid-request-supply-matching-app",
     "formsPackAppId": "fl-374-mutual-aid-request-supply-matching-forms",
     "priceCents": 0,

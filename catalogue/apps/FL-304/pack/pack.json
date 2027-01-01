@@ -10,7 +10,7 @@
     "tags": [
         "fl-304"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-304-service-van-stock-refill-lists.softn",
-    "softnArchiveSha256": "579bbc0b7ef6a6cc2c0c0619f02f48248ebda5732a2a10e87d2e6637843f1e46",
+    "softnArchiveSha256": "cf3ad6b3df01644301fce0692d4ad7f202ca20e1e7e2c91d1462d8f4b8d4037f",
     "softnPackAppId": "fl-304-service-van-stock-refill-lists-app",
     "formsPackAppId": "fl-304-service-van-stock-refill-lists-forms",
     "priceCents": 0,

@@ -15,7 +15,7 @@
         "url-inventory",
         "launch-qa"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -23,7 +23,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-292-website-redirect-migration-checks.softn",
-    "softnArchiveSha256": "1a3ab31cb921ef2162c363ead75885978636e502ff3abe8f6b478d9533176fcb",
+    "softnArchiveSha256": "2bc4c705973305acecc280c62b204a0812546ded98c5c72896c2b69785e4c0e2",
     "softnPackAppId": "fl-292-website-redirect-migration-checks-app",
     "formsPackAppId": "fl-292-website-redirect-migration-checks-forms",
     "priceCents": 0,

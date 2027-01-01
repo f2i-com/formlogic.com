@@ -10,7 +10,7 @@
     "tags": [
         "fl-334"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-334-sports-ground-closures-fixture-relocation.softn",
-    "softnArchiveSha256": "464edebce73872cd73f08f2a104b80ad534ff1b021a0803dc7e05f42b12659e0",
+    "softnArchiveSha256": "5b5293d0d6d945d67a4b0b3fcf3e490ee293308c70b738bdb92244608cbc5545",
     "softnPackAppId": "fl-334-sports-ground-closures-fixture-relocation-app",
     "formsPackAppId": "fl-334-sports-ground-closures-fixture-relocation-forms",
     "priceCents": 0,

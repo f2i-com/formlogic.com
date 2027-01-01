@@ -10,7 +10,7 @@
     "tags": [
         "fl-333"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-333-pool-lane-hire-public-capacity.softn",
-    "softnArchiveSha256": "003a3ab82d6a8d027dde530c7a1b24fb28bae7595ddea5d5955a283e83983048",
+    "softnArchiveSha256": "d6f45dc93edee9c1cedd28a087df2ddc3735ef1c5dd18bb51b59f2fedd85242d",
     "softnPackAppId": "fl-333-pool-lane-hire-public-capacity-app",
     "formsPackAppId": "fl-333-pool-lane-hire-public-capacity-forms",
     "priceCents": 0,

@@ -4,7 +4,7 @@
         "id": "fl-353-contract-price-adjustment-calendar",
         "name": "Contract Price Adjustment Calendar (SoftN + Forms)",
         "description": "Record contract rate revision clauses with staff-entered dates, index values, caps, and rounding rules, preview old vs new unit rates on exact service dates, route proposals for commercial approval, track manual notices, and preserve immutable historical service period prices.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-353",

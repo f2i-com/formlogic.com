@@ -4,7 +4,7 @@
         "id": "fl-422-warehouse-slotting-pick-distance-review",
         "name": "Warehouse Slotting Review (SoftN + Forms)",
         "description": "Import historical pick frequency, map warehouse bins to measured walking distances, compare current versus proposed slotting scenarios counting every displaced item's extra travel, and protect fixed and incompatible locations without moving live inventory.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-422",

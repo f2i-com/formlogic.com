@@ -16,7 +16,7 @@
         "handover-receipts",
         "organiser"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-385-household-contents-distribution-register.softn",
-    "softnArchiveSha256": "9ef9ea0cd5705febddf6964d56b21d71ddc00dd5ab8f6960bfee626600a3087c",
+    "softnArchiveSha256": "3fa7604dd04ce09ab754a13e623af3acef15b1899b7526005295dd08db5af2b1",
     "softnPackAppId": "fl-385-household-contents-distribution-register-app",
     "formsPackAppId": "fl-385-household-contents-distribution-register-forms",
     "priceCents": 0,

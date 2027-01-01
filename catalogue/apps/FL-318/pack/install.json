@@ -4,7 +4,7 @@
         "id": "fl-318-commercial-kitchen-station-reservations",
         "name": "Commercial Kitchen Station Reservations (SoftN + Forms)",
         "description": "Reserve shared commercial kitchen preparation benches, ovens, and packing areas as an atomic timed sequence with setup and cleanup buffers. Print a private plan for each tenant and a master kitchen room schedule.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-318",

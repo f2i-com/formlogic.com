@@ -15,7 +15,7 @@
         "racks",
         "release-sheets"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -23,7 +23,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-278-powder-coating-batch-colour-scheduling.softn",
-    "softnArchiveSha256": "f60c9c0e4f1a6a949c53620db5504e35354d3667f5a0357724e92254e7a7be49",
+    "softnArchiveSha256": "e6b3679ef7c5372416c92bd965148eaf8e8e2c770fb80466d583bbeae29de11c",
     "softnPackAppId": "fl-278-powder-coating-batch-colour-scheduling-app",
     "formsPackAppId": "fl-278-powder-coating-batch-colour-scheduling-forms",
     "priceCents": 0,

@@ -4,7 +4,7 @@
         "id": "fl-450-quarry-product-downgrade-reclassification",
         "name": "Quarry Reclassification (SoftN + Forms)",
         "description": "Record staff-authorised commercial reclassification of quarry stock lots between aggregate product codes without inventing physical movements, calculate exact integer mass balances, commercial downgrade value impacts, and saleable availability for downstream consumption, flag affected customer reservation shortfalls, and seal immutable mass-balance snapshots.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-450",

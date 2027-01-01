@@ -4,7 +4,7 @@
         "id": "fl-368-class-makeup-lesson-credits",
         "name": "Class Makeup Lesson Credits (SoftN + Forms)",
         "description": "Record approved absences as dated makeup entitlements, match students to open level-compatible sessions, prevent double-booking and over-redemption, restore credits once on school cancellations, and seal immutable credit ledger statements.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-368",

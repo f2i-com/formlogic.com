@@ -4,7 +4,7 @@
         "id": "fl-456-franchise-territory-lead-routing",
         "name": "Franchise Territory & Lead Routing (SoftN + Forms)",
         "description": "Assign incoming franchise enquiries by agreed territory, suburb/postcode, service, and enquiry date on a map-free postcode grid. Surface overlapping territory boundaries, resolve date-bounded temporary covers, track rejected handoffs, prevent duplicate lead delivery, and seal SHA-256 branch ownership acceptances.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-456",

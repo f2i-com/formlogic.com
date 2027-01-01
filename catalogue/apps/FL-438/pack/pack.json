@@ -16,7 +16,7 @@
         "sponsor-queues",
         "event-privacy"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-438-exhibitor-lead-routing-follow-up-consent.softn",
-    "softnArchiveSha256": "d042a7e065e8ea9759a6f501ff520d732f734d0c9ae1d18ffb896e429d396e9c",
+    "softnArchiveSha256": "4647d7a50d1e92e5fc878c4ff8d2cc2ab4492d8bcf52c15d0e739672e418936f",
     "softnPackAppId": "fl-438-exhibitor-lead-routing-follow-up-consent-app",
     "formsPackAppId": "fl-438-exhibitor-lead-routing-follow-up-consent-forms",
     "priceCents": 0,

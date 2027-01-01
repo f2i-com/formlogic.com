@@ -4,7 +4,7 @@
         "id": "fl-443-caption-timing-reading-speed-review",
         "name": "Caption Timing & Reading Speed Review (SoftN + Forms)",
         "description": "Import supplied SRT, WebVTT, or CSV subtitle files, flag overlapping cues and excessive reading speed under editor-set CPS limits with exact integer millisecond arithmetic, preserve original cue IDs across revisions, preview corrected timing on a local timeline, and seal delivery sign-offs.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-443",

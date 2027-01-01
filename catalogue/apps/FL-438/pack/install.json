@@ -4,7 +4,7 @@
         "id": "fl-438-exhibitor-lead-routing-follow-up-consent",
         "name": "Exhibitor Lead Routing & Follow-Up Consent (SoftN + Forms)",
         "description": "Capture consent for each trade show exhibitor separately, route requested follow-ups into private exhibitor queues, export eligible referrals, and give organisers aggregate booth interest counts while keeping withdrawals permanently audited.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-438",

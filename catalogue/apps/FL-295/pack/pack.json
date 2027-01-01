@@ -10,7 +10,7 @@
     "tags": [
         "fl-295"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-295-website-content-expiry-scheduled-removal.softn",
-    "softnArchiveSha256": "4642499fef5ee9dd319a34b418405ef88db9a0557e03f57940bc79041672566a",
+    "softnArchiveSha256": "557111b88a4656340cf9c62eabb9c072ff12dd2dd865b0c2eaba3f09297273fa",
     "softnPackAppId": "fl-295-website-content-expiry-scheduled-removal-app",
     "formsPackAppId": "fl-295-website-content-expiry-scheduled-removal-forms",
     "priceCents": 0,

@@ -16,7 +16,7 @@
         "publishing-qc",
         "voice-production"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-445-audiobook-chapter-retake-delivery-audit.softn",
-    "softnArchiveSha256": "ceabb5dc5caffb4696bf0ba30a0995fbef5790150d19c6e945d303da54f4e5a2",
+    "softnArchiveSha256": "12a555e04d6a9cc80ed719b16dec2f827ac439bd9048303cc62509308856ad9d",
     "softnPackAppId": "fl-445-audiobook-chapter-retake-delivery-audit-app",
     "formsPackAppId": "fl-445-audiobook-chapter-retake-delivery-audit-forms",
     "priceCents": 0,

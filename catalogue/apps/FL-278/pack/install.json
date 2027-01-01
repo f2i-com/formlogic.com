@@ -4,7 +4,7 @@
         "id": "fl-278-powder-coating-batch-colour-scheduling",
         "name": "Powder Coating Batch & Colour Scheduling (SoftN + Forms)",
         "description": "Group customer parts by powder colour finish, minimise colour changes on a shift board, track rack allocations and pass/rework unpacking outcomes, and issue strictly isolated per-customer release sheets.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-278",

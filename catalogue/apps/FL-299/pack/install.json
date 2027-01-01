@@ -4,7 +4,7 @@
         "id": "fl-299-community-garden-seed-library",
         "name": "Community Garden Seed Library (SoftN + Forms)",
         "description": "Catalogue donated seed lots, divide stock into numbered packets, issue seasonal packets to growers, preserve parent-lot lineage on next-generation returns without double-counting, and highlight varieties awaiting replenishment.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-299",

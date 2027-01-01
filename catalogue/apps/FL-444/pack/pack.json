@@ -16,7 +16,7 @@
         "make-good",
         "proof-sheet"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-444-radio-advertisement-play-reconciliation.softn",
-    "softnArchiveSha256": "04d4561231240caa764d0390e9a686c1ce23fb2499e94adbd3125e3454b987b6",
+    "softnArchiveSha256": "c913be3ad2c0374429aea5839c8acf9cec3f60f18bb346ebd92439caea4b9d97",
     "softnPackAppId": "fl-444-radio-advertisement-play-reconciliation-app",
     "formsPackAppId": "fl-444-radio-advertisement-play-reconciliation-forms",
     "priceCents": 0,

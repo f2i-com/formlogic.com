@@ -15,7 +15,7 @@
         "outages",
         "manual-refunds"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -23,7 +23,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-282-self-service-laundry-faults-refund-requests.softn",
-    "softnArchiveSha256": "94d90581725e1ecb9753823a21db2a38820ec9eb3ae3dba5e762dac8d29a1f17",
+    "softnArchiveSha256": "f4431d2985081ec24215b2f944db72e6b53c69be1d7d5307802853c62bc58dfb",
     "softnPackAppId": "fl-282-self-service-laundry-faults-refund-requests-app",
     "formsPackAppId": "fl-282-self-service-laundry-faults-refund-requests-forms",
     "priceCents": 0,

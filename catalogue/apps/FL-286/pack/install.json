@@ -4,7 +4,7 @@
         "id": "fl-286-image-licensing-usage-expiry",
         "name": "Image Licensing & Usage Expiry (SoftN + Forms)",
         "description": "Record permitted channels, territories, and usage date windows per asset version. Highlight campaign placements not covered by recorded permissions, keep unknown terms visible for human review, and draft renewal tasks.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-286",

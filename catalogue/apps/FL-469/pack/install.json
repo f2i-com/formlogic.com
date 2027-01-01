@@ -4,7 +4,7 @@
         "id": "fl-469-business-app-finder-suite-planner",
         "name": "Business App Finder (SoftN + Forms)",
         "description": "Guide business owners and consultants across the 500-entry FormLogic catalogue (281 verified marketplace listings and 219 proposed concepts) before installation. Retain installed apps without duplication, require reviewed capability matches and listing rechecks, separate proposal-only gaps from available apps, preview the exact tasks uncovered when removing a suggestion, and export an adoption rollout checklist with zero automatic provisioning.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-469",

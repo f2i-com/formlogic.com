@@ -4,7 +4,7 @@
         "id": "fl-386-fabric-roll-faults-dye-lot-matching",
         "name": "Fabric Roll Faults & Dye Lot Matching (SoftN + Forms)",
         "description": "Mark defects along each fabric roll, reserve continuous uninterrupted lengths from a single dye lot, and show the cuts still possible after every sale.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-386",

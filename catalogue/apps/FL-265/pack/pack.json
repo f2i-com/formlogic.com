@@ -14,7 +14,7 @@
         "civil-contractors",
         "rate-checks"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -22,7 +22,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-265-plant-hire-minimum-hours-rate-checks.softn",
-    "softnArchiveSha256": "9ba7443be2a1f3586f645454ed4ace0fdf16cdefd8d50df48d8068f0c9cefd72",
+    "softnArchiveSha256": "b69418fb64de7793cd16dcc6ba44c1258ead1b4795f21dab0107b0d0d8a90764",
     "softnPackAppId": "fl-265-plant-hire-minimum-hours-rate-checks-app",
     "formsPackAppId": "fl-265-plant-hire-minimum-hours-rate-checks-forms",
     "priceCents": 0,

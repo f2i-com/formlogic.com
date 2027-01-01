@@ -10,7 +10,7 @@
     "tags": [
         "fl-327"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-327-print-sheet-layout-run-quantity-estimator.softn",
-    "softnArchiveSha256": "807be63afc25c1985313b88d2d223f4a6df9d298535d76565b193faefa58ae74",
+    "softnArchiveSha256": "82aca162c312d1ed4132ede54960440e761a80fdb835a91c961a8b391fa53efb",
     "softnPackAppId": "fl-327-print-sheet-layout-run-quantity-estimator-app",
     "formsPackAppId": "fl-327-print-sheet-layout-run-quantity-estimator-forms",
     "priceCents": 0,

@@ -10,7 +10,7 @@
     "tags": [
         "fl-356"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-356-branch-hours-holiday-answer-directory.softn",
-    "softnArchiveSha256": "ac81ed59e585a5a9f5af7c85d082b831b5279c54c8a78c5b6f1ec2170528e369",
+    "softnArchiveSha256": "445986cf9b09d4fe2c63e7ae6e504c9e30a608853c9c6b964d2edef11bce662b",
     "softnPackAppId": "fl-356-branch-hours-holiday-answer-directory-app",
     "formsPackAppId": "fl-356-branch-hours-holiday-answer-directory-forms",
     "priceCents": 0,

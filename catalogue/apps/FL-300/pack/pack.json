@@ -10,7 +10,7 @@
     "tags": [
         "fl-300"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-300-grant-spending-acquittal-reports.softn",
-    "softnArchiveSha256": "dd86f807422ab72b65aa16f3bc6c859895420a6edece7105bc6ef032da05e6e0",
+    "softnArchiveSha256": "cde0c0449157f9035744583ee9a42f15e32955523e68f092bed12d2f3d41b0c8",
     "softnPackAppId": "fl-300-grant-spending-acquittal-reports-app",
     "formsPackAppId": "fl-300-grant-spending-acquittal-reports-forms",
     "priceCents": 0,

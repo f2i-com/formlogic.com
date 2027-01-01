@@ -16,7 +16,7 @@
         "film-society",
         "distributor-statements"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-436-cinema-distributor-box-office-statements.softn",
-    "softnArchiveSha256": "4213692e3b7b636c3ab61b02d2dddce81649c9e42446917d2b88704f3ec9135a",
+    "softnArchiveSha256": "994a2967f069b580db7ec61716b3d1c6bd0077688751859a26c768e6010bfe19",
     "softnPackAppId": "fl-436-cinema-distributor-box-office-statements-app",
     "formsPackAppId": "fl-436-cinema-distributor-box-office-statements-forms",
     "priceCents": 0,

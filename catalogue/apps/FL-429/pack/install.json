@@ -4,7 +4,7 @@
         "id": "fl-429-event-waste-diversion-reports",
         "name": "Event Waste Diversion Reports (SoftN + Forms)",
         "description": "Combine weighbridge and collection tickets by waste stream and venue, deduct facility rejections from confirmed diverted totals, flag double-counted transfers without adding duplicate mass, keep unverified weights explicit, and issue SHA-256 sealed evidence-linked organiser reports.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-429",

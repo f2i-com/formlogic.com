@@ -4,7 +4,7 @@
         "id": "fl-387-fashion-range-size-curve-planning",
         "name": "Fashion Range & Size Curve Planning (SoftN + Forms)",
         "description": "Arrange proposed styles by colour and size, distribute planned runs using store-specific size ratios, show supplier pack-multiple adjustments without silently increasing range budgets, and keep supplier commitments in structured review.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-387"

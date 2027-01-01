@@ -4,7 +4,7 @@
         "id": "fl-391-art-commission-slots-milestone-approvals",
         "name": "Art Commission Slots & Approvals (SoftN + Forms)",
         "description": "Offer commission openings by format, assign a patron to a slot with deterministic waitlisting, and keep a visual approval trail from sketch to final artwork release with separately approved changes.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-391",

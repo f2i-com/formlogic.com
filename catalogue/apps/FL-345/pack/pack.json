@@ -15,7 +15,7 @@
         "packing-key",
         "cnc-cut-pack"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -23,7 +23,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-345-custom-foam-insert-case-layout-approval.softn",
-    "softnArchiveSha256": "9cf50aa37b58966d8fe714810febe590c6d82373652513293c93fce1b7ec8f64",
+    "softnArchiveSha256": "d25b71def7b388da8d10083ceb9edce6c58bf64b694eab8dde3bcc38b68234c3",
     "softnPackAppId": "fl-345-custom-foam-insert-case-layout-approval-app",
     "formsPackAppId": "fl-345-custom-foam-insert-case-layout-approval-forms",
     "priceCents": 0,

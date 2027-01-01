@@ -10,7 +10,7 @@
     "tags": [
         "fl-376"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-376-pet-daycare-playgroup-attendance.softn",
-    "softnArchiveSha256": "a99fb60ffb813bd2d738b55443e284bb524be6ad8855dc440b7560f87841a98a",
+    "softnArchiveSha256": "ccfd16d49f51136136416984138e6da8bb09c2224290098bea1eb98f57aabe57",
     "softnPackAppId": "fl-376-pet-daycare-playgroup-attendance-app",
     "formsPackAppId": "fl-376-pet-daycare-playgroup-attendance-forms",
     "priceCents": 0,

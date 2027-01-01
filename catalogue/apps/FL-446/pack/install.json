@@ -4,7 +4,7 @@
         "id": "fl-446-mine-dispatch-plan-actual-assignments",
         "name": "Mine Dispatch Plan (SoftN + Forms)",
         "description": "Compare planned truck-to-loader shift allocations against time-stamped actual dispatch assignments, calculate exact integer on-plan, reassigned off-plan, and unassigned minutes by work area, flag overlapping actual records, and seal immutable shift reviews without issuing live machine commands.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-446",

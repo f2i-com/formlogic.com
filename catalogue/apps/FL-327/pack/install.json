@@ -4,7 +4,7 @@
         "id": "fl-327-print-sheet-layout-run-quantity-estimator",
         "name": "Print Sheet Layout & Run Estimator (SoftN + Forms)",
         "description": "Arrange rectangular print products on printable press sheets with margins, gutters, and allowed rotations. Compare orientations, visualise unused sheet space, and estimate exact press run sheet quantities and waste.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-327"

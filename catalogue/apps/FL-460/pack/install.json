@@ -4,7 +4,7 @@
         "id": "fl-460-inter-branch-labour-recharges",
         "name": "Inter-Branch Labour Recharges (SoftN + Forms)",
         "description": "Match approved staff shifts worked at host branches to the home branch internal rate agreement, prevent double-allocation of split shift hours across locations, reconcile disputed hours and exceptions, track each branch receivable and payable share in exact integer minutes and cents, and prepare SHA-256 sealed matching internal statements without touching payroll, wages, or employee performance records.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-460"

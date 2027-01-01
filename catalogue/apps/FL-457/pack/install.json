@@ -4,7 +4,7 @@
         "id": "fl-457-new-branch-opening-planner",
         "name": "New Branch Opening Planner (SoftN + Forms)",
         "description": "Work backwards from a retail store or franchise target opening date through premises access, fit-out, equipment deliveries, staff induction, and trial trading. Prevent circular dependencies, preserve the original target baseline with immutable SHA-256 seals, highlight dependencies that threaten opening, and compare recovery dates.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-457",

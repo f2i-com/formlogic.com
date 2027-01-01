@@ -10,7 +10,7 @@
     "tags": [
         "fl-296"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-296-allotment-water-rosters-turn-exchanges.softn",
-    "softnArchiveSha256": "22d9f45026bda855e3857e0152f92a825fec59a08eb4dbbef3f0a4adb4e3ede4",
+    "softnArchiveSha256": "e0731b2c6079ef280b966e8d33ce9e7b1d49ef6c9d7f9185fc01b048f01c51f0",
     "softnPackAppId": "fl-296-allotment-water-rosters-turn-exchanges-app",
     "formsPackAppId": "fl-296-allotment-water-rosters-turn-exchanges-forms",
     "priceCents": 0,

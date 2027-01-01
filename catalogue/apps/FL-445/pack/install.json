@@ -4,7 +4,7 @@
         "id": "fl-445-audiobook-chapter-retake-delivery-audit",
         "name": "Audiobook Chapter Retake & Delivery Audit (SoftN + Forms)",
         "description": "Link manuscript chapters to delivered file references and pickups. Track chapter order, version, duration, and outstanding retakes before generating a sealed delivery manifest.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-445",

@@ -4,7 +4,7 @@
         "id": "fl-344-window-furnishing-measurements-installation-packs",
         "name": "Window Furnishing Measurements & Installation Packs (SoftN + Forms)",
         "description": "Record each window opening by room with mounting choices and staff-confirmed measurements, freeze confirmed production sizes, pair rails and panels per opening, and print room-by-room fitting labels.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-344"

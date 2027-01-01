@@ -4,7 +4,7 @@
         "id": "fl-311-hotel-room-block-pickup-release",
         "name": "Hotel Room Block Pickup & Release (SoftN + Forms)",
         "description": "Manage commercial hotel group room allotments by night, track individual multi-night pickup uptake, release unused inventory at cutoff dates, and produce guest-identity-free organiser summaries.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-311"

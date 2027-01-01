@@ -4,7 +4,7 @@
         "id": "fl-314-tour-departure-break-even-planner",
         "name": "Tour Departure Break-Even Planner (SoftN + Forms)",
         "description": "Compare confirmed tour passengers and ticket tiers against fixed hire, per-person variable costs, and operator-set minimums. Calculate the remaining break-even gap, how many additional full-price seats cover it, and what-if scenarios to support run-or-reschedule decisions.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-314",

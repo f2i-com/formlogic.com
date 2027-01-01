@@ -15,7 +15,7 @@
         "commercial-approvals",
         "commercial-accounts-and-sales"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -23,7 +23,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-353-contract-price-adjustment-calendar.softn",
-    "softnArchiveSha256": "6c3423e165aa6d40695cb8f3871e622b6888afe66be10f6eb91a8029d3d2a5a1",
+    "softnArchiveSha256": "c5f48cc2262cbc0e4fc90e1a56ad6962b259133ace2dafa6cdc32005d319c108",
     "softnPackAppId": "fl-353-contract-price-adjustment-calendar-app",
     "formsPackAppId": "fl-353-contract-price-adjustment-calendar-forms",
     "priceCents": 0,

@@ -10,7 +10,7 @@
     "tags": [
         "fl-342"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-342-embroidery-orders-garment-personalisation.softn",
-    "softnArchiveSha256": "02e28c83bd93f45870b3c4765c9063775a301b481b4dd8dd7b07428fc7ed7b51",
+    "softnArchiveSha256": "c9ea7452780fd572deb09d55211d48a9d97600a1b497a6b9ccbb39198201ddcb",
     "softnPackAppId": "fl-342-embroidery-orders-garment-personalisation-app",
     "formsPackAppId": "fl-342-embroidery-orders-garment-personalisation-forms",
     "priceCents": 0,

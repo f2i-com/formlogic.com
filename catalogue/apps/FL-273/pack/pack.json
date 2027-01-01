@@ -16,7 +16,7 @@
         "electrical",
         "root-cause"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-273-trade-callback-repeat-fault-analysis.softn",
-    "softnArchiveSha256": "f663e3c69ddb86f40d282093ca44de6a9c93ca7d8a680f352034501f935279f4",
+    "softnArchiveSha256": "b5307e1e5ea6ba73b422472264b4410424e65fa23b326dbcc71ca6eaa96baf83",
     "softnPackAppId": "fl-273-trade-callback-repeat-fault-analysis-app",
     "formsPackAppId": "fl-273-trade-callback-repeat-fault-analysis-forms",
     "priceCents": 0,

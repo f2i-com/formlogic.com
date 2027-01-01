@@ -16,7 +16,7 @@
         "retrieval-queue",
         "yard-handovers"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-398-dry-stack-boat-launch-retrieval-queue.softn",
-    "softnArchiveSha256": "c7c342d910fc9207a86fa3973613756cc340c8f4e83f2091e5ab69dd645f789a",
+    "softnArchiveSha256": "cc69469d9d5ad882de2ab0038579cb3ebfee8328e107602e675fd172ffee7be8",
     "softnPackAppId": "fl-398-dry-stack-boat-launch-retrieval-queue-app",
     "formsPackAppId": "fl-398-dry-stack-boat-launch-retrieval-queue-forms",
     "priceCents": 0,

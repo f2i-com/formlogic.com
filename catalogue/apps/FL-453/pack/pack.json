@@ -16,7 +16,7 @@
         "credits",
         "marketing"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-453-supplier-advertising-reimbursement-claims.softn",
-    "softnArchiveSha256": "2eaa7bce9726a4ea667970f8d6e8fc4ab66cdc6a75e54abd500a3c5bf4992eff",
+    "softnArchiveSha256": "29999cb9219d5bcd5de21c03cd0784fd1ffccd3875a77f1474b22b418e4619e9",
     "softnPackAppId": "fl-453-supplier-advertising-reimbursement-claims-app",
     "formsPackAppId": "fl-453-supplier-advertising-reimbursement-claims-forms",
     "priceCents": 0,

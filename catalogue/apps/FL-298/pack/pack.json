@@ -16,7 +16,7 @@
         "supervision",
         "maintenance-blocks"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-298-community-workshop-machine-bookings.softn",
-    "softnArchiveSha256": "ccf89ff21e819d74d274a3c6e38c343d7a5123f737105f6b90eee92fc472c627",
+    "softnArchiveSha256": "b460c3551aa4a7f0a7fcc919802bc0aafdf1825ad950a4af20faaa29f2e620b5",
     "softnPackAppId": "fl-298-community-workshop-machine-bookings-app",
     "formsPackAppId": "fl-298-community-workshop-machine-bookings-forms",
     "priceCents": 0,

@@ -15,7 +15,7 @@
         "plot-work-orders",
         "workshop-releases"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -23,7 +23,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-383-headstone-inscription-plot-work-orders.softn",
-    "softnArchiveSha256": "6fa3ec5e74eb265c36c0bf75e3d1444953e6605062649efb3199fe41a9060582",
+    "softnArchiveSha256": "bad9ca5daf9c64c01e434c1f5027345476d8a1a7627f61eacf0635a8579ca5d3",
     "softnPackAppId": "fl-383-headstone-inscription-plot-work-orders-app",
     "formsPackAppId": "fl-383-headstone-inscription-plot-work-orders-forms",
     "priceCents": 0,

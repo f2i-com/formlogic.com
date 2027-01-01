@@ -15,7 +15,7 @@
         "bulk-haulage",
         "compaction-factor"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -23,7 +23,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-262-earthmoving-cut-fill-dockets.softn",
-    "softnArchiveSha256": "4b1733dfd960a3d68242772c19cf3b28d9a6dc0a69f38329867497c2c084f04c",
+    "softnArchiveSha256": "ef4fb1f874e69cfb98082bfea0986f1ead6938adce1085aa04c82bc577b9e21a",
     "softnPackAppId": "fl-262-earthmoving-cut-fill-dockets-app",
     "formsPackAppId": "fl-262-earthmoving-cut-fill-dockets-forms",
     "priceCents": 0,

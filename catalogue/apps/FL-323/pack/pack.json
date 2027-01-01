@@ -10,7 +10,7 @@
     "tags": [
         "fl-323"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-323-shop-markdown-shelf-label-verification.softn",
-    "softnArchiveSha256": "2067bb1ec60831d3d342c6ce4e16655c6b54be008ee7d10143f0191ec8dc3e88",
+    "softnArchiveSha256": "539a554db844db93611fb1572fb079f819e248a43a97163e53f69b49b8bab0b1",
     "softnPackAppId": "fl-323-shop-markdown-shelf-label-verification-app",
     "formsPackAppId": "fl-323-shop-markdown-shelf-label-verification-forms",
     "priceCents": 0,

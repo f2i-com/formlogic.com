@@ -4,7 +4,7 @@
         "id": "fl-255-equipment-off-hire-collection-disputes",
         "name": "Equipment Off-Hire & Collection Disputes (SoftN + Forms)",
         "description": "Put requested stop, acknowledged stop, agreed billable cutoff, actual pickup, and return inspection on one timeline. Separate commercial cutoff decisions from physical custody and export disputed hire days with evidence.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-255",

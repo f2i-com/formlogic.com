@@ -4,7 +4,7 @@
         "id": "fl-383-headstone-inscription-plot-work-orders",
         "name": "Headstone Inscription & Plot Work Orders (SoftN + Forms)",
         "description": "Link headstone inscription proofs to the exact cemetery plot reference, stone layout, and installation booking. Require renewed family sign-off after any text or date edit, automatically invalidate superseded workshop copies, keep previous proofs readable yet un-issuable, and issue clean workshop job sheets.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-383",

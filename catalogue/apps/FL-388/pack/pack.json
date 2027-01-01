@@ -10,7 +10,7 @@
     "tags": [
         "fl-388"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-388-garment-pattern-grading-review.softn",
-    "softnArchiveSha256": "d601dd74677ffc8144b8888f356178911731242e71054dec3d2cd12e4ba3b060",
+    "softnArchiveSha256": "fd2bd42236479315e13e7228d3f6c123ed9553c8974783c4780809ccddcc8c30",
     "softnPackAppId": "fl-388-garment-pattern-grading-review-app",
     "formsPackAppId": "fl-388-garment-pattern-grading-review-forms",
     "priceCents": 0,

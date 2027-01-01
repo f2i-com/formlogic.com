@@ -4,7 +4,7 @@
         "id": "fl-257-marketplace-payout-reconciliation",
         "name": "Marketplace Payout Reconciliation (SoftN + Forms)",
         "description": "Import marketplace order and payout files, break down every net bank deposit by gross sales, platform fees, refunds, and adjustments, isolate orders split across payout dates, and route deposit shortfalls for review.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-257",

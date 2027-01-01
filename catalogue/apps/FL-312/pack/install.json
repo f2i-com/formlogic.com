@@ -4,7 +4,7 @@
         "id": "fl-312-short-stay-double-booking-review",
         "name": "Short-Stay Double-Booking Review (SoftN + Forms)",
         "description": "Import short-stay booking exports from multiple channels, map listing aliases to the same physical holiday home, detect true night overlaps before housekeeping while allowing same-day turnovers, and record manual staff resolution decisions without live calendar writes.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-312",

@@ -16,7 +16,7 @@
         "rural-property",
         "agriculture"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-405-farm-fence-line-gate-maintenance.softn",
-    "softnArchiveSha256": "98581bc2d25a035ef153d6fa6c06c32395d32bd9161fd082b6588ec3c3a88cb2",
+    "softnArchiveSha256": "de6a78b928afe64cbc724626d9a51e88d523967d56db45f0c50b4430028cab37",
     "softnPackAppId": "fl-405-farm-fence-line-gate-maintenance-app",
     "formsPackAppId": "fl-405-farm-fence-line-gate-maintenance-forms",
     "priceCents": 0,

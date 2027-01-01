@@ -16,7 +16,7 @@
         "museums",
         "gardens"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-437-attraction-timed-entry-live-occupancy.softn",
-    "softnArchiveSha256": "e1da20a1a24abb833cc40c6c9e881f2505b3b8e7d1bfeacbf0f34f333d690105",
+    "softnArchiveSha256": "fbc7f019e664a25bcd60f02be25f18e2496f831c923efae89f15a3c6c06a29de",
     "softnPackAppId": "fl-437-attraction-timed-entry-live-occupancy-app",
     "formsPackAppId": "fl-437-attraction-timed-entry-live-occupancy-forms",
     "priceCents": 0,

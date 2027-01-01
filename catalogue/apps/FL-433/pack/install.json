@@ -4,7 +4,7 @@
         "id": "fl-433-device-refresh-wave-planner",
         "name": "Device Refresh Wave Planner (SoftN + Forms)",
         "description": "Group staff computers by site and planned refresh period, compare ready replacement units and technician appointment slots against each proposed wave, and highlight unavailable migration windows and deferred devices.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-433",

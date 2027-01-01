@@ -4,7 +4,7 @@
         "id": "fl-270-import-shipment-landed-cost-allocation",
         "name": "Import Shipment & Landed Cost Allocation (SoftN + Forms)",
         "description": "Combine supplier invoice lines with freight, insurance, and handling charges using weight, units, value, or equal split bases per charge, with a per-SKU landed cost worksheet and immutable cost snapshots.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-270",

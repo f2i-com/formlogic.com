@@ -15,7 +15,7 @@
         "downtime-intervals",
         "shift-log"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -23,7 +23,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-264-crusher-run-yield-downtime-costing.softn",
-    "softnArchiveSha256": "f0137e0a5c01c92402b20a47e55f6e052d1440c26a38497e045ded90c9026543",
+    "softnArchiveSha256": "676a44d8a42785177da52b01ffca8a654af0afc9c2f77077b56c69618f43f5e9",
     "softnPackAppId": "fl-264-crusher-run-yield-downtime-costing-app",
     "formsPackAppId": "fl-264-crusher-run-yield-downtime-costing-forms",
     "priceCents": 0,

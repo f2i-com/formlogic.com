@@ -4,7 +4,7 @@
         "id": "fl-434-refurbished-computer-build-configurations",
         "name": "Refurbished Computer Build Configurations (SoftN + Forms)",
         "description": "Assemble refurbished sale units from individually tagged donated hardware parts, retain donor-to-build serial lineage through swaps, prevent double-allocation of parts across builds, reopen only affected checklists on swaps, and issue SHA-256 sealed buyer-facing configuration sheets.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-434"

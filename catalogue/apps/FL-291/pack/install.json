@@ -4,7 +4,7 @@
         "id": "fl-291-client-software-licence-rebilling",
         "name": "Client Software Licence Rebilling (SoftN + Forms)",
         "description": "Compare vendor-billed licence counts against client contracts and last invoices across managed IT tenants to capture unbilled seat increases, vendor price rises, mid-cycle prorations, and fixed-price margin drift.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-291"

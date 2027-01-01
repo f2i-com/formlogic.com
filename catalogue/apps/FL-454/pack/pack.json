@@ -10,7 +10,7 @@
     "tags": [
         "fl-454"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-454-business-directory-listing-review.softn",
-    "softnArchiveSha256": "fa7f342701fcdce1bb879cf4701093c495891ddf2744dfbd336742b26dd08519",
+    "softnArchiveSha256": "f0f4478af355432daa24fc053f42b7321d9f5e2138535aedcc2d03d7dea3fdd4",
     "softnPackAppId": "fl-454-business-directory-listing-review-app",
     "formsPackAppId": "fl-454-business-directory-listing-review-forms",
     "priceCents": 0,

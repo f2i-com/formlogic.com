@@ -4,7 +4,7 @@
         "id": "fl-399-boat-brokerage-sea-trial-feedback",
         "name": "Boat Brokerage Sea Trial Feedback (SoftN + Forms)",
         "description": "Maintain a buyer's shortlist across vessels, record multi-attendee sea trials without inflating buyer opportunity counts, collect feature-by-feature objections and requested follow-ups, and issue anonymous vendor reports with competing vessel details hidden.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-399"

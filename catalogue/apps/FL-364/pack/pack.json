@@ -15,7 +15,7 @@
         "tenant-cost-split",
         "cleaning-and-building-services"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -23,7 +23,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-364-commercial-bin-store-allocation.softn",
-    "softnArchiveSha256": "126413a90174e29761209c627b674420e26a6b4dc0f85a0e1be2bbee50c979f4",
+    "softnArchiveSha256": "cb820bae9b422d41e8662393e13ec249f13932ed72f764c7c416831473775515",
     "softnPackAppId": "fl-364-commercial-bin-store-allocation-app",
     "formsPackAppId": "fl-364-commercial-bin-store-allocation-forms",
     "priceCents": 0,

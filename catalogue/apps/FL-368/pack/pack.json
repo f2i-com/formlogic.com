@@ -15,7 +15,7 @@
         "swim-school",
         "credit-ledger"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -23,7 +23,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-368-class-makeup-lesson-credits.softn",
-    "softnArchiveSha256": "5e199c4c8419ca385f7c08d4012964166d11ad33303968dfacf20f40f689570e",
+    "softnArchiveSha256": "71b179d466653ca3cbf57f7e8de80c3665690b67a963247d20d7072361893345",
     "softnPackAppId": "fl-368-class-makeup-lesson-credits-app",
     "formsPackAppId": "fl-368-class-makeup-lesson-credits-forms",
     "priceCents": 0,

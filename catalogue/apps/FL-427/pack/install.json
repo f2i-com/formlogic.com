@@ -4,7 +4,7 @@
         "id": "fl-427-commercial-energy-peak-demand-review",
         "name": "Commercial Energy Peak Demand Review (SoftN + Forms)",
         "description": "Import site interval consumption, chart peak demand windows, annotate coinciding operating activities, and simulate load-shift schedule scenarios that lower peak kW while conserving total kWh.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-427",

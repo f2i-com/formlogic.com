@@ -15,7 +15,7 @@
         "ceremony-run-sheet",
         "sports-and-events"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -23,7 +23,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-343-trophy-engraving-award-presentation-order.softn",
-    "softnArchiveSha256": "63ec9ea8bde861c1a1ba1595f3e9a651b2a27864943b07333a3c2bfdc3cc630f",
+    "softnArchiveSha256": "3770cb9300044d9e885acf03e28568515f0d1f778c0d2ec007e4c778bb4eced6",
     "softnPackAppId": "fl-343-trophy-engraving-award-presentation-order-app",
     "formsPackAppId": "fl-343-trophy-engraving-award-presentation-order-forms",
     "priceCents": 0,

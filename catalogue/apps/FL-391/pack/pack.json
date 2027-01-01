@@ -16,7 +16,7 @@
         "waitlist",
         "revisions"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-391-art-commission-slots-milestone-approvals.softn",
-    "softnArchiveSha256": "3097471554f42d2e7df27b9382d757df8b79101bad540f0792add552d0f69648",
+    "softnArchiveSha256": "d07d0447f968295d80ea84f597db27df4cabfe7d264abfb6a9aaa16cbd6a3288",
     "softnPackAppId": "fl-391-art-commission-slots-milestone-approvals-app",
     "formsPackAppId": "fl-391-art-commission-slots-milestone-approvals-forms",
     "priceCents": 0,

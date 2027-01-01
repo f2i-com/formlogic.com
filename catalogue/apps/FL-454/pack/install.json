@@ -4,7 +4,7 @@
         "id": "fl-454-business-directory-listing-review",
         "name": "Business Directory Listing Review (SoftN + Forms)",
         "description": "Compare approved branch contact details and FL-356 trading hours against dated manual or CSV snapshots of business directories and map listings, separate unverified observations from confirmed errors, group stale phones, addresses, and booking links into a correction checklist, and seal recheck verification evidence without credentials or automated publishing.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-454"

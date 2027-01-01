@@ -4,7 +4,7 @@
         "id": "fl-276-pottery-studio-kiln-loads-collection",
         "name": "Pottery Studio Kiln Loads & Collection (SoftN + Forms)",
         "description": "Tag ceramic pieces by maker and studio-defined firing category, allocate kiln shelf area per load with strict cm2 capacity enforcement, track refires without duplicating pieces, and check fired pieces back to makers for collection.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-276",

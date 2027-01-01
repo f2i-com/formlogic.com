@@ -4,7 +4,7 @@
         "id": "fl-465-hire-equipment-swap-contract-continuity",
         "name": "Hire Swap Continuity (SoftN + Forms)",
         "description": "Link outgoing and replacement hire unit serials to the same customer contract line, carry forward agreed single-unit daily terms, and document overlapping physical custody separately from billable hire days.",
-        "version": "2.0.0",
+        "version": "2.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-465",

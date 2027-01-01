@@ -4,7 +4,7 @@
         "id": "fl-371-volunteer-mileage-shared-trip-expenses",
         "name": "Volunteer Mileage & Shared Trip Expenses (SoftN + Forms)",
         "description": "Group shared volunteer travel claims under a single trip, distinguish driver mileage at an externally supplied cents-per-km rate from passenger out-of-pocket costs without multiplying distance, and split approved reimbursements across charity programme budgets.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-371",

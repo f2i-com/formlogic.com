@@ -16,7 +16,7 @@
         "parts-tree",
         "wrecking-yard"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-306-vehicle-dismantling-salvaged-parts-inventory.softn",
-    "softnArchiveSha256": "4146a82169625fcf2acb8a719fb2ebbd77f1a46e009a486c71d964aa05f153ea",
+    "softnArchiveSha256": "fefaf4e6d447b4739a24152b0929547f55f9d2b92aa0d6a194206aa5d1497e53",
     "softnPackAppId": "fl-306-vehicle-dismantling-salvaged-parts-inventory-app",
     "formsPackAppId": "fl-306-vehicle-dismantling-salvaged-parts-inventory-forms",
     "priceCents": 0,

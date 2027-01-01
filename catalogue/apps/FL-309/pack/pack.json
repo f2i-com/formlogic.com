@@ -15,7 +15,7 @@
         "aftermarket",
         "automotive"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -23,7 +23,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-309-vehicle-handover-promises-dealer-extras.softn",
-    "softnArchiveSha256": "3108282970929e377da86cde5f1c538a867235e2617e00b69969643486e4b1c8",
+    "softnArchiveSha256": "1f80c8d517e9cdbf9cf926e6cd5ab01af231f7a9410fc91ed3a17decc6dcce9c",
     "softnPackAppId": "fl-309-vehicle-handover-promises-dealer-extras-app",
     "formsPackAppId": "fl-309-vehicle-handover-promises-dealer-extras-forms",
     "priceCents": 0,

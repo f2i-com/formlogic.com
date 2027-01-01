@@ -16,7 +16,7 @@
         "family-summaries",
         "service-credits"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-384-grave-care-visit-reports.softn",
-    "softnArchiveSha256": "47083924e7c09444e42f1a8ee2b509b9aa8177e9a9344067b25660b844becd44",
+    "softnArchiveSha256": "409fbd19749a454d3b1776462acd4f7305f95269e46b58941701e4530a3af3bd",
     "softnPackAppId": "fl-384-grave-care-visit-reports-app",
     "formsPackAppId": "fl-384-grave-care-visit-reports-forms",
     "priceCents": 0,

@@ -15,7 +15,7 @@
         "carton-dispatch",
         "quarantine"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -23,7 +23,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-269-inter-branch-stock-transfers.softn",
-    "softnArchiveSha256": "c71301aa853e514d7804fdccdcfa01bf715f5d5ac0866090ac8009a270ed6537",
+    "softnArchiveSha256": "2707254b9e325772d3030e85bb90521fbae9b47e01000a804fe5146a3b8e0b93",
     "softnPackAppId": "fl-269-inter-branch-stock-transfers-app",
     "formsPackAppId": "fl-269-inter-branch-stock-transfers-forms",
     "priceCents": 0,

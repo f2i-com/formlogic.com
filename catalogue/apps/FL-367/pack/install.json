@@ -4,7 +4,7 @@
         "id": "fl-367-course-prerequisite-transfer-credit-review",
         "name": "Transfer Credit Review (SoftN + Forms)",
         "description": "Map completed modules to a course version. Approve equivalent units with documented evidence, preserve original rulings when courses change by opening review items, and show outstanding prerequisites on a private study plan without automating admissions or credential issuance.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-367"

@@ -16,7 +16,7 @@
         "maintenance-closures",
         "cost-ledger"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-396-boat-share-usage-owner-rotations.softn",
-    "softnArchiveSha256": "8882b017c028095c3be874e8bcfeaab6cd2ec7b3ee3dd1e27650c296bbe81ed7",
+    "softnArchiveSha256": "412872c890b23bed2c44a6cfedff9f2d67646a89f5fc2153b36ff71f59f6da72",
     "softnPackAppId": "fl-396-boat-share-usage-owner-rotations-app",
     "formsPackAppId": "fl-396-boat-share-usage-owner-rotations-forms",
     "priceCents": 0,

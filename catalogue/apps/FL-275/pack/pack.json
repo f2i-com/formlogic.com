@@ -15,7 +15,7 @@
         "waivers",
         "property-management"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -23,7 +23,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-275-commercial-fit-out-make-good-tracker.softn",
-    "softnArchiveSha256": "6f22dba5400816ac698fc17b38613406bc2f21bb9455036e631c3a7da8696138",
+    "softnArchiveSha256": "cb11bee95821b6c855a88e709e981076be399dc53305846292fc46979993710f",
     "softnPackAppId": "fl-275-commercial-fit-out-make-good-tracker-app",
     "formsPackAppId": "fl-275-commercial-fit-out-make-good-tracker-forms",
     "priceCents": 0,

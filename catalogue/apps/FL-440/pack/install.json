@@ -4,7 +4,7 @@
         "id": "fl-440-theatre-subscription-seat-renewals",
         "name": "Theatre Subscription Seat Renewals (SoftN + Forms)",
         "description": "Hold existing subscriber seats across a new theatre season, preserve seat continuity with per-performance exchange exceptions, flag subscriber pairs that would be separated by a move, prevent competing buyers from taking held seats, and release remaining unconfirmed seats to general sale after box-office review.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-440"

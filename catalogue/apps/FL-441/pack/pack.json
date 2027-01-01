@@ -16,7 +16,7 @@
         "transcript-review",
         "rollout-signoff"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-441-aokie-reception-scenario-testing.softn",
-    "softnArchiveSha256": "75b0b98974f8c994dff8867ffc7127630318d10b67d033acac0118a4134dfe47",
+    "softnArchiveSha256": "c6c8e6ea2e2bc58e34978b06539ca3b8e454af7e0b740fb415fafdcf0ec639bf",
     "softnPackAppId": "fl-441-aokie-reception-scenario-testing-app",
     "formsPackAppId": "fl-441-aokie-reception-scenario-testing-forms",
     "priceCents": 0,

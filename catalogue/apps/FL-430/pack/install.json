@@ -4,7 +4,7 @@
         "id": "fl-430-reusable-packaging-refill-station-sales",
         "name": "Reusable Packaging Refill Station Sales (SoftN + Forms)",
         "description": "Save customer-owned container tares, record bulk grocery and refill products dispensed by exact net weight, block lighter-than-tare scale readings, and issue SHA-256 sealed itemised receipts with a full manual tare override history.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-430"

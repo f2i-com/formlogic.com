@@ -15,7 +15,7 @@
         "shift-handover",
         "mine-and-quarry-operations"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -23,7 +23,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-347-shift-production-targets-shortfall-reasons.softn",
-    "softnArchiveSha256": "9c33626df3de4826f469ded3a94864f299542c4e72dd803d498ce24c2b265268",
+    "softnArchiveSha256": "bc7b5db98167584709e63e3894c93ca856974e03c2b0c6cdfafd451f0f370466",
     "softnPackAppId": "fl-347-shift-production-targets-shortfall-reasons-app",
     "formsPackAppId": "fl-347-shift-production-targets-shortfall-reasons-forms",
     "priceCents": 0,

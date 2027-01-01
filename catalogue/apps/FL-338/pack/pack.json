@@ -10,7 +10,7 @@
     "tags": [
         "fl-338"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-338-app-upgrade-compatibility-matrix.softn",
-    "softnArchiveSha256": "7494dffd748dbd3e7251868aa3fa46569e3af18c0f492ccf0c886ea89821e0bb",
+    "softnArchiveSha256": "a5848019e6b3e50e69a76122f0202884a2ae02a5f2ff8c0698c864d91787b1a9",
     "softnPackAppId": "fl-338-app-upgrade-compatibility-matrix-app",
     "formsPackAppId": "fl-338-app-upgrade-compatibility-matrix-forms",
     "priceCents": 0,

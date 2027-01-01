@@ -4,7 +4,7 @@
         "id": "fl-280-product-recall-response-recovery",
         "name": "Product Recall Response & Recovery (SoftN + Forms)",
         "description": "Coordinate product withdrawals from a reviewed affected-shipment list. Assign contact owners, keep recall notices as drafts until human sign-off, record acknowledgements without altering unit balances, track returned units and confirmed dispositions, and print outstanding actions by account.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-280",

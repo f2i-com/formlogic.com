@@ -15,7 +15,7 @@
         "baseline-condition",
         "custody-handoff"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -23,7 +23,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-365-office-cleaning-contract-changeovers.softn",
-    "softnArchiveSha256": "508fbbf3743d0cfd8fed0f1716bab3701c5016c580a085bcdb8da6718c052ff7",
+    "softnArchiveSha256": "f3a6ab93cddd9f592bd62ffa8f39239ac3ab8422ca41487ae4d987e2fce8fd32",
     "softnPackAppId": "fl-365-office-cleaning-contract-changeovers-app",
     "formsPackAppId": "fl-365-office-cleaning-contract-changeovers-forms",
     "priceCents": 0,

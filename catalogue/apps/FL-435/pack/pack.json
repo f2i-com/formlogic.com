@@ -16,7 +16,7 @@
         "accessories",
         "clearance"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-435-repair-loan-device-pool.softn",
-    "softnArchiveSha256": "8846bbf09b2494333ff03d28060b7a62e8a20c5d7593d5847f92b70336b90d12",
+    "softnArchiveSha256": "405994db4e33f9d258c7b27cca2efb06441fc44b3f00103969ee77b0d87ba2c4",
     "softnPackAppId": "fl-435-repair-loan-device-pool-app",
     "formsPackAppId": "fl-435-repair-loan-device-pool-forms",
     "priceCents": 0,

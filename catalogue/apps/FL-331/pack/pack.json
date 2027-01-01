@@ -10,7 +10,7 @@
     "tags": [
         "fl-331"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-331-sports-referee-appointments-match-fees.softn",
-    "softnArchiveSha256": "0d790684d68537157601b70beb8c0bf5aad469703b067fba43335893d624009c",
+    "softnArchiveSha256": "01918f531ee2b7c80243054d8ab07570bce8791267b49301fed628cd8bfeafbc",
     "softnPackAppId": "fl-331-sports-referee-appointments-match-fees-app",
     "formsPackAppId": "fl-331-sports-referee-appointments-match-fees-forms",
     "priceCents": 0,

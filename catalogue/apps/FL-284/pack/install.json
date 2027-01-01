@@ -4,7 +4,7 @@
         "id": "fl-284-knife-tool-sharpening-exchange-runs",
         "name": "Knife & Tool Sharpening Exchange Runs (SoftN + Forms)",
         "description": "Manage customer knife and tool sets, issue sharp loan substitutes during collection runs, reconcile workshop sharpening batches, and print dual-custody swap receipts showing originals pending and loan stock still out.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-284"

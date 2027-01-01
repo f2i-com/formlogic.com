@@ -4,7 +4,7 @@
         "id": "fl-292-website-redirect-migration-checks",
         "name": "Website Redirect & Migration Checks (SoftN + Forms)",
         "description": "Import old and new URL inventories with client-provided check results (no active crawling). Pair redirects to intended target pages, detect chains, loops, and intentional many-to-one targets, and issue a launch exception list with approvals.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-292",

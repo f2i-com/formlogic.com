@@ -10,7 +10,7 @@
     "tags": [
         "fl-316"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-316-kitchen-waste-portion-yield-review.softn",
-    "softnArchiveSha256": "e4827a5f226c0e935ea07fcfa3d665c967064789b3d2a60c6e49532292537cc8",
+    "softnArchiveSha256": "e7b2ef57f5314acd4bf9156237e8b5e2197d902c75c1041b275df37317850526",
     "softnPackAppId": "fl-316-kitchen-waste-portion-yield-review-app",
     "formsPackAppId": "fl-316-kitchen-waste-portion-yield-review-forms",
     "priceCents": 0,

@@ -4,7 +4,7 @@
         "id": "fl-363-floor-care-rotation-room-release",
         "name": "Floor Care Rotation & Room Release (SoftN + Forms)",
         "description": "Map recurring deep-clean zones against occupied hours, crew availability and operator-entered closure windows. Enforce shared-route open access rules and reopen each area only on recorded staff release.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-363"

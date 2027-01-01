@@ -16,7 +16,7 @@
         "cleaning-services",
         "packaging-units"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-362-washroom-dispenser-refill-planning.softn",
-    "softnArchiveSha256": "4d5a589a2247e9b04619ffe695eb51a231fd131d526b688a2d0d36009e6e86b7",
+    "softnArchiveSha256": "63b6c3ff14ea7c5bf3c78d77e6154955a4cb924a0087fe3438a2f26dde8de5be",
     "softnPackAppId": "fl-362-washroom-dispenser-refill-planning-app",
     "formsPackAppId": "fl-362-washroom-dispenser-refill-planning-forms",
     "priceCents": 0,

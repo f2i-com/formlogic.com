@@ -10,7 +10,7 @@
     "tags": [
         "fl-363"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-363-floor-care-rotation-room-release.softn",
-    "softnArchiveSha256": "f2a02f2d876a92fe16a74622538152e82c0919bbc0aa0ac2b7ea69f3b2acb87d",
+    "softnArchiveSha256": "58b9734c15e89e8f0a5fdd70bbfea24611ec84f90459aeec7de0ac8151dd8782",
     "softnPackAppId": "fl-363-floor-care-rotation-room-release-app",
     "formsPackAppId": "fl-363-floor-care-rotation-room-release-forms",
     "priceCents": 0,

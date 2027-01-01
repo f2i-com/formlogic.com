@@ -16,7 +16,7 @@
         "assets",
         "exports"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-416-product-variant-listing-completeness.softn",
-    "softnArchiveSha256": "da555a4687aa794ce68f16dedbd9cfd60268d9a9280d5860dfd06ceae1ff9e73",
+    "softnArchiveSha256": "01c91e128789fb756666c00b01b8b4aaf7707123483f2df5b22d2d3b24a6012d",
     "softnPackAppId": "fl-416-product-variant-listing-completeness-app",
     "formsPackAppId": "fl-416-product-variant-listing-completeness-forms",
     "priceCents": 0,

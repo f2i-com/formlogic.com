@@ -16,7 +16,7 @@
         "rewards",
         "multi-branch"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-452-retail-loyalty-stamps-rewards.softn",
-    "softnArchiveSha256": "a3078a0290e988fc8b76caf17094c2c039f8fa105f486f2f80e06bde417182bc",
+    "softnArchiveSha256": "b5ad248d9dae3c936d5956b0ac5eba261932a575805db1e3db3755cba9c2ab13",
     "softnPackAppId": "fl-452-retail-loyalty-stamps-rewards-app",
     "formsPackAppId": "fl-452-retail-loyalty-stamps-rewards-forms",
     "priceCents": 0,

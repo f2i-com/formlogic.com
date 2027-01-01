@@ -15,7 +15,7 @@
         "conversion-review",
         "trades-and-services"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -23,7 +23,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-254-unbooked-enquiry-lost-sales-review.softn",
-    "softnArchiveSha256": "908b58cca1aba86f58b4c6bbadc23fd875072e5599470f56ed00ec0ae0d76914",
+    "softnArchiveSha256": "970169d4a3abf7bdb1be019127acf3f81947d9cb303ee907f4b69924da2d25be",
     "softnPackAppId": "fl-254-unbooked-enquiry-lost-sales-review-app",
     "formsPackAppId": "fl-254-unbooked-enquiry-lost-sales-review-forms",
     "priceCents": 0,

@@ -4,7 +4,7 @@
         "id": "fl-274-apartment-move-in-lift-bookings",
         "name": "Apartment Move-In & Lift Bookings (SoftN + Forms)",
         "description": "Reserve goods lifts, loading zones, and concierge windows together with automatic turnaround buffer clash detection, protection setup tracking, pre- and post-move condition inspections, and a shared day timeline view.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-274",

@@ -15,7 +15,7 @@
         "branch-scorecards",
         "quality-assurance"
     ],
-    "version": "2.0.0",
+    "version": "2.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -23,7 +23,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-459-mystery-shopping-service-audits.softn",
-    "softnArchiveSha256": "04808557532156147c39589c94682e1ac8fec3ede918a7129b99da079f871079",
+    "softnArchiveSha256": "e0891917c81056a2236cc62f3bf0b0f20fa0a712f65d33c775a4b42b9d7f047c",
     "softnPackAppId": "fl-459-mystery-shopping-service-audits-app",
     "formsPackAppId": "fl-459-mystery-shopping-service-audits-forms",
     "priceCents": 0,

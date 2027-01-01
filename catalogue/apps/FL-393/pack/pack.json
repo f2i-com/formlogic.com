@@ -10,7 +10,7 @@
     "tags": [
         "fl-393"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-393-artwork-conservation-treatment-records.softn",
-    "softnArchiveSha256": "20f261c640becc82648b3256ae7513682f0f1be4410a8839c7ab5fec4db07f33",
+    "softnArchiveSha256": "9e559a317131e3317370de5522a6a0bad0ade0c741479110f433228103978745",
     "softnPackAppId": "fl-393-artwork-conservation-treatment-records-app",
     "formsPackAppId": "fl-393-artwork-conservation-treatment-records-forms",
     "priceCents": 0,

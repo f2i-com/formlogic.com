@@ -4,7 +4,7 @@
         "id": "fl-388-garment-pattern-grading-review",
         "name": "Garment Pattern Grading Review (SoftN + Forms)",
         "description": "Display graded garment measurements against a base sample, highlight missing sizes and out-of-tolerance variances against designer-supplied grade rules, manage exception sign-offs, and seal immutable production pattern versions.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-388"

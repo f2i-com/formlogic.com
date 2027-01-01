@@ -10,7 +10,7 @@
     "tags": [
         "fl-440"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-440-theatre-subscription-seat-renewals.softn",
-    "softnArchiveSha256": "bbf259b512c24bcb3f5fff499d3ceecb97777cd35960e8db74f1d9fce1407238",
+    "softnArchiveSha256": "6ce176d09ffba8cbcbf85e31a7946b8d3aec827f84ce662bfd70bc59c7a078fe",
     "softnPackAppId": "fl-440-theatre-subscription-seat-renewals-app",
     "formsPackAppId": "fl-440-theatre-subscription-seat-renewals-forms",
     "priceCents": 0,

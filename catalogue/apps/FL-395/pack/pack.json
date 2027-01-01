@@ -10,7 +10,7 @@
     "tags": [
         "fl-395"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-395-art-fair-application-booth-portfolio.softn",
-    "softnArchiveSha256": "913f7780170c5efd62e4bbf02dfd165e84bdf7844839eda4ec98a899072a7d4a",
+    "softnArchiveSha256": "6d1c26d2550953c79c4e3e0a3e0cacbf4297798a9cc347fbdd6a7ae9a4ca07f7",
     "softnPackAppId": "fl-395-art-fair-application-booth-portfolio-app",
     "formsPackAppId": "fl-395-art-fair-application-booth-portfolio-forms",
     "priceCents": 0,

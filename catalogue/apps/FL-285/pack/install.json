@@ -4,7 +4,7 @@
         "id": "fl-285-picture-film-digitisation-orders",
         "name": "Picture & Film Digitisation Orders (SoftN + Forms)",
         "description": "Number boxes, reels, and albums at intake, map each original to scans, file references, and physical exceptions, verify coverage, and release digital copies separately from physical box returns.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-285",

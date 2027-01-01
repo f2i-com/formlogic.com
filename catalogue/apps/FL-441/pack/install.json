@@ -4,7 +4,7 @@
         "id": "fl-441-aokie-reception-scenario-testing",
         "name": "Aokie Scenario Testing (SoftN + Forms)",
         "description": "Write fictional caller prompts, required questions, and prohibited commitments, compare saved transcript responses across two receptionist configurations side by side, flag missing details and prohibited promises as separate findings, and seal human-reviewed rollout sign-offs without real calls or automated production changes.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-441",

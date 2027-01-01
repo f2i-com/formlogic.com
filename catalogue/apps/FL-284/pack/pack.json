@@ -10,7 +10,7 @@
     "tags": [
         "fl-284"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-284-knife-tool-sharpening-exchange-runs.softn",
-    "softnArchiveSha256": "9629897602e83be5e97764a01ccd9e6123c6728f55ff69c92f0667cfcdd3bb83",
+    "softnArchiveSha256": "f7a1aed2c5e847773de08cfc012f6d5bcfdfc850c60f020f06974c7b9440fc03",
     "softnPackAppId": "fl-284-knife-tool-sharpening-exchange-runs-app",
     "formsPackAppId": "fl-284-knife-tool-sharpening-exchange-runs-forms",
     "priceCents": 0,

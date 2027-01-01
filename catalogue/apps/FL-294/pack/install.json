@@ -4,7 +4,7 @@
         "id": "fl-294-client-data-handover-export-verification",
         "name": "Client Data Handover & Export Verification (SoftN + Forms)",
         "description": "Prepare versioned delivery manifests by dataset, compare source and recipient counts, flag missing groups, and record exact per-version client handover sign-offs.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-294",

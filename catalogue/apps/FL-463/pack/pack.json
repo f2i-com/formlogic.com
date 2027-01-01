@@ -16,7 +16,7 @@
         "inspection",
         "substitute-shortlist"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-463-hire-yard-return-turnaround-board.softn",
-    "softnArchiveSha256": "bbdc0c488cf0fefbd7f4ccb685eb1f831068b7ea0ea23cd11e0f0bc925210ed5",
+    "softnArchiveSha256": "bb1af22c8109b5261d5a34fe309ea3ecb568afaffbd63f45eeb39004de4cbab8",
     "softnPackAppId": "fl-463-hire-yard-return-turnaround-board-app",
     "formsPackAppId": "fl-463-hire-yard-return-turnaround-board-forms",
     "priceCents": 0,

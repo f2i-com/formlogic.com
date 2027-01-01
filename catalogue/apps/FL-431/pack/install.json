@@ -4,7 +4,7 @@
         "id": "fl-431-electronics-trade-in-grading-offers",
         "name": "Electronics Trade-In Grading & Offers (SoftN + Forms)",
         "description": "Apply versioned inspection rubrics to incoming second-hand electronics, calculate transparent deduplicated deductions against a staff-entered base price, assign device grades, and freeze time-limited acquisition offers until accepted or expired without accessing personal device contents.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-431",

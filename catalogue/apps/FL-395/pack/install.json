@@ -4,7 +4,7 @@
         "id": "fl-395-art-fair-application-booth-portfolio",
         "name": "Art Fair Application & Booth Portfolio (SoftN + Forms)",
         "description": "Track application windows, curated jury image-set requirements, immutable decisions, and overlapping exhibition holds across organisers — checking artwork commitments before confirming a second show.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-395"

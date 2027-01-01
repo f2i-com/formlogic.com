@@ -16,7 +16,7 @@
         "planting-schedule",
         "substitutions"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-404-native-plant-revegetation-orders.softn",
-    "softnArchiveSha256": "59c92da2b43970114b7cb2303fd1edc3414b26222cc109ffc9d6bbe58d43a3ce",
+    "softnArchiveSha256": "8e52acecf9484568b2af712b33ddf55df7862ae479c31f34a8707f50f5ce1659",
     "softnPackAppId": "fl-404-native-plant-revegetation-orders-app",
     "formsPackAppId": "fl-404-native-plant-revegetation-orders-forms",
     "priceCents": 0,

@@ -16,7 +16,7 @@
         "overdue-parcels",
         "empty-checks"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-410-parcel-locker-occupancy-exceptions.softn",
-    "softnArchiveSha256": "799117c42d6672c276555665752c4ca75e03109a3d056f97a022aed972f59b3b",
+    "softnArchiveSha256": "aedc09da654f2f2e2006e54b86096ec2885eac40427beca264b39ff3a5400395",
     "softnPackAppId": "fl-410-parcel-locker-occupancy-exceptions-app",
     "formsPackAppId": "fl-410-parcel-locker-occupancy-exceptions-forms",
     "priceCents": 0,

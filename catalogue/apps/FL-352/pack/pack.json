@@ -10,7 +10,7 @@
     "tags": [
         "fl-352"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-352-blanket-purchase-order-balance-tracker.softn",
-    "softnArchiveSha256": "7284482e7b8f1fe3f0a79c6d48e369d305e2574a1ac14610bb1510b204a36b75",
+    "softnArchiveSha256": "e88fb3e37d297020ecaa9237556d01dd760ad09acf1c1e44c04e48ce2d3e173a",
     "softnPackAppId": "fl-352-blanket-purchase-order-balance-tracker-app",
     "formsPackAppId": "fl-352-blanket-purchase-order-balance-tracker-forms",
     "priceCents": 0,

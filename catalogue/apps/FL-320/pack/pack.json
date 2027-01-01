@@ -15,7 +15,7 @@
         "channel-checklist",
         "hospitality"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -23,7 +23,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-320-takeaway-menu-availability-across-channels.softn",
-    "softnArchiveSha256": "56f8af0423b707a0d432fc3e0b6f59128698b7851fd6935b26af4ac150abbe02",
+    "softnArchiveSha256": "9c1962ac93d3a95719560a0589b4145c3a68da56656a31e6fa2d2bba42fb8df6",
     "softnPackAppId": "fl-320-takeaway-menu-availability-across-channels-app",
     "formsPackAppId": "fl-320-takeaway-menu-availability-across-channels-forms",
     "priceCents": 0,

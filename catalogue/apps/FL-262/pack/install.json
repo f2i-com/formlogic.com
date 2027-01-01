@@ -4,7 +4,7 @@
         "id": "fl-262-earthmoving-cut-fill-dockets",
         "name": "Earthmoving Cut & Fill Dockets (SoftN + Forms)",
         "description": "Map earthmoving loads from cut zones to fill zones and tips. Compare planned and delivered volume by zone in exact integer cubic metres and preserve each material's historical conversion basis on every posted docket.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-262",

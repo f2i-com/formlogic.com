@@ -4,7 +4,7 @@
         "id": "fl-283-piano-tuning-instrument-service-rounds",
         "name": "Piano Tuning & Instrument Service Rounds (SoftN + Forms)",
         "description": "Give every piano and keyboard instrument a serial-bound service history that survives campus and venue moves. Group tuning visits by site, record per-serial pitch and condition findings, and forecast the next tuning window with reminders.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-283",

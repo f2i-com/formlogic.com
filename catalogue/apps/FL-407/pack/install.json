@@ -4,7 +4,7 @@
         "id": "fl-407-coach-luggage-tag-bay-register",
         "name": "Coach Luggage Tag & Bay Register (SoftN + Forms)",
         "description": "Allocate numbered luggage tags to underfloor coach bays by stop, record inter-vehicle bag transfers with SHA-256 custody receipts, prevent duplicate check-in scans, and produce a missing-bag list at each departure point.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-407"

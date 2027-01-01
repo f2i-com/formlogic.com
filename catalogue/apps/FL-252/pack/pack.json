@@ -14,7 +14,7 @@
         "haulage",
         "dispatch-reconciliation"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -22,7 +22,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-252-quarry-dispatch-delivery-reconciliation.softn",
-    "softnArchiveSha256": "b1e9fc7457ce85ac55b16ce59c509351e62f55626a2a38aa25806199effbac91",
+    "softnArchiveSha256": "6ff1fe679607d901462666c5908937a69280b8ce3d9da2b7147b0b7176dfb53f",
     "softnPackAppId": "fl-252-quarry-dispatch-delivery-reconciliation-app",
     "formsPackAppId": "fl-252-quarry-dispatch-delivery-reconciliation-forms",
     "priceCents": 0,

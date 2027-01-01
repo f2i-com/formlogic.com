@@ -14,7 +14,7 @@
         "cross-reference",
         "supersession"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -22,7 +22,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-307-spare-parts-fitment-cross-reference.softn",
-    "softnArchiveSha256": "2cbc23778bfd3b786f10189663c47219ac8f34fc8206e094acbdc0a553135b4c",
+    "softnArchiveSha256": "b275da58a90892e9830c711804c0e81fe630a3f358b6e61238f471a2bdd06201",
     "softnPackAppId": "fl-307-spare-parts-fitment-cross-reference-app",
     "formsPackAppId": "fl-307-spare-parts-fitment-cross-reference-forms",
     "priceCents": 0,

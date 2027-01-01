@@ -4,7 +4,7 @@
         "id": "fl-377-lost-pet-sightings-reunion-cases",
         "name": "Lost Pet Sightings & Reunion Cases (SoftN + Forms)",
         "description": "Consolidate duplicate lost-pet sightings under a case, plot approximate public areas, keep precise contact details private, and record proof reviewed before reunion.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-377"

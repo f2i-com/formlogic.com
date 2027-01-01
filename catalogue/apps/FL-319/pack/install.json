@@ -4,7 +4,7 @@
         "id": "fl-319-catering-equipment-return-breakage-sheets",
         "name": "Catering Equipment Return & Breakage Sheets (SoftN + Forms)",
         "description": "Reconcile trays, linen, tableware and beverage dispensers by event, collection point and owner. Track unwashed returns awaiting wash separately from broken, damaged or missing stock across caterer, venue and hire-company inventory.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-319"

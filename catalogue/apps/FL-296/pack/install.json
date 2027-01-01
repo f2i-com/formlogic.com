@@ -4,7 +4,7 @@
         "id": "fl-296-allotment-water-rosters-turn-exchanges",
         "name": "Allotment Water Rosters & Turn Exchanges (SoftN + Forms)",
         "description": "Manage weekly shared irrigation water rosters by outlet and allotment plot, execute conflict-checked bilateral turn exchanges with unchanged allocations, log actual used minutes, and keep missed turns visible for equitable redistribution.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-296"

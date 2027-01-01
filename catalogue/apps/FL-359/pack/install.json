@@ -4,7 +4,7 @@
         "id": "fl-359-reception-answer-review-expiry",
         "name": "Reception Answer Review & Expiry (SoftN + Forms)",
         "description": "Collect unanswered reception questions, group caller examples, assign content owners, publish branch-scoped approved answers with explicit review and expiry dates, block expired replies with review prompts, and freeze published front-desk answer packs.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-359",

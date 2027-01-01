@@ -4,7 +4,7 @@
         "id": "fl-330-serial-publication-release-page-planning",
         "name": "Serial Publication Release & Page Planning (SoftN + Forms)",
         "description": "Build a live page budget by issue, reserve fixed and advertisement pages, track editorial stories through copy and layout revisions, and freeze the exact versioned manifest sent to production.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-330",

@@ -4,7 +4,7 @@
         "id": "fl-428-rainwater-tank-storage-demand-planner",
         "name": "Rainwater Tank Planner (SoftN + Forms)",
         "description": "Simulate daily rainwater tank balances from operator-entered inflows and demand under a stated event order, compare tank capacity scenarios side by side, highlight overflow losses, and record shortfall days when demand exceeds available water.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-428",

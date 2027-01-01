@@ -16,7 +16,7 @@
         "steward-board",
         "handler-clashes"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-379-pet-show-ring-calls-class-conflicts.softn",
-    "softnArchiveSha256": "a55b113c9df73cb912c03befacc5bcd8053cb831aeb1bff7c838e724b3900db2",
+    "softnArchiveSha256": "ad62a0e4bc1a5776e53a9ac6c7a5ed4fafcc3f39c0102363b1373e6e75b0fcc1",
     "softnPackAppId": "fl-379-pet-show-ring-calls-class-conflicts-app",
     "formsPackAppId": "fl-379-pet-show-ring-calls-class-conflicts-forms",
     "priceCents": 0,

@@ -16,7 +16,7 @@
         "branch-sales",
         "reconciliation"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-458-franchise-sales-royalty-statements.softn",
-    "softnArchiveSha256": "11c76d066a12dde5d4df25cd189daca47e41130c57eff7b6f375699dac7592d8",
+    "softnArchiveSha256": "eb091738ff58bbe1ddaf7b4cf114dcdf1d89574015f0c9b06cb92f2c0a858cca",
     "softnPackAppId": "fl-458-franchise-sales-royalty-statements-app",
     "formsPackAppId": "fl-458-franchise-sales-royalty-statements-forms",
     "priceCents": 0,

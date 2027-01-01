@@ -4,7 +4,7 @@
         "id": "fl-341-3d-print-farm-queue-filament-allocation",
         "name": "3D Print Farm Queue & Filament Allocation (SoftN + Forms)",
         "description": "Group ordered 3D-printed parts into build plates, compare printer availability, material colour, and spool balance, block over-allocations, record individual failed parts and actual filament used once, and queue only the missing quantity for reprint.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-341",

@@ -14,7 +14,7 @@
         "purchasing",
         "invoice-matching"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -22,7 +22,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-251-supplier-invoice-matching.softn",
-    "softnArchiveSha256": "e101dd5b0416cfa20f50fe05fd0403a4c0b5b5913c4b9933a0a8274ecd646591",
+    "softnArchiveSha256": "8e974b0383250167d81eb1e91bd320a4c18f5247896cd03b2035294a91304c52",
     "softnPackAppId": "fl-251-supplier-invoice-matching-app",
     "formsPackAppId": "fl-251-supplier-invoice-matching-forms",
     "priceCents": 0,

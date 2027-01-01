@@ -4,7 +4,7 @@
         "id": "fl-405-farm-fence-line-gate-maintenance",
         "name": "Farm Fence Line & Gate Maintenance (SoftN + Forms)",
         "description": "Plot fence segments shared between paddocks, mark gate repairs, produce one deduplicated repair list per physical segment, and divide agreed repair costs between adjoining properties.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-405",

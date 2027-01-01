@@ -4,7 +4,7 @@
         "id": "fl-332-tournament-draws-court-progression",
         "name": "Tournament Draws & Court Progression (SoftN + Forms)",
         "description": "Seed knockout brackets with automatic byes, assign courts, progress winners across elimination rounds, and flag downstream matches affected by score corrections for racquet sport clubs and weekend tournament organisers.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-332",

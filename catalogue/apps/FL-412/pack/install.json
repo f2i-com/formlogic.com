@@ -4,7 +4,7 @@
         "id": "fl-412-construction-daywork-dockets",
         "name": "Construction Daywork Dockets (SoftN + Forms)",
         "description": "Log labour, plant and materials against a field instruction. Capture who witnessed each quantity, hold disputed lines and draft a priced summary for the office while keeping internal markups concealed from field copies.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-412"

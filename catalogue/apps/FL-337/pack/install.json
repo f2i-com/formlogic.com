@@ -4,7 +4,7 @@
         "id": "fl-337-hosting-incident-impact-service-credits",
         "name": "Hosting Incident Impact & Service Credits (SoftN + Forms)",
         "description": "Map recorded hosting service interruptions to affected customers and agreed SLA windows, merge overlapping outages, subtract approved maintenance exclusions, and prepare reviewable service credit proposals.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-337",

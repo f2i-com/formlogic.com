@@ -16,7 +16,7 @@
         "seat-relocation",
         "venue-operations"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-439-theatre-seat-sightline-production-holds.softn",
-    "softnArchiveSha256": "cb52ce060dc1f5d9ccab1a95dfdca63c87be8f18e3a4fc786cb554826b0c9b73",
+    "softnArchiveSha256": "6b334a5966644e94aef53668892f4ac3d61a0240b9e03df3b0d124923b246168",
     "softnPackAppId": "fl-439-theatre-seat-sightline-production-holds-app",
     "formsPackAppId": "fl-439-theatre-seat-sightline-production-holds-forms",
     "priceCents": 0,

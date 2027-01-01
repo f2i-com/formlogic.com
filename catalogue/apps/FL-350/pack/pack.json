@@ -16,7 +16,7 @@
         "weighbridge",
         "freight-reconciliation"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-350-rail-consist-wagon-load-reconciliation.softn",
-    "softnArchiveSha256": "bd28757b3ef55d8f05353b7fb1f51987c0950c45cf1830a4f5a93eb2c2e85ca2",
+    "softnArchiveSha256": "8c0e6b722573e762d7d5c663b3fdeaa74506204632bbee3587c16872cfb05a61",
     "softnPackAppId": "fl-350-rail-consist-wagon-load-reconciliation-app",
     "formsPackAppId": "fl-350-rail-consist-wagon-load-reconciliation-forms",
     "priceCents": 0,

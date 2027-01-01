@@ -4,7 +4,7 @@
         "id": "fl-259-customer-backorder-allocation",
         "name": "Customer Backorder Allocation (SoftN + Forms)",
         "description": "Distribute dated inbound supply lots across competing wholesale customer order lines, protect customer promises, enforce atomic unit capacity, flag customers needing revised dates, and hand off arrived stock before warehouse picking begins.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-259",

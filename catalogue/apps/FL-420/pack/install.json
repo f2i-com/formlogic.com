@@ -4,7 +4,7 @@
         "id": "fl-420-online-order-edit-fulfilment-lock",
         "name": "Online Order Edit & Fulfilment Lock (SoftN + Forms)",
         "description": "Compare requested post-checkout address, quantity, or item edits against live warehouse pick states, reserve proposed changes, hold revisions racing with active picking for mandatory warehouse acknowledgement, void superseded pick slips on approval, and route post-dispatch requests to exceptions without changing sealed shipments. Excludes product alternatives (FL-324) and payment capture.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-420",

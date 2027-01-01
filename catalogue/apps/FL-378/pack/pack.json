@@ -16,7 +16,7 @@
         "owner-dockets",
         "travel-split"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-378-farrier-yard-visit-planner.softn",
-    "softnArchiveSha256": "f159ed13a3f37bc4026a4f88cb079dbca549c3381ccff4db1885c234a20678d0",
+    "softnArchiveSha256": "a627e12ea60ff405a8d39c4d8c28825436f08d458b094764725a7951976f69e7",
     "softnPackAppId": "fl-378-farrier-yard-visit-planner-app",
     "formsPackAppId": "fl-378-farrier-yard-visit-planner-forms",
     "priceCents": 0,

@@ -10,7 +10,7 @@
     "tags": [
         "fl-311"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-311-hotel-room-block-pickup-release.softn",
-    "softnArchiveSha256": "2ac1aeae8b090b64e68c1ca198eac1a4bec5a7adb523ce8fb90afa7e4e837eb5",
+    "softnArchiveSha256": "1eedd5bb9d59f4414fb9699d0b9f388a9457d6fc22017971f2904ad1a33cd48c",
     "softnPackAppId": "fl-311-hotel-room-block-pickup-release-app",
     "formsPackAppId": "fl-311-hotel-room-block-pickup-release-forms",
     "priceCents": 0,

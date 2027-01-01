@@ -4,7 +4,7 @@
         "id": "fl-265-plant-hire-minimum-hours-rate-checks",
         "name": "Plant Hire Minimum Hours & Rate Checks (SoftN + Forms)",
         "description": "Rebuild expected wet-hire plant supplier charges per machine-shift from signed daily dockets, call-out minima, unpaid breaks, and contracted inclusions, then compare rate-by-rate against billed invoice lines.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-265",

@@ -4,7 +4,7 @@
         "id": "fl-324-customer-special-order-substitution-offers",
         "name": "Customer Special Order Substitution Offers (SoftN + Forms)",
         "description": "Match supplier shortfalls and discontinued lines to affected customer special orders. Compare approved substitutes by size, delivery date, and integer-cent price difference, capture per-customer consent, and atomically reserve scarce replacement units.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-324",

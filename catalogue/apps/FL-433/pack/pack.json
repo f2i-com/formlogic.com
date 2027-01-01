@@ -16,7 +16,7 @@
         "workstation-fleet",
         "capacity-planning"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-433-device-refresh-wave-planner.softn",
-    "softnArchiveSha256": "f85487a7daa689783eb3b7a96900053dbccf58edae14443783846622cfb9dd36",
+    "softnArchiveSha256": "8b468dba91e2440e1c1cbc232405facb5f58cb081eb4608831a8ae8e1346d00a",
     "softnPackAppId": "fl-433-device-refresh-wave-planner-app",
     "formsPackAppId": "fl-433-device-refresh-wave-planner-forms",
     "priceCents": 0,

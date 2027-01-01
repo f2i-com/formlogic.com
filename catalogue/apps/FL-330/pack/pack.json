@@ -16,7 +16,7 @@
         "editorial-workflow",
         "production-release"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-330-serial-publication-release-page-planning.softn",
-    "softnArchiveSha256": "1a33a307135b78fd2f2919c4b07a6ed28d9be6c75f9a8d2b77471d5a95a4c845",
+    "softnArchiveSha256": "a38e90c9307785d98d402ddaf850a56e3c800dc210a67a0cefb8072486acc959",
     "softnPackAppId": "fl-330-serial-publication-release-page-planning-app",
     "formsPackAppId": "fl-330-serial-publication-release-page-planning-forms",
     "priceCents": 0,

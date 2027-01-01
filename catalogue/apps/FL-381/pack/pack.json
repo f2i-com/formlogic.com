@@ -10,7 +10,7 @@
     "tags": [
         "fl-381"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-381-memorial-service-running-order.softn",
-    "softnArchiveSha256": "89fbcde3f8696293b9ec9c9f3825b5b5c76f8f45ecbca9f4bb02ebd333df3501",
+    "softnArchiveSha256": "db3dd5ce462511106549caca380da5e3d0fecee039b8870b078be267110ba76c",
     "softnPackAppId": "fl-381-memorial-service-running-order-app",
     "formsPackAppId": "fl-381-memorial-service-running-order-forms",
     "priceCents": 0,

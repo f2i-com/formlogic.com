@@ -10,7 +10,7 @@
     "tags": [
         "fl-302"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-302-property-repair-spending-approvals.softn",
-    "softnArchiveSha256": "595c2a99ba1c0558c887ff45b80188fe0c7cfd984df50c0f19a4890744889580",
+    "softnArchiveSha256": "c1c604e5c00955e50f177f3085bd2b75e0a6ec0b4bb4d8df404a2639cdaf70f2",
     "softnPackAppId": "fl-302-property-repair-spending-approvals-app",
     "formsPackAppId": "fl-302-property-repair-spending-approvals-forms",
     "priceCents": 0,

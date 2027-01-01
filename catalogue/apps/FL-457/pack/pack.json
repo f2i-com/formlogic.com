@@ -16,7 +16,7 @@
         "critical-path",
         "recovery-dates"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-457-new-branch-opening-planner.softn",
-    "softnArchiveSha256": "c0d7ab7ec6e9d4394739dfa502b5d8a4a9dc527d0cd7743bf4a37cd27f150438",
+    "softnArchiveSha256": "b7705e5adfa24faaa5c4bbcf4f19d3e0f3c570165cc58292bf62588ff3310a75",
     "softnPackAppId": "fl-457-new-branch-opening-planner-app",
     "formsPackAppId": "fl-457-new-branch-opening-planner-forms",
     "priceCents": 0,

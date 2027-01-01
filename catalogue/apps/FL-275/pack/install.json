@@ -4,7 +4,7 @@
         "id": "fl-275-commercial-fit-out-make-good-tracker",
         "name": "Commercial Fit-Out Make-Good Tracker (SoftN + Forms)",
         "description": "Compare agreed original lease condition against current commercial fit-out by room. Assign remove, retain, or reinstate per fixture, record written landlord waivers with permanent reopen history, and hand over an itemised make-good scope with completion evidence.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-275",

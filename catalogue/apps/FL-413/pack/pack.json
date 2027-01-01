@@ -10,7 +10,7 @@
     "tags": [
         "fl-413"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-413-building-material-submittal-register.softn",
-    "softnArchiveSha256": "7345fc28d4be0612712ddf613f8a9c4c0c4deb0f5ad01e27caed6567da4e97dd",
+    "softnArchiveSha256": "d5c2f0132473b141303871d3b1184edce4aebce3577ba5327d369089e5e37187",
     "softnPackAppId": "fl-413-building-material-submittal-register-app",
     "formsPackAppId": "fl-413-building-material-submittal-register-forms",
     "priceCents": 0,

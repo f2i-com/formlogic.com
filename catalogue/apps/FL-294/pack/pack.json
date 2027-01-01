@@ -16,7 +16,7 @@
         "manifests",
         "sign-off"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-294-client-data-handover-export-verification.softn",
-    "softnArchiveSha256": "d2187c92e79ebf02b4f30c1a4dcc6d77b7700a9e225eaf6e3d2049fbf59a7dde",
+    "softnArchiveSha256": "ab551a121ac7fc8764c9f3b9668f1e2b0ea12bb82af1e97a77c17d31e115dd2f",
     "softnPackAppId": "fl-294-client-data-handover-export-verification-app",
     "formsPackAppId": "fl-294-client-data-handover-export-verification-forms",
     "priceCents": 0,

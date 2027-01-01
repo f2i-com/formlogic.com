@@ -4,7 +4,7 @@
         "id": "fl-281-vending-machine-refill-cash-reconciliation",
         "name": "Vending Machine Refill & Cash Reconciliation (SoftN + Forms)",
         "description": "Manage vending machine slot maps, route refill totes by product code, counter history, spoilage counts, and sealed cash bag reconciliation.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-281",

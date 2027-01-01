@@ -4,7 +4,7 @@
         "id": "fl-372-community-time-bank",
         "name": "Community Time Bank (SoftN + Forms)",
         "description": "Let neighbours offer time, request help, and confirm bilateral skill exchanges together. Maintain transferable time credits in a balanced double-entry minute ledger with linked reversals and immutable private activity statements.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-372",

@@ -4,7 +4,7 @@
         "id": "fl-448-crusher-wear-liner-cost-per-tonne",
         "name": "Crusher Wear Liner Cost/t (SoftN + Forms)",
         "description": "Record installed crusher wear liner sets, replacement dates, cumulative feed readings and recorded parts costs, and compare completed service periods across machines with different throughput.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-448",

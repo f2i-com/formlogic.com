@@ -4,7 +4,7 @@
         "id": "fl-447-mine-payload-scale-comparison",
         "name": "Mine Payload Scale Comparison (SoftN + Forms)",
         "description": "Pair truck payload readings with independent origin scale records for the same loads, group signed differences by truck and shift, isolate unmatched or ambiguous readings separately, and seal evidence-only comparison reviews without calibration or certification claims.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-447"

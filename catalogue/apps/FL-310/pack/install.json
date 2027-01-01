@@ -4,7 +4,7 @@
         "id": "fl-310-fleet-toll-charges-trip-allocation",
         "name": "Fleet Toll Charges & Trip Allocation (SoftN + Forms)",
         "description": "Import road toll statements, match registration plate history and timestamps against half-open signed-out vehicle custody trips, propose responsible project or rental cost centres with no automatic charging, and route overlaps, unassigned trips, and stale plates to a structured review queue.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-310"

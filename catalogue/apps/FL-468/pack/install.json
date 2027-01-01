@@ -4,7 +4,7 @@
         "id": "fl-468-spreadsheet-replacement-planner",
         "name": "Spreadsheet Replacement Planner (SoftN + Forms)",
         "description": "Inventory legacy workbook tabs, recurring reports, manual handoffs, and the decisions behind them. Map duplicate registers to a reviewed shared source, identify process owners, track parallel-run report checkpoints, and protect legacy workflows until all required checks pass without automatic cutover.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-468",

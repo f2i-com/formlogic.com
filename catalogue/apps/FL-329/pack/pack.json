@@ -10,7 +10,7 @@
     "tags": [
         "fl-329"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-329-newsagent-unsold-issue-returns.softn",
-    "softnArchiveSha256": "02306894b87fda9e65f65e2f03c245f75784753be73c5c81f6ca98310c3d820a",
+    "softnArchiveSha256": "6eaa733f1d058376e73f8bdb9ecbd7acb95b15cf96c394adf55df86589cd93fc",
     "softnPackAppId": "fl-329-newsagent-unsold-issue-returns-app",
     "formsPackAppId": "fl-329-newsagent-unsold-issue-returns-forms",
     "priceCents": 0,

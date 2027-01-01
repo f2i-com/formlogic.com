@@ -4,7 +4,7 @@
         "id": "fl-398-dry-stack-boat-launch-retrieval-queue",
         "name": "Dry Stack Launch Queue (SoftN + Forms)",
         "description": "Link dry-stack rack positions to requested launch windows and finite holding berths. Track boats from rack to staging, afloat, returned, and stored with time-stamped immutable yard handovers.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-398",

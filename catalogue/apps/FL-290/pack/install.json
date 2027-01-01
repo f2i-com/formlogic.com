@@ -4,7 +4,7 @@
         "id": "fl-290-theatre-wardrobe-quick-changes",
         "name": "Theatre Wardrobe & Quick Changes (SoftN + Forms)",
         "description": "Lay costume quick changes against scene times by performer, plot dresser availability, resolve overlapping backstage schedules, and track which garment pieces must be moved before the next entrance.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-290",

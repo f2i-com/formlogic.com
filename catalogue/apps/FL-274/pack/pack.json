@@ -15,7 +15,7 @@
         "loading-zone",
         "move-in"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -23,7 +23,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-274-apartment-move-in-lift-bookings.softn",
-    "softnArchiveSha256": "43298fb13e1acc7d51b666d58c432693886418b1f51e1d1d573ba5bf3952340c",
+    "softnArchiveSha256": "ce882f02949336a85262c59f949faa748e940f3bdc9ec56dac9d79db5237ef00",
     "softnPackAppId": "fl-274-apartment-move-in-lift-bookings-app",
     "formsPackAppId": "fl-274-apartment-move-in-lift-bookings-forms",
     "priceCents": 0,

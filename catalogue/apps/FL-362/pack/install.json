@@ -4,7 +4,7 @@
         "id": "fl-362-washroom-dispenser-refill-planning",
         "name": "Washroom Dispenser Refill Planning (SoftN + Forms)",
         "description": "Plan commercial washroom replenishment by installed dispenser and packaging unit. Map dispenser models and compatible refill box packs to rooms, compare visit-to-visit measured levels while keeping unknown readings strictly unestimated, compute exact box loads and expected spare cartridges, prepare floor-by-floor trolley lists, and seal immutable visit sign-off snapshots.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-362",

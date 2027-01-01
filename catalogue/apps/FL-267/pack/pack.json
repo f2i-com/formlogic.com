@@ -14,7 +14,7 @@
         "transport-dispatch",
         "capacity-matching"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -22,7 +22,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-267-empty-return-trip-matching.softn",
-    "softnArchiveSha256": "1a4ee9afb2b490acd84c91864ee2d90fe7458a89db39fe4b04db3525bb70ed59",
+    "softnArchiveSha256": "7421d2e4a2a3e8a1ee93478158a3e438c070aed9b6e07020201728b489163864",
     "softnPackAppId": "fl-267-empty-return-trip-matching-app",
     "formsPackAppId": "fl-267-empty-return-trip-matching-forms",
     "priceCents": 0,

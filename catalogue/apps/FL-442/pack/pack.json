@@ -16,7 +16,7 @@
         "localisation",
         "narration"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-442-pronunciation-dictionary-for-business-voice-apps.softn",
-    "softnArchiveSha256": "af0da085367e4742dc47415d251f0ea20b37ff03cec0f635ea35f33b9132a29b",
+    "softnArchiveSha256": "7fc5fccb6a30d34b7ecc2b7ddc0e95b1f85d38df0515abe4b1183cb2a05c03fe",
     "softnPackAppId": "fl-442-pronunciation-dictionary-for-business-voice-apps-app",
     "formsPackAppId": "fl-442-pronunciation-dictionary-for-business-voice-apps-forms",
     "priceCents": 0,

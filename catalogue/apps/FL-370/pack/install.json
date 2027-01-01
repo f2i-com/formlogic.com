@@ -4,7 +4,7 @@
         "id": "fl-370-training-placement-hours-host-capacity",
         "name": "Training Placement Hours & Host Capacity (SoftN + Forms)",
         "description": "Show available host days, assign students to agreed supervision slots and reconcile attended hours across multiple hosts against a training plan with simultaneous-shift protection and coordinator completion review.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-370"

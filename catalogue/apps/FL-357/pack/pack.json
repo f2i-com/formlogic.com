@@ -15,7 +15,7 @@
         "service-desk",
         "shift-handover"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -23,7 +23,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-357-after-hours-duty-handover.softn",
-    "softnArchiveSha256": "e8cf61ec7b72849a6c3af12cc3241c0109b75430cae26a936d5cadfac87cd2df",
+    "softnArchiveSha256": "250b5f2f99547bc85ff21de86dfb68d8a07b6f1f5355261f0fd6b54d1ebad3bd",
     "softnPackAppId": "fl-357-after-hours-duty-handover-app",
     "formsPackAppId": "fl-357-after-hours-duty-handover-forms",
     "priceCents": 0,

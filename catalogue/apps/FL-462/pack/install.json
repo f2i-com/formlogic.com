@@ -4,7 +4,7 @@
         "id": "fl-462-equipment-hire-rate-comparison",
         "name": "Equipment Hire Rate Comparison (SoftN + Forms)",
         "description": "Compare permitted hourly, daily, weekly, and monthly equipment hire billing combinations on a visual timeline and explain the lowest valid price using the chosen tariff version. Flag asset classes with minimum hire periods or excluded billing combinations, and lock saved and issued quotes with immutable SHA-256 rate snapshots.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-462",

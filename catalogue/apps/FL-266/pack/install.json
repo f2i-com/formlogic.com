@@ -4,7 +4,7 @@
         "id": "fl-266-freight-rate-surcharge-audit",
         "name": "Freight Rate & Surcharge Audit (SoftN + Forms)",
         "description": "Replay charged weight, lane rates, fuel add-ons, and minimums against dated carrier rate cards. Snapshot rate rules so later tariff edits leave historical audits reproducible and export disputed consignment breakdowns.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-266",

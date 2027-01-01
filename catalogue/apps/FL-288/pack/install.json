@@ -4,7 +4,7 @@
         "id": "fl-288-museum-object-loans-condition-reports",
         "name": "Museum Object Loans & Condition Reports (SoftN + Forms)",
         "description": "Record borrowed artworks, match outgoing and incoming condition photographs by viewpoint across touring venues, and manage lender acknowledgements.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-288",

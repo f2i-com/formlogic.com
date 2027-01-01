@@ -4,7 +4,7 @@
         "id": "fl-390-workwear-repair-replacement-history",
         "name": "Workwear Repair & Replacement History (SoftN + Forms)",
         "description": "Scan each tagged garment at inspection, log recurring faults across laundry service cycles, compare cumulative paid repairs and new repair estimates against a supplied replacement threshold, and send replacement suggestions for human approval. Tracks individual garment history after issue without automatic disposal or protective suitability rulings.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-390",

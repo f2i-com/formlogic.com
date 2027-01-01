@@ -4,7 +4,7 @@
         "id": "fl-307-spare-parts-fitment-cross-reference",
         "name": "Spare Parts Fitment & Cross-Reference (SoftN + Forms)",
         "description": "Search supplier part numbers, superseded codes, and recorded vehicle or bike model variants with exact compatibility sources, effective dates, flagged exclusions, and staff review routing without certifying suitability.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-307",

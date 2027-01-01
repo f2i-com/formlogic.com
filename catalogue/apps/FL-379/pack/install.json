@@ -4,7 +4,7 @@
         "id": "fl-379-pet-show-ring-calls-class-conflicts",
         "name": "Pet Show Ring Calls & Class Conflicts (SoftN + Forms)",
         "description": "Plot ring calls for animals and handlers entered in multiple classes, flag handler and animal overlaps plus walking-gap clashes across rings, apply steward clash holds that prevent accidental scratches, adjust ring schedules and order, and publish immutable revised order sheets with private contact details removed.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-379",

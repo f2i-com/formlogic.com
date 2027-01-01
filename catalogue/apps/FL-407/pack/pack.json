@@ -10,7 +10,7 @@
     "tags": [
         "fl-407"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-407-coach-luggage-tag-bay-register.softn",
-    "softnArchiveSha256": "9cef2be088faa2e27134bec8c3191680ae1e6d388f08b944bcbec5780797832e",
+    "softnArchiveSha256": "e65a9d8be9efbe51f3882bf863e55fc6e5e82c1f201a4ba4745ee018b6011287",
     "softnPackAppId": "fl-407-coach-luggage-tag-bay-register-app",
     "formsPackAppId": "fl-407-coach-luggage-tag-bay-register-forms",
     "priceCents": 0,

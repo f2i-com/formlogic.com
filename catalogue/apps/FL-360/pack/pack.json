@@ -16,7 +16,7 @@
         "recipient-acceptance",
         "work-item-routing"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-360-multi-department-enquiry-handoffs.softn",
-    "softnArchiveSha256": "f854325e1518ed87cc010cdbc4ac51a34c512d6e8270a5662909979131738277",
+    "softnArchiveSha256": "415d86522af0b7851cfaade50015c900706d4627824de62eb67b781c08663f73",
     "softnPackAppId": "fl-360-multi-department-enquiry-handoffs-app",
     "formsPackAppId": "fl-360-multi-department-enquiry-handoffs-forms",
     "priceCents": 0,

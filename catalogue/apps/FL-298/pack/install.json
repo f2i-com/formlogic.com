@@ -4,7 +4,7 @@
         "id": "fl-298-community-workshop-machine-bookings",
         "name": "Workshop Machine Bookings (SoftN + Forms)",
         "description": "Combine makerspace machine availability with member induction approvals, supervision windows, and per-machine maintenance blocks. Automatically flag bookings affected by later approval expiry, supervision gaps, or maintenance blocks for staff review.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-298",

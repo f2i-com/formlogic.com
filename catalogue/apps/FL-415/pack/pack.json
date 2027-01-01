@@ -16,7 +16,7 @@
         "amenities",
         "disputed-headcounts"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-415-temporary-site-facilities-cost-allocation.softn",
-    "softnArchiveSha256": "ef9009b87fcfb3238fbeccc6d1ec471f1d7f551cd36ac7804899e36d1135521c",
+    "softnArchiveSha256": "b2dcb38f27d2fd9c67d7c80e80c43c7163681b3192574d5f01c897b9a9930b24",
     "softnPackAppId": "fl-415-temporary-site-facilities-cost-allocation-app",
     "formsPackAppId": "fl-415-temporary-site-facilities-cost-allocation-forms",
     "priceCents": 0,

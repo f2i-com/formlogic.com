@@ -15,7 +15,7 @@
         "travel",
         "shared-tours"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -23,7 +23,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-314-tour-departure-break-even-planner.softn",
-    "softnArchiveSha256": "858899c0ce132ce095bf863775cf72e74dbbe00773492940c28379698df1a451",
+    "softnArchiveSha256": "8d40a9261113fe75a05ac2d61bb9737b3690a8ea74aff35fd1375929c93d1abe",
     "softnPackAppId": "fl-314-tour-departure-break-even-planner-app",
     "formsPackAppId": "fl-314-tour-departure-break-even-planner-forms",
     "priceCents": 0,

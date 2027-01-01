@@ -4,7 +4,7 @@
         "id": "fl-452-retail-loyalty-stamps-rewards",
         "name": "Loyalty Stamps (SoftN + Forms)",
         "description": "Issue loyalty stamps from eligible completed receipts under dated earning rules, enforce one entry per business and receipt with atomic cross-branch reward redemptions, flag supervisor exceptions when reversed receipts funded used rewards, seal branch-by-branch reconciliations, and serve private customer statements without staff notes.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-452",

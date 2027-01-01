@@ -4,7 +4,7 @@
         "id": "fl-260-unbilled-work-invoice-coverage",
         "name": "Unbilled Work & Invoice Coverage (SoftN + Forms)",
         "description": "Compare approved labour, materials, and call-outs against billed invoice lines, record justified exclusions, group uncovered billable work by customer, and prepare an approved draft billing handoff with evidence.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-260",

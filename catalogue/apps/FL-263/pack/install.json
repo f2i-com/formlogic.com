@@ -4,7 +4,7 @@
         "id": "fl-263-haul-truck-tyre-life-position-history",
         "name": "Haul Truck Tyre Life & Position History (SoftN + Forms)",
         "description": "Draw interactive haul truck axle maps, move serialised tyres across positions and trucks, capture fitting, inspection, and removal meter readings per vehicle without cross-truck odometer subtraction, and compare cumulative distance and cost per casing.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-263",

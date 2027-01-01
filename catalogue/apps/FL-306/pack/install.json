@@ -4,7 +4,7 @@
         "id": "fl-306-vehicle-dismantling-salvaged-parts-inventory",
         "name": "Vehicle Dismantling & Salvaged Parts (SoftN + Forms)",
         "description": "Give every donor vehicle a digital parts tree. Tag removed assemblies and components with condition photos and shelf locations, track parts retained inside assemblies, enforce reclassification before listing stripped assemblies, and record recovered part sales.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-306",

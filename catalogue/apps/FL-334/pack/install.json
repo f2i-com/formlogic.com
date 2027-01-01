@@ -4,7 +4,7 @@
         "id": "fl-334-sports-ground-closures-fixture-relocation",
         "name": "Sports Ground Closures & Fixture Relocation (SoftN + Forms)",
         "description": "Flag fixtures affected by an operator-entered field closure, compare backup grounds by surface, time and recorded availability, draft a revised fixture sheet with clash protection, and track team acknowledgements across the district.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-334"

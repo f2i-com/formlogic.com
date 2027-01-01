@@ -15,7 +15,7 @@
         "branch-scope",
         "reception-and-customer-contact"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -23,7 +23,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-359-reception-answer-review-expiry.softn",
-    "softnArchiveSha256": "38180d6ee8b145cc983351d77a4e4243cefdc8a9d15483f0f28d6b520e9508e3",
+    "softnArchiveSha256": "12cc1184ccab0a6980ed763a82ab8691c2cb502765b6bbdbb08958b6421560f0",
     "softnPackAppId": "fl-359-reception-answer-review-expiry-app",
     "formsPackAppId": "fl-359-reception-answer-review-expiry-forms",
     "priceCents": 0,

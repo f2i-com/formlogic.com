@@ -16,7 +16,7 @@
         "cutting-room",
         "continuous-length"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-386-fabric-roll-faults-dye-lot-matching.softn",
-    "softnArchiveSha256": "0df7ad1784c56fc6c9f815e9735802ba46be48202c78475d3b9ac9d4570da7e0",
+    "softnArchiveSha256": "05c4e18fe5f529662149046f7230d04ca5731812de439a2a8eb0f79f94161f3c",
     "softnPackAppId": "fl-386-fabric-roll-faults-dye-lot-matching-app",
     "formsPackAppId": "fl-386-fabric-roll-faults-dye-lot-matching-forms",
     "priceCents": 0,

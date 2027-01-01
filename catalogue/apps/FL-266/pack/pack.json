@@ -15,7 +15,7 @@
         "carrier-disputes",
         "logistics"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -23,7 +23,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-266-freight-rate-surcharge-audit.softn",
-    "softnArchiveSha256": "3138d8fc63c7f1b842e306198027758ef2cadc48193757b9083c87473b475ce1",
+    "softnArchiveSha256": "00cf27d336b7f53babb0a43c3eb99f8ab008ef5d0d30b2446e71c9d8eac7acbf",
     "softnPackAppId": "fl-266-freight-rate-surcharge-audit-app",
     "formsPackAppId": "fl-266-freight-rate-surcharge-audit-forms",
     "priceCents": 0,

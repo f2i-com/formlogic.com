@@ -4,7 +4,7 @@
         "id": "fl-293-cloud-cost-allocation-by-client",
         "name": "Cloud Cost Allocation (SoftN + Forms)",
         "description": "Import monthly cloud and hosting usage, assign direct client resources, split shared hosting by dated weights with exact penny-conserving stable tie-breaks, surface unmapped usage exceptions, and explain every client subtotal.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-293",

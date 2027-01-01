@@ -15,7 +15,7 @@
         "crate-traceability",
         "consignment-statements"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -23,7 +23,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-297-produce-grading-grower-sales-returns.softn",
-    "softnArchiveSha256": "856d97f0d28df76f219851fff2c29fdfe9f82ed488550cf13679ad83d4ecf695",
+    "softnArchiveSha256": "f856fd9d41295042bdccbf4ca2c3aa8c37665a7d7cf4ad862030eca56b0ce179",
     "softnPackAppId": "fl-297-produce-grading-grower-sales-returns-app",
     "formsPackAppId": "fl-297-produce-grading-grower-sales-returns-forms",
     "priceCents": 0,

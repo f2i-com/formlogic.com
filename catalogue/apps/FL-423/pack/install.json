@@ -4,7 +4,7 @@
         "id": "fl-423-cross-dock-inbound-to-outbound-matching",
         "name": "Cross-Dock Inbound to Outbound Matching (SoftN + Forms)",
         "description": "Match expected inbound cartons to outbound order lines, stage confirmed arrivals by departure, and flag missed connections for fallback storage without double-counting late arrivals.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-423"

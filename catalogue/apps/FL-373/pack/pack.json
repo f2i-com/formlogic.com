@@ -15,7 +15,7 @@
         "space-allocation",
         "removal-lists"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -23,7 +23,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-373-community-noticeboard-moderation.softn",
-    "softnArchiveSha256": "3c14f3ace150fed1983aafae045a18e8554779d215a25a1d5f9b212d7fb506dd",
+    "softnArchiveSha256": "f71e679eb7b118f5e7e7e4c3c57b35b2f3e297600a22809a862b43a0dc738c89",
     "softnPackAppId": "fl-373-community-noticeboard-moderation-app",
     "formsPackAppId": "fl-373-community-noticeboard-moderation-forms",
     "priceCents": 0,

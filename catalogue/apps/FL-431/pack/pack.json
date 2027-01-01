@@ -16,7 +16,7 @@
         "trade-in-offers",
         "offer-expiry"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-431-electronics-trade-in-grading-offers.softn",
-    "softnArchiveSha256": "f6b8cf6f4b151d000017f15251c5bd45372cf47da29382a1315a4197602bacf0",
+    "softnArchiveSha256": "e30c2e9ee6e67a9ace2b38e30a9e789b1661d836969f5d89b16856d90a567dd9",
     "softnPackAppId": "fl-431-electronics-trade-in-grading-offers-app",
     "formsPackAppId": "fl-431-electronics-trade-in-grading-offers-forms",
     "priceCents": 0,

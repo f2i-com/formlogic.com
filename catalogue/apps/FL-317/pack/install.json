@@ -4,7 +4,7 @@
         "id": "fl-317-caf-coffee-machine-placement-agreements",
         "name": "Café Coffee Machine Placement Agreements (SoftN + Forms)",
         "description": "Manage loaned espresso machines assigned to wholesale cafés under dated supply agreements, compare actual delivered coffee less returns with minimum monthly volume commitments, preserve historical café results across machine relocations, and flag service and ownership review dates.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-317"

@@ -10,7 +10,7 @@
     "tags": [
         "fl-387"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-387-fashion-range-size-curve-planning.softn",
-    "softnArchiveSha256": "4826c26b383a1320ee692f5d965dfd5a47b0b2fcf62b0b14f1601490f5cc34ca",
+    "softnArchiveSha256": "75ad7ba9f93592015da53a5d33f5f6ae58ffc6e7ac5f6a3b4d2bf317d6c1bb11",
     "softnPackAppId": "fl-387-fashion-range-size-curve-planning-app",
     "formsPackAppId": "fl-387-fashion-range-size-curve-planning-forms",
     "priceCents": 0,

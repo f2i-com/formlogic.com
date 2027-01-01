@@ -10,7 +10,7 @@
     "tags": [
         "fl-412"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-412-construction-daywork-dockets.softn",
-    "softnArchiveSha256": "7fff06f35f21445a9c31ac224d2cf1d62dac0fb16ee8c78012804c19bc585647",
+    "softnArchiveSha256": "6730600af1cae032c6bfeab51b8c506b61b17e3fa0367b2e8899b32208758c58",
     "softnPackAppId": "fl-412-construction-daywork-dockets-app",
     "formsPackAppId": "fl-412-construction-daywork-dockets-forms",
     "priceCents": 0,

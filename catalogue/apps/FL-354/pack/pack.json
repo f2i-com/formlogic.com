@@ -15,7 +15,7 @@
         "payment-promises",
         "collections"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -23,7 +23,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-354-invoice-disputes-payment-promises.softn",
-    "softnArchiveSha256": "f7ff018f0e2cdabf9916831e3b642f94ce08080f2a304f4046ffa09b994b6d09",
+    "softnArchiveSha256": "ad67b697840f7c63cb378b57d89e1605c964ba8c22acfd68f7ea3a7e0a7b4a42",
     "softnPackAppId": "fl-354-invoice-disputes-payment-promises-app",
     "formsPackAppId": "fl-354-invoice-disputes-payment-promises-forms",
     "priceCents": 0,

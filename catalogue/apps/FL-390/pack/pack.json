@@ -15,7 +15,7 @@
         "replacement-threshold",
         "approval-workflow"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -23,7 +23,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-390-workwear-repair-replacement-history.softn",
-    "softnArchiveSha256": "33650dc4482fc530331b63210cbc384cb83a33294229afccc91ad33e4c097c72",
+    "softnArchiveSha256": "8fbe63742c9bd364ec1b5ce18e752e8b1ea8a655f6e9949cca3614073cec586a",
     "softnPackAppId": "fl-390-workwear-repair-replacement-history-app",
     "formsPackAppId": "fl-390-workwear-repair-replacement-history-forms",
     "priceCents": 0,

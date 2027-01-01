@@ -15,7 +15,7 @@
         "access-windows",
         "release-schedule"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -23,7 +23,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-287-film-location-holds-release-schedule.softn",
-    "softnArchiveSha256": "bd12825fb247cb44aa48c65b83f464818c4f5855b817f2159cff676bd2fa95a5",
+    "softnArchiveSha256": "49af0ff11e0a434881d1e5f6773f187368dc7c2ad762795dbcd0cbecdea187b1",
     "softnPackAppId": "fl-287-film-location-holds-release-schedule-app",
     "formsPackAppId": "fl-287-film-location-holds-release-schedule-forms",
     "priceCents": 0,

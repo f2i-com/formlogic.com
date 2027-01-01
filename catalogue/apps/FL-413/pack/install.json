@@ -4,7 +4,7 @@
         "id": "fl-413-building-material-submittal-register",
         "name": "Building Material Submittal Register (SoftN + Forms)",
         "description": "Turn specification sections into a submission schedule, route material samples and technical sheets through reviewers, compute last acceptable procurement decision dates and schedule variance, and preserve prior comments across every resubmission.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-413"

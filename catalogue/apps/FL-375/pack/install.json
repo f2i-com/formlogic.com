@@ -4,7 +4,7 @@
         "id": "fl-375-community-project-participatory-budgeting",
         "name": "Community Project Participatory Budgeting (SoftN + Forms)",
         "description": "Publish costed community proposals, issue single-use member ballots with private individual choices, publish approved aggregate preference counts, compare affordable project combinations against ring-fenced pool caps, and record separate human committee funding decisions.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-375",

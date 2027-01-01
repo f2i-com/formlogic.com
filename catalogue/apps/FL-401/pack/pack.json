@@ -10,7 +10,7 @@
     "tags": [
         "fl-401"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-401-hay-bale-stacks-feed-deliveries.softn",
-    "softnArchiveSha256": "75112410db8f08a47b324a900868bbd6ab3f243a02328745dacbe325f50eefa2",
+    "softnArchiveSha256": "32b2bb70bae622c86e805d68cdc6a8cbd25a7c7b401e5ec69e53d2630b9fbe57",
     "softnPackAppId": "fl-401-hay-bale-stacks-feed-deliveries-app",
     "formsPackAppId": "fl-401-hay-bale-stacks-feed-deliveries-forms",
     "priceCents": 0,

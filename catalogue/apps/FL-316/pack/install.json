@@ -4,7 +4,7 @@
         "id": "fl-316-kitchen-waste-portion-yield-review",
         "name": "Kitchen Waste & Portion Yield Review (SoftN + Forms)",
         "description": "Record prepared quantity, served portions, chilled carryovers, and discarded stock by reason to review each shift waterfall, unexplained gram losses, and recorded waste cost.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-316"

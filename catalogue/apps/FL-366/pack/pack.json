@@ -16,7 +16,7 @@
         "scheduling",
         "campus-walking-gaps"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-366-school-interview-evening-planner.softn",
-    "softnArchiveSha256": "bb38e86dd95d5131b1490228f18616dfd21e054b4266f934496f4197a7ff1838",
+    "softnArchiveSha256": "b7330d54214424d677b5ccae958ac41abe50e4a3a8f5f25acb849e965546a49c",
     "softnPackAppId": "fl-366-school-interview-evening-planner-app",
     "formsPackAppId": "fl-366-school-interview-evening-planner-forms",
     "priceCents": 0,

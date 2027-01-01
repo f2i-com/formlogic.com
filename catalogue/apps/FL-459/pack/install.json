@@ -4,7 +4,7 @@
         "id": "fl-459-mystery-shopping-service-audits",
         "name": "Service Audits (SoftN + Forms)",
         "description": "Plan anonymous branch mystery shopping visits against dated questionnaires, attach redacted evidence, compare branch results by service standard, resolve disputed observations, and schedule follow-up rechecks.",
-        "version": "2.0.0",
+        "version": "2.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-459",

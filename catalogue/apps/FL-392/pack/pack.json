@@ -16,7 +16,7 @@
         "provenance",
         "collector-records"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-392-fine-art-edition-number-register.softn",
-    "softnArchiveSha256": "d1bfda2c1b754ce35197dccfd44258d8197de89ccd8d16aace3c450956eb11ab",
+    "softnArchiveSha256": "f17edbf2e6abcb64b45189125a43d3f7b5ec9e4481f8c1992a677a94e6a3977f",
     "softnPackAppId": "fl-392-fine-art-edition-number-register-app",
     "formsPackAppId": "fl-392-fine-art-edition-number-register-forms",
     "priceCents": 0,

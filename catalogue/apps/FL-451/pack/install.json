@@ -4,7 +4,7 @@
         "id": "fl-451-advertising-cost-per-completed-booking",
         "name": "Advertising Cost per Completed Booking (SoftN + Forms)",
         "description": "Link local advertising campaign spend to staff-entered source codes, optional Aokie references, enquiries, and distinct completed bookings. Show cost per completed booking, unbooked enquiries, and unknown or disputed attribution without cross-site tracking, while hiding cost data from reception staff.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-451",

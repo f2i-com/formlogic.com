@@ -4,7 +4,7 @@
         "id": "fl-326-book-sales-author-royalty-statements",
         "name": "Book Sales & Author Royalty Statements (SoftN + Forms)",
         "description": "Import edition unit sales and returns by sales channel, apply contributor royalty splits to recorded net bases, preserve immutable statement versions, and show late adjustments in the next statement.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-326"

@@ -16,7 +16,7 @@
         "disputed-stock",
         "partial-release"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-425-warehouse-quarantine-stock-release.softn",
-    "softnArchiveSha256": "db31d6b45a52e1e55553ecf8273127ecee52e7a29b6bc77bc95365d1f33b08be",
+    "softnArchiveSha256": "570aac046519286afddcdd626401afa9ba0d82b974af4a68760ea463da9a4054",
     "softnPackAppId": "fl-425-warehouse-quarantine-stock-release-app",
     "formsPackAppId": "fl-425-warehouse-quarantine-stock-release-forms",
     "priceCents": 0,

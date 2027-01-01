@@ -4,7 +4,7 @@
         "id": "fl-340-referral-partner-commission-review",
         "name": "Referral Partner Commission Review (SoftN + Forms)",
         "description": "Match approved referrals to new subscriptions and qualifying receipts, hold and resolve competing partner claims, calculate integer basis-point commissions under entered terms, carry post-sale refund reversals to the next statement, and publish immutable partner statements.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-340"

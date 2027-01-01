@@ -14,7 +14,7 @@
         "archive-custody",
         "scan-coverage"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -22,7 +22,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-285-picture-film-digitisation-orders.softn",
-    "softnArchiveSha256": "cab56a028032a56ed70a348f8682cb297ecb8c98118dc99f3a04ba58b582b1c1",
+    "softnArchiveSha256": "21612c23d6b17d6fc90fb267e22428abff6a1268ae1ed1a32cbaab6da529c670",
     "softnPackAppId": "fl-285-picture-film-digitisation-orders-app",
     "formsPackAppId": "fl-285-picture-film-digitisation-orders-forms",
     "priceCents": 0,

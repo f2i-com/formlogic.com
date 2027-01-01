@@ -4,7 +4,7 @@
         "id": "fl-418-online-promotion-stacking-preview",
         "name": "Online Promotion Stacking Preview (SoftN + Forms)",
         "description": "Test discount codes against synthetic sample baskets, preview exclusion and priority stacking rules, verify exact sequential discount order, and flag offers that cut deeper than intended without touching live checkout or pricing.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-418"

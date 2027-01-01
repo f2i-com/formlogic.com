@@ -4,7 +4,7 @@
         "id": "fl-335-sailing-club-race-results-handicap-review",
         "name": "Sailing Club Race Results & Handicap Review (SoftN + Forms)",
         "description": "Import start and finish times, apply the club's recorded time factors and show elapsed and corrected placings together. Preserve the factor version used for each race and flag protested finishes.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-335"

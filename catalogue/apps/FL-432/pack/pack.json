@@ -16,7 +16,7 @@
         "disposition-evidence",
         "human-review"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-432-it-equipment-disposal-evidence-register.softn",
-    "softnArchiveSha256": "09bc2ec6aa15f1b76419909973ee2b8738a4fb8fcdb032cae46bb4dace8de391",
+    "softnArchiveSha256": "28c8146350791fbee23982c6125e4064db90cdfb415fe173fdd6ad2978219408",
     "softnPackAppId": "fl-432-it-equipment-disposal-evidence-register-app",
     "formsPackAppId": "fl-432-it-equipment-disposal-evidence-register-forms",
     "priceCents": 0,

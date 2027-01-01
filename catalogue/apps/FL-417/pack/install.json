@@ -4,7 +4,7 @@
         "id": "fl-417-product-bundle-stock-availability",
         "name": "Product Bundle Stock Availability (SoftN + Forms)",
         "description": "Calculate buildable product bundles from shared component stock, account for loose-unit and kit reservations across storefronts without double-booking, and pinpoint which component blocks the next sale.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-417"

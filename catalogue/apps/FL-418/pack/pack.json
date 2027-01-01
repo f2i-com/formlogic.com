@@ -10,7 +10,7 @@
     "tags": [
         "fl-418"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-418-online-promotion-stacking-preview.softn",
-    "softnArchiveSha256": "9c72b45df268ed3ece20bdaf66f19426ee5482a4d661ddc8a18fb7df4a13e5bc",
+    "softnArchiveSha256": "b6b16ae61bd83364d6a71f6de5da4956c116d3bb6e80a146a784347ad42ea448",
     "softnPackAppId": "fl-418-online-promotion-stacking-preview-app",
     "formsPackAppId": "fl-418-online-promotion-stacking-preview-forms",
     "priceCents": 0,

@@ -10,7 +10,7 @@
     "tags": [
         "fl-430"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-430-reusable-packaging-refill-station-sales.softn",
-    "softnArchiveSha256": "412f6a82071f2e7a0672bcf665aaf83842dd250aada80113054cf63236916fb7",
+    "softnArchiveSha256": "d350379de28ec5f57246cc0b2d583fa2a12ba8361457b16b71a82de84409d10b",
     "softnPackAppId": "fl-430-reusable-packaging-refill-station-sales-app",
     "formsPackAppId": "fl-430-reusable-packaging-refill-station-sales-forms",
     "priceCents": 0,

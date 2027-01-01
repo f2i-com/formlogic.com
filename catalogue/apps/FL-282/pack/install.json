@@ -4,7 +4,7 @@
         "id": "fl-282-self-service-laundry-faults-refund-requests",
         "name": "Laundry Faults & Refunds (SoftN + Forms)",
         "description": "Log customer failed-cycle reports by machine number and synthetic receipt reference, group incidents into machine outages, deduplicate repeat claims per paid cycle, and reconcile individually reviewed manual remedies.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-282",

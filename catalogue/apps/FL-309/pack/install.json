@@ -4,7 +4,7 @@
         "id": "fl-309-vehicle-handover-promises-dealer-extras",
         "name": "Vehicle Handover Promises & Dealer Extras (SoftN + Forms)",
         "description": "Turn commitments from a completed vehicle sale into a delivery board covering accessories, cosmetic work, spare keys, supplier bookings, completion proof, and handover sign-offs. Print a buyer-safe We-Owe slip of agreed outstanding items even after the car leaves.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-309",

@@ -4,7 +4,7 @@
         "id": "fl-402-grain-silo-space-delivery-slots",
         "name": "Grain Silo Space & Delivery Slots (SoftN + Forms)",
         "description": "Allocate inbound grower bookings against silo capacity and operator-provided grade restrictions, reserve unloading delivery slots, reconcile weighbridge receipts against estimated tonnes, and report remaining bookable space. Excludes plant automation and handling machinery control.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-402",

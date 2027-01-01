@@ -14,7 +14,7 @@
         "trades-billing",
         "wip-review"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -22,7 +22,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-260-unbilled-work-invoice-coverage.softn",
-    "softnArchiveSha256": "4ac723b28a42c5db35f809a7e5a1caebf41d8a6378416c50545a55b3663181cb",
+    "softnArchiveSha256": "293319d72155739113e5ff9059dcc29217a108482b2e39845de5fa856e24997d",
     "softnPackAppId": "fl-260-unbilled-work-invoice-coverage-app",
     "formsPackAppId": "fl-260-unbilled-work-invoice-coverage-forms",
     "priceCents": 0,

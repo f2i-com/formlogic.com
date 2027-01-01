@@ -4,7 +4,7 @@
         "id": "fl-403-farm-gate-pick-your-own-visits",
         "name": "Farm Gate Pick-Your-Own Visits (SoftN + Forms)",
         "description": "Allocate visitor parties across orchard and berry picking blocks, reserve containers with certified tare weights, record and reweigh variable-weight harvests, and issue sealed actual-weight checkout summaries.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-403",

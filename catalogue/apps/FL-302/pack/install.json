@@ -4,7 +4,7 @@
         "id": "fl-302-property-repair-spending-approvals",
         "name": "Property Repair Spending Approvals (SoftN + Forms)",
         "description": "Compare repair estimates and cumulative variations against property-specific owner authority limits with effective dates, freeze estimates by revision, block release on stale revision approvals, and export reviewed work orders locally.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-302"

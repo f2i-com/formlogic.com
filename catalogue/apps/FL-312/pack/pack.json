@@ -14,7 +14,7 @@
         "holiday-rentals",
         "channel-reconciliation"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -22,7 +22,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-312-short-stay-double-booking-review.softn",
-    "softnArchiveSha256": "f3a27d2ea83a2f025709defda05cf4f6738ba3307723d203b23c748ee91de129",
+    "softnArchiveSha256": "b3056535ed685fef44ac6806b8d7771401afa14b22279bfbb1b2c14fed659d52",
     "softnPackAppId": "fl-312-short-stay-double-booking-review-app",
     "formsPackAppId": "fl-312-short-stay-double-booking-review-forms",
     "priceCents": 0,

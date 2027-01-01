@@ -4,7 +4,7 @@
         "id": "fl-258-supplier-rebate-volume-tracking",
         "name": "Supplier Rebate & Volume Tracking (SoftN + Forms)",
         "description": "Plot eligible purchases against agreed supplier volume tiers, compare earned rebates with supplier credit notes, and show the exact impact and reversal of returns on each period without erasing history.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-258",

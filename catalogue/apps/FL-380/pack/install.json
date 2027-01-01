@@ -4,7 +4,7 @@
         "id": "fl-380-equestrian-rug-cleaning-repair-orders",
         "name": "Equestrian Rug Cleaning & Repair Orders (SoftN + Forms)",
         "description": "Tag horse rugs collected from several owners at a stable, track detachable necks and repairs requiring separate consent, flag missing components returning from cleaning, and hold only the affected return bundle.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-380",

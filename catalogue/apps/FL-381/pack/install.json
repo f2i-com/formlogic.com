@@ -4,7 +4,7 @@
         "id": "fl-381-memorial-service-running-order",
         "name": "Memorial Service Running Order (SoftN + Forms)",
         "description": "Coordinate memorial service speakers, readings, transitions, venue time slots, speaker substitutions, family approvals, and separate private coordinator and public printed running sheets.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-381"

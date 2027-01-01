@@ -4,7 +4,7 @@
         "id": "fl-271-construction-rfis-response-deadlines",
         "name": "Construction RFIs & Response Deadlines (SoftN + Forms)",
         "description": "Pin construction requests for information to a drawing revision and work area, enforce mandatory review when superseding drawings arrive, track response deadlines and affected trade work, and verify subcontractor acknowledgement before closure.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-271",

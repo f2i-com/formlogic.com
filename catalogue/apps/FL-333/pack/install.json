@@ -4,7 +4,7 @@
         "id": "fl-333-pool-lane-hire-public-capacity",
         "name": "Pool Lane Hire & Capacity (SoftN + Forms)",
         "description": "Draw aquatic centre pool schedules by lane and time. Allocate simultaneous club sessions, maintenance closures, and public swimming lanes, then invoice actual lane-hours.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-333"

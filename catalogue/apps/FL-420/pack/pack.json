@@ -16,7 +16,7 @@
         "ecommerce-dispatch",
         "order-revisions"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-420-online-order-edit-fulfilment-lock.softn",
-    "softnArchiveSha256": "5c7f5088b78515e30d42d915c15530e7926e952770a1c2726c8ae8f175f35bc3",
+    "softnArchiveSha256": "8711366788b9a4c1a8a4cc7e776e738315cb93b1cc239e5b7bacfaa15c1a73e2",
     "softnPackAppId": "fl-420-online-order-edit-fulfilment-lock-app",
     "formsPackAppId": "fl-420-online-order-edit-fulfilment-lock-forms",
     "priceCents": 0,

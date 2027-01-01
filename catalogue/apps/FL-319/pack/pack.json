@@ -10,7 +10,7 @@
     "tags": [
         "fl-319"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-319-catering-equipment-return-breakage-sheets.softn",
-    "softnArchiveSha256": "992369a62e32011171eb3145cac7683b2570d5b2a66de4c54bc6f6381c5065a7",
+    "softnArchiveSha256": "a3be83b9ec42bd3ccb463fcd0ae547f78536c598ba31ddb087e5c6fc4366a3e3",
     "softnPackAppId": "fl-319-catering-equipment-return-breakage-sheets-app",
     "formsPackAppId": "fl-319-catering-equipment-return-breakage-sheets-forms",
     "priceCents": 0,

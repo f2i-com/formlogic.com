@@ -4,7 +4,7 @@
         "id": "fl-351-customer-remittance-matching",
         "name": "Customer Remittance Matching (SoftN + Forms)",
         "description": "Match combined customer receipts against open receivables in a split-screen accounts worksheet with exact deterministic remittance suggestions, short-payment flags, unapplied cash tracking, reviewer-only linked reversals, and reconciliation reporting.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-351",

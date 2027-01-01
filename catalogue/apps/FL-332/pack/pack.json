@@ -15,7 +15,7 @@
         "racquet-sports",
         "clubs-and-recreation"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -23,7 +23,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-332-tournament-draws-court-progression.softn",
-    "softnArchiveSha256": "ffbb4739f369ceec3b86dc2203ba1f3f1b34f4407401c986b39297b4acc2042b",
+    "softnArchiveSha256": "8873985abd6efbe1137ae3f03865a98626729bc4e1c0fd3f2b536d1b1ff8d052",
     "softnPackAppId": "fl-332-tournament-draws-court-progression-app",
     "formsPackAppId": "fl-332-tournament-draws-court-progression-forms",
     "priceCents": 0,

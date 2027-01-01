@@ -4,7 +4,7 @@
         "id": "fl-331-sports-referee-appointments-match-fees",
         "name": "Sports Referee Appointments & Match Fees (SoftN + Forms)",
         "description": "Fill referee and assistant positions from availability, record club and date exclusions, check travel gaps between grounds, reconcile played versus unplayed appearances, and produce versioned match fee sheets.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-331"

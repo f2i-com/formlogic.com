@@ -4,7 +4,7 @@
         "id": "fl-303-service-plan-visit-entitlements",
         "name": "Service Plan Visit Entitlements (SoftN + Forms)",
         "description": "Track remaining included visits and optional extras per customer site and contract period for pool, pest control, and air conditioning teams. Reserve visits on booking, restore idempotently on cancellation, handle site transfers, and surface outside-plan overages for human review without auto-billing.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-303",

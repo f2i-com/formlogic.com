@@ -10,7 +10,7 @@
     "tags": [
         "fl-424"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-424-warehouse-packaging-material-planner.softn",
-    "softnArchiveSha256": "6cbed69d5562e9bda936277d7e52cdb0e0e76e124eaf4147a3d7cb983071fdfb",
+    "softnArchiveSha256": "b95f929435e2f49ecf13b454165ed3dc11b36e697013862ccceb730824bd190e",
     "softnPackAppId": "fl-424-warehouse-packaging-material-planner-app",
     "formsPackAppId": "fl-424-warehouse-packaging-material-planner-forms",
     "priceCents": 0,

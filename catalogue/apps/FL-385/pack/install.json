@@ -4,7 +4,7 @@
         "id": "fl-385-household-contents-distribution-register",
         "name": "Household Contents Distribution Register (SoftN + Forms)",
         "description": "Catalogue room contents by tag, invite private expressions of interest, flag conflicting requests and hold contested belongings for explicit owner decisions, and record immutable handover, sale or donation receipts without deleting competing requests.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-385",

@@ -10,7 +10,7 @@
     "tags": [
         "fl-466"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-466-subscription-plan-change-preview.softn",
-    "softnArchiveSha256": "6a1d2b2d54db866b5a3e8bbcd62af7269816aaafa80122e1543bab0269dc9dbd",
+    "softnArchiveSha256": "e2748e23c544f66624720923070de1f26f0e94ca806100ad7b4d134e0725c397",
     "softnPackAppId": "fl-466-subscription-plan-change-preview-app",
     "formsPackAppId": "fl-466-subscription-plan-change-preview-forms",
     "priceCents": 0,

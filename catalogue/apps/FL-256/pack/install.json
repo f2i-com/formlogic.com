@@ -4,7 +4,7 @@
         "id": "fl-256-supplier-statement-reconciliation",
         "name": "Supplier Statement Reconciliation (SoftN + Forms)",
         "description": "Line up supplier statements against recorded bills, credit notes, and payments. Detect missing entries, transposed references, and unmatched opening balances, build single-use match groups, and export reviewer-approved reconciliation packs.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-256",

@@ -4,7 +4,7 @@
         "id": "fl-328-personalised-print-data-preflight",
         "name": "Personalised Print Data Preflight (SoftN + Forms)",
         "description": "Join a recipient data file to a fixed print template revision. Preview missing fields, duplicate record keys, text overflow and the longest entries before producing a press-ready print manifest.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-328"

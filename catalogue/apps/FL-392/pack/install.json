@@ -4,7 +4,7 @@
         "id": "fl-392-fine-art-edition-number-register",
         "name": "Fine Art Edition Number Register (SoftN + Forms)",
         "description": "Assign limited edition numbers, separately mark artist and printer proofs, permanently void damaged impressions without silently returning them to stock, and issue immutable collector records linking physical prints to edition history.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-392",

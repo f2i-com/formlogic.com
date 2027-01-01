@@ -16,7 +16,7 @@
         "spoilage",
         "refill-totes"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-281-vending-machine-refill-cash-reconciliation.softn",
-    "softnArchiveSha256": "27017c8c216e5f6823125b32a400de27b4708cefa4671cecc5c31594af6a8c57",
+    "softnArchiveSha256": "f1904b976a82967af20b09b9001236197bfc26260011452d19eb4191e0fb2c1e",
     "softnPackAppId": "fl-281-vending-machine-refill-cash-reconciliation-app",
     "formsPackAppId": "fl-281-vending-machine-refill-cash-reconciliation-forms",
     "priceCents": 0,

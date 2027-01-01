@@ -10,7 +10,7 @@
     "tags": [
         "fl-370"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-370-training-placement-hours-host-capacity.softn",
-    "softnArchiveSha256": "9bd473af423732486ab0b169b504a506655ec4af579915ec2cfb58850af9686b",
+    "softnArchiveSha256": "ee264f10b9fbf253d9c18947fe68c2ea0ad39277bad6719dbc09ee00b7cd3d8a",
     "softnPackAppId": "fl-370-training-placement-hours-host-capacity-app",
     "formsPackAppId": "fl-370-training-placement-hours-host-capacity-forms",
     "priceCents": 0,

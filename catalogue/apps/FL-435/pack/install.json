@@ -4,7 +4,7 @@
         "id": "fl-435-repair-loan-device-pool",
         "name": "Repair Loan Pool (SoftN + Forms)",
         "description": "Pair temporary loaner devices with open electronics repairs, track issued chargers and extensions, show overdue loans and post-repair recovery gaps independently of repair stage, and block unit reissue until return clearance is signed off without collecting customer data or credentials.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-435",

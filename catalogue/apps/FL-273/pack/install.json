@@ -4,7 +4,7 @@
         "id": "fl-273-trade-callback-repeat-fault-analysis",
         "name": "Trade Callback & Repeat Fault Analysis (SoftN + Forms)",
         "description": "Link repeat service visits to the original trade installation, classify workmanship, parts, and unrelated causes, approve unpaid callback labour hours, and report repeat fault costs by job type and failure pattern.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-273",

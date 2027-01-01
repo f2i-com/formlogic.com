@@ -16,7 +16,7 @@
         "storage-capacity",
         "grade-restrictions"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-402-grain-silo-space-delivery-slots.softn",
-    "softnArchiveSha256": "6fdf317d7774417e63147cfe6f6eaa2c3e1142eb868d0d78aecde2cab93eebee",
+    "softnArchiveSha256": "2daa3eeeaa47021bb5f4f8a1aa52d8cf9bb91f0330dedfc301eab62f4cfd8d31",
     "softnPackAppId": "fl-402-grain-silo-space-delivery-slots-app",
     "formsPackAppId": "fl-402-grain-silo-space-delivery-slots-forms",
     "priceCents": 0,

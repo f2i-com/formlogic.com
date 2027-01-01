@@ -4,7 +4,7 @@
         "id": "fl-357-after-hours-duty-handover",
         "name": "After-Hours Duty Handover (SoftN + Forms)",
         "description": "Overlay primary and backup after-hours duty assignments across midnight shift boundaries. Match non-emergency property and IT requests to the current internal duty contact, track explicit acknowledgements, and lock immutable shift handover packs for morning follow-up.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-357",

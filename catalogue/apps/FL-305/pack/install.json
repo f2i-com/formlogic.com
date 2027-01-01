@@ -4,7 +4,7 @@
         "id": "fl-305-manufacturer-warranty-labour-claims",
         "name": "Manufacturer Warranty Labour Claims (SoftN + Forms)",
         "description": "Built for authorised repair workshops and appliance service agents. Register product serials and completed repairs, manage versioned manufacturer labour allowances, separate worked, eligible, submitted, accepted, and reimbursed amounts across multi-line claims, collect local evidence checklists, record partial decisions, appeals, and replacement decisions without losing history, and reconcile duplicate-safe receipts locally.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-305"

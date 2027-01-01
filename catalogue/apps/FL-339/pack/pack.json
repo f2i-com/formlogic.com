@@ -14,7 +14,7 @@
         "deprecation",
         "saas"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -22,7 +22,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-339-software-feature-retirement-customer-migration.softn",
-    "softnArchiveSha256": "95d7760d43dc36371c5069dcef6540bb8c0062e7f1e9c0d157073889bcdf2ddb",
+    "softnArchiveSha256": "64b02e957cd7ab569f3c88c1d182c6176f4857e89d477f1a963fbbff3af72826",
     "softnPackAppId": "fl-339-software-feature-retirement-customer-migration-app",
     "formsPackAppId": "fl-339-software-feature-retirement-customer-migration-forms",
     "priceCents": 0,

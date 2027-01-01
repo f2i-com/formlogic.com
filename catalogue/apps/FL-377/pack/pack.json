@@ -10,7 +10,7 @@
     "tags": [
         "fl-377"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-377-lost-pet-sightings-reunion-cases.softn",
-    "softnArchiveSha256": "325ef4218f3977d4901664f2517773d913e9cbe7de42f74c0919b2a950750b76",
+    "softnArchiveSha256": "a40f1f2c5196b0eba3237cfabf377aeea0b3a281cdcf3f17a817977c1c531156",
     "softnPackAppId": "fl-377-lost-pet-sightings-reunion-cases-app",
     "formsPackAppId": "fl-377-lost-pet-sightings-reunion-cases-forms",
     "priceCents": 0,

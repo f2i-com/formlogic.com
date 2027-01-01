@@ -4,7 +4,7 @@
         "id": "fl-356-branch-hours-holiday-answer-directory",
         "name": "Branch Hours & Holiday Answer Directory (SoftN + Forms)",
         "description": "Resolve questions about opening hours by branch, service counter, local date and temporary closure. Preview a short caller response with its source and next confirmed opening.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-356"

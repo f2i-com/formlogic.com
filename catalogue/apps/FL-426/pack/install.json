@@ -4,7 +4,7 @@
         "id": "fl-426-solar-generation-shortfall-review",
         "name": "Solar Generation Shortfall Review (SoftN + Forms)",
         "description": "Compare imported commercial rooftop solar generation totals against owner-supplied monthly baselines, group unexplained shortfalls by array, and separate missing readings from confirmed zero output.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-426",

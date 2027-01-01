@@ -16,7 +16,7 @@
         "tare-weight",
         "weigh-out"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-403-farm-gate-pick-your-own-visits.softn",
-    "softnArchiveSha256": "77bca1ec5bc06708f585dc8e632ece943f883584ffae623eabf830ef07d5e23b",
+    "softnArchiveSha256": "6b8c4ab4ffad1b4a4d4d5578120e8f3ca1df1865654a3c6f9d8a36a1856b66e2",
     "softnPackAppId": "fl-403-farm-gate-pick-your-own-visits-app",
     "formsPackAppId": "fl-403-farm-gate-pick-your-own-visits-forms",
     "priceCents": 0,

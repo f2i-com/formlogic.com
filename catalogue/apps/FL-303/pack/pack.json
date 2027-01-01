@@ -15,7 +15,7 @@
         "pool-pest-hvac",
         "overage-review"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -23,7 +23,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-303-service-plan-visit-entitlements.softn",
-    "softnArchiveSha256": "5dc8a3d481beaed557ec7db4697b8dec5b0a23ed2743db2e1fdbb8b9a35310b2",
+    "softnArchiveSha256": "3eb785427b4bef7c19f8cc44f51ba24313366bfa1f0543a8cdb16abc750093f7",
     "softnPackAppId": "fl-303-service-plan-visit-entitlements-app",
     "formsPackAppId": "fl-303-service-plan-visit-entitlements-forms",
     "priceCents": 0,

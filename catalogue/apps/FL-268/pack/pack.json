@@ -15,7 +15,7 @@
         "drayage",
         "free-days"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -23,7 +23,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-268-shipping-container-free-days-returns.softn",
-    "softnArchiveSha256": "bbff2ccf49a4f84fefa06a57c0326afba04517b8e273d5dc87f11320143cf4d9",
+    "softnArchiveSha256": "cf281bf3e0971fd7edf59769f418621ae3e2c2cced9783213d4093fad3d10180",
     "softnPackAppId": "fl-268-shipping-container-free-days-returns-app",
     "formsPackAppId": "fl-268-shipping-container-free-days-returns-forms",
     "priceCents": 0,

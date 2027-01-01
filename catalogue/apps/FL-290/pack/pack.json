@@ -14,7 +14,7 @@
         "backstage-plot",
         "stage-management"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -22,7 +22,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-290-theatre-wardrobe-quick-changes.softn",
-    "softnArchiveSha256": "f6500a662c2658f89936787e0589c6498e620a049200c1baba24066f62b96d84",
+    "softnArchiveSha256": "de877b725599c1117970a1766d77fb2d31fd9cc0b091f355f0dabc8fdcc86fbe",
     "softnPackAppId": "fl-290-theatre-wardrobe-quick-changes-app",
     "formsPackAppId": "fl-290-theatre-wardrobe-quick-changes-forms",
     "priceCents": 0,

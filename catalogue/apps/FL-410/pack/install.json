@@ -4,7 +4,7 @@
         "id": "fl-410-parcel-locker-occupancy-exceptions",
         "name": "Parcel Locker Occupancy & Exceptions (SoftN + Forms)",
         "description": "Assign deliveries to the smallest suitable parcel locker compartment, track overdue collections without auto-freeing occupied bays, and require a physical empty confirmation check before compartment reuse. Excludes access code generation, credential handling, and remote hardware unlocking.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-410",

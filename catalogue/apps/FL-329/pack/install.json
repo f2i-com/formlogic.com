@@ -4,7 +4,7 @@
         "id": "fl-329-newsagent-unsold-issue-returns",
         "name": "Newsagent Unsold Issue Returns (SoftN + Forms)",
         "description": "Track periodical issues from bundle intake to counter sales, return cutoffs, unsold return manifests, and distributor allowance reconciliation. Print unsold manifests and highlight issues still awaiting a distributor response.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-329"

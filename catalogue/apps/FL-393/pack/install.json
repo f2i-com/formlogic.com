@@ -4,7 +4,7 @@
         "id": "fl-393-artwork-conservation-treatment-records",
         "name": "Artwork Conservation Treatment Records (SoftN + Forms)",
         "description": "Annotate a condition image, compare proposed conservation work with owner authorisation, capture before-and-after photographic evidence by area, flag remaining work after consent withdrawal, and export cost-redacted treatment histories.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-393"

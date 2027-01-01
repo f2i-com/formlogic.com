@@ -10,7 +10,7 @@
     "tags": [
         "fl-423"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-423-cross-dock-inbound-to-outbound-matching.softn",
-    "softnArchiveSha256": "66982fd79f092f94178a1fa5be0534dbede7d5b21d867fdc6b5b2b7a3a827f7d",
+    "softnArchiveSha256": "0805f5e75971fb151a4e8af2eae3ce04c4b1c2cccd6ff08a8eaae214ef85e1ef",
     "softnPackAppId": "fl-423-cross-dock-inbound-to-outbound-matching-app",
     "formsPackAppId": "fl-423-cross-dock-inbound-to-outbound-matching-forms",
     "priceCents": 0,

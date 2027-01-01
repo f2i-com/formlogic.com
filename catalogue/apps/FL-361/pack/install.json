@@ -4,7 +4,7 @@
         "id": "fl-361-commercial-cleaning-scope-estimator",
         "name": "Commercial Cleaning Scope Estimator (SoftN + Forms)",
         "description": "Build a multi-storey commercial room schedule by surface, task, frequency and entered productivity rate. Convert it into exact weekly labour minutes and a client-facing cleaning scope with exclusions while keeping internal labour costs hidden from clients.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-361"

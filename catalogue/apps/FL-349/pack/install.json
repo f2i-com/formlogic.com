@@ -4,7 +4,7 @@
         "id": "fl-349-mine-conveyor-belt-roll-splice-history",
         "name": "Mine Conveyor Belt Roll & Splice History (SoftN + Forms)",
         "description": "Track belt roll lengths from store to installed positions and record each joint, repair and removed section. Show a dated strip diagram and the original roll behind any segment.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-349"

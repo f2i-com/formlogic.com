@@ -15,7 +15,7 @@
         "school-music",
         "tuning-forecast"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -23,7 +23,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-283-piano-tuning-instrument-service-rounds.softn",
-    "softnArchiveSha256": "6881f5fc81aad12a121a4a996e14933280d02b7463bc72f23ae25b7873e42b7f",
+    "softnArchiveSha256": "2462cbb87cb5ede7627950b720b6cb6b46ef2db1f201d8471a94e89fffe8c65a",
     "softnPackAppId": "fl-283-piano-tuning-instrument-service-rounds-app",
     "formsPackAppId": "fl-283-piano-tuning-instrument-service-rounds-forms",
     "priceCents": 0,

@@ -4,7 +4,7 @@
         "id": "fl-267-empty-return-trip-matching",
         "name": "Empty Return Trip Matching (SoftN + Forms)",
         "description": "Show confirmed return legs with free deck space beside unassigned loads. Match by depot, outbound arrival time window, equipment, and pallet capacity with reversible holds and consolidation handoff.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-267",

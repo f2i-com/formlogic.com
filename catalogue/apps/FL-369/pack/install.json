@@ -4,7 +4,7 @@
         "id": "fl-369-textbook-class-set-distribution",
         "name": "Textbook Class Set Distribution (SoftN + Forms)",
         "description": "Build edition-specific school textbook class sets, track barcoded physical copies and condition grades, flag exact usable stock and edition shortages, link barcodes to private borrower references for term issue and homeroom return collection, track manual lost/damaged replacement fees, and publish immutable end-of-term reconciliation packs without exposing learner names.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-369",

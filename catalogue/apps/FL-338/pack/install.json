@@ -4,7 +4,7 @@
         "id": "fl-338-app-upgrade-compatibility-matrix",
         "name": "App Upgrade Compatibility Matrix (SoftN + Forms)",
         "description": "Show tested combinations of application, runtime, plugin and database versions from imported results, group installations by exact version-environment pair, attach result evidence, and assemble upgrade lists.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-338"

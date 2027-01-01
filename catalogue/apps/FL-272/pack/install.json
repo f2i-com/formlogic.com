@@ -4,7 +4,7 @@
         "id": "fl-272-building-materials-take-back-restocking-credits",
         "name": "Building Materials Take-Back & Restocking Credits (SoftN + Forms)",
         "description": "Request supplier return permission by purchase line, consolidate site pickups, record percentage or fixed restocking deductions in integer cents, and chase supplier credit notes against expected balances.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-272",

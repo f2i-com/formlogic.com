@@ -16,7 +16,7 @@
         "cutover-planning",
         "report-dependencies"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-468-spreadsheet-replacement-planner.softn",
-    "softnArchiveSha256": "7e0282c40b9f30d799dd7a67a47c1856f9793bbcac006c2e2ffcae5d8b65c737",
+    "softnArchiveSha256": "fb74e79697c754ef88fface00d578457e0f309aa8134049d62a9dd7775efb74f",
     "softnPackAppId": "fl-468-spreadsheet-replacement-planner-app",
     "formsPackAppId": "fl-468-spreadsheet-replacement-planner-forms",
     "priceCents": 0,

@@ -4,7 +4,7 @@
         "id": "fl-397-marine-canvas-measurement-refit-jobs",
         "name": "Marine Canvas Measurement & Refit Jobs (SoftN + Forms)",
         "description": "Record boat canopy sections, inter-panel joins, fastener locations, and template versions against one vessel; flag affected panels and adjoining joins on revision while retaining untouched outer panels, bundle materials by panel, and seal dockside refit checklists.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-397",

@@ -15,7 +15,7 @@
         "serial-gaps",
         "event-operations"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -23,7 +23,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-289-festival-wristband-gate-reconciliation.softn",
-    "softnArchiveSha256": "d6c1a8404a3475a73e371f9786283d7d1f6176c5dde499613593063de6e61c1c",
+    "softnArchiveSha256": "0769baa1fdd33fb4ae6b0a6282847e37e4c0896093a4fe59683792b90197191d",
     "softnPackAppId": "fl-289-festival-wristband-gate-reconciliation-app",
     "formsPackAppId": "fl-289-festival-wristband-gate-reconciliation-forms",
     "priceCents": 0,

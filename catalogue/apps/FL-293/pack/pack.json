@@ -15,7 +15,7 @@
         "shared-infrastructure",
         "finops"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -23,7 +23,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-293-cloud-cost-allocation-by-client.softn",
-    "softnArchiveSha256": "d2d68132331beaa465fadf75471295eb1d4cd37e907fbca6a4134a8472e3068c",
+    "softnArchiveSha256": "66c0b25f21f1c1315ca95ef6b893a0c220383018c618de1ddc4bfe68da638057",
     "softnPackAppId": "fl-293-cloud-cost-allocation-by-client-app",
     "formsPackAppId": "fl-293-cloud-cost-allocation-by-client-forms",
     "priceCents": 0,

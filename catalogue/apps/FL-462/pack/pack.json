@@ -16,7 +16,7 @@
         "minimum-periods",
         "billing-combinations"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-462-equipment-hire-rate-comparison.softn",
-    "softnArchiveSha256": "742d111823160f29fc018c62d3fdeb26e4152a16f7d56bf25ab3a6c86a42f26e",
+    "softnArchiveSha256": "362ffb4dd57d8021fd30024213eb01d7210523776e734a99b2350544ecf31c97",
     "softnPackAppId": "fl-462-equipment-hire-rate-comparison-app",
     "formsPackAppId": "fl-462-equipment-hire-rate-comparison-forms",
     "priceCents": 0,

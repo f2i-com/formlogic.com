@@ -4,7 +4,7 @@
         "id": "fl-336-software-usage-allowances-overage-review",
         "name": "Software Usage Allowances & Overage Review (SoftN + Forms)",
         "description": "Import metered API and SaaS usage events by customer and product, apply dated plan allowances, separate late data and duplicate replays, and review draft overage statements without automatic invoicing.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-336",

@@ -17,7 +17,7 @@
         "stock-lots",
         "reservations"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -25,7 +25,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-450-quarry-product-downgrade-reclassification.softn",
-    "softnArchiveSha256": "1f9afc9a526a4990990f544d6d5cf722fb6bb14ab99ccb8bb72ea872d9d9156e",
+    "softnArchiveSha256": "b76efb4487dedc1e85e06150ff0fd43a5d784747d35c695cfaa5a9ec9a2fe47c",
     "softnPackAppId": "fl-450-quarry-product-downgrade-reclassification-app",
     "formsPackAppId": "fl-450-quarry-product-downgrade-reclassification-forms",
     "priceCents": 0,

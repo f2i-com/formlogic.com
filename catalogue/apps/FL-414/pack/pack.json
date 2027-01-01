@@ -16,7 +16,7 @@
         "notice-revisions",
         "delivery-coverage"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-414-civil-works-resident-notification-planner.softn",
-    "softnArchiveSha256": "7947a0b66905c5403fc00e024e071e99a18c6088bdeb97f700cbdbb96c8d7142",
+    "softnArchiveSha256": "679a9acc9e32bc0f1ff2b3e20239c52210cd6a8b14394b8b80c298f5a65a821f",
     "softnPackAppId": "fl-414-civil-works-resident-notification-planner-app",
     "formsPackAppId": "fl-414-civil-works-resident-notification-planner-forms",
     "priceCents": 0,

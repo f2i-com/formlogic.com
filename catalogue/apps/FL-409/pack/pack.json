@@ -16,7 +16,7 @@
         "occupancy",
         "turnaround"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-409-fleet-depot-charging-reservations.softn",
-    "softnArchiveSha256": "c1108bc63a27368ad591a29180a3a0d988c223cdd64a7918c327ad7a120b039c",
+    "softnArchiveSha256": "8d8c12c82925d28038f8af0c3bd22d95b1a9fc053a1f9f0c6ae506110ef987d8",
     "softnPackAppId": "fl-409-fleet-depot-charging-reservations-app",
     "formsPackAppId": "fl-409-fleet-depot-charging-reservations-forms",
     "priceCents": 0,

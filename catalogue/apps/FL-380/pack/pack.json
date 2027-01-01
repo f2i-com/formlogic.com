@@ -16,7 +16,7 @@
         "detachable-necks",
         "return-bundles"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-380-equestrian-rug-cleaning-repair-orders.softn",
-    "softnArchiveSha256": "48bed54f5595e5d7a8f7eb059674cd1a871d450e2aca80c95bd74fa7f67db94b",
+    "softnArchiveSha256": "bc06d9548ffb8a56bf13f41696a5ec71e229f81d23ebf8e89b18f1c8a39f2636",
     "softnPackAppId": "fl-380-equestrian-rug-cleaning-repair-orders-app",
     "formsPackAppId": "fl-380-equestrian-rug-cleaning-repair-orders-forms",
     "priceCents": 0,

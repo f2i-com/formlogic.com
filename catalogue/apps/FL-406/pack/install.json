@@ -4,7 +4,7 @@
         "id": "fl-406-airport-shuttle-flight-change-board",
         "name": "Airport Shuttle Flight Change Board (SoftN + Forms)",
         "description": "Link manually updated flight arrival times to passenger groups, collection buffers, and shared shuttle runs. Highlight connections that need a new vehicle without silently moving any party while leaving other flights unchanged.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-406"

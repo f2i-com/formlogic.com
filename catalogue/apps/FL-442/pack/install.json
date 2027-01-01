@@ -4,7 +4,7 @@
         "id": "fl-442-pronunciation-dictionary-for-business-voice-apps",
         "name": "Pronunciation Dictionary (SoftN + Forms)",
         "description": "Store preferred pronunciations for product names, towns and abbreviations by language and voice, compare example sentences with manual ratings, and export reviewed dictionaries for supported speech adapters.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-442",

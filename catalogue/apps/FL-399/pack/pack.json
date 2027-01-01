@@ -10,7 +10,7 @@
     "tags": [
         "fl-399"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-399-boat-brokerage-sea-trial-feedback.softn",
-    "softnArchiveSha256": "b6e83bc1fc8470e0d667598ae872e6829949ad216f681df506ac0e3f6b4fbefb",
+    "softnArchiveSha256": "9c2912c658e5cfcc9e3e10745a3b52b4c25e411634c4532db557264ab95b0c4a",
     "softnPackAppId": "fl-399-boat-brokerage-sea-trial-feedback-app",
     "formsPackAppId": "fl-399-boat-brokerage-sea-trial-feedback-forms",
     "priceCents": 0,

@@ -4,7 +4,7 @@
         "id": "fl-364-commercial-bin-store-allocation",
         "name": "Commercial Bin Store Allocation (SoftN + Forms)",
         "description": "Assign shared commercial bins across building bin rooms and tenant groups, enforce bay and litre capacity limits, record collection counts and weigh-ins, split agreed service charges by share ratios or entered weights with automatic hold on missing weights, explain disputed usage on immutable tenant statements.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-364",

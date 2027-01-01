@@ -15,7 +15,7 @@
         "homeroom-returns",
         "education-and-training-administration"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -23,7 +23,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-369-textbook-class-set-distribution.softn",
-    "softnArchiveSha256": "715454a92953c3d9e789ff899ddc5cb255f9d793d58d6b79c62920cc55a30a91",
+    "softnArchiveSha256": "61a75a04b19debc520c852e8cdcbc25888d4b3d0b6db9fd8db14b1a301e06b24",
     "softnPackAppId": "fl-369-textbook-class-set-distribution-app",
     "formsPackAppId": "fl-369-textbook-class-set-distribution-forms",
     "priceCents": 0,

@@ -15,7 +15,7 @@
         "credit-notes",
         "returns-reversal"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -23,7 +23,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-258-supplier-rebate-volume-tracking.softn",
-    "softnArchiveSha256": "4fd61ed1bd8de6b00fbe9e1a6c6b5d0f6bff83684f044108d9700ed7a256a540",
+    "softnArchiveSha256": "52ad5cb322e7cbc16d9910fc16bf21a068235804e5ef80dfdf51a84b79d1139c",
     "softnPackAppId": "fl-258-supplier-rebate-volume-tracking-app",
     "formsPackAppId": "fl-258-supplier-rebate-volume-tracking-forms",
     "priceCents": 0,

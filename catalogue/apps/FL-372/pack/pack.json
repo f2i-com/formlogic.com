@@ -15,7 +15,7 @@
         "mutual-aid",
         "time-credits"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -23,7 +23,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-372-community-time-bank.softn",
-    "softnArchiveSha256": "8dcfa9e634bd716b424e136966f6bb5286f58253efa3aa3d06602a735c1e681d",
+    "softnArchiveSha256": "d86d0f73a85b1afe60b68aaa3c11d9930e10fe33a02348e03ffd53789bda3932",
     "softnPackAppId": "fl-372-community-time-bank-app",
     "formsPackAppId": "fl-372-community-time-bank-forms",
     "priceCents": 0,

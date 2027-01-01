@@ -10,7 +10,7 @@
     "tags": [
         "fl-344"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-344-window-furnishing-measurements-installation-packs.softn",
-    "softnArchiveSha256": "6829b879cf73037cc2f1cd40b1b79fd3da54c73ff7059e18b35c4e58f7f78f1c",
+    "softnArchiveSha256": "aacb51fdcceffa69044d7d7c0d3ad833cb3205eb5cff1e34518fb0d936dd22df",
     "softnPackAppId": "fl-344-window-furnishing-measurements-installation-packs-app",
     "formsPackAppId": "fl-344-window-furnishing-measurements-installation-packs-forms",
     "priceCents": 0,

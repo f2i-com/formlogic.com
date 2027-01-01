@@ -15,7 +15,7 @@
         "equipment-rental",
         "asset-economics"
     ],
-    "version": "2.0.0",
+    "version": "2.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -23,7 +23,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-464-hire-fleet-utilisation-disposal-review.softn",
-    "softnArchiveSha256": "87bc48b96834e62e09f6af7284f13baa42ffd4d3ea5870a5efe911c0dc96186b",
+    "softnArchiveSha256": "432c77036e0b3f266f565e3b4c21be57862323df269e34d1d510aac937829777",
     "softnPackAppId": "fl-464-hire-fleet-utilisation-disposal-review-app",
     "formsPackAppId": "fl-464-hire-fleet-utilisation-disposal-review-forms",
     "priceCents": 0,

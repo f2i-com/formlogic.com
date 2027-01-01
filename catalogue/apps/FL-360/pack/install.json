@@ -4,7 +4,7 @@
         "id": "fl-360-multi-department-enquiry-handoffs",
         "name": "Multi-Department Enquiry Handoffs (SoftN + Forms)",
         "description": "Coordinate sales, service, and accounts teams behind a single customer enquiry reference. Split one inbound conversation into independent departmental work items, enforce strict single-owner accountability with explicit recipient acceptance and declined-transfer return to prior owner, track unresolved handoff timelines, and seal immutable request and parent conversation closure snapshots.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-360",

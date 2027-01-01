@@ -4,7 +4,7 @@
         "id": "fl-432-it-equipment-disposal-evidence-register",
         "name": "IT Equipment Disposal Evidence Register (SoftN + Forms)",
         "description": "Map outgoing retired IT devices to collection batches and contractor-supplied disposition receipts, flag missing serial references and duplicates, keep unknown serials unassigned, and require human review before closing a batch.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-432",

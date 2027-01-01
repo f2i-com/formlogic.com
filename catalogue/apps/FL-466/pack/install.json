@@ -4,7 +4,7 @@
         "id": "fl-466-subscription-plan-change-preview",
         "name": "Subscription Plan Change Preview (SoftN + Forms)",
         "description": "Display the unused portion of a fixed subscription plan and the cost of a replacement plan for the remaining billing period, comparing immediate and next-cycle changes using explicit integer day-count and rounding rules with immutable SHA-256 estimate snapshots while keeping metered usage, payment collection, tax, and live plan changes separate.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-466"

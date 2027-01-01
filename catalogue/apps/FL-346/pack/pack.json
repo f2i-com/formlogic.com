@@ -10,7 +10,7 @@
     "tags": [
         "fl-346"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-346-haul-cycle-time-queue-analysis.softn",
-    "softnArchiveSha256": "687aa8f3e1ebd02aedc31b7ed01f40416690e8fcd2c70a7b29cac84aafa07695",
+    "softnArchiveSha256": "b74478267cf0ab70acb63b9a851afa6f173ddf237e5017f370fa66920b19c44c",
     "softnPackAppId": "fl-346-haul-cycle-time-queue-analysis-app",
     "formsPackAppId": "fl-346-haul-cycle-time-queue-analysis-forms",
     "priceCents": 0,

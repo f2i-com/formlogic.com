@@ -16,7 +16,7 @@
         "missing-readings",
         "confirmed-zero"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-426-solar-generation-shortfall-review.softn",
-    "softnArchiveSha256": "3ca34b60b1e532f4f9103ad1af958ffe6f0977bb7da292452c4a27b8808310be",
+    "softnArchiveSha256": "0ddbf6c126c4d0d70366c426f2c5d4c643f925a2c9a97459c86076deaab03b2b",
     "softnPackAppId": "fl-426-solar-generation-shortfall-review-app",
     "formsPackAppId": "fl-426-solar-generation-shortfall-review-forms",
     "priceCents": 0,

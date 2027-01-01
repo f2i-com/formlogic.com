@@ -16,7 +16,7 @@
         "cutoff-release",
         "capacity-waitlist"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-348-quarry-customer-tonnage-reservations.softn",
-    "softnArchiveSha256": "dff20f47349dbbd714ca5c24cf35923ebd3f051b3d5e6dd29ae41916e989d61d",
+    "softnArchiveSha256": "51f7042b5b381e151fc5c2cc44050cc082c90a8335c0539f7aba5847aec48c85",
     "softnPackAppId": "fl-348-quarry-customer-tonnage-reservations-app",
     "formsPackAppId": "fl-348-quarry-customer-tonnage-reservations-forms",
     "priceCents": 0,

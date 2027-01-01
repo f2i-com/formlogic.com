@@ -4,7 +4,7 @@
         "id": "fl-323-shop-markdown-shelf-label-verification",
         "name": "Shop Markdown & Shelf Label Verification (SoftN + Forms)",
         "description": "Plan dated retail price markdowns, assign shelf labels to physical store aisles, compare scanned shelf spot checks against approved price revisions by store, and export open discrepancies for the next shift.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-323"

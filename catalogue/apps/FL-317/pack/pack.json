@@ -10,7 +10,7 @@
     "tags": [
         "fl-317"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -18,7 +18,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-317-caf-coffee-machine-placement-agreements.softn",
-    "softnArchiveSha256": "63529a4201827584ac5c50f58484a86f006d7256bf78399b9a47ed5fd02b5abb",
+    "softnArchiveSha256": "26cf5ce259319dfb58cbfbb08de3a8a50c7f1a73d67653edaedca76efb50e751",
     "softnPackAppId": "fl-317-caf-coffee-machine-placement-agreements-app",
     "formsPackAppId": "fl-317-caf-coffee-machine-placement-agreements-forms",
     "priceCents": 0,

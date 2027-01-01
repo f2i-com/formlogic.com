@@ -4,7 +4,7 @@
         "id": "fl-449-mine-equipment-hour-meter-reconciliation",
         "name": "Mine Equipment Hour Meter Reconciliation (SoftN + Forms)",
         "description": "Compare shift readings, workshop inspections, meter exchanges, and supplier hour statements for mine mobile plant using exact integer tenths-of-hours arithmetic. Preserve continuous cumulative machine hours across meter replacements and crossing shifts without negative utilisation resets, flag backward readings and discrepancies, and seal SHA-256 reconciliation statements.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-449",

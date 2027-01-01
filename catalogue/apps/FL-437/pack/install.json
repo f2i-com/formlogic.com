@@ -4,7 +4,7 @@
         "id": "fl-437-attraction-timed-entry-live-occupancy",
         "name": "Attraction Timed Entry & Live Occupancy (SoftN + Forms)",
         "description": "Balance timed arrival quotas with live entry and exit counts for museums, gardens, and ticketed attractions. Track pass holders, re-entry, earlier-session groups still inside, deduplicated gate scans, verified exits, and sealed occupancy snapshots while keeping admission control with staff.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-437",

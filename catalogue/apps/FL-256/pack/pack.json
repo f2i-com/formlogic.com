@@ -14,7 +14,7 @@
         "accounts-payable",
         "reconciliation"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -22,7 +22,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-256-supplier-statement-reconciliation.softn",
-    "softnArchiveSha256": "b3b4de66215363c0ffa988445361ef4c9c78567053356aecfdd11a85bbbfda56",
+    "softnArchiveSha256": "aeacd0c9752ef6e36b9479fac749e6c2d3af929f4c70deb48495c0c54e53cd06",
     "softnPackAppId": "fl-256-supplier-statement-reconciliation-app",
     "formsPackAppId": "fl-256-supplier-statement-reconciliation-forms",
     "priceCents": 0,

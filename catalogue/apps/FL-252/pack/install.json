@@ -4,7 +4,7 @@
         "id": "fl-252-quarry-dispatch-delivery-reconciliation",
         "name": "Quarry Dispatch & Delivery Reconciliation (SoftN + Forms)",
         "description": "Pair outbound quarry dockets with destination weighbridge tickets in a split view by truck, route, and docket. Store kilograms, display tonnes, flag weight variances strictly above tolerance, and issue a printable daily exception sheet.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-252",

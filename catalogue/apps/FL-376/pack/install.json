@@ -4,7 +4,7 @@
         "id": "fl-376-pet-daycare-playgroup-attendance",
         "name": "Pet Daycare Playgroup Attendance (SoftN + Forms)",
         "description": "Manage dog daycare day passes, playgroup room capacities, dog-to-handler supervision ratios, incompatibility safeguards, recorded group movements, care notes, staggered pickups, and immutable daily summary sheets.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-376"

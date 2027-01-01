@@ -16,7 +16,7 @@
         "bin-layout",
         "logistics"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-422-warehouse-slotting-pick-distance-review.softn",
-    "softnArchiveSha256": "6a1e726e74de3598cf51be3568a22cd5153d6b6d0d22c6b58a27db6a67828a23",
+    "softnArchiveSha256": "27b42454335e5ddb98433e07077d7619eeb880829f8b73810e311d8589eff524",
     "softnPackAppId": "fl-422-warehouse-slotting-pick-distance-review-app",
     "formsPackAppId": "fl-422-warehouse-slotting-pick-distance-review-forms",
     "priceCents": 0,

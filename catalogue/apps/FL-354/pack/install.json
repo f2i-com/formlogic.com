@@ -4,7 +4,7 @@
         "id": "fl-354-invoice-disputes-payment-promises",
         "name": "Invoice Disputes & Payment Promises (SoftN + Forms)",
         "description": "Split contested invoice lines from undisputed balances, record customer payment promises and instalments, allocate manual receipts once, show only missed commitments on a daily call list, and seal immutable dispute resolutions.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-354",

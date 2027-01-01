@@ -4,7 +4,7 @@
         "id": "fl-313-hotel-early-arrival-late-checkout-requests",
         "name": "Hotel Early Arrival & Late Checkout (SoftN + Forms)",
         "description": "Compare paid early arrival and late checkout extension requests against room readiness, required turnaround cleaning buffers, and adjacent stays. Calculate exact conflicts, offer shorter feasible windows without altering original checkout times until accepted, and send only approved changes to a staff worksheet.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-313",

@@ -15,7 +15,7 @@
         "shelf-allocation",
         "collection"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -23,7 +23,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-276-pottery-studio-kiln-loads-collection.softn",
-    "softnArchiveSha256": "0691a5d649bf409956208bc08e7ba4f46ae2f48639f51c51192a8cf67e63ce8a",
+    "softnArchiveSha256": "b4a8b929fd79cd0b4231a66d27ac9a8991f941a835b2fb539a0848516d49f2ed",
     "softnPackAppId": "fl-276-pottery-studio-kiln-loads-collection-app",
     "formsPackAppId": "fl-276-pottery-studio-kiln-loads-collection-forms",
     "priceCents": 0,

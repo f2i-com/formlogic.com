@@ -16,7 +16,7 @@
         "short-payment",
         "reconciliation"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-351-customer-remittance-matching.softn",
-    "softnArchiveSha256": "c66c493aa57e65247d2f5f2f70bb499449e959e94f7ae3e16f1fb5a48f655984",
+    "softnArchiveSha256": "1e704eede4edc055dd7af57e05764ac4bf598281e6b7d6ea93410b749e62d74d",
     "softnPackAppId": "fl-351-customer-remittance-matching-app",
     "formsPackAppId": "fl-351-customer-remittance-matching-forms",
     "priceCents": 0,

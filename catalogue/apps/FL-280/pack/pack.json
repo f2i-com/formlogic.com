@@ -15,7 +15,7 @@
         "dispositions",
         "wholesale"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -23,7 +23,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-280-product-recall-response-recovery.softn",
-    "softnArchiveSha256": "ac36fa87b40664c590a7cf0221143f30007ec933ae33f9f4c30d3e1143337545",
+    "softnArchiveSha256": "c2d67781e885dde77aa49b37e7f2d7f64d4d946621cce1969e1f8fbbe4c77682",
     "softnPackAppId": "fl-280-product-recall-response-recovery-app",
     "formsPackAppId": "fl-280-product-recall-response-recovery-forms",
     "priceCents": 0,

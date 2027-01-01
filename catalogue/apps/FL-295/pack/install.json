@@ -4,7 +4,7 @@
         "id": "fl-295-website-content-expiry-scheduled-removal",
         "name": "Website Content Expiry & Scheduled Removal (SoftN + Forms)",
         "description": "Built for teams managing promotional websites. Track every live placement of an offer or seasonal asset, store approved replacement copy, schedule expiry milestones, assign human page verification checks, and generate redacted remaining-placement removal checklists without editing a CMS.",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "author": "FormLogic",
         "tags": [
             "fl-295"

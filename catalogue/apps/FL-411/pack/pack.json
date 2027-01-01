@@ -16,7 +16,7 @@
         "last-planner",
         "site-supervision"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "formatVersion": 1,
     "catalogVersion": 2,
     "readiness": "ready",
@@ -24,7 +24,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-411-construction-lookahead-blocker-register.softn",
-    "softnArchiveSha256": "e3067b4cf979f26f0144a4da905d9f606e8a738d29ee95495e23c14f409364c1",
+    "softnArchiveSha256": "29004d9100c07f8632a212ab0333a74158288b804c685ab6c1f4e75fa72200eb",
     "softnPackAppId": "fl-411-construction-lookahead-blocker-register-app",
     "formsPackAppId": "fl-411-construction-lookahead-blocker-register-forms",
     "priceCents": 0,
