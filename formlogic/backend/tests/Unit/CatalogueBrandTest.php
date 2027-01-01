@@ -69,10 +69,13 @@ final class CatalogueBrandTest extends TestCase
         self::assertNotEmpty($designs);
         $brand = ['primary' => '#ffFFff', 'secondary' => '#141418', 'logo' => self::png()];
         $apps = dirname(__DIR__, 4) . '/catalogue/apps/';
+        $bundled = dirname(__DIR__, 2) . '/resources/softn-packs';
         $folders = ['dog-walking' => 'DogWalking', 'food-orders' => 'FoodOrders'];
         foreach ($designs as $slug => $design) {
             $folder = $folders[$slug] ?? strtoupper(substr($slug, 0, 6));
-            $bare = NativeAppService::clientFiles(NativeAppService::extractProjectFromArchive("$apps$folder/pack/$slug.softn"));
+            $bare = NativeAppService::clientFiles(NativeAppService::extractProjectFromArchive(
+                str_ends_with($slug, '-softn') ? "$bundled/$slug/$slug.softn" : "$apps$folder/pack/$slug.softn"
+            ));
             self::assertTrue(self::hasOwnDesign($slug, $bare), "$slug is not the version catalogue-designs.json lists");
             self::assertCount(3, array_unique(array_column($design['choices'], 'primary')), $slug);
             foreach ([$design, ...$design['choices']] as $scheme) {
