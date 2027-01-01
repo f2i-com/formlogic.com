@@ -1,2043 +1,2043 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-062-hostel-bed-allocation",
-        "name": "FL-062 · Hostel Bed Allocation & Room Turnover (SoftN + Reports)",
-        "description": "Sell individual bunks inside shared dormitories, coordinate private-room group blocks that atomically remove every bed for blocked nights, keep backpacker groups together across multi-night bed calendars, and run a housekeeping bed-turnover release queue with manual overage/stay payments. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-062",
-            "FL-062",
-            "backpackers",
-            "dormitory management",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "rooms",
-            "title": "Rooms",
-            "icon": "BedDouble",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"rooms\" in FL-062 · Hostel Bed Allocation & Room Turnover.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Rooms",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-062-hostel-bed-allocation-app",
-                    "table": "rooms",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "room_code": "room_code",
-                        "room_name": "room_name",
-                        "wing_name": "wing_name",
-                        "room_type": "room_type",
-                        "ensuite": "ensuite",
-                        "base_bed_rate_cents": "base_bed_rate_cents",
-                        "private_block_rate_cents": "private_block_rate_cents",
-                        "internal_cost_cents": "internal_cost_cents",
-                        "notes": "notes",
-                        "internal_housekeeping_notes": "internal_housekeeping_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-062 · Hostel Bed Allocation & Room Turnover application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Rooms",
-                    "description": "Read-only reporting view bound to SQLite table \"rooms\" in FL-062 · Hostel Bed Allocation & Room Turnover. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "room_code",
-                    "type": "short_text",
-                    "label": "Room Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "room_name",
-                    "type": "short_text",
-                    "label": "Room Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "wing_name",
-                    "type": "short_text",
-                    "label": "Wing Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "room_type",
-                    "type": "short_text",
-                    "label": "Room Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "ensuite",
-                    "type": "number",
-                    "label": "Ensuite",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "base_bed_rate_cents",
-                    "type": "number",
-                    "label": "Base Bed Rate (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "private_block_rate_cents",
-                    "type": "number",
-                    "label": "Private Block Rate (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_cost_cents",
-                    "type": "number",
-                    "label": "Internal Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_housekeeping_notes",
-                    "type": "long_text",
-                    "label": "Internal Housekeeping Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Rooms",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:rooms",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Rooms by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:rooms",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Rooms",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:rooms",
-                                "titleField": "room_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "beds",
-            "title": "Beds",
-            "icon": "BedDouble",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"beds\" in FL-062 · Hostel Bed Allocation & Room Turnover.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Beds",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-062-hostel-bed-allocation-app",
-                    "table": "beds",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "room_id": "room_id",
-                        "bed_code": "bed_code",
-                        "bed_label": "bed_label",
-                        "bunk_position": "bunk_position",
-                        "nightly_rate_override_cents": "nightly_rate_override_cents",
-                        "turnover_status": "turnover_status",
-                        "last_cleaned_at": "last_cleaned_at",
-                        "last_cleaned_by": "last_cleaned_by",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-062 · Hostel Bed Allocation & Room Turnover application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Beds",
-                    "description": "Read-only reporting view bound to SQLite table \"beds\" in FL-062 · Hostel Bed Allocation & Room Turnover. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "room_id",
-                    "type": "linked_record",
-                    "label": "Room",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:rooms",
-                        "displayFieldIds": [
-                            "room_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "bed_code",
-                    "type": "short_text",
-                    "label": "Bed Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "bed_label",
-                    "type": "short_text",
-                    "label": "Bed Label",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "bunk_position",
-                    "type": "short_text",
-                    "label": "Bunk Position",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "nightly_rate_override_cents",
-                    "type": "number",
-                    "label": "Nightly Rate Override (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "turnover_status",
-                    "type": "short_text",
-                    "label": "Turnover Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "last_cleaned_at",
-                    "type": "short_text",
-                    "label": "Last Cleaned At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "last_cleaned_by",
-                    "type": "short_text",
-                    "label": "Last Cleaned By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Beds",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:beds",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Beds by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:beds",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Beds",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:beds",
-                                "titleField": "bed_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "room-blocks",
-            "title": "Room Blocks",
-            "icon": "BedDouble",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"room_blocks\" in FL-062 · Hostel Bed Allocation & Room Turnover.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Room Blocks",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-062-hostel-bed-allocation-app",
-                    "table": "room_blocks",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "block_ref": "block_ref",
-                        "room_id": "room_id",
-                        "block_type": "block_type",
-                        "start_date": "start_date",
-                        "end_date": "end_date",
-                        "nights_count": "nights_count",
-                        "group_name": "group_name",
-                        "reason": "reason",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "released_at": "released_at",
-                        "released_reason": "released_reason"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-062 · Hostel Bed Allocation & Room Turnover application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Room Blocks",
-                    "description": "Read-only reporting view bound to SQLite table \"room_blocks\" in FL-062 · Hostel Bed Allocation & Room Turnover. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "block_ref",
-                    "type": "short_text",
-                    "label": "Block Ref",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "room_id",
-                    "type": "linked_record",
-                    "label": "Room",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:rooms",
-                        "displayFieldIds": [
-                            "room_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "block_type",
-                    "type": "short_text",
-                    "label": "Block Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "start_date",
-                    "type": "date",
-                    "label": "Start Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "end_date",
-                    "type": "date",
-                    "label": "End Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "nights_count",
-                    "type": "number",
-                    "label": "Nights Count",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "group_name",
-                    "type": "short_text",
-                    "label": "Group Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reason",
-                    "type": "long_text",
-                    "label": "Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "released_at",
-                    "type": "short_text",
-                    "label": "Released At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "released_reason",
-                    "type": "long_text",
-                    "label": "Released Reason",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Room Blocks",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:room-blocks",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Room Blocks by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:room-blocks",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Room Blocks",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:room-blocks",
-                                "titleField": "block_ref",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "stays",
-            "title": "Stays",
-            "icon": "BedDouble",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"stays\" in FL-062 · Hostel Bed Allocation & Room Turnover.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Stays",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-062-hostel-bed-allocation-app",
-                    "table": "stays",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "stay_ref": "stay_ref",
-                        "guest_name": "guest_name",
-                        "group_label": "group_label",
-                        "email": "email",
-                        "phone": "phone",
-                        "nationality": "nationality",
-                        "passport_id_number": "passport_id_number",
-                        "owner_user_id": "owner_user_id",
-                        "check_in_date": "check_in_date",
-                        "check_out_date": "check_out_date",
-                        "nights_count": "nights_count",
-                        "guest_count": "guest_count",
-                        "linen_fee_cents": "linen_fee_cents",
-                        "key_deposit_cents": "key_deposit_cents",
-                        "accommodation_subtotal_cents": "accommodation_subtotal_cents",
-                        "gst_cents": "gst_cents",
-                        "total_inc_gst_cents": "total_inc_gst_cents",
-                        "status": "status",
-                        "checked_in_at": "checked_in_at",
-                        "checked_out_at": "checked_out_at",
-                        "cancelled_at": "cancelled_at",
-                        "cancellation_reason": "cancellation_reason",
-                        "guest_notes": "guest_notes",
-                        "internal_staff_notes": "internal_staff_notes",
-                        "billing_email": "billing_email",
-                        "external_ota_ref": "external_ota_ref",
-                        "booking_voucher_url": "booking_voucher_url"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-062 · Hostel Bed Allocation & Room Turnover application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Stays",
-                    "description": "Read-only reporting view bound to SQLite table \"stays\" in FL-062 · Hostel Bed Allocation & Room Turnover. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "stay_ref",
-                    "type": "short_text",
-                    "label": "Stay Ref",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "guest_name",
-                    "type": "short_text",
-                    "label": "Guest Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "group_label",
-                    "type": "short_text",
-                    "label": "Group Label",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "email",
-                    "type": "email",
-                    "label": "Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "phone",
-                    "type": "phone",
-                    "label": "Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "nationality",
-                    "type": "short_text",
-                    "label": "Nationality",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "passport_id_number",
-                    "type": "short_text",
-                    "label": "Passport Id Number",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "check_in_date",
-                    "type": "date",
-                    "label": "Check In Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "check_out_date",
-                    "type": "date",
-                    "label": "Check Out Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "nights_count",
-                    "type": "number",
-                    "label": "Nights Count",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "guest_count",
-                    "type": "number",
-                    "label": "Guest Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "linen_fee_cents",
-                    "type": "number",
-                    "label": "Linen Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "key_deposit_cents",
-                    "type": "number",
-                    "label": "Key Deposit (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "accommodation_subtotal_cents",
-                    "type": "number",
-                    "label": "Accommodation Subtotal (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "gst_cents",
-                    "type": "number",
-                    "label": "GST (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "total_inc_gst_cents",
-                    "type": "number",
-                    "label": "Total Inc GST (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "checked_in_at",
-                    "type": "short_text",
-                    "label": "Checked In At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "checked_out_at",
-                    "type": "short_text",
-                    "label": "Checked Out At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancelled_at",
-                    "type": "short_text",
-                    "label": "Cancelled At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancellation_reason",
-                    "type": "long_text",
-                    "label": "Cancellation Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "guest_notes",
-                    "type": "long_text",
-                    "label": "Guest Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_staff_notes",
-                    "type": "long_text",
-                    "label": "Internal Staff Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "billing_email",
-                    "type": "email",
-                    "label": "Billing Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "external_ota_ref",
-                    "type": "short_text",
-                    "label": "External Ota Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "booking_voucher_url",
-                    "type": "url",
-                    "label": "Booking Voucher URL",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Stays",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:stays",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Stays by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:stays",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Stays",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:stays",
-                                "titleField": "stay_ref",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "allocations",
-            "title": "Allocations",
-            "icon": "BedDouble",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"allocations\" in FL-062 · Hostel Bed Allocation & Room Turnover.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Allocations",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-062-hostel-bed-allocation-app",
-                    "table": "allocations",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "stay_id": "stay_id",
-                        "room_id": "room_id",
-                        "bed_id": "bed_id",
-                        "owner_user_id": "owner_user_id",
-                        "occupant_name": "occupant_name",
-                        "start_date": "start_date",
-                        "end_date": "end_date",
-                        "nights_count": "nights_count",
-                        "locked_nightly_rate_cents": "locked_nightly_rate_cents",
-                        "line_subtotal_cents": "line_subtotal_cents",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-062 · Hostel Bed Allocation & Room Turnover application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Allocations",
-                    "description": "Read-only reporting view bound to SQLite table \"allocations\" in FL-062 · Hostel Bed Allocation & Room Turnover. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "stay_id",
-                    "type": "linked_record",
-                    "label": "Stay",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:stays",
-                        "displayFieldIds": [
-                            "stay_ref",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "room_id",
-                    "type": "linked_record",
-                    "label": "Room",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:rooms",
-                        "displayFieldIds": [
-                            "room_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "bed_id",
-                    "type": "linked_record",
-                    "label": "Bed",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:beds",
-                        "displayFieldIds": [
-                            "bed_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "occupant_name",
-                    "type": "short_text",
-                    "label": "Occupant Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "start_date",
-                    "type": "date",
-                    "label": "Start Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "end_date",
-                    "type": "date",
-                    "label": "End Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "nights_count",
-                    "type": "number",
-                    "label": "Nights Count",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "locked_nightly_rate_cents",
-                    "type": "number",
-                    "label": "Locked Nightly Rate (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "line_subtotal_cents",
-                    "type": "number",
-                    "label": "Line Subtotal (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Allocations",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:allocations",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Allocations by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:allocations",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Allocations",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:allocations",
-                                "titleField": "start_date",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "cleaning-tasks",
-            "title": "Cleaning Tasks",
-            "icon": "BedDouble",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"cleaning_tasks\" in FL-062 · Hostel Bed Allocation & Room Turnover.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Cleaning Tasks",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-062-hostel-bed-allocation-app",
-                    "table": "cleaning_tasks",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "room_id": "room_id",
-                        "bed_id": "bed_id",
-                        "stay_id": "stay_id",
-                        "owner_user_id": "owner_user_id",
-                        "task_type": "task_type",
-                        "due_date": "due_date",
-                        "assigned_to": "assigned_to",
-                        "checklist_json": "checklist_json",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "completed_at": "completed_at",
-                        "completed_by": "completed_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-062 · Hostel Bed Allocation & Room Turnover application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Cleaning Tasks",
-                    "description": "Read-only reporting view bound to SQLite table \"cleaning_tasks\" in FL-062 · Hostel Bed Allocation & Room Turnover. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "room_id",
-                    "type": "linked_record",
-                    "label": "Room",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:rooms",
-                        "displayFieldIds": [
-                            "room_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "bed_id",
-                    "type": "linked_record",
-                    "label": "Bed",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:beds",
-                        "displayFieldIds": [
-                            "bed_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "stay_id",
-                    "type": "linked_record",
-                    "label": "Stay",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:stays",
-                        "displayFieldIds": [
-                            "stay_ref",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "task_type",
-                    "type": "short_text",
-                    "label": "Task Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "due_date",
-                    "type": "date",
-                    "label": "Due Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "assigned_to",
-                    "type": "short_text",
-                    "label": "Assigned To",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "checklist_json",
-                    "type": "long_text",
-                    "label": "Checklist Json",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "completed_at",
-                    "type": "short_text",
-                    "label": "Completed At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "completed_by",
-                    "type": "short_text",
-                    "label": "Completed By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Cleaning Tasks",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:cleaning-tasks",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Cleaning Tasks by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:cleaning-tasks",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Cleaning Tasks",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:cleaning-tasks",
-                                "titleField": "task_type",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "payments",
-            "title": "Payments",
-            "icon": "BedDouble",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-062 · Hostel Bed Allocation & Room Turnover.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Payments",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-062-hostel-bed-allocation-app",
-                    "table": "payments",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "stay_id": "stay_id",
-                        "owner_user_id": "owner_user_id",
-                        "payment_date": "payment_date",
-                        "amount_cents": "amount_cents",
-                        "method": "method",
-                        "reference_no": "reference_no",
-                        "notes": "notes",
-                        "status": "status",
-                        "void_reason": "void_reason"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-062 · Hostel Bed Allocation & Room Turnover application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Payments",
-                    "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-062 · Hostel Bed Allocation & Room Turnover. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "stay_id",
-                    "type": "linked_record",
-                    "label": "Stay",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:stays",
-                        "displayFieldIds": [
-                            "stay_ref",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_date",
-                    "type": "date",
-                    "label": "Payment Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "method",
-                    "type": "short_text",
-                    "label": "Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reference_no",
-                    "type": "short_text",
-                    "label": "Reference No",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Payments by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payments",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:payments",
-                                "titleField": "reference_no",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-062-hostel-bed-allocation-app",
-            "name": "FL-062 · Hostel Bed Allocation & Room Turnover",
-            "description": "Sell individual bunks inside shared dormitories, coordinate private-room group blocks that atomically remove every bed for blocked nights, keep backpacker groups together across multi-night bed calendars, and run a housekeeping bed-turnover release queue with manual overage/stay payments.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-062-hostel-bed-allocation-forms",
-            "name": "FL-062 · Hostel Bed Allocation & Room Turnover Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-062 · Hostel Bed Allocation & Room Turnover's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-062-hostel-bed-allocation-app",
-                "linkedSoftnAppId": "@packApp:fl-062-hostel-bed-allocation-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "rooms",
-                    "displayName": "Rooms",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "beds",
-                    "displayName": "Beds",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "room-blocks",
-                    "displayName": "Room Blocks",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "stays",
-                    "displayName": "Stays",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "allocations",
-                    "displayName": "Allocations",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "cleaning-tasks",
-                    "displayName": "Cleaning Tasks",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "payments",
-                    "displayName": "Payments",
-                    "sortOrder": 6,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_rooms",
-                    "kind": "chart",
-                    "name": "Total Rooms",
-                    "spec": {
-                        "formId": "@pack:rooms",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_rooms",
-                    "kind": "chart",
-                    "name": "Rooms by Status",
-                    "spec": {
-                        "formId": "@pack:rooms",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_beds",
-                    "kind": "chart",
-                    "name": "Total Beds",
-                    "spec": {
-                        "formId": "@pack:beds",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_beds",
-                    "kind": "chart",
-                    "name": "Beds by Status",
-                    "spec": {
-                        "formId": "@pack:beds",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_room_blocks",
-                    "kind": "chart",
-                    "name": "Total Room Blocks",
-                    "spec": {
-                        "formId": "@pack:room-blocks",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_stays",
-                    "kind": "chart",
-                    "name": "Total Stays",
-                    "spec": {
-                        "formId": "@pack:stays",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Rooms",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:rooms",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Rooms by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:rooms",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Beds",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:beds",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Beds by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:beds",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Room Blocks",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:room-blocks",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Stays",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:stays",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "rooms",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "rooms",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "beds",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "beds",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "room-blocks",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "room-blocks",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "stays",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "stays",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "allocations",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "allocations",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "cleaning-tasks",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "cleaning-tasks",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "rooms",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "rooms",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "beds",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "beds",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "room-blocks",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "room-blocks",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "stays",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "stays",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "allocations",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "allocations",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "cleaning-tasks",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "cleaning-tasks",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-062-hostel-bed-allocation",
+    "name": "FL-062 · Hostel Bed Allocation & Room Turnover (SoftN + Reports)",
+    "description": "Sell individual bunks inside shared dormitories, coordinate private-room group blocks that atomically remove every bed for blocked nights, keep backpacker groups together across multi-night bed calendars, and run a housekeeping bed-turnover release queue with manual overage/stay payments. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-062",
+      "FL-062",
+      "backpackers",
+      "dormitory management",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "rooms",
+      "title": "Rooms",
+      "icon": "BedDouble",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"rooms\" in FL-062 · Hostel Bed Allocation & Room Turnover.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Rooms",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-062-hostel-bed-allocation-app",
+          "table": "rooms",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "room_code": "room_code",
+            "room_name": "room_name",
+            "wing_name": "wing_name",
+            "room_type": "room_type",
+            "ensuite": "ensuite",
+            "base_bed_rate_cents": "base_bed_rate_cents",
+            "private_block_rate_cents": "private_block_rate_cents",
+            "internal_cost_cents": "internal_cost_cents",
+            "notes": "notes",
+            "internal_housekeeping_notes": "internal_housekeeping_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-062 · Hostel Bed Allocation & Room Turnover application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Rooms",
+          "description": "Read-only reporting view bound to SQLite table \"rooms\" in FL-062 · Hostel Bed Allocation & Room Turnover. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "room_code",
+          "type": "short_text",
+          "label": "Room Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "room_name",
+          "type": "short_text",
+          "label": "Room Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "wing_name",
+          "type": "short_text",
+          "label": "Wing Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "room_type",
+          "type": "short_text",
+          "label": "Room Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "ensuite",
+          "type": "number",
+          "label": "Ensuite",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "base_bed_rate_cents",
+          "type": "number",
+          "label": "Base Bed Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "private_block_rate_cents",
+          "type": "number",
+          "label": "Private Block Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_cost_cents",
+          "type": "number",
+          "label": "Internal Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_housekeeping_notes",
+          "type": "long_text",
+          "label": "Internal Housekeeping Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Rooms",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:rooms",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Rooms by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:rooms",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Rooms",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:rooms",
+                "titleField": "room_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "beds",
+      "title": "Beds",
+      "icon": "BedDouble",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"beds\" in FL-062 · Hostel Bed Allocation & Room Turnover.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Beds",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-062-hostel-bed-allocation-app",
+          "table": "beds",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "room_id": "room_id",
+            "bed_code": "bed_code",
+            "bed_label": "bed_label",
+            "bunk_position": "bunk_position",
+            "nightly_rate_override_cents": "nightly_rate_override_cents",
+            "turnover_status": "turnover_status",
+            "last_cleaned_at": "last_cleaned_at",
+            "last_cleaned_by": "last_cleaned_by",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-062 · Hostel Bed Allocation & Room Turnover application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Beds",
+          "description": "Read-only reporting view bound to SQLite table \"beds\" in FL-062 · Hostel Bed Allocation & Room Turnover. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "room_id",
+          "type": "linked_record",
+          "label": "Room",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:rooms",
+            "displayFieldIds": [
+              "room_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "bed_code",
+          "type": "short_text",
+          "label": "Bed Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "bed_label",
+          "type": "short_text",
+          "label": "Bed Label",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "bunk_position",
+          "type": "short_text",
+          "label": "Bunk Position",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "nightly_rate_override_cents",
+          "type": "number",
+          "label": "Nightly Rate Override (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "turnover_status",
+          "type": "short_text",
+          "label": "Turnover Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "last_cleaned_at",
+          "type": "short_text",
+          "label": "Last Cleaned At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "last_cleaned_by",
+          "type": "short_text",
+          "label": "Last Cleaned By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Beds",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:beds",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Beds by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:beds",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Beds",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:beds",
+                "titleField": "bed_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "room-blocks",
+      "title": "Room Blocks",
+      "icon": "BedDouble",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"room_blocks\" in FL-062 · Hostel Bed Allocation & Room Turnover.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Room Blocks",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-062-hostel-bed-allocation-app",
+          "table": "room_blocks",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "block_ref": "block_ref",
+            "room_id": "room_id",
+            "block_type": "block_type",
+            "start_date": "start_date",
+            "end_date": "end_date",
+            "nights_count": "nights_count",
+            "group_name": "group_name",
+            "reason": "reason",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "released_at": "released_at",
+            "released_reason": "released_reason"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-062 · Hostel Bed Allocation & Room Turnover application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Room Blocks",
+          "description": "Read-only reporting view bound to SQLite table \"room_blocks\" in FL-062 · Hostel Bed Allocation & Room Turnover. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "block_ref",
+          "type": "short_text",
+          "label": "Block Ref",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "room_id",
+          "type": "linked_record",
+          "label": "Room",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:rooms",
+            "displayFieldIds": [
+              "room_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "block_type",
+          "type": "short_text",
+          "label": "Block Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "start_date",
+          "type": "date",
+          "label": "Start Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_date",
+          "type": "date",
+          "label": "End Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "nights_count",
+          "type": "number",
+          "label": "Nights Count",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "group_name",
+          "type": "short_text",
+          "label": "Group Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reason",
+          "type": "long_text",
+          "label": "Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "released_at",
+          "type": "short_text",
+          "label": "Released At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "released_reason",
+          "type": "long_text",
+          "label": "Released Reason",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Room Blocks",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:room-blocks",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Room Blocks by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:room-blocks",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Room Blocks",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:room-blocks",
+                "titleField": "block_ref",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "stays",
+      "title": "Stays",
+      "icon": "BedDouble",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"stays\" in FL-062 · Hostel Bed Allocation & Room Turnover.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Stays",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-062-hostel-bed-allocation-app",
+          "table": "stays",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "stay_ref": "stay_ref",
+            "guest_name": "guest_name",
+            "group_label": "group_label",
+            "email": "email",
+            "phone": "phone",
+            "nationality": "nationality",
+            "passport_id_number": "passport_id_number",
+            "owner_user_id": "owner_user_id",
+            "check_in_date": "check_in_date",
+            "check_out_date": "check_out_date",
+            "nights_count": "nights_count",
+            "guest_count": "guest_count",
+            "linen_fee_cents": "linen_fee_cents",
+            "key_deposit_cents": "key_deposit_cents",
+            "accommodation_subtotal_cents": "accommodation_subtotal_cents",
+            "gst_cents": "gst_cents",
+            "total_inc_gst_cents": "total_inc_gst_cents",
+            "status": "status",
+            "checked_in_at": "checked_in_at",
+            "checked_out_at": "checked_out_at",
+            "cancelled_at": "cancelled_at",
+            "cancellation_reason": "cancellation_reason",
+            "guest_notes": "guest_notes",
+            "internal_staff_notes": "internal_staff_notes",
+            "billing_email": "billing_email",
+            "external_ota_ref": "external_ota_ref",
+            "booking_voucher_url": "booking_voucher_url"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-062 · Hostel Bed Allocation & Room Turnover application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Stays",
+          "description": "Read-only reporting view bound to SQLite table \"stays\" in FL-062 · Hostel Bed Allocation & Room Turnover. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "stay_ref",
+          "type": "short_text",
+          "label": "Stay Ref",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "guest_name",
+          "type": "short_text",
+          "label": "Guest Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "group_label",
+          "type": "short_text",
+          "label": "Group Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "email",
+          "type": "email",
+          "label": "Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "phone",
+          "type": "phone",
+          "label": "Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "nationality",
+          "type": "short_text",
+          "label": "Nationality",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "passport_id_number",
+          "type": "short_text",
+          "label": "Passport Id Number",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "check_in_date",
+          "type": "date",
+          "label": "Check In Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "check_out_date",
+          "type": "date",
+          "label": "Check Out Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "nights_count",
+          "type": "number",
+          "label": "Nights Count",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "guest_count",
+          "type": "number",
+          "label": "Guest Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "linen_fee_cents",
+          "type": "number",
+          "label": "Linen Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "key_deposit_cents",
+          "type": "number",
+          "label": "Key Deposit (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "accommodation_subtotal_cents",
+          "type": "number",
+          "label": "Accommodation Subtotal (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gst_cents",
+          "type": "number",
+          "label": "GST (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_inc_gst_cents",
+          "type": "number",
+          "label": "Total Inc GST (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "checked_in_at",
+          "type": "short_text",
+          "label": "Checked In At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "checked_out_at",
+          "type": "short_text",
+          "label": "Checked Out At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancelled_at",
+          "type": "short_text",
+          "label": "Cancelled At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancellation_reason",
+          "type": "long_text",
+          "label": "Cancellation Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "guest_notes",
+          "type": "long_text",
+          "label": "Guest Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_staff_notes",
+          "type": "long_text",
+          "label": "Internal Staff Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "billing_email",
+          "type": "email",
+          "label": "Billing Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "external_ota_ref",
+          "type": "short_text",
+          "label": "External Ota Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "booking_voucher_url",
+          "type": "url",
+          "label": "Booking Voucher URL",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Stays",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:stays",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Stays by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:stays",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Stays",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:stays",
+                "titleField": "stay_ref",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "allocations",
+      "title": "Allocations",
+      "icon": "BedDouble",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"allocations\" in FL-062 · Hostel Bed Allocation & Room Turnover.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Allocations",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-062-hostel-bed-allocation-app",
+          "table": "allocations",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "stay_id": "stay_id",
+            "room_id": "room_id",
+            "bed_id": "bed_id",
+            "owner_user_id": "owner_user_id",
+            "occupant_name": "occupant_name",
+            "start_date": "start_date",
+            "end_date": "end_date",
+            "nights_count": "nights_count",
+            "locked_nightly_rate_cents": "locked_nightly_rate_cents",
+            "line_subtotal_cents": "line_subtotal_cents",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-062 · Hostel Bed Allocation & Room Turnover application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Allocations",
+          "description": "Read-only reporting view bound to SQLite table \"allocations\" in FL-062 · Hostel Bed Allocation & Room Turnover. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "stay_id",
+          "type": "linked_record",
+          "label": "Stay",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:stays",
+            "displayFieldIds": [
+              "stay_ref",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "room_id",
+          "type": "linked_record",
+          "label": "Room",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:rooms",
+            "displayFieldIds": [
+              "room_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "bed_id",
+          "type": "linked_record",
+          "label": "Bed",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:beds",
+            "displayFieldIds": [
+              "bed_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "occupant_name",
+          "type": "short_text",
+          "label": "Occupant Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "start_date",
+          "type": "date",
+          "label": "Start Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_date",
+          "type": "date",
+          "label": "End Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "nights_count",
+          "type": "number",
+          "label": "Nights Count",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "locked_nightly_rate_cents",
+          "type": "number",
+          "label": "Locked Nightly Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "line_subtotal_cents",
+          "type": "number",
+          "label": "Line Subtotal (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Allocations",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:allocations",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Allocations by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:allocations",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Allocations",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:allocations",
+                "titleField": "start_date",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "cleaning-tasks",
+      "title": "Cleaning Tasks",
+      "icon": "BedDouble",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"cleaning_tasks\" in FL-062 · Hostel Bed Allocation & Room Turnover.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Cleaning Tasks",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-062-hostel-bed-allocation-app",
+          "table": "cleaning_tasks",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "room_id": "room_id",
+            "bed_id": "bed_id",
+            "stay_id": "stay_id",
+            "owner_user_id": "owner_user_id",
+            "task_type": "task_type",
+            "due_date": "due_date",
+            "assigned_to": "assigned_to",
+            "checklist_json": "checklist_json",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "completed_at": "completed_at",
+            "completed_by": "completed_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-062 · Hostel Bed Allocation & Room Turnover application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Cleaning Tasks",
+          "description": "Read-only reporting view bound to SQLite table \"cleaning_tasks\" in FL-062 · Hostel Bed Allocation & Room Turnover. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "room_id",
+          "type": "linked_record",
+          "label": "Room",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:rooms",
+            "displayFieldIds": [
+              "room_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "bed_id",
+          "type": "linked_record",
+          "label": "Bed",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:beds",
+            "displayFieldIds": [
+              "bed_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "stay_id",
+          "type": "linked_record",
+          "label": "Stay",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:stays",
+            "displayFieldIds": [
+              "stay_ref",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "task_type",
+          "type": "short_text",
+          "label": "Task Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "due_date",
+          "type": "date",
+          "label": "Due Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "assigned_to",
+          "type": "short_text",
+          "label": "Assigned To",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "checklist_json",
+          "type": "long_text",
+          "label": "Checklist Json",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "completed_at",
+          "type": "short_text",
+          "label": "Completed At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "completed_by",
+          "type": "short_text",
+          "label": "Completed By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Cleaning Tasks",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:cleaning-tasks",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Cleaning Tasks by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:cleaning-tasks",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Cleaning Tasks",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:cleaning-tasks",
+                "titleField": "task_type",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "payments",
+      "title": "Payments",
+      "icon": "BedDouble",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-062 · Hostel Bed Allocation & Room Turnover.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Payments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-062-hostel-bed-allocation-app",
+          "table": "payments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "stay_id": "stay_id",
+            "owner_user_id": "owner_user_id",
+            "payment_date": "payment_date",
+            "amount_cents": "amount_cents",
+            "method": "method",
+            "reference_no": "reference_no",
+            "notes": "notes",
+            "status": "status",
+            "void_reason": "void_reason"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-062 · Hostel Bed Allocation & Room Turnover application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Payments",
+          "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-062 · Hostel Bed Allocation & Room Turnover. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "stay_id",
+          "type": "linked_record",
+          "label": "Stay",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:stays",
+            "displayFieldIds": [
+              "stay_ref",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_date",
+          "type": "date",
+          "label": "Payment Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "method",
+          "type": "short_text",
+          "label": "Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reference_no",
+          "type": "short_text",
+          "label": "Reference No",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Payments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Payments by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Payments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:payments",
+                "titleField": "reference_no",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-062-hostel-bed-allocation-app",
+      "name": "FL-062 · Hostel Bed Allocation & Room Turnover",
+      "description": "Sell individual bunks inside shared dormitories, coordinate private-room group blocks that atomically remove every bed for blocked nights, keep backpacker groups together across multi-night bed calendars, and run a housekeeping bed-turnover release queue with manual overage/stay payments.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-062-hostel-bed-allocation-forms",
+      "name": "FL-062 · Hostel Bed Allocation & Room Turnover Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-062 · Hostel Bed Allocation & Room Turnover's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-062-hostel-bed-allocation-app",
+        "linkedSoftnAppId": "@packApp:fl-062-hostel-bed-allocation-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "rooms",
+          "displayName": "Rooms",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "beds",
+          "displayName": "Beds",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "room-blocks",
+          "displayName": "Room Blocks",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "stays",
+          "displayName": "Stays",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "allocations",
+          "displayName": "Allocations",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "cleaning-tasks",
+          "displayName": "Cleaning Tasks",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "payments",
+          "displayName": "Payments",
+          "sortOrder": 6,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_rooms",
+          "kind": "chart",
+          "name": "Total Rooms",
+          "spec": {
+            "formId": "@pack:rooms",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_rooms",
+          "kind": "chart",
+          "name": "Rooms by Status",
+          "spec": {
+            "formId": "@pack:rooms",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_beds",
+          "kind": "chart",
+          "name": "Total Beds",
+          "spec": {
+            "formId": "@pack:beds",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_beds",
+          "kind": "chart",
+          "name": "Beds by Status",
+          "spec": {
+            "formId": "@pack:beds",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_room_blocks",
+          "kind": "chart",
+          "name": "Total Room Blocks",
+          "spec": {
+            "formId": "@pack:room-blocks",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_stays",
+          "kind": "chart",
+          "name": "Total Stays",
+          "spec": {
+            "formId": "@pack:stays",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Rooms",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:rooms",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Rooms by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:rooms",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Beds",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:beds",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Beds by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:beds",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Room Blocks",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:room-blocks",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Stays",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:stays",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "rooms",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "rooms",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "beds",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "beds",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "room-blocks",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "room-blocks",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "stays",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "stays",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "allocations",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "allocations",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "cleaning-tasks",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "cleaning-tasks",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "rooms",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "rooms",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "beds",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "beds",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "room-blocks",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "room-blocks",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "stays",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "stays",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "allocations",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "allocations",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "cleaning-tasks",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "cleaning-tasks",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

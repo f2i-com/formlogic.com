@@ -13,11 +13,11 @@
     "optical frames",
     "collection tracking"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-147-optical-frame-orders.softn",
-  "softnArchiveSha256": "ed6ade7e596fb803c9590f826b3beb454561ab7e7ed35c121652db82c348a355",
+  "softnArchiveSha256": "55eb87f0da259a7f33747851e9d2fadae9945799c03e1f629c5973f2c48ed36d",
   "softnPackAppId": "fl-147-optical-frame-orders-app",
   "formsPackAppId": "fl-147-optical-frame-orders-forms",
   "priceCents": 0,

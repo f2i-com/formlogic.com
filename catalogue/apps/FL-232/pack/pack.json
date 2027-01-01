@@ -14,11 +14,11 @@
     "agency placements",
     "vacancies"
   ],
-  "version": "1.0.2",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-232-casual-labour-placements.softn",
-  "softnArchiveSha256": "74f220186f7105e1097effbd1c7859cf3ff1f974bf2e0fc0791c052d359acf65",
+  "softnArchiveSha256": "2e1670bf0becba4e787f9718ddd3454825913e819fd6aaab480ec0c96928ac75",
   "softnPackAppId": "fl-232-casual-labour-placements-app",
   "formsPackAppId": "fl-232-casual-labour-placements-forms",
   "priceCents": 0,

@@ -11,11 +11,11 @@
     "backpackers",
     "dormitory management"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-062-hostel-bed-allocation.softn",
-  "softnArchiveSha256": "27bebee99e8b3b2937d6f7f6d1ed6f4fa13750542259e92495a3358bdc83b116",
+  "softnArchiveSha256": "767662ec52c1aae1f5fd4d0e658b3f0cf4c88793468a1b5815ed2b6ff941384a",
   "softnPackAppId": "fl-062-hostel-bed-allocation-app",
   "formsPackAppId": "fl-062-hostel-bed-allocation-forms",
   "priceCents": 0,

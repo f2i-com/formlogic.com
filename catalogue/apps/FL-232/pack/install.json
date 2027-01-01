@@ -4,7 +4,7 @@
     "id": "fl-232-casual-labour-placements",
     "name": "FL-232 · Casual Labour Requests & Agency Placements (SoftN + Reports)",
     "description": "Casual labour headcount requests by site, role and shift time, available worker matching, shift offers, confirmed placements with strict vacancy accounting, and privacy-scoped client placement lists. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-    "version": "1.0.2",
+    "version": "1.1.0",
     "author": "FormLogic",
     "tags": [
       "fl-232",
