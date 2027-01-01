@@ -1,2715 +1,2715 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-041-car-detailing-bookings",
-        "name": "FL-041 · Car Detailing Bookings & Vehicle Inspections (SoftN + Reports)",
-        "description": "Australian car detailing studio booking diary and interactive vehicle condition silhouette map with size/condition package pricing, bay slot management, optional treatment approvals/declines, before/after inspection photos, handover certificates, and manual payments. Includes the standalone SoftN v2 application plus 11 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-041",
-            "FL-041",
-            "auto detailing",
-            "car wash",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "bays",
-            "title": "Bays",
-            "icon": "Car",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"bays\" in FL-041 · Car Detailing Bookings & Vehicle Inspections.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Bays",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-041-car-detailing-bookings-app",
-                    "table": "bays",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "code": "code",
-                        "name": "name",
-                        "bay_type": "bay_type",
-                        "notes": "notes",
-                        "active": "active",
-                        "sort_order": "sort_order"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-041 · Car Detailing Bookings & Vehicle Inspections application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Bays",
-                    "description": "Read-only reporting view bound to SQLite table \"bays\" in FL-041 · Car Detailing Bookings & Vehicle Inspections. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "code",
-                    "type": "short_text",
-                    "label": "Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "bay_type",
-                    "type": "short_text",
-                    "label": "Bay Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "active",
-                    "type": "number",
-                    "label": "Active",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "sort_order",
-                    "type": "number",
-                    "label": "Sort Order",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Bays",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:bays",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Bays",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:bays",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "code"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "vehicle-classes",
-            "title": "Vehicle Classes",
-            "icon": "Car",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"vehicle_classes\" in FL-041 · Car Detailing Bookings & Vehicle Inspections.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Vehicle Classes",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-041-car-detailing-bookings-app",
-                    "table": "vehicle_classes",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "code": "code",
-                        "name": "name",
-                        "price_multiplier_pct": "price_multiplier_pct",
-                        "extra_duration_mins": "extra_duration_mins",
-                        "sort_order": "sort_order",
-                        "active": "active"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-041 · Car Detailing Bookings & Vehicle Inspections application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Vehicle Classes",
-                    "description": "Read-only reporting view bound to SQLite table \"vehicle_classes\" in FL-041 · Car Detailing Bookings & Vehicle Inspections. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "code",
-                    "type": "short_text",
-                    "label": "Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "price_multiplier_pct",
-                    "type": "number",
-                    "label": "Price Multiplier Pct",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "extra_duration_mins",
-                    "type": "number",
-                    "label": "Extra Duration Mins",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "sort_order",
-                    "type": "number",
-                    "label": "Sort Order",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "active",
-                    "type": "number",
-                    "label": "Active",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Vehicle Classes",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:vehicle-classes",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Vehicle Classes",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:vehicle-classes",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "code"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "packages",
-            "title": "Packages",
-            "icon": "Car",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"packages\" in FL-041 · Car Detailing Bookings & Vehicle Inspections.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Packages",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-041-car-detailing-bookings-app",
-                    "table": "packages",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "code": "code",
-                        "name": "name",
-                        "description": "description",
-                        "includes_summary": "includes_summary",
-                        "base_duration_mins": "base_duration_mins",
-                        "base_price_cents": "base_price_cents",
-                        "internal_chemical_cost_cents": "internal_chemical_cost_cents",
-                        "internal_labour_cost_cents": "internal_labour_cost_cents",
-                        "active": "active"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-041 · Car Detailing Bookings & Vehicle Inspections application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Packages",
-                    "description": "Read-only reporting view bound to SQLite table \"packages\" in FL-041 · Car Detailing Bookings & Vehicle Inspections. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "code",
-                    "type": "short_text",
-                    "label": "Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "description",
-                    "type": "long_text",
-                    "label": "Description",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "includes_summary",
-                    "type": "long_text",
-                    "label": "Includes Summary",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "base_duration_mins",
-                    "type": "number",
-                    "label": "Base Duration Mins",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "base_price_cents",
-                    "type": "number",
-                    "label": "Base Price (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_chemical_cost_cents",
-                    "type": "number",
-                    "label": "Internal Chemical Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_labour_cost_cents",
-                    "type": "number",
-                    "label": "Internal Labour Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "active",
-                    "type": "number",
-                    "label": "Active",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Packages",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:packages",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Packages",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:packages",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "code"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "extras",
-            "title": "Extras",
-            "icon": "Car",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"extras\" in FL-041 · Car Detailing Bookings & Vehicle Inspections.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Extras",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-041-car-detailing-bookings-app",
-                    "table": "extras",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "code": "code",
-                        "name": "name",
-                        "category": "category",
-                        "description": "description",
-                        "duration_mins": "duration_mins",
-                        "price_cents": "price_cents",
-                        "internal_cost_cents": "internal_cost_cents",
-                        "active": "active"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-041 · Car Detailing Bookings & Vehicle Inspections application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Extras",
-                    "description": "Read-only reporting view bound to SQLite table \"extras\" in FL-041 · Car Detailing Bookings & Vehicle Inspections. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "code",
-                    "type": "short_text",
-                    "label": "Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "category",
-                    "type": "short_text",
-                    "label": "Category",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "description",
-                    "type": "long_text",
-                    "label": "Description",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "duration_mins",
-                    "type": "number",
-                    "label": "Duration Mins",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "price_cents",
-                    "type": "number",
-                    "label": "Price (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_cost_cents",
-                    "type": "number",
-                    "label": "Internal Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "active",
-                    "type": "number",
-                    "label": "Active",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Extras",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:extras",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Extras by Category",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:extras",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Extras",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:extras",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "code"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "vehicles",
-            "title": "Vehicles",
-            "icon": "Car",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"vehicles\" in FL-041 · Car Detailing Bookings & Vehicle Inspections.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Vehicles",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-041-car-detailing-bookings-app",
-                    "table": "vehicles",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "rego_plate": "rego_plate",
-                        "make": "make",
-                        "model": "model",
-                        "year": "year",
-                        "colour": "colour",
-                        "vin": "vin",
-                        "vehicle_class_id": "vehicle_class_id",
-                        "customer_name": "customer_name",
-                        "customer_phone": "customer_phone",
-                        "customer_email": "customer_email",
-                        "owner_user_id": "owner_user_id",
-                        "notes": "notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-041 · Car Detailing Bookings & Vehicle Inspections application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Vehicles",
-                    "description": "Read-only reporting view bound to SQLite table \"vehicles\" in FL-041 · Car Detailing Bookings & Vehicle Inspections. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "rego_plate",
-                    "type": "short_text",
-                    "label": "Rego Plate",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "make",
-                    "type": "short_text",
-                    "label": "Make",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "model",
-                    "type": "short_text",
-                    "label": "Model",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "year",
-                    "type": "number",
-                    "label": "Year",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "colour",
-                    "type": "short_text",
-                    "label": "Colour",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "vin",
-                    "type": "short_text",
-                    "label": "Vin",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "vehicle_class_id",
-                    "type": "linked_record",
-                    "label": "Vehicle Class",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:vehicle-classes",
-                        "displayFieldIds": [
-                            "name",
-                            "code"
-                        ]
-                    }
-                },
-                {
-                    "id": "customer_name",
-                    "type": "short_text",
-                    "label": "Customer Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "customer_phone",
-                    "type": "phone",
-                    "label": "Customer Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "customer_email",
-                    "type": "email",
-                    "label": "Customer Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Vehicles",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:vehicles",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Vehicles",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:vehicles",
-                                "titleField": "customer_name",
-                                "limit": 10
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "bookings",
-            "title": "Bookings",
-            "icon": "Car",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"bookings\" in FL-041 · Car Detailing Bookings & Vehicle Inspections.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Bookings",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-041-car-detailing-bookings-app",
-                    "table": "bookings",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "booking_code": "booking_code",
-                        "external_ref_id": "external_ref_id",
-                        "vehicle_id": "vehicle_id",
-                        "owner_user_id": "owner_user_id",
-                        "bay_id": "bay_id",
-                        "package_id": "package_id",
-                        "vehicle_class_id": "vehicle_class_id",
-                        "booking_date": "booking_date",
-                        "start_minute": "start_minute",
-                        "base_duration_mins": "base_duration_mins",
-                        "condition_duration_mins": "condition_duration_mins",
-                        "extras_duration_mins": "extras_duration_mins",
-                        "total_duration_mins": "total_duration_mins",
-                        "end_minute": "end_minute",
-                        "condition_grade": "condition_grade",
-                        "status": "status",
-                        "base_price_cents": "base_price_cents",
-                        "condition_surcharge_cents": "condition_surcharge_cents",
-                        "extras_price_cents": "extras_price_cents",
-                        "subtotal_ex_gst_cents": "subtotal_ex_gst_cents",
-                        "gst_cents": "gst_cents",
-                        "total_cents": "total_cents",
-                        "internal_cost_cents": "internal_cost_cents",
-                        "intake_signed_by": "intake_signed_by",
-                        "intake_signed_at": "intake_signed_at",
-                        "intake_locked": "intake_locked",
-                        "intake_notes": "intake_notes",
-                        "detailer_name": "detailer_name",
-                        "cancellation_reason": "cancellation_reason",
-                        "invoice_reference": "invoice_reference",
-                        "handover_completed_at": "handover_completed_at",
-                        "handover_signed_by": "handover_signed_by",
-                        "handover_notes": "handover_notes",
-                        "paid_cents": "paid_cents",
-                        "outstanding_cents": "outstanding_cents"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-041 · Car Detailing Bookings & Vehicle Inspections application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Bookings",
-                    "description": "Read-only reporting view bound to SQLite table \"bookings\" in FL-041 · Car Detailing Bookings & Vehicle Inspections. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "booking_code",
-                    "type": "short_text",
-                    "label": "Booking Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "external_ref_id",
-                    "type": "short_text",
-                    "label": "External Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "vehicle_id",
-                    "type": "linked_record",
-                    "label": "Vehicle",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:vehicles",
-                        "displayFieldIds": [
-                            "customer_name"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bay_id",
-                    "type": "linked_record",
-                    "label": "Bay",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:bays",
-                        "displayFieldIds": [
-                            "name",
-                            "code"
-                        ]
-                    }
-                },
-                {
-                    "id": "package_id",
-                    "type": "linked_record",
-                    "label": "Package",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:packages",
-                        "displayFieldIds": [
-                            "name",
-                            "code"
-                        ]
-                    }
-                },
-                {
-                    "id": "vehicle_class_id",
-                    "type": "linked_record",
-                    "label": "Vehicle Class",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:vehicle-classes",
-                        "displayFieldIds": [
-                            "name",
-                            "code"
-                        ]
-                    }
-                },
-                {
-                    "id": "booking_date",
-                    "type": "date",
-                    "label": "Booking Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "start_minute",
-                    "type": "number",
-                    "label": "Start Minute",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "base_duration_mins",
-                    "type": "number",
-                    "label": "Base Duration Mins",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "condition_duration_mins",
-                    "type": "number",
-                    "label": "Condition Duration Mins",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "extras_duration_mins",
-                    "type": "number",
-                    "label": "Extras Duration Mins",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "total_duration_mins",
-                    "type": "number",
-                    "label": "Total Duration Mins",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "end_minute",
-                    "type": "number",
-                    "label": "End Minute",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "condition_grade",
-                    "type": "short_text",
-                    "label": "Condition Grade",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "base_price_cents",
-                    "type": "number",
-                    "label": "Base Price (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "condition_surcharge_cents",
-                    "type": "number",
-                    "label": "Condition Surcharge (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "extras_price_cents",
-                    "type": "number",
-                    "label": "Extras Price (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "subtotal_ex_gst_cents",
-                    "type": "number",
-                    "label": "Subtotal Ex GST (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "gst_cents",
-                    "type": "number",
-                    "label": "GST (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "total_cents",
-                    "type": "number",
-                    "label": "Total (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_cost_cents",
-                    "type": "number",
-                    "label": "Internal Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "intake_signed_by",
-                    "type": "short_text",
-                    "label": "Intake Signed By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "intake_signed_at",
-                    "type": "short_text",
-                    "label": "Intake Signed At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "intake_locked",
-                    "type": "number",
-                    "label": "Intake Locked",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "intake_notes",
-                    "type": "long_text",
-                    "label": "Intake Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "detailer_name",
-                    "type": "short_text",
-                    "label": "Detailer Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancellation_reason",
-                    "type": "long_text",
-                    "label": "Cancellation Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "invoice_reference",
-                    "type": "short_text",
-                    "label": "Invoice Reference",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "handover_completed_at",
-                    "type": "short_text",
-                    "label": "Handover Completed At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "handover_signed_by",
-                    "type": "short_text",
-                    "label": "Handover Signed By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "handover_notes",
-                    "type": "long_text",
-                    "label": "Handover Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_cents",
-                    "type": "number",
-                    "label": "Paid (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "outstanding_cents",
-                    "type": "number",
-                    "label": "Outstanding (Cents)",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Bookings",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:bookings",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Bookings by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:bookings",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Bookings",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:bookings",
-                                "titleField": "booking_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "marks",
-            "title": "Marks",
-            "icon": "Car",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"marks\" in FL-041 · Car Detailing Bookings & Vehicle Inspections.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Marks",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-041-car-detailing-bookings-app",
-                    "table": "marks",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "booking_id": "booking_id",
-                        "vehicle_id": "vehicle_id",
-                        "owner_user_id": "owner_user_id",
-                        "panel_code": "panel_code",
-                        "x_pct": "x_pct",
-                        "y_pct": "y_pct",
-                        "mark_type": "mark_type",
-                        "severity": "severity",
-                        "description": "description",
-                        "intake_photo_url": "intake_photo_url",
-                        "recorded_by": "recorded_by",
-                        "is_preexisting": "is_preexisting",
-                        "is_locked": "is_locked"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-041 · Car Detailing Bookings & Vehicle Inspections application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Marks",
-                    "description": "Read-only reporting view bound to SQLite table \"marks\" in FL-041 · Car Detailing Bookings & Vehicle Inspections. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "booking_id",
-                    "type": "linked_record",
-                    "label": "Booking",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:bookings",
-                        "displayFieldIds": [
-                            "booking_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "vehicle_id",
-                    "type": "linked_record",
-                    "label": "Vehicle",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:vehicles",
-                        "displayFieldIds": [
-                            "customer_name"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "panel_code",
-                    "type": "short_text",
-                    "label": "Panel Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "x_pct",
-                    "type": "number",
-                    "label": "X Pct",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "y_pct",
-                    "type": "number",
-                    "label": "Y Pct",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "mark_type",
-                    "type": "short_text",
-                    "label": "Mark Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "severity",
-                    "type": "short_text",
-                    "label": "Severity",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "description",
-                    "type": "long_text",
-                    "label": "Description",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "intake_photo_url",
-                    "type": "url",
-                    "label": "Intake Photo URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_preexisting",
-                    "type": "number",
-                    "label": "Is Preexisting",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_locked",
-                    "type": "number",
-                    "label": "Is Locked",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Marks",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:marks",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Marks",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:marks",
-                                "titleField": "description",
-                                "limit": 10
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "approvals",
-            "title": "Approvals",
-            "icon": "Car",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"approvals\" in FL-041 · Car Detailing Bookings & Vehicle Inspections.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Approvals",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-041-car-detailing-bookings-app",
-                    "table": "approvals",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "booking_id": "booking_id",
-                        "extra_id": "extra_id",
-                        "owner_user_id": "owner_user_id",
-                        "extra_code": "extra_code",
-                        "extra_name": "extra_name",
-                        "duration_mins": "duration_mins",
-                        "quoted_price_cents": "quoted_price_cents",
-                        "internal_cost_cents": "internal_cost_cents",
-                        "status": "status",
-                        "proposed_by": "proposed_by",
-                        "proposed_at": "proposed_at",
-                        "decided_by": "decided_by",
-                        "decided_at": "decided_at",
-                        "decision_note": "decision_note"
-                    },
-                    "createdAtColumn": null,
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-041 · Car Detailing Bookings & Vehicle Inspections application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Approvals",
-                    "description": "Read-only reporting view bound to SQLite table \"approvals\" in FL-041 · Car Detailing Bookings & Vehicle Inspections. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "booking_id",
-                    "type": "linked_record",
-                    "label": "Booking",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:bookings",
-                        "displayFieldIds": [
-                            "booking_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "extra_id",
-                    "type": "linked_record",
-                    "label": "Extra",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:extras",
-                        "displayFieldIds": [
-                            "name",
-                            "code"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "extra_code",
-                    "type": "short_text",
-                    "label": "Extra Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "extra_name",
-                    "type": "short_text",
-                    "label": "Extra Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "duration_mins",
-                    "type": "number",
-                    "label": "Duration Mins",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "quoted_price_cents",
-                    "type": "number",
-                    "label": "Quoted Price (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_cost_cents",
-                    "type": "number",
-                    "label": "Internal Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "proposed_by",
-                    "type": "short_text",
-                    "label": "Proposed By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "proposed_at",
-                    "type": "short_text",
-                    "label": "Proposed At",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "decided_by",
-                    "type": "short_text",
-                    "label": "Decided By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "decided_at",
-                    "type": "short_text",
-                    "label": "Decided At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "decision_note",
-                    "type": "short_text",
-                    "label": "Decision Note",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Approvals",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:approvals",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Approvals by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:approvals",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Approvals",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:approvals",
-                                "titleField": "extra_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "inspection-photos",
-            "title": "Inspection Photos",
-            "icon": "Car",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"inspection_photos\" in FL-041 · Car Detailing Bookings & Vehicle Inspections.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Inspection Photos",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-041-car-detailing-bookings-app",
-                    "table": "inspection_photos",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "booking_id": "booking_id",
-                        "owner_user_id": "owner_user_id",
-                        "stage": "stage",
-                        "panel_code": "panel_code",
-                        "mark_id": "mark_id",
-                        "caption": "caption",
-                        "photo_url": "photo_url",
-                        "captured_by": "captured_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "stage"
-                },
-                "closedMessage": "Managed via the FL-041 · Car Detailing Bookings & Vehicle Inspections application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Inspection Photos",
-                    "description": "Read-only reporting view bound to SQLite table \"inspection_photos\" in FL-041 · Car Detailing Bookings & Vehicle Inspections. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "booking_id",
-                    "type": "linked_record",
-                    "label": "Booking",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:bookings",
-                        "displayFieldIds": [
-                            "booking_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "stage",
-                    "type": "short_text",
-                    "label": "Stage",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "panel_code",
-                    "type": "short_text",
-                    "label": "Panel Code",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "mark_id",
-                    "type": "linked_record",
-                    "label": "Mark",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:marks",
-                        "displayFieldIds": [
-                            "description"
-                        ]
-                    }
-                },
-                {
-                    "id": "caption",
-                    "type": "short_text",
-                    "label": "Caption",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "photo_url",
-                    "type": "url",
-                    "label": "Photo URL",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "captured_by",
-                    "type": "short_text",
-                    "label": "Captured By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Inspection Photos",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:inspection-photos",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Inspection Photos",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:inspection-photos",
-                                "titleField": "stage",
-                                "limit": 10,
-                                "subtitleField": "panel_code"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "handovers",
-            "title": "Handovers",
-            "icon": "Car",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"handovers\" in FL-041 · Car Detailing Bookings & Vehicle Inspections.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Handovers",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-041-car-detailing-bookings-app",
-                    "table": "handovers",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "booking_id": "booking_id",
-                        "owner_user_id": "owner_user_id",
-                        "handover_date": "handover_date",
-                        "signed_by_name": "signed_by_name",
-                        "detailer_name": "detailer_name",
-                        "invoice_reference": "invoice_reference",
-                        "authorised_extras_json": "authorised_extras_json",
-                        "declined_extras_json": "declined_extras_json",
-                        "preexisting_marks_count": "preexisting_marks_count",
-                        "before_photos_count": "before_photos_count",
-                        "after_photos_count": "after_photos_count",
-                        "total_duration_mins": "total_duration_mins",
-                        "total_cents": "total_cents",
-                        "gst_cents": "gst_cents",
-                        "notes": "notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-041 · Car Detailing Bookings & Vehicle Inspections application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Handovers",
-                    "description": "Read-only reporting view bound to SQLite table \"handovers\" in FL-041 · Car Detailing Bookings & Vehicle Inspections. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "booking_id",
-                    "type": "linked_record",
-                    "label": "Booking",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:bookings",
-                        "displayFieldIds": [
-                            "booking_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "handover_date",
-                    "type": "date",
-                    "label": "Handover Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "signed_by_name",
-                    "type": "short_text",
-                    "label": "Signed By Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "detailer_name",
-                    "type": "short_text",
-                    "label": "Detailer Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "invoice_reference",
-                    "type": "short_text",
-                    "label": "Invoice Reference",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "authorised_extras_json",
-                    "type": "long_text",
-                    "label": "Authorised Extras Json",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "declined_extras_json",
-                    "type": "long_text",
-                    "label": "Declined Extras Json",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "preexisting_marks_count",
-                    "type": "number",
-                    "label": "Preexisting Marks Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "before_photos_count",
-                    "type": "number",
-                    "label": "Before Photos Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "after_photos_count",
-                    "type": "number",
-                    "label": "After Photos Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "total_duration_mins",
-                    "type": "number",
-                    "label": "Total Duration Mins",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "total_cents",
-                    "type": "number",
-                    "label": "Total (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "gst_cents",
-                    "type": "number",
-                    "label": "GST (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Handovers",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:handovers",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Handovers",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:handovers",
-                                "titleField": "handover_date",
-                                "limit": 10,
-                                "subtitleField": "signed_by_name"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "payments",
-            "title": "Payments",
-            "icon": "Car",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-041 · Car Detailing Bookings & Vehicle Inspections.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Payments",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-041-car-detailing-bookings-app",
-                    "table": "payments",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "booking_id": "booking_id",
-                        "owner_user_id": "owner_user_id",
-                        "payment_date": "payment_date",
-                        "amount_cents": "amount_cents",
-                        "method": "method",
-                        "reference": "reference",
-                        "notes": "notes",
-                        "status": "status",
-                        "void_reason": "void_reason",
-                        "voided_at": "voided_at",
-                        "voided_by": "voided_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-041 · Car Detailing Bookings & Vehicle Inspections application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Payments",
-                    "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-041 · Car Detailing Bookings & Vehicle Inspections. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "booking_id",
-                    "type": "linked_record",
-                    "label": "Booking",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:bookings",
-                        "displayFieldIds": [
-                            "booking_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_date",
-                    "type": "date",
-                    "label": "Payment Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "method",
-                    "type": "short_text",
-                    "label": "Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reference",
-                    "type": "short_text",
-                    "label": "Reference",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided_at",
-                    "type": "short_text",
-                    "label": "Voided At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided_by",
-                    "type": "short_text",
-                    "label": "Voided By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Payments by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payments",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:payments",
-                                "titleField": "reference",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-041-car-detailing-bookings-app",
-            "name": "FL-041 · Car Detailing Bookings & Vehicle Inspections",
-            "description": "Australian car detailing studio booking diary and interactive vehicle condition silhouette map with size/condition package pricing, bay slot management, optional treatment approvals/declines, before/after inspection photos, handover certificates, and manual payments.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-041-car-detailing-bookings-forms",
-            "name": "FL-041 · Car Detailing Bookings & Vehicle Inspections Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-041 · Car Detailing Bookings & Vehicle Inspections's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-041-car-detailing-bookings-app",
-                "linkedSoftnAppId": "@packApp:fl-041-car-detailing-bookings-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "bays",
-                    "displayName": "Bays",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "vehicle-classes",
-                    "displayName": "Vehicle Classes",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "packages",
-                    "displayName": "Packages",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "extras",
-                    "displayName": "Extras",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "vehicles",
-                    "displayName": "Vehicles",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "bookings",
-                    "displayName": "Bookings",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "marks",
-                    "displayName": "Marks",
-                    "sortOrder": 6,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "approvals",
-                    "displayName": "Approvals",
-                    "sortOrder": 7,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "inspection-photos",
-                    "displayName": "Inspection Photos",
-                    "sortOrder": 8,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "handovers",
-                    "displayName": "Handovers",
-                    "sortOrder": 9,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "payments",
-                    "displayName": "Payments",
-                    "sortOrder": 10,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_bays",
-                    "kind": "chart",
-                    "name": "Total Bays",
-                    "spec": {
-                        "formId": "@pack:bays",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "kpi_vehicle_classes",
-                    "kind": "chart",
-                    "name": "Total Vehicle Classes",
-                    "spec": {
-                        "formId": "@pack:vehicle-classes",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "kpi_packages",
-                    "kind": "chart",
-                    "name": "Total Packages",
-                    "spec": {
-                        "formId": "@pack:packages",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_extras",
-                    "kind": "chart",
-                    "name": "Total Extras",
-                    "spec": {
-                        "formId": "@pack:extras",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Bays",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:bays",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Vehicle Classes",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:vehicle-classes",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Packages",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:packages",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Extras",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:extras",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "bays",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "bays",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "vehicle-classes",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "vehicle-classes",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "packages",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "packages",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "extras",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "extras",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "vehicles",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "vehicles",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "bookings",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "bookings",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "marks",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "marks",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "approvals",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "approvals",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "inspection-photos",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "inspection-photos",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "handovers",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "handovers",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "bays",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "bays",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "vehicle-classes",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "vehicle-classes",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "packages",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "packages",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "extras",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "extras",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "vehicles",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "vehicles",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "bookings",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "bookings",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "marks",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "marks",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "approvals",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "approvals",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "inspection-photos",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "inspection-photos",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "handovers",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "handovers",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-041-car-detailing-bookings",
+    "name": "FL-041 · Car Detailing Bookings & Vehicle Inspections (SoftN + Reports)",
+    "description": "Australian car detailing studio booking diary and interactive vehicle condition silhouette map with size/condition package pricing, bay slot management, optional treatment approvals/declines, before/after inspection photos, handover certificates, and manual payments. Includes the standalone SoftN v2 application plus 11 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-041",
+      "FL-041",
+      "auto detailing",
+      "car wash",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "bays",
+      "title": "Bays",
+      "icon": "Car",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"bays\" in FL-041 · Car Detailing Bookings & Vehicle Inspections.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Bays",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-041-car-detailing-bookings-app",
+          "table": "bays",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "code": "code",
+            "name": "name",
+            "bay_type": "bay_type",
+            "notes": "notes",
+            "active": "active",
+            "sort_order": "sort_order"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-041 · Car Detailing Bookings & Vehicle Inspections application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Bays",
+          "description": "Read-only reporting view bound to SQLite table \"bays\" in FL-041 · Car Detailing Bookings & Vehicle Inspections. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "code",
+          "type": "short_text",
+          "label": "Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "bay_type",
+          "type": "short_text",
+          "label": "Bay Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "active",
+          "type": "number",
+          "label": "Active",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "sort_order",
+          "type": "number",
+          "label": "Sort Order",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Bays",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:bays",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Bays",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:bays",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "code"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "vehicle-classes",
+      "title": "Vehicle Classes",
+      "icon": "Car",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"vehicle_classes\" in FL-041 · Car Detailing Bookings & Vehicle Inspections.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Vehicle Classes",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-041-car-detailing-bookings-app",
+          "table": "vehicle_classes",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "code": "code",
+            "name": "name",
+            "price_multiplier_pct": "price_multiplier_pct",
+            "extra_duration_mins": "extra_duration_mins",
+            "sort_order": "sort_order",
+            "active": "active"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-041 · Car Detailing Bookings & Vehicle Inspections application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Vehicle Classes",
+          "description": "Read-only reporting view bound to SQLite table \"vehicle_classes\" in FL-041 · Car Detailing Bookings & Vehicle Inspections. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "code",
+          "type": "short_text",
+          "label": "Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "price_multiplier_pct",
+          "type": "number",
+          "label": "Price Multiplier Pct",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "extra_duration_mins",
+          "type": "number",
+          "label": "Extra Duration Mins",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "sort_order",
+          "type": "number",
+          "label": "Sort Order",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "active",
+          "type": "number",
+          "label": "Active",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Vehicle Classes",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:vehicle-classes",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Vehicle Classes",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:vehicle-classes",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "code"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "packages",
+      "title": "Packages",
+      "icon": "Car",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"packages\" in FL-041 · Car Detailing Bookings & Vehicle Inspections.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Packages",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-041-car-detailing-bookings-app",
+          "table": "packages",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "code": "code",
+            "name": "name",
+            "description": "description",
+            "includes_summary": "includes_summary",
+            "base_duration_mins": "base_duration_mins",
+            "base_price_cents": "base_price_cents",
+            "internal_chemical_cost_cents": "internal_chemical_cost_cents",
+            "internal_labour_cost_cents": "internal_labour_cost_cents",
+            "active": "active"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-041 · Car Detailing Bookings & Vehicle Inspections application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Packages",
+          "description": "Read-only reporting view bound to SQLite table \"packages\" in FL-041 · Car Detailing Bookings & Vehicle Inspections. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "code",
+          "type": "short_text",
+          "label": "Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "description",
+          "type": "long_text",
+          "label": "Description",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "includes_summary",
+          "type": "long_text",
+          "label": "Includes Summary",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "base_duration_mins",
+          "type": "number",
+          "label": "Base Duration Mins",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "base_price_cents",
+          "type": "number",
+          "label": "Base Price (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "internal_chemical_cost_cents",
+          "type": "number",
+          "label": "Internal Chemical Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_labour_cost_cents",
+          "type": "number",
+          "label": "Internal Labour Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "active",
+          "type": "number",
+          "label": "Active",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Packages",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:packages",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Packages",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:packages",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "code"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "extras",
+      "title": "Extras",
+      "icon": "Car",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"extras\" in FL-041 · Car Detailing Bookings & Vehicle Inspections.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Extras",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-041-car-detailing-bookings-app",
+          "table": "extras",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "code": "code",
+            "name": "name",
+            "category": "category",
+            "description": "description",
+            "duration_mins": "duration_mins",
+            "price_cents": "price_cents",
+            "internal_cost_cents": "internal_cost_cents",
+            "active": "active"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-041 · Car Detailing Bookings & Vehicle Inspections application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Extras",
+          "description": "Read-only reporting view bound to SQLite table \"extras\" in FL-041 · Car Detailing Bookings & Vehicle Inspections. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "code",
+          "type": "short_text",
+          "label": "Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "description",
+          "type": "long_text",
+          "label": "Description",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "duration_mins",
+          "type": "number",
+          "label": "Duration Mins",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "price_cents",
+          "type": "number",
+          "label": "Price (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "internal_cost_cents",
+          "type": "number",
+          "label": "Internal Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "active",
+          "type": "number",
+          "label": "Active",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Extras",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:extras",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Extras by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:extras",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Extras",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:extras",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "code"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "vehicles",
+      "title": "Vehicles",
+      "icon": "Car",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"vehicles\" in FL-041 · Car Detailing Bookings & Vehicle Inspections.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Vehicles",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-041-car-detailing-bookings-app",
+          "table": "vehicles",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "rego_plate": "rego_plate",
+            "make": "make",
+            "model": "model",
+            "year": "year",
+            "colour": "colour",
+            "vin": "vin",
+            "vehicle_class_id": "vehicle_class_id",
+            "customer_name": "customer_name",
+            "customer_phone": "customer_phone",
+            "customer_email": "customer_email",
+            "owner_user_id": "owner_user_id",
+            "notes": "notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-041 · Car Detailing Bookings & Vehicle Inspections application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Vehicles",
+          "description": "Read-only reporting view bound to SQLite table \"vehicles\" in FL-041 · Car Detailing Bookings & Vehicle Inspections. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rego_plate",
+          "type": "short_text",
+          "label": "Rego Plate",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "make",
+          "type": "short_text",
+          "label": "Make",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "model",
+          "type": "short_text",
+          "label": "Model",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "year",
+          "type": "number",
+          "label": "Year",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "colour",
+          "type": "short_text",
+          "label": "Colour",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "vin",
+          "type": "short_text",
+          "label": "Vin",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "vehicle_class_id",
+          "type": "linked_record",
+          "label": "Vehicle Class",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:vehicle-classes",
+            "displayFieldIds": [
+              "name",
+              "code"
+            ]
+          }
+        },
+        {
+          "id": "customer_name",
+          "type": "short_text",
+          "label": "Customer Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "customer_phone",
+          "type": "phone",
+          "label": "Customer Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "customer_email",
+          "type": "email",
+          "label": "Customer Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Vehicles",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:vehicles",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Vehicles",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:vehicles",
+                "titleField": "customer_name",
+                "limit": 10
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "bookings",
+      "title": "Bookings",
+      "icon": "Car",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"bookings\" in FL-041 · Car Detailing Bookings & Vehicle Inspections.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Bookings",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-041-car-detailing-bookings-app",
+          "table": "bookings",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "booking_code": "booking_code",
+            "external_ref_id": "external_ref_id",
+            "vehicle_id": "vehicle_id",
+            "owner_user_id": "owner_user_id",
+            "bay_id": "bay_id",
+            "package_id": "package_id",
+            "vehicle_class_id": "vehicle_class_id",
+            "booking_date": "booking_date",
+            "start_minute": "start_minute",
+            "base_duration_mins": "base_duration_mins",
+            "condition_duration_mins": "condition_duration_mins",
+            "extras_duration_mins": "extras_duration_mins",
+            "total_duration_mins": "total_duration_mins",
+            "end_minute": "end_minute",
+            "condition_grade": "condition_grade",
+            "status": "status",
+            "base_price_cents": "base_price_cents",
+            "condition_surcharge_cents": "condition_surcharge_cents",
+            "extras_price_cents": "extras_price_cents",
+            "subtotal_ex_gst_cents": "subtotal_ex_gst_cents",
+            "gst_cents": "gst_cents",
+            "total_cents": "total_cents",
+            "internal_cost_cents": "internal_cost_cents",
+            "intake_signed_by": "intake_signed_by",
+            "intake_signed_at": "intake_signed_at",
+            "intake_locked": "intake_locked",
+            "intake_notes": "intake_notes",
+            "detailer_name": "detailer_name",
+            "cancellation_reason": "cancellation_reason",
+            "invoice_reference": "invoice_reference",
+            "handover_completed_at": "handover_completed_at",
+            "handover_signed_by": "handover_signed_by",
+            "handover_notes": "handover_notes",
+            "paid_cents": "paid_cents",
+            "outstanding_cents": "outstanding_cents"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-041 · Car Detailing Bookings & Vehicle Inspections application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Bookings",
+          "description": "Read-only reporting view bound to SQLite table \"bookings\" in FL-041 · Car Detailing Bookings & Vehicle Inspections. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "booking_code",
+          "type": "short_text",
+          "label": "Booking Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "external_ref_id",
+          "type": "short_text",
+          "label": "External Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "vehicle_id",
+          "type": "linked_record",
+          "label": "Vehicle",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:vehicles",
+            "displayFieldIds": [
+              "customer_name"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bay_id",
+          "type": "linked_record",
+          "label": "Bay",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:bays",
+            "displayFieldIds": [
+              "name",
+              "code"
+            ]
+          }
+        },
+        {
+          "id": "package_id",
+          "type": "linked_record",
+          "label": "Package",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:packages",
+            "displayFieldIds": [
+              "name",
+              "code"
+            ]
+          }
+        },
+        {
+          "id": "vehicle_class_id",
+          "type": "linked_record",
+          "label": "Vehicle Class",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:vehicle-classes",
+            "displayFieldIds": [
+              "name",
+              "code"
+            ]
+          }
+        },
+        {
+          "id": "booking_date",
+          "type": "date",
+          "label": "Booking Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "start_minute",
+          "type": "number",
+          "label": "Start Minute",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "base_duration_mins",
+          "type": "number",
+          "label": "Base Duration Mins",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "condition_duration_mins",
+          "type": "number",
+          "label": "Condition Duration Mins",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "extras_duration_mins",
+          "type": "number",
+          "label": "Extras Duration Mins",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_duration_mins",
+          "type": "number",
+          "label": "Total Duration Mins",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_minute",
+          "type": "number",
+          "label": "End Minute",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "condition_grade",
+          "type": "short_text",
+          "label": "Condition Grade",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "base_price_cents",
+          "type": "number",
+          "label": "Base Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "condition_surcharge_cents",
+          "type": "number",
+          "label": "Condition Surcharge (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "extras_price_cents",
+          "type": "number",
+          "label": "Extras Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "subtotal_ex_gst_cents",
+          "type": "number",
+          "label": "Subtotal Ex GST (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gst_cents",
+          "type": "number",
+          "label": "GST (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_cents",
+          "type": "number",
+          "label": "Total (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_cost_cents",
+          "type": "number",
+          "label": "Internal Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "intake_signed_by",
+          "type": "short_text",
+          "label": "Intake Signed By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "intake_signed_at",
+          "type": "short_text",
+          "label": "Intake Signed At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "intake_locked",
+          "type": "number",
+          "label": "Intake Locked",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "intake_notes",
+          "type": "long_text",
+          "label": "Intake Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "detailer_name",
+          "type": "short_text",
+          "label": "Detailer Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancellation_reason",
+          "type": "long_text",
+          "label": "Cancellation Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "invoice_reference",
+          "type": "short_text",
+          "label": "Invoice Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "handover_completed_at",
+          "type": "short_text",
+          "label": "Handover Completed At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "handover_signed_by",
+          "type": "short_text",
+          "label": "Handover Signed By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "handover_notes",
+          "type": "long_text",
+          "label": "Handover Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_cents",
+          "type": "number",
+          "label": "Paid (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "outstanding_cents",
+          "type": "number",
+          "label": "Outstanding (Cents)",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Bookings",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:bookings",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Bookings by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:bookings",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Bookings",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:bookings",
+                "titleField": "booking_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "marks",
+      "title": "Marks",
+      "icon": "Car",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"marks\" in FL-041 · Car Detailing Bookings & Vehicle Inspections.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Marks",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-041-car-detailing-bookings-app",
+          "table": "marks",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "booking_id": "booking_id",
+            "vehicle_id": "vehicle_id",
+            "owner_user_id": "owner_user_id",
+            "panel_code": "panel_code",
+            "x_pct": "x_pct",
+            "y_pct": "y_pct",
+            "mark_type": "mark_type",
+            "severity": "severity",
+            "description": "description",
+            "intake_photo_url": "intake_photo_url",
+            "recorded_by": "recorded_by",
+            "is_preexisting": "is_preexisting",
+            "is_locked": "is_locked"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-041 · Car Detailing Bookings & Vehicle Inspections application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Marks",
+          "description": "Read-only reporting view bound to SQLite table \"marks\" in FL-041 · Car Detailing Bookings & Vehicle Inspections. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "booking_id",
+          "type": "linked_record",
+          "label": "Booking",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:bookings",
+            "displayFieldIds": [
+              "booking_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "vehicle_id",
+          "type": "linked_record",
+          "label": "Vehicle",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:vehicles",
+            "displayFieldIds": [
+              "customer_name"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "panel_code",
+          "type": "short_text",
+          "label": "Panel Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "x_pct",
+          "type": "number",
+          "label": "X Pct",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "y_pct",
+          "type": "number",
+          "label": "Y Pct",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "mark_type",
+          "type": "short_text",
+          "label": "Mark Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "severity",
+          "type": "short_text",
+          "label": "Severity",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "description",
+          "type": "long_text",
+          "label": "Description",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "intake_photo_url",
+          "type": "url",
+          "label": "Intake Photo URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_preexisting",
+          "type": "number",
+          "label": "Is Preexisting",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_locked",
+          "type": "number",
+          "label": "Is Locked",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Marks",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:marks",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Marks",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:marks",
+                "titleField": "description",
+                "limit": 10
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "approvals",
+      "title": "Approvals",
+      "icon": "Car",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"approvals\" in FL-041 · Car Detailing Bookings & Vehicle Inspections.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Approvals",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-041-car-detailing-bookings-app",
+          "table": "approvals",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "booking_id": "booking_id",
+            "extra_id": "extra_id",
+            "owner_user_id": "owner_user_id",
+            "extra_code": "extra_code",
+            "extra_name": "extra_name",
+            "duration_mins": "duration_mins",
+            "quoted_price_cents": "quoted_price_cents",
+            "internal_cost_cents": "internal_cost_cents",
+            "status": "status",
+            "proposed_by": "proposed_by",
+            "proposed_at": "proposed_at",
+            "decided_by": "decided_by",
+            "decided_at": "decided_at",
+            "decision_note": "decision_note"
+          },
+          "createdAtColumn": null,
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-041 · Car Detailing Bookings & Vehicle Inspections application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Approvals",
+          "description": "Read-only reporting view bound to SQLite table \"approvals\" in FL-041 · Car Detailing Bookings & Vehicle Inspections. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "booking_id",
+          "type": "linked_record",
+          "label": "Booking",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:bookings",
+            "displayFieldIds": [
+              "booking_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "extra_id",
+          "type": "linked_record",
+          "label": "Extra",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:extras",
+            "displayFieldIds": [
+              "name",
+              "code"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "extra_code",
+          "type": "short_text",
+          "label": "Extra Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "extra_name",
+          "type": "short_text",
+          "label": "Extra Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "duration_mins",
+          "type": "number",
+          "label": "Duration Mins",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "quoted_price_cents",
+          "type": "number",
+          "label": "Quoted Price (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "internal_cost_cents",
+          "type": "number",
+          "label": "Internal Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "proposed_by",
+          "type": "short_text",
+          "label": "Proposed By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "proposed_at",
+          "type": "short_text",
+          "label": "Proposed At",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "decided_by",
+          "type": "short_text",
+          "label": "Decided By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "decided_at",
+          "type": "short_text",
+          "label": "Decided At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "decision_note",
+          "type": "short_text",
+          "label": "Decision Note",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Approvals",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:approvals",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Approvals by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:approvals",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Approvals",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:approvals",
+                "titleField": "extra_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "inspection-photos",
+      "title": "Inspection Photos",
+      "icon": "Car",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"inspection_photos\" in FL-041 · Car Detailing Bookings & Vehicle Inspections.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Inspection Photos",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-041-car-detailing-bookings-app",
+          "table": "inspection_photos",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "booking_id": "booking_id",
+            "owner_user_id": "owner_user_id",
+            "stage": "stage",
+            "panel_code": "panel_code",
+            "mark_id": "mark_id",
+            "caption": "caption",
+            "photo_url": "photo_url",
+            "captured_by": "captured_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "stage"
+        },
+        "closedMessage": "Managed via the FL-041 · Car Detailing Bookings & Vehicle Inspections application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Inspection Photos",
+          "description": "Read-only reporting view bound to SQLite table \"inspection_photos\" in FL-041 · Car Detailing Bookings & Vehicle Inspections. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "booking_id",
+          "type": "linked_record",
+          "label": "Booking",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:bookings",
+            "displayFieldIds": [
+              "booking_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "stage",
+          "type": "short_text",
+          "label": "Stage",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "panel_code",
+          "type": "short_text",
+          "label": "Panel Code",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "mark_id",
+          "type": "linked_record",
+          "label": "Mark",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:marks",
+            "displayFieldIds": [
+              "description"
+            ]
+          }
+        },
+        {
+          "id": "caption",
+          "type": "short_text",
+          "label": "Caption",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "photo_url",
+          "type": "url",
+          "label": "Photo URL",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "captured_by",
+          "type": "short_text",
+          "label": "Captured By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Inspection Photos",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:inspection-photos",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Inspection Photos",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:inspection-photos",
+                "titleField": "stage",
+                "limit": 10,
+                "subtitleField": "panel_code"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "handovers",
+      "title": "Handovers",
+      "icon": "Car",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"handovers\" in FL-041 · Car Detailing Bookings & Vehicle Inspections.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Handovers",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-041-car-detailing-bookings-app",
+          "table": "handovers",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "booking_id": "booking_id",
+            "owner_user_id": "owner_user_id",
+            "handover_date": "handover_date",
+            "signed_by_name": "signed_by_name",
+            "detailer_name": "detailer_name",
+            "invoice_reference": "invoice_reference",
+            "authorised_extras_json": "authorised_extras_json",
+            "declined_extras_json": "declined_extras_json",
+            "preexisting_marks_count": "preexisting_marks_count",
+            "before_photos_count": "before_photos_count",
+            "after_photos_count": "after_photos_count",
+            "total_duration_mins": "total_duration_mins",
+            "total_cents": "total_cents",
+            "gst_cents": "gst_cents",
+            "notes": "notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-041 · Car Detailing Bookings & Vehicle Inspections application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Handovers",
+          "description": "Read-only reporting view bound to SQLite table \"handovers\" in FL-041 · Car Detailing Bookings & Vehicle Inspections. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "booking_id",
+          "type": "linked_record",
+          "label": "Booking",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:bookings",
+            "displayFieldIds": [
+              "booking_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "handover_date",
+          "type": "date",
+          "label": "Handover Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "signed_by_name",
+          "type": "short_text",
+          "label": "Signed By Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "detailer_name",
+          "type": "short_text",
+          "label": "Detailer Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "invoice_reference",
+          "type": "short_text",
+          "label": "Invoice Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "authorised_extras_json",
+          "type": "long_text",
+          "label": "Authorised Extras Json",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "declined_extras_json",
+          "type": "long_text",
+          "label": "Declined Extras Json",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "preexisting_marks_count",
+          "type": "number",
+          "label": "Preexisting Marks Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "before_photos_count",
+          "type": "number",
+          "label": "Before Photos Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "after_photos_count",
+          "type": "number",
+          "label": "After Photos Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_duration_mins",
+          "type": "number",
+          "label": "Total Duration Mins",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_cents",
+          "type": "number",
+          "label": "Total (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gst_cents",
+          "type": "number",
+          "label": "GST (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Handovers",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:handovers",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Handovers",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:handovers",
+                "titleField": "handover_date",
+                "limit": 10,
+                "subtitleField": "signed_by_name"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "payments",
+      "title": "Payments",
+      "icon": "Car",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-041 · Car Detailing Bookings & Vehicle Inspections.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Payments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-041-car-detailing-bookings-app",
+          "table": "payments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "booking_id": "booking_id",
+            "owner_user_id": "owner_user_id",
+            "payment_date": "payment_date",
+            "amount_cents": "amount_cents",
+            "method": "method",
+            "reference": "reference",
+            "notes": "notes",
+            "status": "status",
+            "void_reason": "void_reason",
+            "voided_at": "voided_at",
+            "voided_by": "voided_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-041 · Car Detailing Bookings & Vehicle Inspections application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Payments",
+          "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-041 · Car Detailing Bookings & Vehicle Inspections. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "booking_id",
+          "type": "linked_record",
+          "label": "Booking",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:bookings",
+            "displayFieldIds": [
+              "booking_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_date",
+          "type": "date",
+          "label": "Payment Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "method",
+          "type": "short_text",
+          "label": "Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reference",
+          "type": "short_text",
+          "label": "Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_at",
+          "type": "short_text",
+          "label": "Voided At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_by",
+          "type": "short_text",
+          "label": "Voided By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Payments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Payments by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Payments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:payments",
+                "titleField": "reference",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-041-car-detailing-bookings-app",
+      "name": "FL-041 · Car Detailing Bookings & Vehicle Inspections",
+      "description": "Australian car detailing studio booking diary and interactive vehicle condition silhouette map with size/condition package pricing, bay slot management, optional treatment approvals/declines, before/after inspection photos, handover certificates, and manual payments.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-041-car-detailing-bookings-forms",
+      "name": "FL-041 · Car Detailing Bookings & Vehicle Inspections Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-041 · Car Detailing Bookings & Vehicle Inspections's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-041-car-detailing-bookings-app",
+        "linkedSoftnAppId": "@packApp:fl-041-car-detailing-bookings-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "bays",
+          "displayName": "Bays",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "vehicle-classes",
+          "displayName": "Vehicle Classes",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "packages",
+          "displayName": "Packages",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "extras",
+          "displayName": "Extras",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "vehicles",
+          "displayName": "Vehicles",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "bookings",
+          "displayName": "Bookings",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "marks",
+          "displayName": "Marks",
+          "sortOrder": 6,
+          "isVisible": true
+        },
+        {
+          "packFormId": "approvals",
+          "displayName": "Approvals",
+          "sortOrder": 7,
+          "isVisible": true
+        },
+        {
+          "packFormId": "inspection-photos",
+          "displayName": "Inspection Photos",
+          "sortOrder": 8,
+          "isVisible": true
+        },
+        {
+          "packFormId": "handovers",
+          "displayName": "Handovers",
+          "sortOrder": 9,
+          "isVisible": true
+        },
+        {
+          "packFormId": "payments",
+          "displayName": "Payments",
+          "sortOrder": 10,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_bays",
+          "kind": "chart",
+          "name": "Total Bays",
+          "spec": {
+            "formId": "@pack:bays",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "kpi_vehicle_classes",
+          "kind": "chart",
+          "name": "Total Vehicle Classes",
+          "spec": {
+            "formId": "@pack:vehicle-classes",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "kpi_packages",
+          "kind": "chart",
+          "name": "Total Packages",
+          "spec": {
+            "formId": "@pack:packages",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_extras",
+          "kind": "chart",
+          "name": "Total Extras",
+          "spec": {
+            "formId": "@pack:extras",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Bays",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:bays",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Vehicle Classes",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:vehicle-classes",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Packages",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:packages",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Extras",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:extras",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "bays",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "bays",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "vehicle-classes",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "vehicle-classes",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "packages",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "packages",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "extras",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "extras",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "vehicles",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "vehicles",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "bookings",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "bookings",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "marks",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "marks",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "approvals",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "approvals",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "inspection-photos",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "inspection-photos",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "handovers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "handovers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "bays",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "bays",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "vehicle-classes",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "vehicle-classes",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "packages",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "packages",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "extras",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "extras",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "vehicles",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "vehicles",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "bookings",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "bookings",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "marks",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "marks",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "approvals",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "approvals",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "inspection-photos",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "inspection-photos",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "handovers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "handovers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

@@ -11,11 +11,11 @@
     "auto detailing",
     "car wash"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-041-car-detailing-bookings.softn",
-  "softnArchiveSha256": "71878e126d514765c3c200d1bc89f4e6166cf9ff91c4be69df792c72fe666d62",
+  "softnArchiveSha256": "ca0ace29f20ea2688a5aaf819e626c5842b2dfd8fe736c87a8df5ec67ab270b1",
   "softnPackAppId": "fl-041-car-detailing-bookings-app",
   "formsPackAppId": "fl-041-car-detailing-bookings-forms",
   "priceCents": 0,

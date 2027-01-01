@@ -11,11 +11,11 @@
     "urban forestry",
     "tree register"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-126-tree-inventory-arborist.softn",
-  "softnArchiveSha256": "7feed458018359610a62e369d2a94d25af1cdbcdec847970e1ae7cdf2a8d4512",
+  "softnArchiveSha256": "1b20e12a977d57a34bfc712af176ae0d002e0f3f94fe95c6d735252bb64c2433",
   "softnPackAppId": "fl-126-tree-inventory-arborist-app",
   "formsPackAppId": "fl-126-tree-inventory-arborist-forms",
   "priceCents": 0,

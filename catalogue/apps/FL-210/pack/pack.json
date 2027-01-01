@@ -13,11 +13,11 @@
     "recording studio",
     "mix delivery"
   ],
-  "version": "1.1.0",
+  "version": "1.2.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-210-recording-studio-mixes.softn",
-  "softnArchiveSha256": "0759fc1e65b8f1219f713993592b7d19e91a6d1dd3cc91827720f72ea110162c",
+  "softnArchiveSha256": "a694b85488708271e58b132429e7389fcca9969dc82fd7f5322edbdba7a1eb58",
   "softnPackAppId": "fl-210-recording-studio-mixes-app",
   "formsPackAppId": "fl-210-recording-studio-mixes-forms",
   "priceCents": 0,
