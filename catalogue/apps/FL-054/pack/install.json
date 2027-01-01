@@ -4,7 +4,7 @@
     "id": "fl-054-physical-key-register",
     "name": "FL-054 · Physical Key Register & Borrowing (SoftN + Reports)",
     "description": "Australian property and strata physical key cabinet register: manage neutral cabinet hook codes, enforce single-custodian key sign-out rules, track due times, overdue loans and reversible returns, run shift-change empty-hook handover audits, and record key deposits and rekey charges manually. Includes the standalone SoftN v2 application plus 9 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-    "version": "1.0.2",
+    "version": "1.1.0",
     "author": "FormLogic",
     "tags": [
       "fl-054",

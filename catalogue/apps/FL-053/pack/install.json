@@ -1,2188 +1,2188 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-053-rental-property-inspections",
-        "name": "FL-053 · Rental Property Condition Inspections (SoftN + Reports)",
-        "description": "Australian rental property Entry, Routine & Exit Condition Reports with side-by-side Entry vs Exit comparison, immutable original inspection text enforced by PHP and SQLite triggers, append-only dated tenant comments & supporting photos, dispute resolution, and exit bond claim settlement. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-053",
-            "FL-053",
-            "entry report",
-            "move-out inspection",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "properties",
-            "title": "Properties",
-            "icon": "Home",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"properties\" in FL-053 · Rental Property Condition Inspections.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Properties",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-053-rental-property-inspections-app",
-                    "table": "properties",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "property_code": "property_code",
-                        "external_ref_id": "external_ref_id",
-                        "address_line": "address_line",
-                        "suburb": "suburb",
-                        "state_code": "state_code",
-                        "postcode": "postcode",
-                        "property_type": "property_type",
-                        "bedrooms": "bedrooms",
-                        "bathrooms": "bathrooms",
-                        "landlord_name": "landlord_name",
-                        "tenant_name": "tenant_name",
-                        "tenant_email": "tenant_email",
-                        "lease_start_date": "lease_start_date",
-                        "lease_end_date": "lease_end_date",
-                        "bond_held_cents": "bond_held_cents",
-                        "internal_agency_notes": "internal_agency_notes",
-                        "owner_user_id": "owner_user_id",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-053 · Rental Property Condition Inspections application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Properties",
-                    "description": "Read-only reporting view bound to SQLite table \"properties\" in FL-053 · Rental Property Condition Inspections. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "property_code",
-                    "type": "short_text",
-                    "label": "Property Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "external_ref_id",
-                    "type": "short_text",
-                    "label": "External Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "address_line",
-                    "type": "long_text",
-                    "label": "Address Line",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "suburb",
-                    "type": "short_text",
-                    "label": "Suburb",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "state_code",
-                    "type": "short_text",
-                    "label": "State Code",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "postcode",
-                    "type": "short_text",
-                    "label": "Postcode",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "property_type",
-                    "type": "short_text",
-                    "label": "Property Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bedrooms",
-                    "type": "number",
-                    "label": "Bedrooms",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bathrooms",
-                    "type": "number",
-                    "label": "Bathrooms",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "landlord_name",
-                    "type": "short_text",
-                    "label": "Landlord Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "tenant_name",
-                    "type": "short_text",
-                    "label": "Tenant Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "tenant_email",
-                    "type": "email",
-                    "label": "Tenant Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "lease_start_date",
-                    "type": "date",
-                    "label": "Lease Start Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "lease_end_date",
-                    "type": "date",
-                    "label": "Lease End Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bond_held_cents",
-                    "type": "number",
-                    "label": "Bond Held (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_agency_notes",
-                    "type": "long_text",
-                    "label": "Internal Agency Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Properties",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:properties",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Properties by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:properties",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Properties",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:properties",
-                                "titleField": "property_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "rooms",
-            "title": "Rooms",
-            "icon": "Home",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"rooms\" in FL-053 · Rental Property Condition Inspections.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Rooms",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-053-rental-property-inspections-app",
-                    "table": "rooms",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "property_id": "property_id",
-                        "room_type": "room_type",
-                        "room_name": "room_name",
-                        "sort_order": "sort_order",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-053 · Rental Property Condition Inspections application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Rooms",
-                    "description": "Read-only reporting view bound to SQLite table \"rooms\" in FL-053 · Rental Property Condition Inspections. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "property_id",
-                    "type": "linked_record",
-                    "label": "Property",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:properties",
-                        "displayFieldIds": [
-                            "property_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "room_type",
-                    "type": "short_text",
-                    "label": "Room Type",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "room_name",
-                    "type": "short_text",
-                    "label": "Room Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "sort_order",
-                    "type": "number",
-                    "label": "Sort Order",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Rooms",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:rooms",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Rooms by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:rooms",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Rooms",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:rooms",
-                                "titleField": "room_type",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "fixtures",
-            "title": "Fixtures",
-            "icon": "Home",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"fixtures\" in FL-053 · Rental Property Condition Inspections.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Fixtures",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-053-rental-property-inspections-app",
-                    "table": "fixtures",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "property_id": "property_id",
-                        "room_id": "room_id",
-                        "fixture_name": "fixture_name",
-                        "category": "category",
-                        "sort_order": "sort_order",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-053 · Rental Property Condition Inspections application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Fixtures",
-                    "description": "Read-only reporting view bound to SQLite table \"fixtures\" in FL-053 · Rental Property Condition Inspections. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "property_id",
-                    "type": "linked_record",
-                    "label": "Property",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:properties",
-                        "displayFieldIds": [
-                            "property_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "room_id",
-                    "type": "linked_record",
-                    "label": "Room",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:rooms",
-                        "displayFieldIds": [
-                            "room_type",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "fixture_name",
-                    "type": "short_text",
-                    "label": "Fixture Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "category",
-                    "type": "short_text",
-                    "label": "Category",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "sort_order",
-                    "type": "number",
-                    "label": "Sort Order",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Fixtures",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:fixtures",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Fixtures by Category",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:fixtures",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Fixtures",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:fixtures",
-                                "titleField": "category",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "inspections",
-            "title": "Inspections",
-            "icon": "Home",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"inspections\" in FL-053 · Rental Property Condition Inspections.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Inspections",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-053-rental-property-inspections-app",
-                    "table": "inspections",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "report_number": "report_number",
-                        "property_id": "property_id",
-                        "baseline_entry_id": "baseline_entry_id",
-                        "inspection_type": "inspection_type",
-                        "inspection_date": "inspection_date",
-                        "inspector_name": "inspector_name",
-                        "tenant_name_snapshot": "tenant_name_snapshot",
-                        "status": "status",
-                        "issued_at": "issued_at",
-                        "tenant_due_date": "tenant_due_date",
-                        "finalised_at": "finalised_at",
-                        "summary_notes": "summary_notes",
-                        "internal_landlord_notes": "internal_landlord_notes",
-                        "finalised_by": "finalised_by",
-                        "tenant_signed_at": "tenant_signed_at"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-053 · Rental Property Condition Inspections application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Inspections",
-                    "description": "Read-only reporting view bound to SQLite table \"inspections\" in FL-053 · Rental Property Condition Inspections. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "report_number",
-                    "type": "short_text",
-                    "label": "Report Number",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "property_id",
-                    "type": "linked_record",
-                    "label": "Property",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:properties",
-                        "displayFieldIds": [
-                            "property_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "baseline_entry_id",
-                    "type": "short_text",
-                    "label": "Baseline Entry",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "inspection_type",
-                    "type": "short_text",
-                    "label": "Inspection Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "inspection_date",
-                    "type": "date",
-                    "label": "Inspection Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "inspector_name",
-                    "type": "short_text",
-                    "label": "Inspector Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "tenant_name_snapshot",
-                    "type": "short_text",
-                    "label": "Tenant Name Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "issued_at",
-                    "type": "short_text",
-                    "label": "Issued At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "tenant_due_date",
-                    "type": "date",
-                    "label": "Tenant Due Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "finalised_at",
-                    "type": "short_text",
-                    "label": "Finalised At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "summary_notes",
-                    "type": "long_text",
-                    "label": "Summary Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_landlord_notes",
-                    "type": "long_text",
-                    "label": "Internal Landlord Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "finalised_by",
-                    "type": "short_text",
-                    "label": "Finalised By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "tenant_signed_at",
-                    "type": "short_text",
-                    "label": "Tenant Signed At",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Inspections",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:inspections",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Inspections by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:inspections",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Inspections",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:inspections",
-                                "titleField": "report_number",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "inspection-items",
-            "title": "Inspection Items",
-            "icon": "Home",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"inspection_items\" in FL-053 · Rental Property Condition Inspections.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Inspection Items",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-053-rental-property-inspections-app",
-                    "table": "inspection_items",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "inspection_id": "inspection_id",
-                        "property_id": "property_id",
-                        "room_id": "room_id",
-                        "fixture_id": "fixture_id",
-                        "room_name_snapshot": "room_name_snapshot",
-                        "fixture_name_snapshot": "fixture_name_snapshot",
-                        "condition_rating": "condition_rating",
-                        "is_clean": "is_clean",
-                        "is_undamaged": "is_undamaged",
-                        "is_working": "is_working",
-                        "agent_inspection_text": "agent_inspection_text",
-                        "agent_recorded_at": "agent_recorded_at",
-                        "agent_recorded_by": "agent_recorded_by",
-                        "text_locked": "text_locked",
-                        "estimated_remediation_cents": "estimated_remediation_cents"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-053 · Rental Property Condition Inspections application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Inspection Items",
-                    "description": "Read-only reporting view bound to SQLite table \"inspection_items\" in FL-053 · Rental Property Condition Inspections. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "inspection_id",
-                    "type": "linked_record",
-                    "label": "Inspection",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:inspections",
-                        "displayFieldIds": [
-                            "report_number",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "property_id",
-                    "type": "linked_record",
-                    "label": "Property",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:properties",
-                        "displayFieldIds": [
-                            "property_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "room_id",
-                    "type": "linked_record",
-                    "label": "Room",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:rooms",
-                        "displayFieldIds": [
-                            "room_type",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "fixture_id",
-                    "type": "linked_record",
-                    "label": "Fixture",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:fixtures",
-                        "displayFieldIds": [
-                            "category",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "room_name_snapshot",
-                    "type": "short_text",
-                    "label": "Room Name Snapshot",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "fixture_name_snapshot",
-                    "type": "short_text",
-                    "label": "Fixture Name Snapshot",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "condition_rating",
-                    "type": "short_text",
-                    "label": "Condition Rating",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_clean",
-                    "type": "number",
-                    "label": "Is Clean",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_undamaged",
-                    "type": "number",
-                    "label": "Is Undamaged",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_working",
-                    "type": "number",
-                    "label": "Is Working",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "agent_inspection_text",
-                    "type": "short_text",
-                    "label": "Agent Inspection Text",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "agent_recorded_at",
-                    "type": "short_text",
-                    "label": "Agent Recorded At",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "agent_recorded_by",
-                    "type": "short_text",
-                    "label": "Agent Recorded By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "text_locked",
-                    "type": "number",
-                    "label": "Text Locked",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "estimated_remediation_cents",
-                    "type": "number",
-                    "label": "Estimated Remediation (Cents)",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Inspection Items",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:inspection-items",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Inspection Items",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:inspection-items",
-                                "titleField": "room_name_snapshot",
-                                "limit": 10,
-                                "subtitleField": "fixture_name_snapshot"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "photos",
-            "title": "Photos",
-            "icon": "Home",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"photos\" in FL-053 · Rental Property Condition Inspections.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Photos",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-053-rental-property-inspections-app",
-                    "table": "photos",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "inspection_id": "inspection_id",
-                        "property_id": "property_id",
-                        "room_id": "room_id",
-                        "fixture_id": "fixture_id",
-                        "item_id": "item_id",
-                        "uploaded_by_role": "uploaded_by_role",
-                        "caption": "caption",
-                        "photo_url": "photo_url",
-                        "taken_at": "taken_at"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-053 · Rental Property Condition Inspections application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Photos",
-                    "description": "Read-only reporting view bound to SQLite table \"photos\" in FL-053 · Rental Property Condition Inspections. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "inspection_id",
-                    "type": "linked_record",
-                    "label": "Inspection",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:inspections",
-                        "displayFieldIds": [
-                            "report_number",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "property_id",
-                    "type": "linked_record",
-                    "label": "Property",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:properties",
-                        "displayFieldIds": [
-                            "property_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "room_id",
-                    "type": "linked_record",
-                    "label": "Room",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:rooms",
-                        "displayFieldIds": [
-                            "room_type",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "fixture_id",
-                    "type": "linked_record",
-                    "label": "Fixture",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:fixtures",
-                        "displayFieldIds": [
-                            "category",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "item_id",
-                    "type": "linked_record",
-                    "label": "Item",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:inspection-items",
-                        "displayFieldIds": [
-                            "room_name_snapshot",
-                            "fixture_name_snapshot"
-                        ]
-                    }
-                },
-                {
-                    "id": "uploaded_by_role",
-                    "type": "short_text",
-                    "label": "Uploaded By Role",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "caption",
-                    "type": "short_text",
-                    "label": "Caption",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "photo_url",
-                    "type": "url",
-                    "label": "Photo URL",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "taken_at",
-                    "type": "short_text",
-                    "label": "Taken At",
-                    "required": true,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Photos",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:photos",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Photos",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:photos",
-                                "titleField": "uploaded_by_role",
-                                "limit": 10,
-                                "subtitleField": "caption"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "comments",
-            "title": "Comments",
-            "icon": "Home",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"comments\" in FL-053 · Rental Property Condition Inspections.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Comments",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-053-rental-property-inspections-app",
-                    "table": "comments",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "inspection_id": "inspection_id",
-                        "property_id": "property_id",
-                        "item_id": "item_id",
-                        "author_type": "author_type",
-                        "author_name": "author_name",
-                        "author_user_id": "author_user_id",
-                        "agrees_with_agent": "agrees_with_agent",
-                        "dispute_flag": "dispute_flag",
-                        "tenant_condition_rating": "tenant_condition_rating",
-                        "comment_text": "comment_text",
-                        "original_text_snapshot": "original_text_snapshot",
-                        "original_rating_snapshot": "original_rating_snapshot",
-                        "resolved_status": "resolved_status",
-                        "resolution_note": "resolution_note"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-053 · Rental Property Condition Inspections application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Comments",
-                    "description": "Read-only reporting view bound to SQLite table \"comments\" in FL-053 · Rental Property Condition Inspections. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "inspection_id",
-                    "type": "linked_record",
-                    "label": "Inspection",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:inspections",
-                        "displayFieldIds": [
-                            "report_number",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "property_id",
-                    "type": "linked_record",
-                    "label": "Property",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:properties",
-                        "displayFieldIds": [
-                            "property_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "item_id",
-                    "type": "linked_record",
-                    "label": "Item",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:inspection-items",
-                        "displayFieldIds": [
-                            "room_name_snapshot",
-                            "fixture_name_snapshot"
-                        ]
-                    }
-                },
-                {
-                    "id": "author_type",
-                    "type": "short_text",
-                    "label": "Author Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "author_name",
-                    "type": "short_text",
-                    "label": "Author Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "author_user_id",
-                    "type": "short_text",
-                    "label": "Author User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "agrees_with_agent",
-                    "type": "number",
-                    "label": "Agrees With Agent",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "dispute_flag",
-                    "type": "number",
-                    "label": "Dispute Flag",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "tenant_condition_rating",
-                    "type": "short_text",
-                    "label": "Tenant Condition Rating",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "comment_text",
-                    "type": "short_text",
-                    "label": "Comment Text",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "original_text_snapshot",
-                    "type": "short_text",
-                    "label": "Original Text Snapshot",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "original_rating_snapshot",
-                    "type": "short_text",
-                    "label": "Original Rating Snapshot",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "resolved_status",
-                    "type": "short_text",
-                    "label": "Resolved Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "resolution_note",
-                    "type": "short_text",
-                    "label": "Resolution Note",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Comments",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:comments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Comments",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:comments",
-                                "titleField": "author_type",
-                                "limit": 10,
-                                "subtitleField": "author_name"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "bond-claims",
-            "title": "Bond Claims",
-            "icon": "Home",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"bond_claims\" in FL-053 · Rental Property Condition Inspections.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Bond Claims",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-053-rental-property-inspections-app",
-                    "table": "bond_claims",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "inspection_id": "inspection_id",
-                        "property_id": "property_id",
-                        "item_id": "item_id",
-                        "category": "category",
-                        "description": "description",
-                        "claimed_cents": "claimed_cents",
-                        "agreed_cents": "agreed_cents",
-                        "paid_cents": "paid_cents",
-                        "payment_method": "payment_method",
-                        "payment_ref": "payment_ref",
-                        "status": "status",
-                        "notes": "notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-053 · Rental Property Condition Inspections application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Bond Claims",
-                    "description": "Read-only reporting view bound to SQLite table \"bond_claims\" in FL-053 · Rental Property Condition Inspections. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "inspection_id",
-                    "type": "linked_record",
-                    "label": "Inspection",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:inspections",
-                        "displayFieldIds": [
-                            "report_number",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "property_id",
-                    "type": "linked_record",
-                    "label": "Property",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:properties",
-                        "displayFieldIds": [
-                            "property_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "item_id",
-                    "type": "linked_record",
-                    "label": "Item",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:inspection-items",
-                        "displayFieldIds": [
-                            "room_name_snapshot",
-                            "fixture_name_snapshot"
-                        ]
-                    }
-                },
-                {
-                    "id": "category",
-                    "type": "short_text",
-                    "label": "Category",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "description",
-                    "type": "long_text",
-                    "label": "Description",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "claimed_cents",
-                    "type": "number",
-                    "label": "Claimed (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "agreed_cents",
-                    "type": "number",
-                    "label": "Agreed (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_cents",
-                    "type": "number",
-                    "label": "Paid (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_method",
-                    "type": "short_text",
-                    "label": "Payment Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_ref",
-                    "type": "short_text",
-                    "label": "Payment Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Bond Claims",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:bond-claims",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Bond Claims by Category",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:bond-claims",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Bond Claims",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:bond-claims",
-                                "titleField": "payment_ref",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-053-rental-property-inspections-app",
-            "name": "FL-053 · Rental Property Condition Inspections",
-            "description": "Australian rental property Entry, Routine & Exit Condition Reports with side-by-side Entry vs Exit comparison, immutable original inspection text enforced by PHP and SQLite triggers, append-only dated tenant comments & supporting photos, dispute resolution, and exit bond claim settlement.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-053-rental-property-inspections-forms",
-            "name": "FL-053 · Rental Property Condition Inspections Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-053 · Rental Property Condition Inspections's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-053-rental-property-inspections-app",
-                "linkedSoftnAppId": "@packApp:fl-053-rental-property-inspections-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "properties",
-                    "displayName": "Properties",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "rooms",
-                    "displayName": "Rooms",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "fixtures",
-                    "displayName": "Fixtures",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "inspections",
-                    "displayName": "Inspections",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "inspection-items",
-                    "displayName": "Inspection Items",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "photos",
-                    "displayName": "Photos",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "comments",
-                    "displayName": "Comments",
-                    "sortOrder": 6,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "bond-claims",
-                    "displayName": "Bond Claims",
-                    "sortOrder": 7,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_properties",
-                    "kind": "chart",
-                    "name": "Total Properties",
-                    "spec": {
-                        "formId": "@pack:properties",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_properties",
-                    "kind": "chart",
-                    "name": "Properties by Status",
-                    "spec": {
-                        "formId": "@pack:properties",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_rooms",
-                    "kind": "chart",
-                    "name": "Total Rooms",
-                    "spec": {
-                        "formId": "@pack:rooms",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_rooms",
-                    "kind": "chart",
-                    "name": "Rooms by Status",
-                    "spec": {
-                        "formId": "@pack:rooms",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_fixtures",
-                    "kind": "chart",
-                    "name": "Total Fixtures",
-                    "spec": {
-                        "formId": "@pack:fixtures",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_inspections",
-                    "kind": "chart",
-                    "name": "Total Inspections",
-                    "spec": {
-                        "formId": "@pack:inspections",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Properties",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:properties",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Properties by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:properties",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Rooms",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:rooms",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Rooms by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:rooms",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Fixtures",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:fixtures",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Inspections",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:inspections",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "properties",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "properties",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "rooms",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "rooms",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "fixtures",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "fixtures",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "inspections",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "inspections",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "inspection-items",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "inspection-items",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "photos",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "photos",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "comments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "comments",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "bond-claims",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "bond-claims",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "properties",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "properties",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "rooms",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "rooms",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "fixtures",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "fixtures",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "inspections",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "inspections",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "inspection-items",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "inspection-items",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "photos",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "photos",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "comments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "comments",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "bond-claims",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "bond-claims",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-053-rental-property-inspections",
+    "name": "FL-053 · Rental Property Condition Inspections (SoftN + Reports)",
+    "description": "Australian rental property Entry, Routine & Exit Condition Reports with side-by-side Entry vs Exit comparison, immutable original inspection text enforced by PHP and SQLite triggers, append-only dated tenant comments & supporting photos, dispute resolution, and exit bond claim settlement. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-053",
+      "FL-053",
+      "entry report",
+      "move-out inspection",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "properties",
+      "title": "Properties",
+      "icon": "Home",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"properties\" in FL-053 · Rental Property Condition Inspections.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Properties",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-053-rental-property-inspections-app",
+          "table": "properties",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "property_code": "property_code",
+            "external_ref_id": "external_ref_id",
+            "address_line": "address_line",
+            "suburb": "suburb",
+            "state_code": "state_code",
+            "postcode": "postcode",
+            "property_type": "property_type",
+            "bedrooms": "bedrooms",
+            "bathrooms": "bathrooms",
+            "landlord_name": "landlord_name",
+            "tenant_name": "tenant_name",
+            "tenant_email": "tenant_email",
+            "lease_start_date": "lease_start_date",
+            "lease_end_date": "lease_end_date",
+            "bond_held_cents": "bond_held_cents",
+            "internal_agency_notes": "internal_agency_notes",
+            "owner_user_id": "owner_user_id",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-053 · Rental Property Condition Inspections application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Properties",
+          "description": "Read-only reporting view bound to SQLite table \"properties\" in FL-053 · Rental Property Condition Inspections. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "property_code",
+          "type": "short_text",
+          "label": "Property Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "external_ref_id",
+          "type": "short_text",
+          "label": "External Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "address_line",
+          "type": "long_text",
+          "label": "Address Line",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "suburb",
+          "type": "short_text",
+          "label": "Suburb",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "state_code",
+          "type": "short_text",
+          "label": "State Code",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "postcode",
+          "type": "short_text",
+          "label": "Postcode",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "property_type",
+          "type": "short_text",
+          "label": "Property Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bedrooms",
+          "type": "number",
+          "label": "Bedrooms",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bathrooms",
+          "type": "number",
+          "label": "Bathrooms",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "landlord_name",
+          "type": "short_text",
+          "label": "Landlord Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "tenant_name",
+          "type": "short_text",
+          "label": "Tenant Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "tenant_email",
+          "type": "email",
+          "label": "Tenant Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "lease_start_date",
+          "type": "date",
+          "label": "Lease Start Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "lease_end_date",
+          "type": "date",
+          "label": "Lease End Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bond_held_cents",
+          "type": "number",
+          "label": "Bond Held (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_agency_notes",
+          "type": "long_text",
+          "label": "Internal Agency Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Properties",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:properties",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Properties by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:properties",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Properties",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:properties",
+                "titleField": "property_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "rooms",
+      "title": "Rooms",
+      "icon": "Home",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"rooms\" in FL-053 · Rental Property Condition Inspections.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Rooms",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-053-rental-property-inspections-app",
+          "table": "rooms",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "property_id": "property_id",
+            "room_type": "room_type",
+            "room_name": "room_name",
+            "sort_order": "sort_order",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-053 · Rental Property Condition Inspections application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Rooms",
+          "description": "Read-only reporting view bound to SQLite table \"rooms\" in FL-053 · Rental Property Condition Inspections. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "property_id",
+          "type": "linked_record",
+          "label": "Property",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:properties",
+            "displayFieldIds": [
+              "property_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "room_type",
+          "type": "short_text",
+          "label": "Room Type",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "room_name",
+          "type": "short_text",
+          "label": "Room Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "sort_order",
+          "type": "number",
+          "label": "Sort Order",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Rooms",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:rooms",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Rooms by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:rooms",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Rooms",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:rooms",
+                "titleField": "room_type",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "fixtures",
+      "title": "Fixtures",
+      "icon": "Home",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"fixtures\" in FL-053 · Rental Property Condition Inspections.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Fixtures",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-053-rental-property-inspections-app",
+          "table": "fixtures",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "property_id": "property_id",
+            "room_id": "room_id",
+            "fixture_name": "fixture_name",
+            "category": "category",
+            "sort_order": "sort_order",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-053 · Rental Property Condition Inspections application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Fixtures",
+          "description": "Read-only reporting view bound to SQLite table \"fixtures\" in FL-053 · Rental Property Condition Inspections. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "property_id",
+          "type": "linked_record",
+          "label": "Property",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:properties",
+            "displayFieldIds": [
+              "property_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "room_id",
+          "type": "linked_record",
+          "label": "Room",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:rooms",
+            "displayFieldIds": [
+              "room_type",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "fixture_name",
+          "type": "short_text",
+          "label": "Fixture Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "sort_order",
+          "type": "number",
+          "label": "Sort Order",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Fixtures",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:fixtures",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Fixtures by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:fixtures",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Fixtures",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:fixtures",
+                "titleField": "category",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "inspections",
+      "title": "Inspections",
+      "icon": "Home",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"inspections\" in FL-053 · Rental Property Condition Inspections.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Inspections",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-053-rental-property-inspections-app",
+          "table": "inspections",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "report_number": "report_number",
+            "property_id": "property_id",
+            "baseline_entry_id": "baseline_entry_id",
+            "inspection_type": "inspection_type",
+            "inspection_date": "inspection_date",
+            "inspector_name": "inspector_name",
+            "tenant_name_snapshot": "tenant_name_snapshot",
+            "status": "status",
+            "issued_at": "issued_at",
+            "tenant_due_date": "tenant_due_date",
+            "finalised_at": "finalised_at",
+            "summary_notes": "summary_notes",
+            "internal_landlord_notes": "internal_landlord_notes",
+            "finalised_by": "finalised_by",
+            "tenant_signed_at": "tenant_signed_at"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-053 · Rental Property Condition Inspections application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Inspections",
+          "description": "Read-only reporting view bound to SQLite table \"inspections\" in FL-053 · Rental Property Condition Inspections. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "report_number",
+          "type": "short_text",
+          "label": "Report Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "property_id",
+          "type": "linked_record",
+          "label": "Property",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:properties",
+            "displayFieldIds": [
+              "property_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "baseline_entry_id",
+          "type": "short_text",
+          "label": "Baseline Entry",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "inspection_type",
+          "type": "short_text",
+          "label": "Inspection Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "inspection_date",
+          "type": "date",
+          "label": "Inspection Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "inspector_name",
+          "type": "short_text",
+          "label": "Inspector Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "tenant_name_snapshot",
+          "type": "short_text",
+          "label": "Tenant Name Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "issued_at",
+          "type": "short_text",
+          "label": "Issued At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "tenant_due_date",
+          "type": "date",
+          "label": "Tenant Due Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "finalised_at",
+          "type": "short_text",
+          "label": "Finalised At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "summary_notes",
+          "type": "long_text",
+          "label": "Summary Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_landlord_notes",
+          "type": "long_text",
+          "label": "Internal Landlord Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "finalised_by",
+          "type": "short_text",
+          "label": "Finalised By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "tenant_signed_at",
+          "type": "short_text",
+          "label": "Tenant Signed At",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Inspections",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:inspections",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Inspections by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:inspections",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Inspections",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:inspections",
+                "titleField": "report_number",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "inspection-items",
+      "title": "Inspection Items",
+      "icon": "Home",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"inspection_items\" in FL-053 · Rental Property Condition Inspections.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Inspection Items",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-053-rental-property-inspections-app",
+          "table": "inspection_items",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "inspection_id": "inspection_id",
+            "property_id": "property_id",
+            "room_id": "room_id",
+            "fixture_id": "fixture_id",
+            "room_name_snapshot": "room_name_snapshot",
+            "fixture_name_snapshot": "fixture_name_snapshot",
+            "condition_rating": "condition_rating",
+            "is_clean": "is_clean",
+            "is_undamaged": "is_undamaged",
+            "is_working": "is_working",
+            "agent_inspection_text": "agent_inspection_text",
+            "agent_recorded_at": "agent_recorded_at",
+            "agent_recorded_by": "agent_recorded_by",
+            "text_locked": "text_locked",
+            "estimated_remediation_cents": "estimated_remediation_cents"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-053 · Rental Property Condition Inspections application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Inspection Items",
+          "description": "Read-only reporting view bound to SQLite table \"inspection_items\" in FL-053 · Rental Property Condition Inspections. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "inspection_id",
+          "type": "linked_record",
+          "label": "Inspection",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:inspections",
+            "displayFieldIds": [
+              "report_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "property_id",
+          "type": "linked_record",
+          "label": "Property",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:properties",
+            "displayFieldIds": [
+              "property_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "room_id",
+          "type": "linked_record",
+          "label": "Room",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:rooms",
+            "displayFieldIds": [
+              "room_type",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "fixture_id",
+          "type": "linked_record",
+          "label": "Fixture",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:fixtures",
+            "displayFieldIds": [
+              "category",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "room_name_snapshot",
+          "type": "short_text",
+          "label": "Room Name Snapshot",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "fixture_name_snapshot",
+          "type": "short_text",
+          "label": "Fixture Name Snapshot",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "condition_rating",
+          "type": "short_text",
+          "label": "Condition Rating",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_clean",
+          "type": "number",
+          "label": "Is Clean",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_undamaged",
+          "type": "number",
+          "label": "Is Undamaged",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_working",
+          "type": "number",
+          "label": "Is Working",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "agent_inspection_text",
+          "type": "short_text",
+          "label": "Agent Inspection Text",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "agent_recorded_at",
+          "type": "short_text",
+          "label": "Agent Recorded At",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "agent_recorded_by",
+          "type": "short_text",
+          "label": "Agent Recorded By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "text_locked",
+          "type": "number",
+          "label": "Text Locked",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "estimated_remediation_cents",
+          "type": "number",
+          "label": "Estimated Remediation (Cents)",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Inspection Items",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:inspection-items",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Inspection Items",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:inspection-items",
+                "titleField": "room_name_snapshot",
+                "limit": 10,
+                "subtitleField": "fixture_name_snapshot"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "photos",
+      "title": "Photos",
+      "icon": "Home",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"photos\" in FL-053 · Rental Property Condition Inspections.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Photos",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-053-rental-property-inspections-app",
+          "table": "photos",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "inspection_id": "inspection_id",
+            "property_id": "property_id",
+            "room_id": "room_id",
+            "fixture_id": "fixture_id",
+            "item_id": "item_id",
+            "uploaded_by_role": "uploaded_by_role",
+            "caption": "caption",
+            "photo_url": "photo_url",
+            "taken_at": "taken_at"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-053 · Rental Property Condition Inspections application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Photos",
+          "description": "Read-only reporting view bound to SQLite table \"photos\" in FL-053 · Rental Property Condition Inspections. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "inspection_id",
+          "type": "linked_record",
+          "label": "Inspection",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:inspections",
+            "displayFieldIds": [
+              "report_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "property_id",
+          "type": "linked_record",
+          "label": "Property",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:properties",
+            "displayFieldIds": [
+              "property_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "room_id",
+          "type": "linked_record",
+          "label": "Room",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:rooms",
+            "displayFieldIds": [
+              "room_type",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "fixture_id",
+          "type": "linked_record",
+          "label": "Fixture",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:fixtures",
+            "displayFieldIds": [
+              "category",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "item_id",
+          "type": "linked_record",
+          "label": "Item",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:inspection-items",
+            "displayFieldIds": [
+              "room_name_snapshot",
+              "fixture_name_snapshot"
+            ]
+          }
+        },
+        {
+          "id": "uploaded_by_role",
+          "type": "short_text",
+          "label": "Uploaded By Role",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "caption",
+          "type": "short_text",
+          "label": "Caption",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "photo_url",
+          "type": "url",
+          "label": "Photo URL",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "taken_at",
+          "type": "short_text",
+          "label": "Taken At",
+          "required": true,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Photos",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:photos",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Photos",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:photos",
+                "titleField": "uploaded_by_role",
+                "limit": 10,
+                "subtitleField": "caption"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "comments",
+      "title": "Comments",
+      "icon": "Home",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"comments\" in FL-053 · Rental Property Condition Inspections.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Comments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-053-rental-property-inspections-app",
+          "table": "comments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "inspection_id": "inspection_id",
+            "property_id": "property_id",
+            "item_id": "item_id",
+            "author_type": "author_type",
+            "author_name": "author_name",
+            "author_user_id": "author_user_id",
+            "agrees_with_agent": "agrees_with_agent",
+            "dispute_flag": "dispute_flag",
+            "tenant_condition_rating": "tenant_condition_rating",
+            "comment_text": "comment_text",
+            "original_text_snapshot": "original_text_snapshot",
+            "original_rating_snapshot": "original_rating_snapshot",
+            "resolved_status": "resolved_status",
+            "resolution_note": "resolution_note"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-053 · Rental Property Condition Inspections application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Comments",
+          "description": "Read-only reporting view bound to SQLite table \"comments\" in FL-053 · Rental Property Condition Inspections. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "inspection_id",
+          "type": "linked_record",
+          "label": "Inspection",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:inspections",
+            "displayFieldIds": [
+              "report_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "property_id",
+          "type": "linked_record",
+          "label": "Property",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:properties",
+            "displayFieldIds": [
+              "property_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "item_id",
+          "type": "linked_record",
+          "label": "Item",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:inspection-items",
+            "displayFieldIds": [
+              "room_name_snapshot",
+              "fixture_name_snapshot"
+            ]
+          }
+        },
+        {
+          "id": "author_type",
+          "type": "short_text",
+          "label": "Author Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "author_name",
+          "type": "short_text",
+          "label": "Author Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "author_user_id",
+          "type": "short_text",
+          "label": "Author User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "agrees_with_agent",
+          "type": "number",
+          "label": "Agrees With Agent",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "dispute_flag",
+          "type": "number",
+          "label": "Dispute Flag",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "tenant_condition_rating",
+          "type": "short_text",
+          "label": "Tenant Condition Rating",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "comment_text",
+          "type": "short_text",
+          "label": "Comment Text",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "original_text_snapshot",
+          "type": "short_text",
+          "label": "Original Text Snapshot",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "original_rating_snapshot",
+          "type": "short_text",
+          "label": "Original Rating Snapshot",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "resolved_status",
+          "type": "short_text",
+          "label": "Resolved Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "resolution_note",
+          "type": "short_text",
+          "label": "Resolution Note",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Comments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:comments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Comments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:comments",
+                "titleField": "author_type",
+                "limit": 10,
+                "subtitleField": "author_name"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "bond-claims",
+      "title": "Bond Claims",
+      "icon": "Home",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"bond_claims\" in FL-053 · Rental Property Condition Inspections.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Bond Claims",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-053-rental-property-inspections-app",
+          "table": "bond_claims",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "inspection_id": "inspection_id",
+            "property_id": "property_id",
+            "item_id": "item_id",
+            "category": "category",
+            "description": "description",
+            "claimed_cents": "claimed_cents",
+            "agreed_cents": "agreed_cents",
+            "paid_cents": "paid_cents",
+            "payment_method": "payment_method",
+            "payment_ref": "payment_ref",
+            "status": "status",
+            "notes": "notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-053 · Rental Property Condition Inspections application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Bond Claims",
+          "description": "Read-only reporting view bound to SQLite table \"bond_claims\" in FL-053 · Rental Property Condition Inspections. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "inspection_id",
+          "type": "linked_record",
+          "label": "Inspection",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:inspections",
+            "displayFieldIds": [
+              "report_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "property_id",
+          "type": "linked_record",
+          "label": "Property",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:properties",
+            "displayFieldIds": [
+              "property_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "item_id",
+          "type": "linked_record",
+          "label": "Item",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:inspection-items",
+            "displayFieldIds": [
+              "room_name_snapshot",
+              "fixture_name_snapshot"
+            ]
+          }
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "description",
+          "type": "long_text",
+          "label": "Description",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "claimed_cents",
+          "type": "number",
+          "label": "Claimed (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "agreed_cents",
+          "type": "number",
+          "label": "Agreed (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_cents",
+          "type": "number",
+          "label": "Paid (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_ref",
+          "type": "short_text",
+          "label": "Payment Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Bond Claims",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:bond-claims",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Bond Claims by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:bond-claims",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Bond Claims",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:bond-claims",
+                "titleField": "payment_ref",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-053-rental-property-inspections-app",
+      "name": "FL-053 · Rental Property Condition Inspections",
+      "description": "Australian rental property Entry, Routine & Exit Condition Reports with side-by-side Entry vs Exit comparison, immutable original inspection text enforced by PHP and SQLite triggers, append-only dated tenant comments & supporting photos, dispute resolution, and exit bond claim settlement.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-053-rental-property-inspections-forms",
+      "name": "FL-053 · Rental Property Condition Inspections Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-053 · Rental Property Condition Inspections's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-053-rental-property-inspections-app",
+        "linkedSoftnAppId": "@packApp:fl-053-rental-property-inspections-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "properties",
+          "displayName": "Properties",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "rooms",
+          "displayName": "Rooms",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "fixtures",
+          "displayName": "Fixtures",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "inspections",
+          "displayName": "Inspections",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "inspection-items",
+          "displayName": "Inspection Items",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "photos",
+          "displayName": "Photos",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "comments",
+          "displayName": "Comments",
+          "sortOrder": 6,
+          "isVisible": true
+        },
+        {
+          "packFormId": "bond-claims",
+          "displayName": "Bond Claims",
+          "sortOrder": 7,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_properties",
+          "kind": "chart",
+          "name": "Total Properties",
+          "spec": {
+            "formId": "@pack:properties",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_properties",
+          "kind": "chart",
+          "name": "Properties by Status",
+          "spec": {
+            "formId": "@pack:properties",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_rooms",
+          "kind": "chart",
+          "name": "Total Rooms",
+          "spec": {
+            "formId": "@pack:rooms",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_rooms",
+          "kind": "chart",
+          "name": "Rooms by Status",
+          "spec": {
+            "formId": "@pack:rooms",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_fixtures",
+          "kind": "chart",
+          "name": "Total Fixtures",
+          "spec": {
+            "formId": "@pack:fixtures",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_inspections",
+          "kind": "chart",
+          "name": "Total Inspections",
+          "spec": {
+            "formId": "@pack:inspections",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Properties",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:properties",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Properties by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:properties",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Rooms",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:rooms",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Rooms by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:rooms",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Fixtures",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:fixtures",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Inspections",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:inspections",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "properties",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "properties",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "rooms",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "rooms",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "fixtures",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "fixtures",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "inspections",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "inspections",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "inspection-items",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "inspection-items",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "photos",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "photos",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "comments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "comments",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "bond-claims",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "bond-claims",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "properties",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "properties",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "rooms",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "rooms",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "fixtures",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "fixtures",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "inspections",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "inspections",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "inspection-items",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "inspection-items",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "photos",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "photos",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "comments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "comments",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "bond-claims",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "bond-claims",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

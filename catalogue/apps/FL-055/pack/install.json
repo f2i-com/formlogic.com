@@ -1,1830 +1,1830 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-055-coworking-desks-credits",
-        "name": "FL-055 · Coworking Desks & Meeting Room Credits (SoftN + Reports)",
-        "description": "Manage coworking floors, hot desks, phone booths, and meeting rooms alongside membership plans and monthly credit allowances. Members preview remaining allowance before booking confirmation, reception can move bookings with atomic credit delta adjustments, and cancelling an eligible reservation twice refunds its credits strictly once. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-055",
-            "FL-055",
-            "shared office",
-            "hot desk booking",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "plans",
-            "title": "Plans",
-            "icon": "Building2",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"plans\" in FL-055 · Coworking Desks & Meeting Room Credits.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Plans",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-055-coworking-desks-credits-app",
-                    "table": "plans",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "plan_code": "plan_code",
-                        "plan_name": "plan_name",
-                        "desk_access_tier": "desk_access_tier",
-                        "monthly_room_credits": "monthly_room_credits",
-                        "unlimited_desks": "unlimited_desks",
-                        "monthly_desk_days": "monthly_desk_days",
-                        "monthly_fee_cents": "monthly_fee_cents",
-                        "overage_credit_price_cents": "overage_credit_price_cents",
-                        "internal_cost_cents": "internal_cost_cents",
-                        "rollover_allowed": "rollover_allowed",
-                        "description": "description",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-055 · Coworking Desks & Meeting Room Credits application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Plans",
-                    "description": "Read-only reporting view bound to SQLite table \"plans\" in FL-055 · Coworking Desks & Meeting Room Credits. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "plan_code",
-                    "type": "short_text",
-                    "label": "Plan Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "plan_name",
-                    "type": "short_text",
-                    "label": "Plan Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "desk_access_tier",
-                    "type": "short_text",
-                    "label": "Desk Access Tier",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "monthly_room_credits",
-                    "type": "number",
-                    "label": "Monthly Room Credits",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unlimited_desks",
-                    "type": "number",
-                    "label": "Unlimited Desks",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "monthly_desk_days",
-                    "type": "number",
-                    "label": "Monthly Desk Days",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "monthly_fee_cents",
-                    "type": "number",
-                    "label": "Monthly Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "overage_credit_price_cents",
-                    "type": "number",
-                    "label": "Overage Credit Price (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_cost_cents",
-                    "type": "number",
-                    "label": "Internal Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "rollover_allowed",
-                    "type": "number",
-                    "label": "Rollover Allowed",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "description",
-                    "type": "long_text",
-                    "label": "Description",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Plans",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:plans",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Plans by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:plans",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Plans",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:plans",
-                                "titleField": "plan_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "spaces",
-            "title": "Spaces",
-            "icon": "Building2",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"spaces\" in FL-055 · Coworking Desks & Meeting Room Credits.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Spaces",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-055-coworking-desks-credits-app",
-                    "table": "spaces",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "space_code": "space_code",
-                        "space_name": "space_name",
-                        "space_type": "space_type",
-                        "floor_name": "floor_name",
-                        "zone_name": "zone_name",
-                        "grid_row": "grid_row",
-                        "grid_col": "grid_col",
-                        "capacity": "capacity",
-                        "credits_per_slot": "credits_per_slot",
-                        "overage_rate_cents_override": "overage_rate_cents_override",
-                        "internal_cost_cents": "internal_cost_cents",
-                        "amenities_json": "amenities_json",
-                        "notes": "notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-055 · Coworking Desks & Meeting Room Credits application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Spaces",
-                    "description": "Read-only reporting view bound to SQLite table \"spaces\" in FL-055 · Coworking Desks & Meeting Room Credits. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "space_code",
-                    "type": "short_text",
-                    "label": "Space Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "space_name",
-                    "type": "short_text",
-                    "label": "Space Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "space_type",
-                    "type": "short_text",
-                    "label": "Space Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "floor_name",
-                    "type": "short_text",
-                    "label": "Floor Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "zone_name",
-                    "type": "short_text",
-                    "label": "Zone Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "grid_row",
-                    "type": "number",
-                    "label": "Grid Row",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "grid_col",
-                    "type": "number",
-                    "label": "Grid Col",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "capacity",
-                    "type": "number",
-                    "label": "Capacity",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "credits_per_slot",
-                    "type": "number",
-                    "label": "Credits Per Slot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "overage_rate_cents_override",
-                    "type": "number",
-                    "label": "Overage Rate (Cents) Override",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_cost_cents",
-                    "type": "number",
-                    "label": "Internal Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "amenities_json",
-                    "type": "long_text",
-                    "label": "Amenities Json",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Spaces",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:spaces",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Spaces by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:spaces",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Spaces",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:spaces",
-                                "titleField": "space_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "members",
-            "title": "Members",
-            "icon": "Building2",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"members\" in FL-055 · Coworking Desks & Meeting Room Credits.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Members",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-055-coworking-desks-credits-app",
-                    "table": "members",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "member_code": "member_code",
-                        "full_name": "full_name",
-                        "company_name": "company_name",
-                        "email": "email",
-                        "phone": "phone",
-                        "plan_id": "plan_id",
-                        "owner_user_id": "owner_user_id",
-                        "credit_cycle_ym": "credit_cycle_ym",
-                        "internal_staff_notes": "internal_staff_notes",
-                        "status": "status",
-                        "billing_email": "billing_email"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-055 · Coworking Desks & Meeting Room Credits application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Members",
-                    "description": "Read-only reporting view bound to SQLite table \"members\" in FL-055 · Coworking Desks & Meeting Room Credits. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "member_code",
-                    "type": "short_text",
-                    "label": "Member Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "full_name",
-                    "type": "short_text",
-                    "label": "Full Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "company_name",
-                    "type": "short_text",
-                    "label": "Company Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "email",
-                    "type": "email",
-                    "label": "Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "phone",
-                    "type": "phone",
-                    "label": "Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "plan_id",
-                    "type": "linked_record",
-                    "label": "Plan",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:plans",
-                        "displayFieldIds": [
-                            "plan_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "credit_cycle_ym",
-                    "type": "short_text",
-                    "label": "Credit Cycle Ym",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_staff_notes",
-                    "type": "long_text",
-                    "label": "Internal Staff Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "billing_email",
-                    "type": "email",
-                    "label": "Billing Email",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Members",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:members",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Members by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:members",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Members",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:members",
-                                "titleField": "full_name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "bookings",
-            "title": "Bookings",
-            "icon": "Building2",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"bookings\" in FL-055 · Coworking Desks & Meeting Room Credits.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Bookings",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-055-coworking-desks-credits-app",
-                    "table": "bookings",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "booking_ref": "booking_ref",
-                        "member_id": "member_id",
-                        "space_id": "space_id",
-                        "owner_user_id": "owner_user_id",
-                        "booking_date": "booking_date",
-                        "start_time": "start_time",
-                        "end_time": "end_time",
-                        "duration_minutes": "duration_minutes",
-                        "attendees_count": "attendees_count",
-                        "purpose": "purpose",
-                        "locked_credits_per_slot": "locked_credits_per_slot",
-                        "credits_required": "credits_required",
-                        "credits_charged": "credits_charged",
-                        "overage_credits": "overage_credits",
-                        "locked_overage_rate_cents": "locked_overage_rate_cents",
-                        "overage_subtotal_cents": "overage_subtotal_cents",
-                        "gst_cents": "gst_cents",
-                        "total_inc_gst_cents": "total_inc_gst_cents",
-                        "credits_refunded": "credits_refunded",
-                        "refund_processed": "refund_processed",
-                        "cancellation_policy_applied": "cancellation_policy_applied",
-                        "cancellation_reason": "cancellation_reason",
-                        "cancelled_at": "cancelled_at",
-                        "checked_in_at": "checked_in_at",
-                        "completed_at": "completed_at",
-                        "status": "status",
-                        "member_notes": "member_notes",
-                        "internal_staff_notes": "internal_staff_notes",
-                        "invoice_reference": "invoice_reference",
-                        "external_calendar_url": "external_calendar_url"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-055 · Coworking Desks & Meeting Room Credits application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Bookings",
-                    "description": "Read-only reporting view bound to SQLite table \"bookings\" in FL-055 · Coworking Desks & Meeting Room Credits. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "booking_ref",
-                    "type": "short_text",
-                    "label": "Booking Ref",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "member_id",
-                    "type": "linked_record",
-                    "label": "Member",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:members",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "space_id",
-                    "type": "linked_record",
-                    "label": "Space",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:spaces",
-                        "displayFieldIds": [
-                            "space_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "booking_date",
-                    "type": "date",
-                    "label": "Booking Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "start_time",
-                    "type": "time",
-                    "label": "Start Time",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "end_time",
-                    "type": "time",
-                    "label": "End Time",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "duration_minutes",
-                    "type": "number",
-                    "label": "Duration Minutes",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "attendees_count",
-                    "type": "number",
-                    "label": "Attendees Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "purpose",
-                    "type": "short_text",
-                    "label": "Purpose",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "locked_credits_per_slot",
-                    "type": "number",
-                    "label": "Locked Credits Per Slot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "credits_required",
-                    "type": "number",
-                    "label": "Credits Required",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "credits_charged",
-                    "type": "number",
-                    "label": "Credits Charged",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "overage_credits",
-                    "type": "number",
-                    "label": "Overage Credits",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "locked_overage_rate_cents",
-                    "type": "number",
-                    "label": "Locked Overage Rate (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "overage_subtotal_cents",
-                    "type": "number",
-                    "label": "Overage Subtotal (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "gst_cents",
-                    "type": "number",
-                    "label": "GST (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "total_inc_gst_cents",
-                    "type": "number",
-                    "label": "Total Inc GST (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "credits_refunded",
-                    "type": "number",
-                    "label": "Credits Refunded",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "refund_processed",
-                    "type": "number",
-                    "label": "Refund Processed",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancellation_policy_applied",
-                    "type": "short_text",
-                    "label": "Cancellation Policy Applied",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancellation_reason",
-                    "type": "long_text",
-                    "label": "Cancellation Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancelled_at",
-                    "type": "short_text",
-                    "label": "Cancelled At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "checked_in_at",
-                    "type": "short_text",
-                    "label": "Checked In At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "completed_at",
-                    "type": "short_text",
-                    "label": "Completed At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "member_notes",
-                    "type": "long_text",
-                    "label": "Member Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_staff_notes",
-                    "type": "long_text",
-                    "label": "Internal Staff Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "invoice_reference",
-                    "type": "short_text",
-                    "label": "Invoice Reference",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "external_calendar_url",
-                    "type": "url",
-                    "label": "External Calendar URL",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Bookings",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:bookings",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Bookings by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:bookings",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Bookings",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:bookings",
-                                "titleField": "booking_ref",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "credit-entries",
-            "title": "Credit Entries",
-            "icon": "Building2",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"credit_entries\" in FL-055 · Coworking Desks & Meeting Room Credits.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Credit Entries",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-055-coworking-desks-credits-app",
-                    "table": "credit_entries",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "member_id": "member_id",
-                        "booking_id": "booking_id",
-                        "owner_user_id": "owner_user_id",
-                        "cycle_ym": "cycle_ym",
-                        "entry_type": "entry_type",
-                        "credits_delta": "credits_delta",
-                        "balance_after": "balance_after",
-                        "idempotency_tag": "idempotency_tag",
-                        "reason": "reason"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-055 · Coworking Desks & Meeting Room Credits application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Credit Entries",
-                    "description": "Read-only reporting view bound to SQLite table \"credit_entries\" in FL-055 · Coworking Desks & Meeting Room Credits. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "member_id",
-                    "type": "linked_record",
-                    "label": "Member",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:members",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "booking_id",
-                    "type": "linked_record",
-                    "label": "Booking",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:bookings",
-                        "displayFieldIds": [
-                            "booking_ref",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cycle_ym",
-                    "type": "short_text",
-                    "label": "Cycle Ym",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "entry_type",
-                    "type": "short_text",
-                    "label": "Entry Type",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "credits_delta",
-                    "type": "number",
-                    "label": "Credits Delta",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "balance_after",
-                    "type": "number",
-                    "label": "Balance After",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "idempotency_tag",
-                    "type": "short_text",
-                    "label": "Idempotency Tag",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reason",
-                    "type": "long_text",
-                    "label": "Reason",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Credit Entries",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:credit-entries",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Credit Entries",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:credit-entries",
-                                "titleField": "cycle_ym",
-                                "limit": 10,
-                                "subtitleField": "entry_type"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "payments",
-            "title": "Payments",
-            "icon": "Building2",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-055 · Coworking Desks & Meeting Room Credits.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Payments",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-055-coworking-desks-credits-app",
-                    "table": "payments",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "booking_id": "booking_id",
-                        "member_id": "member_id",
-                        "owner_user_id": "owner_user_id",
-                        "payment_date": "payment_date",
-                        "amount_cents": "amount_cents",
-                        "method": "method",
-                        "reference_no": "reference_no",
-                        "notes": "notes",
-                        "status": "status",
-                        "void_reason": "void_reason"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-055 · Coworking Desks & Meeting Room Credits application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Payments",
-                    "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-055 · Coworking Desks & Meeting Room Credits. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "booking_id",
-                    "type": "linked_record",
-                    "label": "Booking",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:bookings",
-                        "displayFieldIds": [
-                            "booking_ref",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "member_id",
-                    "type": "linked_record",
-                    "label": "Member",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:members",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_date",
-                    "type": "date",
-                    "label": "Payment Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "method",
-                    "type": "short_text",
-                    "label": "Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reference_no",
-                    "type": "short_text",
-                    "label": "Reference No",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Payments by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payments",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:payments",
-                                "titleField": "reference_no",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-055-coworking-desks-credits-app",
-            "name": "FL-055 · Coworking Desks & Meeting Room Credits",
-            "description": "Manage coworking floors, hot desks, phone booths, and meeting rooms alongside membership plans and monthly credit allowances. Members preview remaining allowance before booking confirmation, reception can move bookings with atomic credit delta adjustments, and cancelling an eligible reservation twice refunds its credits strictly once.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-055-coworking-desks-credits-forms",
-            "name": "FL-055 · Coworking Desks & Meeting Room Credits Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-055 · Coworking Desks & Meeting Room Credits's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-055-coworking-desks-credits-app",
-                "linkedSoftnAppId": "@packApp:fl-055-coworking-desks-credits-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "plans",
-                    "displayName": "Plans",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "spaces",
-                    "displayName": "Spaces",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "members",
-                    "displayName": "Members",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "bookings",
-                    "displayName": "Bookings",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "credit-entries",
-                    "displayName": "Credit Entries",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "payments",
-                    "displayName": "Payments",
-                    "sortOrder": 5,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_plans",
-                    "kind": "chart",
-                    "name": "Total Plans",
-                    "spec": {
-                        "formId": "@pack:plans",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_plans",
-                    "kind": "chart",
-                    "name": "Plans by Status",
-                    "spec": {
-                        "formId": "@pack:plans",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_spaces",
-                    "kind": "chart",
-                    "name": "Total Spaces",
-                    "spec": {
-                        "formId": "@pack:spaces",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_spaces",
-                    "kind": "chart",
-                    "name": "Spaces by Status",
-                    "spec": {
-                        "formId": "@pack:spaces",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_members",
-                    "kind": "chart",
-                    "name": "Total Members",
-                    "spec": {
-                        "formId": "@pack:members",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_bookings",
-                    "kind": "chart",
-                    "name": "Total Bookings",
-                    "spec": {
-                        "formId": "@pack:bookings",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Plans",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:plans",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Plans by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:plans",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Spaces",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:spaces",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Spaces by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:spaces",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Members",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:members",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Bookings",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:bookings",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "plans",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "plans",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "spaces",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "spaces",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "members",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "members",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "bookings",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "bookings",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "credit-entries",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "credit-entries",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "plans",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "plans",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "spaces",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "spaces",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "members",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "members",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "bookings",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "bookings",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "credit-entries",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "credit-entries",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-055-coworking-desks-credits",
+    "name": "FL-055 · Coworking Desks & Meeting Room Credits (SoftN + Reports)",
+    "description": "Manage coworking floors, hot desks, phone booths, and meeting rooms alongside membership plans and monthly credit allowances. Members preview remaining allowance before booking confirmation, reception can move bookings with atomic credit delta adjustments, and cancelling an eligible reservation twice refunds its credits strictly once. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-055",
+      "FL-055",
+      "shared office",
+      "hot desk booking",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "plans",
+      "title": "Plans",
+      "icon": "Building2",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"plans\" in FL-055 · Coworking Desks & Meeting Room Credits.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Plans",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-055-coworking-desks-credits-app",
+          "table": "plans",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "plan_code": "plan_code",
+            "plan_name": "plan_name",
+            "desk_access_tier": "desk_access_tier",
+            "monthly_room_credits": "monthly_room_credits",
+            "unlimited_desks": "unlimited_desks",
+            "monthly_desk_days": "monthly_desk_days",
+            "monthly_fee_cents": "monthly_fee_cents",
+            "overage_credit_price_cents": "overage_credit_price_cents",
+            "internal_cost_cents": "internal_cost_cents",
+            "rollover_allowed": "rollover_allowed",
+            "description": "description",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-055 · Coworking Desks & Meeting Room Credits application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Plans",
+          "description": "Read-only reporting view bound to SQLite table \"plans\" in FL-055 · Coworking Desks & Meeting Room Credits. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "plan_code",
+          "type": "short_text",
+          "label": "Plan Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "plan_name",
+          "type": "short_text",
+          "label": "Plan Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "desk_access_tier",
+          "type": "short_text",
+          "label": "Desk Access Tier",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "monthly_room_credits",
+          "type": "number",
+          "label": "Monthly Room Credits",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unlimited_desks",
+          "type": "number",
+          "label": "Unlimited Desks",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "monthly_desk_days",
+          "type": "number",
+          "label": "Monthly Desk Days",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "monthly_fee_cents",
+          "type": "number",
+          "label": "Monthly Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "overage_credit_price_cents",
+          "type": "number",
+          "label": "Overage Credit Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_cost_cents",
+          "type": "number",
+          "label": "Internal Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rollover_allowed",
+          "type": "number",
+          "label": "Rollover Allowed",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "description",
+          "type": "long_text",
+          "label": "Description",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Plans",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:plans",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Plans by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:plans",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Plans",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:plans",
+                "titleField": "plan_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "spaces",
+      "title": "Spaces",
+      "icon": "Building2",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"spaces\" in FL-055 · Coworking Desks & Meeting Room Credits.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Spaces",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-055-coworking-desks-credits-app",
+          "table": "spaces",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "space_code": "space_code",
+            "space_name": "space_name",
+            "space_type": "space_type",
+            "floor_name": "floor_name",
+            "zone_name": "zone_name",
+            "grid_row": "grid_row",
+            "grid_col": "grid_col",
+            "capacity": "capacity",
+            "credits_per_slot": "credits_per_slot",
+            "overage_rate_cents_override": "overage_rate_cents_override",
+            "internal_cost_cents": "internal_cost_cents",
+            "amenities_json": "amenities_json",
+            "notes": "notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-055 · Coworking Desks & Meeting Room Credits application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Spaces",
+          "description": "Read-only reporting view bound to SQLite table \"spaces\" in FL-055 · Coworking Desks & Meeting Room Credits. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "space_code",
+          "type": "short_text",
+          "label": "Space Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "space_name",
+          "type": "short_text",
+          "label": "Space Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "space_type",
+          "type": "short_text",
+          "label": "Space Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "floor_name",
+          "type": "short_text",
+          "label": "Floor Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "zone_name",
+          "type": "short_text",
+          "label": "Zone Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "grid_row",
+          "type": "number",
+          "label": "Grid Row",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "grid_col",
+          "type": "number",
+          "label": "Grid Col",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "capacity",
+          "type": "number",
+          "label": "Capacity",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "credits_per_slot",
+          "type": "number",
+          "label": "Credits Per Slot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "overage_rate_cents_override",
+          "type": "number",
+          "label": "Overage Rate (Cents) Override",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_cost_cents",
+          "type": "number",
+          "label": "Internal Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "amenities_json",
+          "type": "long_text",
+          "label": "Amenities Json",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Spaces",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:spaces",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Spaces by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:spaces",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Spaces",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:spaces",
+                "titleField": "space_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "members",
+      "title": "Members",
+      "icon": "Building2",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"members\" in FL-055 · Coworking Desks & Meeting Room Credits.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Members",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-055-coworking-desks-credits-app",
+          "table": "members",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "member_code": "member_code",
+            "full_name": "full_name",
+            "company_name": "company_name",
+            "email": "email",
+            "phone": "phone",
+            "plan_id": "plan_id",
+            "owner_user_id": "owner_user_id",
+            "credit_cycle_ym": "credit_cycle_ym",
+            "internal_staff_notes": "internal_staff_notes",
+            "status": "status",
+            "billing_email": "billing_email"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-055 · Coworking Desks & Meeting Room Credits application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Members",
+          "description": "Read-only reporting view bound to SQLite table \"members\" in FL-055 · Coworking Desks & Meeting Room Credits. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "member_code",
+          "type": "short_text",
+          "label": "Member Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "full_name",
+          "type": "short_text",
+          "label": "Full Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "company_name",
+          "type": "short_text",
+          "label": "Company Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "email",
+          "type": "email",
+          "label": "Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "phone",
+          "type": "phone",
+          "label": "Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "plan_id",
+          "type": "linked_record",
+          "label": "Plan",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:plans",
+            "displayFieldIds": [
+              "plan_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "credit_cycle_ym",
+          "type": "short_text",
+          "label": "Credit Cycle Ym",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_staff_notes",
+          "type": "long_text",
+          "label": "Internal Staff Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "billing_email",
+          "type": "email",
+          "label": "Billing Email",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Members",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:members",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Members by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:members",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Members",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:members",
+                "titleField": "full_name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "bookings",
+      "title": "Bookings",
+      "icon": "Building2",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"bookings\" in FL-055 · Coworking Desks & Meeting Room Credits.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Bookings",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-055-coworking-desks-credits-app",
+          "table": "bookings",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "booking_ref": "booking_ref",
+            "member_id": "member_id",
+            "space_id": "space_id",
+            "owner_user_id": "owner_user_id",
+            "booking_date": "booking_date",
+            "start_time": "start_time",
+            "end_time": "end_time",
+            "duration_minutes": "duration_minutes",
+            "attendees_count": "attendees_count",
+            "purpose": "purpose",
+            "locked_credits_per_slot": "locked_credits_per_slot",
+            "credits_required": "credits_required",
+            "credits_charged": "credits_charged",
+            "overage_credits": "overage_credits",
+            "locked_overage_rate_cents": "locked_overage_rate_cents",
+            "overage_subtotal_cents": "overage_subtotal_cents",
+            "gst_cents": "gst_cents",
+            "total_inc_gst_cents": "total_inc_gst_cents",
+            "credits_refunded": "credits_refunded",
+            "refund_processed": "refund_processed",
+            "cancellation_policy_applied": "cancellation_policy_applied",
+            "cancellation_reason": "cancellation_reason",
+            "cancelled_at": "cancelled_at",
+            "checked_in_at": "checked_in_at",
+            "completed_at": "completed_at",
+            "status": "status",
+            "member_notes": "member_notes",
+            "internal_staff_notes": "internal_staff_notes",
+            "invoice_reference": "invoice_reference",
+            "external_calendar_url": "external_calendar_url"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-055 · Coworking Desks & Meeting Room Credits application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Bookings",
+          "description": "Read-only reporting view bound to SQLite table \"bookings\" in FL-055 · Coworking Desks & Meeting Room Credits. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "booking_ref",
+          "type": "short_text",
+          "label": "Booking Ref",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "member_id",
+          "type": "linked_record",
+          "label": "Member",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:members",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "space_id",
+          "type": "linked_record",
+          "label": "Space",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:spaces",
+            "displayFieldIds": [
+              "space_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "booking_date",
+          "type": "date",
+          "label": "Booking Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "start_time",
+          "type": "time",
+          "label": "Start Time",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_time",
+          "type": "time",
+          "label": "End Time",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "duration_minutes",
+          "type": "number",
+          "label": "Duration Minutes",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "attendees_count",
+          "type": "number",
+          "label": "Attendees Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "purpose",
+          "type": "short_text",
+          "label": "Purpose",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "locked_credits_per_slot",
+          "type": "number",
+          "label": "Locked Credits Per Slot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "credits_required",
+          "type": "number",
+          "label": "Credits Required",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "credits_charged",
+          "type": "number",
+          "label": "Credits Charged",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "overage_credits",
+          "type": "number",
+          "label": "Overage Credits",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "locked_overage_rate_cents",
+          "type": "number",
+          "label": "Locked Overage Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "overage_subtotal_cents",
+          "type": "number",
+          "label": "Overage Subtotal (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gst_cents",
+          "type": "number",
+          "label": "GST (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_inc_gst_cents",
+          "type": "number",
+          "label": "Total Inc GST (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "credits_refunded",
+          "type": "number",
+          "label": "Credits Refunded",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "refund_processed",
+          "type": "number",
+          "label": "Refund Processed",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancellation_policy_applied",
+          "type": "short_text",
+          "label": "Cancellation Policy Applied",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancellation_reason",
+          "type": "long_text",
+          "label": "Cancellation Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancelled_at",
+          "type": "short_text",
+          "label": "Cancelled At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "checked_in_at",
+          "type": "short_text",
+          "label": "Checked In At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "completed_at",
+          "type": "short_text",
+          "label": "Completed At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "member_notes",
+          "type": "long_text",
+          "label": "Member Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_staff_notes",
+          "type": "long_text",
+          "label": "Internal Staff Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "invoice_reference",
+          "type": "short_text",
+          "label": "Invoice Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "external_calendar_url",
+          "type": "url",
+          "label": "External Calendar URL",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Bookings",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:bookings",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Bookings by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:bookings",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Bookings",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:bookings",
+                "titleField": "booking_ref",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "credit-entries",
+      "title": "Credit Entries",
+      "icon": "Building2",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"credit_entries\" in FL-055 · Coworking Desks & Meeting Room Credits.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Credit Entries",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-055-coworking-desks-credits-app",
+          "table": "credit_entries",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "member_id": "member_id",
+            "booking_id": "booking_id",
+            "owner_user_id": "owner_user_id",
+            "cycle_ym": "cycle_ym",
+            "entry_type": "entry_type",
+            "credits_delta": "credits_delta",
+            "balance_after": "balance_after",
+            "idempotency_tag": "idempotency_tag",
+            "reason": "reason"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-055 · Coworking Desks & Meeting Room Credits application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Credit Entries",
+          "description": "Read-only reporting view bound to SQLite table \"credit_entries\" in FL-055 · Coworking Desks & Meeting Room Credits. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "member_id",
+          "type": "linked_record",
+          "label": "Member",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:members",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "booking_id",
+          "type": "linked_record",
+          "label": "Booking",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:bookings",
+            "displayFieldIds": [
+              "booking_ref",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cycle_ym",
+          "type": "short_text",
+          "label": "Cycle Ym",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "entry_type",
+          "type": "short_text",
+          "label": "Entry Type",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "credits_delta",
+          "type": "number",
+          "label": "Credits Delta",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "balance_after",
+          "type": "number",
+          "label": "Balance After",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "idempotency_tag",
+          "type": "short_text",
+          "label": "Idempotency Tag",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reason",
+          "type": "long_text",
+          "label": "Reason",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Credit Entries",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:credit-entries",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Credit Entries",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:credit-entries",
+                "titleField": "cycle_ym",
+                "limit": 10,
+                "subtitleField": "entry_type"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "payments",
+      "title": "Payments",
+      "icon": "Building2",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-055 · Coworking Desks & Meeting Room Credits.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Payments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-055-coworking-desks-credits-app",
+          "table": "payments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "booking_id": "booking_id",
+            "member_id": "member_id",
+            "owner_user_id": "owner_user_id",
+            "payment_date": "payment_date",
+            "amount_cents": "amount_cents",
+            "method": "method",
+            "reference_no": "reference_no",
+            "notes": "notes",
+            "status": "status",
+            "void_reason": "void_reason"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-055 · Coworking Desks & Meeting Room Credits application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Payments",
+          "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-055 · Coworking Desks & Meeting Room Credits. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "booking_id",
+          "type": "linked_record",
+          "label": "Booking",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:bookings",
+            "displayFieldIds": [
+              "booking_ref",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "member_id",
+          "type": "linked_record",
+          "label": "Member",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:members",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_date",
+          "type": "date",
+          "label": "Payment Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "method",
+          "type": "short_text",
+          "label": "Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reference_no",
+          "type": "short_text",
+          "label": "Reference No",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Payments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Payments by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Payments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:payments",
+                "titleField": "reference_no",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-055-coworking-desks-credits-app",
+      "name": "FL-055 · Coworking Desks & Meeting Room Credits",
+      "description": "Manage coworking floors, hot desks, phone booths, and meeting rooms alongside membership plans and monthly credit allowances. Members preview remaining allowance before booking confirmation, reception can move bookings with atomic credit delta adjustments, and cancelling an eligible reservation twice refunds its credits strictly once.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-055-coworking-desks-credits-forms",
+      "name": "FL-055 · Coworking Desks & Meeting Room Credits Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-055 · Coworking Desks & Meeting Room Credits's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-055-coworking-desks-credits-app",
+        "linkedSoftnAppId": "@packApp:fl-055-coworking-desks-credits-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "plans",
+          "displayName": "Plans",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "spaces",
+          "displayName": "Spaces",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "members",
+          "displayName": "Members",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "bookings",
+          "displayName": "Bookings",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "credit-entries",
+          "displayName": "Credit Entries",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "payments",
+          "displayName": "Payments",
+          "sortOrder": 5,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_plans",
+          "kind": "chart",
+          "name": "Total Plans",
+          "spec": {
+            "formId": "@pack:plans",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_plans",
+          "kind": "chart",
+          "name": "Plans by Status",
+          "spec": {
+            "formId": "@pack:plans",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_spaces",
+          "kind": "chart",
+          "name": "Total Spaces",
+          "spec": {
+            "formId": "@pack:spaces",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_spaces",
+          "kind": "chart",
+          "name": "Spaces by Status",
+          "spec": {
+            "formId": "@pack:spaces",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_members",
+          "kind": "chart",
+          "name": "Total Members",
+          "spec": {
+            "formId": "@pack:members",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_bookings",
+          "kind": "chart",
+          "name": "Total Bookings",
+          "spec": {
+            "formId": "@pack:bookings",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Plans",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:plans",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Plans by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:plans",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Spaces",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:spaces",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Spaces by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:spaces",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Members",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:members",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Bookings",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:bookings",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "plans",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "plans",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "spaces",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "spaces",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "members",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "members",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "bookings",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "bookings",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "credit-entries",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "credit-entries",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "plans",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "plans",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "spaces",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "spaces",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "members",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "members",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "bookings",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "bookings",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "credit-entries",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "credit-entries",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

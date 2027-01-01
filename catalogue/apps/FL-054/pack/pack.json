@@ -11,11 +11,11 @@
     "key cabinet",
     "key sign-out"
   ],
-  "version": "1.0.2",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-054-physical-key-register.softn",
-  "softnArchiveSha256": "47acf3365d9200a810d92b515c0a13f83ca0edba4be5ec3a3c9e49b1b530217b",
+  "softnArchiveSha256": "4a51209d2d2c510975065d9688d9383120b86f8cd422482190309e31437de167",
   "softnPackAppId": "fl-054-physical-key-register-app",
   "formsPackAppId": "fl-054-physical-key-register-forms",
   "priceCents": 0,

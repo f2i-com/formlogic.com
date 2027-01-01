@@ -1,1747 +1,1747 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-059-parking-permits-visitor-bookings",
-        "name": "FL-059 · Parking Space Permits & Visitor Bookings (SoftN + Reports)",
-        "description": "Building car park management with colour-coded level bay map, permanent resident permits, visitor bay time-window bookings with household quotas, reception plate lookup and daily arrivals list, and manual fee receipts. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-059",
-            "FL-059",
-            "car park management",
-            "guest parking",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "bays",
-            "title": "Bays",
-            "icon": "Car",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"bays\" in FL-059 · Parking Space Permits & Visitor Bookings.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Bays",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-059-parking-permits-visitor-bookings-app",
-                    "table": "bays",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "bay_code": "bay_code",
-                        "level_name": "level_name",
-                        "zone_label": "zone_label",
-                        "slot_order": "slot_order",
-                        "bay_type": "bay_type",
-                        "ev_charger": "ev_charger",
-                        "covered": "covered",
-                        "height_clearance_cm": "height_clearance_cm",
-                        "internal_maintenance_cost_cents": "internal_maintenance_cost_cents",
-                        "status": "status",
-                        "active_permit_id": "active_permit_id",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-059 · Parking Space Permits & Visitor Bookings application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Bays",
-                    "description": "Read-only reporting view bound to SQLite table \"bays\" in FL-059 · Parking Space Permits & Visitor Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bay_code",
-                    "type": "short_text",
-                    "label": "Bay Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "level_name",
-                    "type": "short_text",
-                    "label": "Level Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "zone_label",
-                    "type": "short_text",
-                    "label": "Zone Label",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "slot_order",
-                    "type": "number",
-                    "label": "Slot Order",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bay_type",
-                    "type": "short_text",
-                    "label": "Bay Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "ev_charger",
-                    "type": "number",
-                    "label": "Ev Charger",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "covered",
-                    "type": "number",
-                    "label": "Covered",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "height_clearance_cm",
-                    "type": "number",
-                    "label": "Height Clearance Cm",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_maintenance_cost_cents",
-                    "type": "number",
-                    "label": "Internal Maintenance Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "active_permit_id",
-                    "type": "short_text",
-                    "label": "Active Permit",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Bays",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:bays",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Bays by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:bays",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Bays",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:bays",
-                                "titleField": "bay_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "households",
-            "title": "Households",
-            "icon": "Car",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"households\" in FL-059 · Parking Space Permits & Visitor Bookings.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Households",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-059-parking-permits-visitor-bookings-app",
-                    "table": "households",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "unit_number": "unit_number",
-                        "resident_name": "resident_name",
-                        "contact_phone": "contact_phone",
-                        "email": "email",
-                        "owner_user_id": "owner_user_id",
-                        "external_ref_id": "external_ref_id",
-                        "internal_enforcement_notes": "internal_enforcement_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-059 · Parking Space Permits & Visitor Bookings application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Households",
-                    "description": "Read-only reporting view bound to SQLite table \"households\" in FL-059 · Parking Space Permits & Visitor Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_number",
-                    "type": "short_text",
-                    "label": "Unit Number",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "resident_name",
-                    "type": "short_text",
-                    "label": "Resident Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_phone",
-                    "type": "phone",
-                    "label": "Contact Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "email",
-                    "type": "email",
-                    "label": "Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "external_ref_id",
-                    "type": "short_text",
-                    "label": "External Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_enforcement_notes",
-                    "type": "long_text",
-                    "label": "Internal Enforcement Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Households",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:households",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Households by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:households",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Households",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:households",
-                                "titleField": "unit_number",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "vehicles",
-            "title": "Vehicles",
-            "icon": "Car",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"vehicles\" in FL-059 · Parking Space Permits & Visitor Bookings.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Vehicles",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-059-parking-permits-visitor-bookings-app",
-                    "table": "vehicles",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "household_id": "household_id",
-                        "rego": "rego",
-                        "state_code": "state_code",
-                        "make_model": "make_model",
-                        "colour": "colour",
-                        "photo_url": "photo_url",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-059 · Parking Space Permits & Visitor Bookings application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Vehicles",
-                    "description": "Read-only reporting view bound to SQLite table \"vehicles\" in FL-059 · Parking Space Permits & Visitor Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "household_id",
-                    "type": "linked_record",
-                    "label": "Household",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:households",
-                        "displayFieldIds": [
-                            "unit_number",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "rego",
-                    "type": "short_text",
-                    "label": "Rego",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "state_code",
-                    "type": "short_text",
-                    "label": "State Code",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "make_model",
-                    "type": "short_text",
-                    "label": "Make Model",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "colour",
-                    "type": "short_text",
-                    "label": "Colour",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "photo_url",
-                    "type": "url",
-                    "label": "Photo URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Vehicles",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:vehicles",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Vehicles by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:vehicles",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Vehicles",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:vehicles",
-                                "titleField": "state_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "permits",
-            "title": "Permits",
-            "icon": "Car",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"permits\" in FL-059 · Parking Space Permits & Visitor Bookings.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Permits",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-059-parking-permits-visitor-bookings-app",
-                    "table": "permits",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "permit_code": "permit_code",
-                        "bay_id": "bay_id",
-                        "household_id": "household_id",
-                        "vehicle_id": "vehicle_id",
-                        "owner_user_id": "owner_user_id",
-                        "valid_from": "valid_from",
-                        "valid_to": "valid_to",
-                        "monthly_fee_cents": "monthly_fee_cents",
-                        "permit_notes": "permit_notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "revoked_reason": "revoked_reason"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-059 · Parking Space Permits & Visitor Bookings application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Permits",
-                    "description": "Read-only reporting view bound to SQLite table \"permits\" in FL-059 · Parking Space Permits & Visitor Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "permit_code",
-                    "type": "short_text",
-                    "label": "Permit Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "bay_id",
-                    "type": "linked_record",
-                    "label": "Bay",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:bays",
-                        "displayFieldIds": [
-                            "bay_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "household_id",
-                    "type": "linked_record",
-                    "label": "Household",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:households",
-                        "displayFieldIds": [
-                            "unit_number",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "vehicle_id",
-                    "type": "linked_record",
-                    "label": "Vehicle",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:vehicles",
-                        "displayFieldIds": [
-                            "state_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "valid_from",
-                    "type": "short_text",
-                    "label": "Valid From",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "valid_to",
-                    "type": "short_text",
-                    "label": "Valid To",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "monthly_fee_cents",
-                    "type": "number",
-                    "label": "Monthly Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "permit_notes",
-                    "type": "long_text",
-                    "label": "Permit Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "revoked_reason",
-                    "type": "long_text",
-                    "label": "Revoked Reason",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Permits",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:permits",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Permits by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:permits",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Permits",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:permits",
-                                "titleField": "permit_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "reservations",
-            "title": "Reservations",
-            "icon": "Car",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"reservations\" in FL-059 · Parking Space Permits & Visitor Bookings.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Reservations",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-059-parking-permits-visitor-bookings-app",
-                    "table": "reservations",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "booking_code": "booking_code",
-                        "bay_id": "bay_id",
-                        "household_id": "household_id",
-                        "owner_user_id": "owner_user_id",
-                        "visitor_name": "visitor_name",
-                        "visitor_phone": "visitor_phone",
-                        "visitor_rego": "visitor_rego",
-                        "vehicle_make_model": "vehicle_make_model",
-                        "booking_date": "booking_date",
-                        "start_time": "start_time",
-                        "end_time": "end_time",
-                        "fee_cents": "fee_cents",
-                        "overstay_fee_cents": "overstay_fee_cents",
-                        "arrival_notes": "arrival_notes",
-                        "internal_tow_notes": "internal_tow_notes",
-                        "checked_in_at": "checked_in_at",
-                        "checked_out_at": "checked_out_at",
-                        "cancel_reason": "cancel_reason",
-                        "status": "status",
-                        "pass_reference": "pass_reference"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-059 · Parking Space Permits & Visitor Bookings application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Reservations",
-                    "description": "Read-only reporting view bound to SQLite table \"reservations\" in FL-059 · Parking Space Permits & Visitor Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "booking_code",
-                    "type": "short_text",
-                    "label": "Booking Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "bay_id",
-                    "type": "linked_record",
-                    "label": "Bay",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:bays",
-                        "displayFieldIds": [
-                            "bay_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "household_id",
-                    "type": "linked_record",
-                    "label": "Household",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:households",
-                        "displayFieldIds": [
-                            "unit_number",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "visitor_name",
-                    "type": "short_text",
-                    "label": "Visitor Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "visitor_phone",
-                    "type": "phone",
-                    "label": "Visitor Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "visitor_rego",
-                    "type": "short_text",
-                    "label": "Visitor Rego",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "vehicle_make_model",
-                    "type": "short_text",
-                    "label": "Vehicle Make Model",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "booking_date",
-                    "type": "date",
-                    "label": "Booking Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "start_time",
-                    "type": "time",
-                    "label": "Start Time",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "end_time",
-                    "type": "time",
-                    "label": "End Time",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "fee_cents",
-                    "type": "number",
-                    "label": "Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "overstay_fee_cents",
-                    "type": "number",
-                    "label": "Overstay Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "arrival_notes",
-                    "type": "long_text",
-                    "label": "Arrival Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_tow_notes",
-                    "type": "long_text",
-                    "label": "Internal Tow Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "checked_in_at",
-                    "type": "short_text",
-                    "label": "Checked In At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "checked_out_at",
-                    "type": "short_text",
-                    "label": "Checked Out At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancel_reason",
-                    "type": "long_text",
-                    "label": "Cancel Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pass_reference",
-                    "type": "short_text",
-                    "label": "Pass Reference",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Reservations",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:reservations",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Reservations by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:reservations",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Reservations",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:reservations",
-                                "titleField": "booking_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "payments",
-            "title": "Payments",
-            "icon": "Car",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-059 · Parking Space Permits & Visitor Bookings.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Payments",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-059-parking-permits-visitor-bookings-app",
-                    "table": "payments",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "receipt_number": "receipt_number",
-                        "household_id": "household_id",
-                        "reservation_id": "reservation_id",
-                        "permit_id": "permit_id",
-                        "payment_date": "payment_date",
-                        "amount_cents": "amount_cents",
-                        "method": "method",
-                        "reference": "reference",
-                        "notes": "notes",
-                        "status": "status",
-                        "void_reason": "void_reason"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-059 · Parking Space Permits & Visitor Bookings application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Payments",
-                    "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-059 · Parking Space Permits & Visitor Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "receipt_number",
-                    "type": "short_text",
-                    "label": "Receipt Number",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "household_id",
-                    "type": "linked_record",
-                    "label": "Household",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:households",
-                        "displayFieldIds": [
-                            "unit_number",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "reservation_id",
-                    "type": "linked_record",
-                    "label": "Reservation",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:reservations",
-                        "displayFieldIds": [
-                            "booking_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "permit_id",
-                    "type": "linked_record",
-                    "label": "Permit",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:permits",
-                        "displayFieldIds": [
-                            "permit_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "payment_date",
-                    "type": "date",
-                    "label": "Payment Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "method",
-                    "type": "short_text",
-                    "label": "Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reference",
-                    "type": "short_text",
-                    "label": "Reference",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Payments by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payments",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:payments",
-                                "titleField": "reference",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-059-parking-permits-visitor-bookings-app",
-            "name": "FL-059 · Parking Space Permits & Visitor Bookings",
-            "description": "Building car park management with colour-coded level bay map, permanent resident permits, visitor bay time-window bookings with household quotas, reception plate lookup and daily arrivals list, and manual fee receipts.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-059-parking-permits-visitor-bookings-forms",
-            "name": "FL-059 · Parking Space Permits & Visitor Bookings Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-059 · Parking Space Permits & Visitor Bookings's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-059-parking-permits-visitor-bookings-app",
-                "linkedSoftnAppId": "@packApp:fl-059-parking-permits-visitor-bookings-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "bays",
-                    "displayName": "Bays",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "households",
-                    "displayName": "Households",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "vehicles",
-                    "displayName": "Vehicles",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "permits",
-                    "displayName": "Permits",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "reservations",
-                    "displayName": "Reservations",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "payments",
-                    "displayName": "Payments",
-                    "sortOrder": 5,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_bays",
-                    "kind": "chart",
-                    "name": "Total Bays",
-                    "spec": {
-                        "formId": "@pack:bays",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_bays",
-                    "kind": "chart",
-                    "name": "Bays by Status",
-                    "spec": {
-                        "formId": "@pack:bays",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_households",
-                    "kind": "chart",
-                    "name": "Total Households",
-                    "spec": {
-                        "formId": "@pack:households",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_households",
-                    "kind": "chart",
-                    "name": "Households by Status",
-                    "spec": {
-                        "formId": "@pack:households",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_vehicles",
-                    "kind": "chart",
-                    "name": "Total Vehicles",
-                    "spec": {
-                        "formId": "@pack:vehicles",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_permits",
-                    "kind": "chart",
-                    "name": "Total Permits",
-                    "spec": {
-                        "formId": "@pack:permits",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Bays",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:bays",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Bays by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:bays",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Households",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:households",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Households by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:households",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Vehicles",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:vehicles",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Permits",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:permits",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "bays",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "bays",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "households",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "households",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "vehicles",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "vehicles",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "permits",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "permits",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "reservations",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "reservations",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "bays",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "bays",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "households",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "households",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "vehicles",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "vehicles",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "permits",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "permits",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "reservations",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "reservations",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-059-parking-permits-visitor-bookings",
+    "name": "FL-059 · Parking Space Permits & Visitor Bookings (SoftN + Reports)",
+    "description": "Building car park management with colour-coded level bay map, permanent resident permits, visitor bay time-window bookings with household quotas, reception plate lookup and daily arrivals list, and manual fee receipts. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-059",
+      "FL-059",
+      "car park management",
+      "guest parking",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "bays",
+      "title": "Bays",
+      "icon": "Car",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"bays\" in FL-059 · Parking Space Permits & Visitor Bookings.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Bays",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-059-parking-permits-visitor-bookings-app",
+          "table": "bays",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "bay_code": "bay_code",
+            "level_name": "level_name",
+            "zone_label": "zone_label",
+            "slot_order": "slot_order",
+            "bay_type": "bay_type",
+            "ev_charger": "ev_charger",
+            "covered": "covered",
+            "height_clearance_cm": "height_clearance_cm",
+            "internal_maintenance_cost_cents": "internal_maintenance_cost_cents",
+            "status": "status",
+            "active_permit_id": "active_permit_id",
+            "notes": "notes",
+            "internal_notes": "internal_notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-059 · Parking Space Permits & Visitor Bookings application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Bays",
+          "description": "Read-only reporting view bound to SQLite table \"bays\" in FL-059 · Parking Space Permits & Visitor Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bay_code",
+          "type": "short_text",
+          "label": "Bay Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "level_name",
+          "type": "short_text",
+          "label": "Level Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "zone_label",
+          "type": "short_text",
+          "label": "Zone Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "slot_order",
+          "type": "number",
+          "label": "Slot Order",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bay_type",
+          "type": "short_text",
+          "label": "Bay Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "ev_charger",
+          "type": "number",
+          "label": "Ev Charger",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "covered",
+          "type": "number",
+          "label": "Covered",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "height_clearance_cm",
+          "type": "number",
+          "label": "Height Clearance Cm",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_maintenance_cost_cents",
+          "type": "number",
+          "label": "Internal Maintenance Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "active_permit_id",
+          "type": "short_text",
+          "label": "Active Permit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Bays",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:bays",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Bays by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:bays",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Bays",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:bays",
+                "titleField": "bay_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "households",
+      "title": "Households",
+      "icon": "Car",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"households\" in FL-059 · Parking Space Permits & Visitor Bookings.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Households",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-059-parking-permits-visitor-bookings-app",
+          "table": "households",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "unit_number": "unit_number",
+            "resident_name": "resident_name",
+            "contact_phone": "contact_phone",
+            "email": "email",
+            "owner_user_id": "owner_user_id",
+            "external_ref_id": "external_ref_id",
+            "internal_enforcement_notes": "internal_enforcement_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-059 · Parking Space Permits & Visitor Bookings application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Households",
+          "description": "Read-only reporting view bound to SQLite table \"households\" in FL-059 · Parking Space Permits & Visitor Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_number",
+          "type": "short_text",
+          "label": "Unit Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "resident_name",
+          "type": "short_text",
+          "label": "Resident Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "contact_phone",
+          "type": "phone",
+          "label": "Contact Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "email",
+          "type": "email",
+          "label": "Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "external_ref_id",
+          "type": "short_text",
+          "label": "External Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_enforcement_notes",
+          "type": "long_text",
+          "label": "Internal Enforcement Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Households",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:households",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Households by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:households",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Households",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:households",
+                "titleField": "unit_number",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "vehicles",
+      "title": "Vehicles",
+      "icon": "Car",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"vehicles\" in FL-059 · Parking Space Permits & Visitor Bookings.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Vehicles",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-059-parking-permits-visitor-bookings-app",
+          "table": "vehicles",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "household_id": "household_id",
+            "rego": "rego",
+            "state_code": "state_code",
+            "make_model": "make_model",
+            "colour": "colour",
+            "photo_url": "photo_url",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-059 · Parking Space Permits & Visitor Bookings application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Vehicles",
+          "description": "Read-only reporting view bound to SQLite table \"vehicles\" in FL-059 · Parking Space Permits & Visitor Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "household_id",
+          "type": "linked_record",
+          "label": "Household",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:households",
+            "displayFieldIds": [
+              "unit_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "rego",
+          "type": "short_text",
+          "label": "Rego",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "state_code",
+          "type": "short_text",
+          "label": "State Code",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "make_model",
+          "type": "short_text",
+          "label": "Make Model",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "colour",
+          "type": "short_text",
+          "label": "Colour",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "photo_url",
+          "type": "url",
+          "label": "Photo URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Vehicles",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:vehicles",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Vehicles by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:vehicles",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Vehicles",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:vehicles",
+                "titleField": "state_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "permits",
+      "title": "Permits",
+      "icon": "Car",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"permits\" in FL-059 · Parking Space Permits & Visitor Bookings.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Permits",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-059-parking-permits-visitor-bookings-app",
+          "table": "permits",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "permit_code": "permit_code",
+            "bay_id": "bay_id",
+            "household_id": "household_id",
+            "vehicle_id": "vehicle_id",
+            "owner_user_id": "owner_user_id",
+            "valid_from": "valid_from",
+            "valid_to": "valid_to",
+            "monthly_fee_cents": "monthly_fee_cents",
+            "permit_notes": "permit_notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "revoked_reason": "revoked_reason"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-059 · Parking Space Permits & Visitor Bookings application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Permits",
+          "description": "Read-only reporting view bound to SQLite table \"permits\" in FL-059 · Parking Space Permits & Visitor Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "permit_code",
+          "type": "short_text",
+          "label": "Permit Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "bay_id",
+          "type": "linked_record",
+          "label": "Bay",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:bays",
+            "displayFieldIds": [
+              "bay_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "household_id",
+          "type": "linked_record",
+          "label": "Household",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:households",
+            "displayFieldIds": [
+              "unit_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "vehicle_id",
+          "type": "linked_record",
+          "label": "Vehicle",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:vehicles",
+            "displayFieldIds": [
+              "state_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "valid_from",
+          "type": "short_text",
+          "label": "Valid From",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "valid_to",
+          "type": "short_text",
+          "label": "Valid To",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "monthly_fee_cents",
+          "type": "number",
+          "label": "Monthly Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "permit_notes",
+          "type": "long_text",
+          "label": "Permit Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "revoked_reason",
+          "type": "long_text",
+          "label": "Revoked Reason",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Permits",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:permits",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Permits by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:permits",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Permits",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:permits",
+                "titleField": "permit_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "reservations",
+      "title": "Reservations",
+      "icon": "Car",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"reservations\" in FL-059 · Parking Space Permits & Visitor Bookings.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Reservations",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-059-parking-permits-visitor-bookings-app",
+          "table": "reservations",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "booking_code": "booking_code",
+            "bay_id": "bay_id",
+            "household_id": "household_id",
+            "owner_user_id": "owner_user_id",
+            "visitor_name": "visitor_name",
+            "visitor_phone": "visitor_phone",
+            "visitor_rego": "visitor_rego",
+            "vehicle_make_model": "vehicle_make_model",
+            "booking_date": "booking_date",
+            "start_time": "start_time",
+            "end_time": "end_time",
+            "fee_cents": "fee_cents",
+            "overstay_fee_cents": "overstay_fee_cents",
+            "arrival_notes": "arrival_notes",
+            "internal_tow_notes": "internal_tow_notes",
+            "checked_in_at": "checked_in_at",
+            "checked_out_at": "checked_out_at",
+            "cancel_reason": "cancel_reason",
+            "status": "status",
+            "pass_reference": "pass_reference"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-059 · Parking Space Permits & Visitor Bookings application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Reservations",
+          "description": "Read-only reporting view bound to SQLite table \"reservations\" in FL-059 · Parking Space Permits & Visitor Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "booking_code",
+          "type": "short_text",
+          "label": "Booking Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "bay_id",
+          "type": "linked_record",
+          "label": "Bay",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:bays",
+            "displayFieldIds": [
+              "bay_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "household_id",
+          "type": "linked_record",
+          "label": "Household",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:households",
+            "displayFieldIds": [
+              "unit_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "visitor_name",
+          "type": "short_text",
+          "label": "Visitor Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "visitor_phone",
+          "type": "phone",
+          "label": "Visitor Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "visitor_rego",
+          "type": "short_text",
+          "label": "Visitor Rego",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "vehicle_make_model",
+          "type": "short_text",
+          "label": "Vehicle Make Model",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "booking_date",
+          "type": "date",
+          "label": "Booking Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "start_time",
+          "type": "time",
+          "label": "Start Time",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_time",
+          "type": "time",
+          "label": "End Time",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "fee_cents",
+          "type": "number",
+          "label": "Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "overstay_fee_cents",
+          "type": "number",
+          "label": "Overstay Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "arrival_notes",
+          "type": "long_text",
+          "label": "Arrival Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_tow_notes",
+          "type": "long_text",
+          "label": "Internal Tow Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "checked_in_at",
+          "type": "short_text",
+          "label": "Checked In At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "checked_out_at",
+          "type": "short_text",
+          "label": "Checked Out At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancel_reason",
+          "type": "long_text",
+          "label": "Cancel Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pass_reference",
+          "type": "short_text",
+          "label": "Pass Reference",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Reservations",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:reservations",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Reservations by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:reservations",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Reservations",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:reservations",
+                "titleField": "booking_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "payments",
+      "title": "Payments",
+      "icon": "Car",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-059 · Parking Space Permits & Visitor Bookings.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Payments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-059-parking-permits-visitor-bookings-app",
+          "table": "payments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "receipt_number": "receipt_number",
+            "household_id": "household_id",
+            "reservation_id": "reservation_id",
+            "permit_id": "permit_id",
+            "payment_date": "payment_date",
+            "amount_cents": "amount_cents",
+            "method": "method",
+            "reference": "reference",
+            "notes": "notes",
+            "status": "status",
+            "void_reason": "void_reason"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-059 · Parking Space Permits & Visitor Bookings application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Payments",
+          "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-059 · Parking Space Permits & Visitor Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "receipt_number",
+          "type": "short_text",
+          "label": "Receipt Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "household_id",
+          "type": "linked_record",
+          "label": "Household",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:households",
+            "displayFieldIds": [
+              "unit_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "reservation_id",
+          "type": "linked_record",
+          "label": "Reservation",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:reservations",
+            "displayFieldIds": [
+              "booking_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "permit_id",
+          "type": "linked_record",
+          "label": "Permit",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:permits",
+            "displayFieldIds": [
+              "permit_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "payment_date",
+          "type": "date",
+          "label": "Payment Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "method",
+          "type": "short_text",
+          "label": "Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reference",
+          "type": "short_text",
+          "label": "Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Payments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Payments by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Payments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:payments",
+                "titleField": "reference",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-059-parking-permits-visitor-bookings-app",
+      "name": "FL-059 · Parking Space Permits & Visitor Bookings",
+      "description": "Building car park management with colour-coded level bay map, permanent resident permits, visitor bay time-window bookings with household quotas, reception plate lookup and daily arrivals list, and manual fee receipts.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-059-parking-permits-visitor-bookings-forms",
+      "name": "FL-059 · Parking Space Permits & Visitor Bookings Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-059 · Parking Space Permits & Visitor Bookings's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-059-parking-permits-visitor-bookings-app",
+        "linkedSoftnAppId": "@packApp:fl-059-parking-permits-visitor-bookings-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "bays",
+          "displayName": "Bays",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "households",
+          "displayName": "Households",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "vehicles",
+          "displayName": "Vehicles",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "permits",
+          "displayName": "Permits",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "reservations",
+          "displayName": "Reservations",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "payments",
+          "displayName": "Payments",
+          "sortOrder": 5,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_bays",
+          "kind": "chart",
+          "name": "Total Bays",
+          "spec": {
+            "formId": "@pack:bays",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_bays",
+          "kind": "chart",
+          "name": "Bays by Status",
+          "spec": {
+            "formId": "@pack:bays",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_households",
+          "kind": "chart",
+          "name": "Total Households",
+          "spec": {
+            "formId": "@pack:households",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_households",
+          "kind": "chart",
+          "name": "Households by Status",
+          "spec": {
+            "formId": "@pack:households",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_vehicles",
+          "kind": "chart",
+          "name": "Total Vehicles",
+          "spec": {
+            "formId": "@pack:vehicles",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_permits",
+          "kind": "chart",
+          "name": "Total Permits",
+          "spec": {
+            "formId": "@pack:permits",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Bays",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:bays",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Bays by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:bays",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Households",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:households",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Households by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:households",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Vehicles",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:vehicles",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Permits",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:permits",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "bays",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "bays",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "households",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "households",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "vehicles",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "vehicles",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "permits",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "permits",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "reservations",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "reservations",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "bays",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "bays",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "households",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "households",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "vehicles",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "vehicles",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "permits",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "permits",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "reservations",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "reservations",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

@@ -1,2649 +1,2649 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-138-dog-training-progress",
-        "name": "FL-138 · Dog Training Class Progress & Homework (SoftN + Reports)",
-        "description": "Dog training school class progress, weekly homework, and graduation manager featuring a visual Class Grid and Individual Progress Card, configurable class levels and exercise library, strict per-household privacy isolating practice notes and milestones across shared cohorts, trainer feedback and next-week exercise recommendations, graduation skill summaries, manual tuition payment recording, and formula-safe CSV exports. Includes the standalone SoftN v2 application plus 9 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-138",
-            "FL-138",
-            "puppy school",
-            "obedience classes",
-            "dog training",
-            "homework",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "class-levels",
-            "title": "Class Levels",
-            "icon": "Award",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"class_levels\" in FL-138 · Dog Training Class Progress & Homework.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Class Levels",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-138-dog-training-progress-app",
-                    "table": "class_levels",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "level_code": "level_code",
-                        "name": "name",
-                        "difficulty_tier": "difficulty_tier",
-                        "default_weeks": "default_weeks",
-                        "default_max_dogs": "default_max_dogs",
-                        "default_tuition_cents": "default_tuition_cents",
-                        "description": "description",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-138 · Dog Training Class Progress & Homework application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Class Levels",
-                    "description": "Read-only reporting view bound to SQLite table \"class_levels\" in FL-138 · Dog Training Class Progress & Homework. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "level_code",
-                    "type": "short_text",
-                    "label": "Level Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "difficulty_tier",
-                    "type": "short_text",
-                    "label": "Difficulty Tier",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "default_weeks",
-                    "type": "number",
-                    "label": "Default Weeks",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "default_max_dogs",
-                    "type": "number",
-                    "label": "Default Max Dogs",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "default_tuition_cents",
-                    "type": "number",
-                    "label": "Default Tuition (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "description",
-                    "type": "long_text",
-                    "label": "Description",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Class Levels",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:class-levels",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Class Levels by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:class-levels",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Class Levels",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:class-levels",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "exercises",
-            "title": "Exercises",
-            "icon": "Award",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"exercises\" in FL-138 · Dog Training Class Progress & Homework.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Exercises",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-138-dog-training-progress-app",
-                    "table": "exercises",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "exercise_code": "exercise_code",
-                        "class_level_id": "class_level_id",
-                        "title": "title",
-                        "category": "category",
-                        "difficulty_tier": "difficulty_tier",
-                        "cue_word": "cue_word",
-                        "target_quantity": "target_quantity",
-                        "target_unit": "target_unit",
-                        "trainer_instructions": "trainer_instructions",
-                        "homework_prompt": "homework_prompt",
-                        "video_guide_url": "video_guide_url",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-138 · Dog Training Class Progress & Homework application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Exercises",
-                    "description": "Read-only reporting view bound to SQLite table \"exercises\" in FL-138 · Dog Training Class Progress & Homework. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "exercise_code",
-                    "type": "short_text",
-                    "label": "Exercise Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "class_level_id",
-                    "type": "linked_record",
-                    "label": "Class Level",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:class-levels",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "category",
-                    "type": "short_text",
-                    "label": "Category",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "difficulty_tier",
-                    "type": "short_text",
-                    "label": "Difficulty Tier",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cue_word",
-                    "type": "short_text",
-                    "label": "Cue Word",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "target_quantity",
-                    "type": "number",
-                    "label": "Target Quantity",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "target_unit",
-                    "type": "short_text",
-                    "label": "Target Unit",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "trainer_instructions",
-                    "type": "short_text",
-                    "label": "Trainer Instructions",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "homework_prompt",
-                    "type": "short_text",
-                    "label": "Homework Prompt",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "video_guide_url",
-                    "type": "url",
-                    "label": "Video Guide URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Exercises",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:exercises",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Exercises by Category",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:exercises",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Exercises",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:exercises",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "households",
-            "title": "Households",
-            "icon": "Award",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"households\" in FL-138 · Dog Training Class Progress & Homework.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Households",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-138-dog-training-progress-app",
-                    "table": "households",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "household_code": "household_code",
-                        "household_name": "household_name",
-                        "primary_handler_name": "primary_handler_name",
-                        "suburb": "suburb",
-                        "owner_user_id": "owner_user_id",
-                        "contact_email": "contact_email",
-                        "contact_phone": "contact_phone",
-                        "emergency_contact": "emergency_contact",
-                        "internal_trainer_notes": "internal_trainer_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-138 · Dog Training Class Progress & Homework application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Households",
-                    "description": "Read-only reporting view bound to SQLite table \"households\" in FL-138 · Dog Training Class Progress & Homework. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "household_code",
-                    "type": "short_text",
-                    "label": "Household Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "household_name",
-                    "type": "short_text",
-                    "label": "Household Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "primary_handler_name",
-                    "type": "short_text",
-                    "label": "Primary Handler Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "suburb",
-                    "type": "short_text",
-                    "label": "Suburb",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_email",
-                    "type": "email",
-                    "label": "Contact Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_phone",
-                    "type": "phone",
-                    "label": "Contact Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "emergency_contact",
-                    "type": "short_text",
-                    "label": "Emergency Contact",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_trainer_notes",
-                    "type": "long_text",
-                    "label": "Internal Trainer Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Households",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:households",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Households by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:households",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Households",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:households",
-                                "titleField": "household_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "dogs",
-            "title": "Dogs",
-            "icon": "Award",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"dogs\" in FL-138 · Dog Training Class Progress & Homework.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Dogs",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-138-dog-training-progress-app",
-                    "table": "dogs",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "dog_code": "dog_code",
-                        "household_id": "household_id",
-                        "owner_user_id": "owner_user_id",
-                        "name": "name",
-                        "breed": "breed",
-                        "age_months": "age_months",
-                        "weight_tenths": "weight_tenths",
-                        "vaccination_status": "vaccination_status",
-                        "vaccination_expiry": "vaccination_expiry",
-                        "training_goals": "training_goals",
-                        "behaviour_notes": "behaviour_notes",
-                        "profile_url": "profile_url",
-                        "internal_trainer_notes": "internal_trainer_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-138 · Dog Training Class Progress & Homework application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Dogs",
-                    "description": "Read-only reporting view bound to SQLite table \"dogs\" in FL-138 · Dog Training Class Progress & Homework. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "dog_code",
-                    "type": "short_text",
-                    "label": "Dog Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "household_id",
-                    "type": "linked_record",
-                    "label": "Household",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:households",
-                        "displayFieldIds": [
-                            "household_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "breed",
-                    "type": "short_text",
-                    "label": "Breed",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "age_months",
-                    "type": "number",
-                    "label": "Age Months",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "weight_tenths",
-                    "type": "number",
-                    "label": "Weight Tenths",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "vaccination_status",
-                    "type": "short_text",
-                    "label": "Vaccination Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "vaccination_expiry",
-                    "type": "date",
-                    "label": "Vaccination Expiry",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "training_goals",
-                    "type": "short_text",
-                    "label": "Training Goals",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "behaviour_notes",
-                    "type": "long_text",
-                    "label": "Behaviour Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "profile_url",
-                    "type": "url",
-                    "label": "Profile URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_trainer_notes",
-                    "type": "long_text",
-                    "label": "Internal Trainer Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Dogs",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:dogs",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Dogs by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:dogs",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Dogs",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:dogs",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "cohorts",
-            "title": "Cohorts",
-            "icon": "Award",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"cohorts\" in FL-138 · Dog Training Class Progress & Homework.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Cohorts",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-138-dog-training-progress-app",
-                    "table": "cohorts",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "cohort_code": "cohort_code",
-                        "title": "title",
-                        "class_level_id": "class_level_id",
-                        "lead_trainer_name": "lead_trainer_name",
-                        "venue_name": "venue_name",
-                        "day_of_week": "day_of_week",
-                        "start_time": "start_time",
-                        "start_date": "start_date",
-                        "end_date": "end_date",
-                        "max_dogs": "max_dogs",
-                        "tuition_fee_cents": "tuition_fee_cents",
-                        "internal_cost_cents": "internal_cost_cents",
-                        "internal_trainer_notes": "internal_trainer_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-138 · Dog Training Class Progress & Homework application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Cohorts",
-                    "description": "Read-only reporting view bound to SQLite table \"cohorts\" in FL-138 · Dog Training Class Progress & Homework. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cohort_code",
-                    "type": "short_text",
-                    "label": "Cohort Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "class_level_id",
-                    "type": "linked_record",
-                    "label": "Class Level",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:class-levels",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "lead_trainer_name",
-                    "type": "short_text",
-                    "label": "Lead Trainer Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "venue_name",
-                    "type": "short_text",
-                    "label": "Venue Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "day_of_week",
-                    "type": "short_text",
-                    "label": "Day Of Week",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "start_time",
-                    "type": "time",
-                    "label": "Start Time",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "start_date",
-                    "type": "date",
-                    "label": "Start Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "end_date",
-                    "type": "date",
-                    "label": "End Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "max_dogs",
-                    "type": "number",
-                    "label": "Max Dogs",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "tuition_fee_cents",
-                    "type": "number",
-                    "label": "Tuition Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_cost_cents",
-                    "type": "number",
-                    "label": "Internal Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_trainer_notes",
-                    "type": "long_text",
-                    "label": "Internal Trainer Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Cohorts",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:cohorts",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Cohorts by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:cohorts",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Cohorts",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:cohorts",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "sessions",
-            "title": "Sessions",
-            "icon": "Award",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"sessions\" in FL-138 · Dog Training Class Progress & Homework.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Sessions",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-138-dog-training-progress-app",
-                    "table": "sessions",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "session_code": "session_code",
-                        "cohort_id": "cohort_id",
-                        "week_number": "week_number",
-                        "session_date": "session_date",
-                        "title": "title",
-                        "lesson_focus": "lesson_focus",
-                        "homework_brief": "homework_brief",
-                        "assigned_exercise_ids_json": "assigned_exercise_ids_json",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-138 · Dog Training Class Progress & Homework application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Sessions",
-                    "description": "Read-only reporting view bound to SQLite table \"sessions\" in FL-138 · Dog Training Class Progress & Homework. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "session_code",
-                    "type": "short_text",
-                    "label": "Session Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "cohort_id",
-                    "type": "linked_record",
-                    "label": "Cohort",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:cohorts",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "week_number",
-                    "type": "number",
-                    "label": "Week Number",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "session_date",
-                    "type": "date",
-                    "label": "Session Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "lesson_focus",
-                    "type": "short_text",
-                    "label": "Lesson Focus",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "homework_brief",
-                    "type": "short_text",
-                    "label": "Homework Brief",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "assigned_exercise_ids_json",
-                    "type": "long_text",
-                    "label": "Assigned Exercise Ids Json",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Sessions",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:sessions",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Sessions by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:sessions",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Sessions",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:sessions",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "enrolments",
-            "title": "Enrolments",
-            "icon": "Award",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"enrolments\" in FL-138 · Dog Training Class Progress & Homework.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Enrolments",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-138-dog-training-progress-app",
-                    "table": "enrolments",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "enrolment_code": "enrolment_code",
-                        "cohort_id": "cohort_id",
-                        "dog_id": "dog_id",
-                        "household_id": "household_id",
-                        "owner_user_id": "owner_user_id",
-                        "enrol_date": "enrol_date",
-                        "status": "status",
-                        "graduation_date": "graduation_date",
-                        "graduation_summary": "graduation_summary",
-                        "certificate_code": "certificate_code",
-                        "recommended_next_exercise_ids_json": "recommended_next_exercise_ids_json",
-                        "trainer_next_week_notes": "trainer_next_week_notes",
-                        "tuition_fee_cents": "tuition_fee_cents",
-                        "paid_cents": "paid_cents",
-                        "payment_status": "payment_status",
-                        "paid_date": "paid_date",
-                        "payment_method": "payment_method",
-                        "payment_ref": "payment_ref",
-                        "internal_trainer_notes": "internal_trainer_notes",
-                        "last_practice_date": "last_practice_date",
-                        "mastered_skills_count": "mastered_skills_count"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-138 · Dog Training Class Progress & Homework application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Enrolments",
-                    "description": "Read-only reporting view bound to SQLite table \"enrolments\" in FL-138 · Dog Training Class Progress & Homework. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "enrolment_code",
-                    "type": "short_text",
-                    "label": "Enrolment Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "cohort_id",
-                    "type": "linked_record",
-                    "label": "Cohort",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:cohorts",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "dog_id",
-                    "type": "linked_record",
-                    "label": "Dog",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:dogs",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "household_id",
-                    "type": "linked_record",
-                    "label": "Household",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:households",
-                        "displayFieldIds": [
-                            "household_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "enrol_date",
-                    "type": "date",
-                    "label": "Enrol Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "graduation_date",
-                    "type": "date",
-                    "label": "Graduation Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "graduation_summary",
-                    "type": "long_text",
-                    "label": "Graduation Summary",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "certificate_code",
-                    "type": "short_text",
-                    "label": "Certificate Code",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recommended_next_exercise_ids_json",
-                    "type": "long_text",
-                    "label": "Recommended Next Exercise Ids Json",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "trainer_next_week_notes",
-                    "type": "long_text",
-                    "label": "Trainer Next Week Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "tuition_fee_cents",
-                    "type": "number",
-                    "label": "Tuition Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_cents",
-                    "type": "number",
-                    "label": "Paid (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_status",
-                    "type": "short_text",
-                    "label": "Payment Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_date",
-                    "type": "date",
-                    "label": "Paid Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_method",
-                    "type": "short_text",
-                    "label": "Payment Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_ref",
-                    "type": "short_text",
-                    "label": "Payment Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_trainer_notes",
-                    "type": "long_text",
-                    "label": "Internal Trainer Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "last_practice_date",
-                    "type": "date",
-                    "label": "Last Practice Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "mastered_skills_count",
-                    "type": "number",
-                    "label": "Mastered Skills Count",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Enrolments",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:enrolments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Enrolments by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:enrolments",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Enrolments",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:enrolments",
-                                "titleField": "enrolment_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "practice",
-            "title": "Practice",
-            "icon": "Award",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"practice\" in FL-138 · Dog Training Class Progress & Homework.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Practice",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-138-dog-training-progress-app",
-                    "table": "practice",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "practice_code": "practice_code",
-                        "enrolment_id": "enrolment_id",
-                        "cohort_id": "cohort_id",
-                        "session_id": "session_id",
-                        "exercise_id": "exercise_id",
-                        "dog_id": "dog_id",
-                        "household_id": "household_id",
-                        "owner_user_id": "owner_user_id",
-                        "practice_date": "practice_date",
-                        "duration_minutes": "duration_minutes",
-                        "repetitions": "repetitions",
-                        "practice_unit": "practice_unit",
-                        "distraction_level": "distraction_level",
-                        "success_rating": "success_rating",
-                        "household_notes": "household_notes",
-                        "video_clip_url": "video_clip_url",
-                        "trainer_reply": "trainer_reply",
-                        "recommended_next_exercise_id": "recommended_next_exercise_id",
-                        "status": "status",
-                        "void_reason": "void_reason",
-                        "recorded_by": "recorded_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-138 · Dog Training Class Progress & Homework application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Practice",
-                    "description": "Read-only reporting view bound to SQLite table \"practice\" in FL-138 · Dog Training Class Progress & Homework. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "practice_code",
-                    "type": "short_text",
-                    "label": "Practice Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "enrolment_id",
-                    "type": "linked_record",
-                    "label": "Enrolment",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:enrolments",
-                        "displayFieldIds": [
-                            "enrolment_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "cohort_id",
-                    "type": "linked_record",
-                    "label": "Cohort",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:cohorts",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "session_id",
-                    "type": "linked_record",
-                    "label": "Session",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:sessions",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "exercise_id",
-                    "type": "linked_record",
-                    "label": "Exercise",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:exercises",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "dog_id",
-                    "type": "linked_record",
-                    "label": "Dog",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:dogs",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "household_id",
-                    "type": "linked_record",
-                    "label": "Household",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:households",
-                        "displayFieldIds": [
-                            "household_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "practice_date",
-                    "type": "date",
-                    "label": "Practice Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "duration_minutes",
-                    "type": "number",
-                    "label": "Duration Minutes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "repetitions",
-                    "type": "number",
-                    "label": "Repetitions",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "practice_unit",
-                    "type": "short_text",
-                    "label": "Practice Unit",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "distraction_level",
-                    "type": "short_text",
-                    "label": "Distraction Level",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "success_rating",
-                    "type": "short_text",
-                    "label": "Success Rating",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "household_notes",
-                    "type": "long_text",
-                    "label": "Household Notes",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "video_clip_url",
-                    "type": "url",
-                    "label": "Video Clip URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "trainer_reply",
-                    "type": "short_text",
-                    "label": "Trainer Reply",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recommended_next_exercise_id",
-                    "type": "short_text",
-                    "label": "Recommended Next Exercise",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Practice",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:practice",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Practice by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:practice",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Practice",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:practice",
-                                "titleField": "practice_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "milestones",
-            "title": "Milestones",
-            "icon": "Award",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"milestones\" in FL-138 · Dog Training Class Progress & Homework.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Milestones",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-138-dog-training-progress-app",
-                    "table": "milestones",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "milestone_code": "milestone_code",
-                        "enrolment_id": "enrolment_id",
-                        "cohort_id": "cohort_id",
-                        "session_id": "session_id",
-                        "exercise_id": "exercise_id",
-                        "dog_id": "dog_id",
-                        "household_id": "household_id",
-                        "owner_user_id": "owner_user_id",
-                        "assessed_date": "assessed_date",
-                        "attendance_status": "attendance_status",
-                        "competency_stage": "competency_stage",
-                        "trainer_notes": "trainer_notes",
-                        "recommended_next_exercise_id": "recommended_next_exercise_id",
-                        "status": "status",
-                        "void_reason": "void_reason",
-                        "recorded_by": "recorded_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-138 · Dog Training Class Progress & Homework application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Milestones",
-                    "description": "Read-only reporting view bound to SQLite table \"milestones\" in FL-138 · Dog Training Class Progress & Homework. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "milestone_code",
-                    "type": "short_text",
-                    "label": "Milestone Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "enrolment_id",
-                    "type": "linked_record",
-                    "label": "Enrolment",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:enrolments",
-                        "displayFieldIds": [
-                            "enrolment_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "cohort_id",
-                    "type": "linked_record",
-                    "label": "Cohort",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:cohorts",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "session_id",
-                    "type": "linked_record",
-                    "label": "Session",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:sessions",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "exercise_id",
-                    "type": "linked_record",
-                    "label": "Exercise",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:exercises",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "dog_id",
-                    "type": "linked_record",
-                    "label": "Dog",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:dogs",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "household_id",
-                    "type": "linked_record",
-                    "label": "Household",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:households",
-                        "displayFieldIds": [
-                            "household_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "assessed_date",
-                    "type": "date",
-                    "label": "Assessed Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "attendance_status",
-                    "type": "short_text",
-                    "label": "Attendance Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "competency_stage",
-                    "type": "short_text",
-                    "label": "Competency Stage",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "trainer_notes",
-                    "type": "long_text",
-                    "label": "Trainer Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recommended_next_exercise_id",
-                    "type": "short_text",
-                    "label": "Recommended Next Exercise",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Milestones",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:milestones",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Milestones by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:milestones",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Milestones",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:milestones",
-                                "titleField": "milestone_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-138-dog-training-progress-app",
-            "name": "FL-138 · Dog Training Class Progress & Homework",
-            "description": "Dog training school class progress, weekly homework, and graduation manager featuring a visual Class Grid and Individual Progress Card, configurable class levels and exercise library, strict per-household privacy isolating practice notes and milestones across shared cohorts, trainer feedback and next-week exercise recommendations, graduation skill summaries, manual tuition payment recording, and formula-safe CSV exports.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-138-dog-training-progress-forms",
-            "name": "FL-138 · Dog Training Class Progress & Homework Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-138 · Dog Training Class Progress & Homework's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-138-dog-training-progress-app",
-                "linkedSoftnAppId": "@packApp:fl-138-dog-training-progress-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "class-levels",
-                    "displayName": "Class Levels",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "exercises",
-                    "displayName": "Exercises",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "households",
-                    "displayName": "Households",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "dogs",
-                    "displayName": "Dogs",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "cohorts",
-                    "displayName": "Cohorts",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "sessions",
-                    "displayName": "Sessions",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "enrolments",
-                    "displayName": "Enrolments",
-                    "sortOrder": 6,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "practice",
-                    "displayName": "Practice",
-                    "sortOrder": 7,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "milestones",
-                    "displayName": "Milestones",
-                    "sortOrder": 8,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_class_levels",
-                    "kind": "chart",
-                    "name": "Total Class Levels",
-                    "spec": {
-                        "formId": "@pack:class-levels",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_class_levels",
-                    "kind": "chart",
-                    "name": "Class Levels by Status",
-                    "spec": {
-                        "formId": "@pack:class-levels",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_exercises",
-                    "kind": "chart",
-                    "name": "Total Exercises",
-                    "spec": {
-                        "formId": "@pack:exercises",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_exercises",
-                    "kind": "chart",
-                    "name": "Exercises by Category",
-                    "spec": {
-                        "formId": "@pack:exercises",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "category",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_households",
-                    "kind": "chart",
-                    "name": "Total Households",
-                    "spec": {
-                        "formId": "@pack:households",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_dogs",
-                    "kind": "chart",
-                    "name": "Total Dogs",
-                    "spec": {
-                        "formId": "@pack:dogs",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Class Levels",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:class-levels",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Class Levels by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:class-levels",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Exercises",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:exercises",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Exercises by Category",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:exercises",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Households",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:households",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Dogs",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:dogs",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "class-levels",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "class-levels",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "exercises",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "exercises",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "households",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "households",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "dogs",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "dogs",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "cohorts",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "cohorts",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "sessions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "sessions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "enrolments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "enrolments",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "practice",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "practice",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "milestones",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "milestones",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "class-levels",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "class-levels",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "exercises",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "exercises",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "households",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "households",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "dogs",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "dogs",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "cohorts",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "cohorts",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "sessions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "sessions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "enrolments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "enrolments",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "practice",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "practice",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "milestones",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "milestones",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-138-dog-training-progress",
+    "name": "FL-138 · Dog Training Class Progress & Homework (SoftN + Reports)",
+    "description": "Dog training school class progress, weekly homework, and graduation manager featuring a visual Class Grid and Individual Progress Card, configurable class levels and exercise library, strict per-household privacy isolating practice notes and milestones across shared cohorts, trainer feedback and next-week exercise recommendations, graduation skill summaries, manual tuition payment recording, and formula-safe CSV exports. Includes the standalone SoftN v2 application plus 9 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-138",
+      "FL-138",
+      "puppy school",
+      "obedience classes",
+      "dog training",
+      "homework",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "class-levels",
+      "title": "Class Levels",
+      "icon": "Award",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"class_levels\" in FL-138 · Dog Training Class Progress & Homework.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Class Levels",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-138-dog-training-progress-app",
+          "table": "class_levels",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "level_code": "level_code",
+            "name": "name",
+            "difficulty_tier": "difficulty_tier",
+            "default_weeks": "default_weeks",
+            "default_max_dogs": "default_max_dogs",
+            "default_tuition_cents": "default_tuition_cents",
+            "description": "description",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-138 · Dog Training Class Progress & Homework application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Class Levels",
+          "description": "Read-only reporting view bound to SQLite table \"class_levels\" in FL-138 · Dog Training Class Progress & Homework. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "level_code",
+          "type": "short_text",
+          "label": "Level Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "difficulty_tier",
+          "type": "short_text",
+          "label": "Difficulty Tier",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "default_weeks",
+          "type": "number",
+          "label": "Default Weeks",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "default_max_dogs",
+          "type": "number",
+          "label": "Default Max Dogs",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "default_tuition_cents",
+          "type": "number",
+          "label": "Default Tuition (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "description",
+          "type": "long_text",
+          "label": "Description",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Class Levels",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:class-levels",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Class Levels by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:class-levels",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Class Levels",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:class-levels",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "exercises",
+      "title": "Exercises",
+      "icon": "Award",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"exercises\" in FL-138 · Dog Training Class Progress & Homework.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Exercises",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-138-dog-training-progress-app",
+          "table": "exercises",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "exercise_code": "exercise_code",
+            "class_level_id": "class_level_id",
+            "title": "title",
+            "category": "category",
+            "difficulty_tier": "difficulty_tier",
+            "cue_word": "cue_word",
+            "target_quantity": "target_quantity",
+            "target_unit": "target_unit",
+            "trainer_instructions": "trainer_instructions",
+            "homework_prompt": "homework_prompt",
+            "video_guide_url": "video_guide_url",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-138 · Dog Training Class Progress & Homework application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Exercises",
+          "description": "Read-only reporting view bound to SQLite table \"exercises\" in FL-138 · Dog Training Class Progress & Homework. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "exercise_code",
+          "type": "short_text",
+          "label": "Exercise Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "class_level_id",
+          "type": "linked_record",
+          "label": "Class Level",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:class-levels",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "difficulty_tier",
+          "type": "short_text",
+          "label": "Difficulty Tier",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cue_word",
+          "type": "short_text",
+          "label": "Cue Word",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "target_quantity",
+          "type": "number",
+          "label": "Target Quantity",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "target_unit",
+          "type": "short_text",
+          "label": "Target Unit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "trainer_instructions",
+          "type": "short_text",
+          "label": "Trainer Instructions",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "homework_prompt",
+          "type": "short_text",
+          "label": "Homework Prompt",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "video_guide_url",
+          "type": "url",
+          "label": "Video Guide URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Exercises",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:exercises",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Exercises by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:exercises",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Exercises",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:exercises",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "households",
+      "title": "Households",
+      "icon": "Award",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"households\" in FL-138 · Dog Training Class Progress & Homework.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Households",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-138-dog-training-progress-app",
+          "table": "households",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "household_code": "household_code",
+            "household_name": "household_name",
+            "primary_handler_name": "primary_handler_name",
+            "suburb": "suburb",
+            "owner_user_id": "owner_user_id",
+            "contact_email": "contact_email",
+            "contact_phone": "contact_phone",
+            "emergency_contact": "emergency_contact",
+            "internal_trainer_notes": "internal_trainer_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-138 · Dog Training Class Progress & Homework application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Households",
+          "description": "Read-only reporting view bound to SQLite table \"households\" in FL-138 · Dog Training Class Progress & Homework. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "household_code",
+          "type": "short_text",
+          "label": "Household Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "household_name",
+          "type": "short_text",
+          "label": "Household Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "primary_handler_name",
+          "type": "short_text",
+          "label": "Primary Handler Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "suburb",
+          "type": "short_text",
+          "label": "Suburb",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_email",
+          "type": "email",
+          "label": "Contact Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_phone",
+          "type": "phone",
+          "label": "Contact Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "emergency_contact",
+          "type": "short_text",
+          "label": "Emergency Contact",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_trainer_notes",
+          "type": "long_text",
+          "label": "Internal Trainer Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Households",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:households",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Households by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:households",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Households",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:households",
+                "titleField": "household_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "dogs",
+      "title": "Dogs",
+      "icon": "Award",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"dogs\" in FL-138 · Dog Training Class Progress & Homework.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Dogs",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-138-dog-training-progress-app",
+          "table": "dogs",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "dog_code": "dog_code",
+            "household_id": "household_id",
+            "owner_user_id": "owner_user_id",
+            "name": "name",
+            "breed": "breed",
+            "age_months": "age_months",
+            "weight_tenths": "weight_tenths",
+            "vaccination_status": "vaccination_status",
+            "vaccination_expiry": "vaccination_expiry",
+            "training_goals": "training_goals",
+            "behaviour_notes": "behaviour_notes",
+            "profile_url": "profile_url",
+            "internal_trainer_notes": "internal_trainer_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-138 · Dog Training Class Progress & Homework application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Dogs",
+          "description": "Read-only reporting view bound to SQLite table \"dogs\" in FL-138 · Dog Training Class Progress & Homework. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "dog_code",
+          "type": "short_text",
+          "label": "Dog Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "household_id",
+          "type": "linked_record",
+          "label": "Household",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:households",
+            "displayFieldIds": [
+              "household_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "breed",
+          "type": "short_text",
+          "label": "Breed",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "age_months",
+          "type": "number",
+          "label": "Age Months",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "weight_tenths",
+          "type": "number",
+          "label": "Weight Tenths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "vaccination_status",
+          "type": "short_text",
+          "label": "Vaccination Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "vaccination_expiry",
+          "type": "date",
+          "label": "Vaccination Expiry",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "training_goals",
+          "type": "short_text",
+          "label": "Training Goals",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "behaviour_notes",
+          "type": "long_text",
+          "label": "Behaviour Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "profile_url",
+          "type": "url",
+          "label": "Profile URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_trainer_notes",
+          "type": "long_text",
+          "label": "Internal Trainer Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Dogs",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:dogs",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Dogs by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:dogs",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Dogs",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:dogs",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "cohorts",
+      "title": "Cohorts",
+      "icon": "Award",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"cohorts\" in FL-138 · Dog Training Class Progress & Homework.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Cohorts",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-138-dog-training-progress-app",
+          "table": "cohorts",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "cohort_code": "cohort_code",
+            "title": "title",
+            "class_level_id": "class_level_id",
+            "lead_trainer_name": "lead_trainer_name",
+            "venue_name": "venue_name",
+            "day_of_week": "day_of_week",
+            "start_time": "start_time",
+            "start_date": "start_date",
+            "end_date": "end_date",
+            "max_dogs": "max_dogs",
+            "tuition_fee_cents": "tuition_fee_cents",
+            "internal_cost_cents": "internal_cost_cents",
+            "internal_trainer_notes": "internal_trainer_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-138 · Dog Training Class Progress & Homework application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Cohorts",
+          "description": "Read-only reporting view bound to SQLite table \"cohorts\" in FL-138 · Dog Training Class Progress & Homework. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cohort_code",
+          "type": "short_text",
+          "label": "Cohort Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "class_level_id",
+          "type": "linked_record",
+          "label": "Class Level",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:class-levels",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "lead_trainer_name",
+          "type": "short_text",
+          "label": "Lead Trainer Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "venue_name",
+          "type": "short_text",
+          "label": "Venue Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "day_of_week",
+          "type": "short_text",
+          "label": "Day Of Week",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "start_time",
+          "type": "time",
+          "label": "Start Time",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "start_date",
+          "type": "date",
+          "label": "Start Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_date",
+          "type": "date",
+          "label": "End Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "max_dogs",
+          "type": "number",
+          "label": "Max Dogs",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "tuition_fee_cents",
+          "type": "number",
+          "label": "Tuition Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_cost_cents",
+          "type": "number",
+          "label": "Internal Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_trainer_notes",
+          "type": "long_text",
+          "label": "Internal Trainer Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Cohorts",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:cohorts",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Cohorts by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:cohorts",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Cohorts",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:cohorts",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "sessions",
+      "title": "Sessions",
+      "icon": "Award",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"sessions\" in FL-138 · Dog Training Class Progress & Homework.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Sessions",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-138-dog-training-progress-app",
+          "table": "sessions",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "session_code": "session_code",
+            "cohort_id": "cohort_id",
+            "week_number": "week_number",
+            "session_date": "session_date",
+            "title": "title",
+            "lesson_focus": "lesson_focus",
+            "homework_brief": "homework_brief",
+            "assigned_exercise_ids_json": "assigned_exercise_ids_json",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-138 · Dog Training Class Progress & Homework application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Sessions",
+          "description": "Read-only reporting view bound to SQLite table \"sessions\" in FL-138 · Dog Training Class Progress & Homework. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "session_code",
+          "type": "short_text",
+          "label": "Session Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "cohort_id",
+          "type": "linked_record",
+          "label": "Cohort",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:cohorts",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "week_number",
+          "type": "number",
+          "label": "Week Number",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "session_date",
+          "type": "date",
+          "label": "Session Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "lesson_focus",
+          "type": "short_text",
+          "label": "Lesson Focus",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "homework_brief",
+          "type": "short_text",
+          "label": "Homework Brief",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "assigned_exercise_ids_json",
+          "type": "long_text",
+          "label": "Assigned Exercise Ids Json",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Sessions",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:sessions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Sessions by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:sessions",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Sessions",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:sessions",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "enrolments",
+      "title": "Enrolments",
+      "icon": "Award",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"enrolments\" in FL-138 · Dog Training Class Progress & Homework.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Enrolments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-138-dog-training-progress-app",
+          "table": "enrolments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "enrolment_code": "enrolment_code",
+            "cohort_id": "cohort_id",
+            "dog_id": "dog_id",
+            "household_id": "household_id",
+            "owner_user_id": "owner_user_id",
+            "enrol_date": "enrol_date",
+            "status": "status",
+            "graduation_date": "graduation_date",
+            "graduation_summary": "graduation_summary",
+            "certificate_code": "certificate_code",
+            "recommended_next_exercise_ids_json": "recommended_next_exercise_ids_json",
+            "trainer_next_week_notes": "trainer_next_week_notes",
+            "tuition_fee_cents": "tuition_fee_cents",
+            "paid_cents": "paid_cents",
+            "payment_status": "payment_status",
+            "paid_date": "paid_date",
+            "payment_method": "payment_method",
+            "payment_ref": "payment_ref",
+            "internal_trainer_notes": "internal_trainer_notes",
+            "last_practice_date": "last_practice_date",
+            "mastered_skills_count": "mastered_skills_count"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-138 · Dog Training Class Progress & Homework application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Enrolments",
+          "description": "Read-only reporting view bound to SQLite table \"enrolments\" in FL-138 · Dog Training Class Progress & Homework. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "enrolment_code",
+          "type": "short_text",
+          "label": "Enrolment Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "cohort_id",
+          "type": "linked_record",
+          "label": "Cohort",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:cohorts",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "dog_id",
+          "type": "linked_record",
+          "label": "Dog",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:dogs",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "household_id",
+          "type": "linked_record",
+          "label": "Household",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:households",
+            "displayFieldIds": [
+              "household_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "enrol_date",
+          "type": "date",
+          "label": "Enrol Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "graduation_date",
+          "type": "date",
+          "label": "Graduation Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "graduation_summary",
+          "type": "long_text",
+          "label": "Graduation Summary",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "certificate_code",
+          "type": "short_text",
+          "label": "Certificate Code",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recommended_next_exercise_ids_json",
+          "type": "long_text",
+          "label": "Recommended Next Exercise Ids Json",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "trainer_next_week_notes",
+          "type": "long_text",
+          "label": "Trainer Next Week Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "tuition_fee_cents",
+          "type": "number",
+          "label": "Tuition Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_cents",
+          "type": "number",
+          "label": "Paid (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_status",
+          "type": "short_text",
+          "label": "Payment Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_date",
+          "type": "date",
+          "label": "Paid Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_ref",
+          "type": "short_text",
+          "label": "Payment Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_trainer_notes",
+          "type": "long_text",
+          "label": "Internal Trainer Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "last_practice_date",
+          "type": "date",
+          "label": "Last Practice Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "mastered_skills_count",
+          "type": "number",
+          "label": "Mastered Skills Count",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Enrolments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:enrolments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Enrolments by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:enrolments",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Enrolments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:enrolments",
+                "titleField": "enrolment_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "practice",
+      "title": "Practice",
+      "icon": "Award",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"practice\" in FL-138 · Dog Training Class Progress & Homework.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Practice",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-138-dog-training-progress-app",
+          "table": "practice",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "practice_code": "practice_code",
+            "enrolment_id": "enrolment_id",
+            "cohort_id": "cohort_id",
+            "session_id": "session_id",
+            "exercise_id": "exercise_id",
+            "dog_id": "dog_id",
+            "household_id": "household_id",
+            "owner_user_id": "owner_user_id",
+            "practice_date": "practice_date",
+            "duration_minutes": "duration_minutes",
+            "repetitions": "repetitions",
+            "practice_unit": "practice_unit",
+            "distraction_level": "distraction_level",
+            "success_rating": "success_rating",
+            "household_notes": "household_notes",
+            "video_clip_url": "video_clip_url",
+            "trainer_reply": "trainer_reply",
+            "recommended_next_exercise_id": "recommended_next_exercise_id",
+            "status": "status",
+            "void_reason": "void_reason",
+            "recorded_by": "recorded_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-138 · Dog Training Class Progress & Homework application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Practice",
+          "description": "Read-only reporting view bound to SQLite table \"practice\" in FL-138 · Dog Training Class Progress & Homework. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "practice_code",
+          "type": "short_text",
+          "label": "Practice Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "enrolment_id",
+          "type": "linked_record",
+          "label": "Enrolment",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:enrolments",
+            "displayFieldIds": [
+              "enrolment_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "cohort_id",
+          "type": "linked_record",
+          "label": "Cohort",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:cohorts",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "session_id",
+          "type": "linked_record",
+          "label": "Session",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:sessions",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "exercise_id",
+          "type": "linked_record",
+          "label": "Exercise",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:exercises",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "dog_id",
+          "type": "linked_record",
+          "label": "Dog",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:dogs",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "household_id",
+          "type": "linked_record",
+          "label": "Household",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:households",
+            "displayFieldIds": [
+              "household_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "practice_date",
+          "type": "date",
+          "label": "Practice Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "duration_minutes",
+          "type": "number",
+          "label": "Duration Minutes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "repetitions",
+          "type": "number",
+          "label": "Repetitions",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "practice_unit",
+          "type": "short_text",
+          "label": "Practice Unit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "distraction_level",
+          "type": "short_text",
+          "label": "Distraction Level",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "success_rating",
+          "type": "short_text",
+          "label": "Success Rating",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "household_notes",
+          "type": "long_text",
+          "label": "Household Notes",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "video_clip_url",
+          "type": "url",
+          "label": "Video Clip URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "trainer_reply",
+          "type": "short_text",
+          "label": "Trainer Reply",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recommended_next_exercise_id",
+          "type": "short_text",
+          "label": "Recommended Next Exercise",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Practice",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:practice",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Practice by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:practice",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Practice",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:practice",
+                "titleField": "practice_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "milestones",
+      "title": "Milestones",
+      "icon": "Award",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"milestones\" in FL-138 · Dog Training Class Progress & Homework.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Milestones",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-138-dog-training-progress-app",
+          "table": "milestones",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "milestone_code": "milestone_code",
+            "enrolment_id": "enrolment_id",
+            "cohort_id": "cohort_id",
+            "session_id": "session_id",
+            "exercise_id": "exercise_id",
+            "dog_id": "dog_id",
+            "household_id": "household_id",
+            "owner_user_id": "owner_user_id",
+            "assessed_date": "assessed_date",
+            "attendance_status": "attendance_status",
+            "competency_stage": "competency_stage",
+            "trainer_notes": "trainer_notes",
+            "recommended_next_exercise_id": "recommended_next_exercise_id",
+            "status": "status",
+            "void_reason": "void_reason",
+            "recorded_by": "recorded_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-138 · Dog Training Class Progress & Homework application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Milestones",
+          "description": "Read-only reporting view bound to SQLite table \"milestones\" in FL-138 · Dog Training Class Progress & Homework. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "milestone_code",
+          "type": "short_text",
+          "label": "Milestone Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "enrolment_id",
+          "type": "linked_record",
+          "label": "Enrolment",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:enrolments",
+            "displayFieldIds": [
+              "enrolment_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "cohort_id",
+          "type": "linked_record",
+          "label": "Cohort",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:cohorts",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "session_id",
+          "type": "linked_record",
+          "label": "Session",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:sessions",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "exercise_id",
+          "type": "linked_record",
+          "label": "Exercise",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:exercises",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "dog_id",
+          "type": "linked_record",
+          "label": "Dog",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:dogs",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "household_id",
+          "type": "linked_record",
+          "label": "Household",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:households",
+            "displayFieldIds": [
+              "household_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "assessed_date",
+          "type": "date",
+          "label": "Assessed Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "attendance_status",
+          "type": "short_text",
+          "label": "Attendance Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "competency_stage",
+          "type": "short_text",
+          "label": "Competency Stage",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "trainer_notes",
+          "type": "long_text",
+          "label": "Trainer Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recommended_next_exercise_id",
+          "type": "short_text",
+          "label": "Recommended Next Exercise",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Milestones",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:milestones",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Milestones by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:milestones",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Milestones",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:milestones",
+                "titleField": "milestone_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-138-dog-training-progress-app",
+      "name": "FL-138 · Dog Training Class Progress & Homework",
+      "description": "Dog training school class progress, weekly homework, and graduation manager featuring a visual Class Grid and Individual Progress Card, configurable class levels and exercise library, strict per-household privacy isolating practice notes and milestones across shared cohorts, trainer feedback and next-week exercise recommendations, graduation skill summaries, manual tuition payment recording, and formula-safe CSV exports.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-138-dog-training-progress-forms",
+      "name": "FL-138 · Dog Training Class Progress & Homework Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-138 · Dog Training Class Progress & Homework's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-138-dog-training-progress-app",
+        "linkedSoftnAppId": "@packApp:fl-138-dog-training-progress-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "class-levels",
+          "displayName": "Class Levels",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "exercises",
+          "displayName": "Exercises",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "households",
+          "displayName": "Households",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "dogs",
+          "displayName": "Dogs",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "cohorts",
+          "displayName": "Cohorts",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "sessions",
+          "displayName": "Sessions",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "enrolments",
+          "displayName": "Enrolments",
+          "sortOrder": 6,
+          "isVisible": true
+        },
+        {
+          "packFormId": "practice",
+          "displayName": "Practice",
+          "sortOrder": 7,
+          "isVisible": true
+        },
+        {
+          "packFormId": "milestones",
+          "displayName": "Milestones",
+          "sortOrder": 8,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_class_levels",
+          "kind": "chart",
+          "name": "Total Class Levels",
+          "spec": {
+            "formId": "@pack:class-levels",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_class_levels",
+          "kind": "chart",
+          "name": "Class Levels by Status",
+          "spec": {
+            "formId": "@pack:class-levels",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_exercises",
+          "kind": "chart",
+          "name": "Total Exercises",
+          "spec": {
+            "formId": "@pack:exercises",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_exercises",
+          "kind": "chart",
+          "name": "Exercises by Category",
+          "spec": {
+            "formId": "@pack:exercises",
+            "viz": "bar",
+            "groupBy": {
+              "field": "category",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_households",
+          "kind": "chart",
+          "name": "Total Households",
+          "spec": {
+            "formId": "@pack:households",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_dogs",
+          "kind": "chart",
+          "name": "Total Dogs",
+          "spec": {
+            "formId": "@pack:dogs",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Class Levels",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:class-levels",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Class Levels by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:class-levels",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Exercises",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:exercises",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Exercises by Category",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:exercises",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Households",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:households",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Dogs",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:dogs",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "class-levels",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "class-levels",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "exercises",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "exercises",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "households",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "households",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "dogs",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "dogs",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "cohorts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "cohorts",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "sessions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "sessions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "enrolments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "enrolments",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "practice",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "practice",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "milestones",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "milestones",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "class-levels",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "class-levels",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "exercises",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "exercises",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "households",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "households",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "dogs",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "dogs",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "cohorts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "cohorts",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "sessions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "sessions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "enrolments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "enrolments",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "practice",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "practice",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "milestones",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "milestones",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

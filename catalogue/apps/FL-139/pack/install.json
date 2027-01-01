@@ -1,2161 +1,2161 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-139-aquarium-maintenance-tanks",
-        "name": "FL-139 · Aquarium Maintenance & Tank Records (SoftN + Reports)",
-        "description": "Commercial and residential aquarium maintenance service tracking multi-tank client sites, independent tank water-chemistry histories, visit comparisons, equipment logs, and next-round replacement parts. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-139",
-            "FL-139",
-            "aquascaping",
-            "aquarium service",
-            "water chemistry",
-            "tank records",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "sites",
-            "title": "Sites",
-            "icon": "Waves",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"sites\" in FL-139 · Aquarium Maintenance & Tank Records.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Sites",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-139-aquarium-maintenance-tanks-app",
-                    "table": "sites",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "site_code": "site_code",
-                        "client_name": "client_name",
-                        "address": "address",
-                        "suburb": "suburb",
-                        "contact_name": "contact_name",
-                        "contact_phone": "contact_phone",
-                        "owner_user_id": "owner_user_id",
-                        "portal_note": "portal_note",
-                        "portal_note_by": "portal_note_by",
-                        "internal_notes": "internal_notes",
-                        "service_rate_cents": "service_rate_cents",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-139 · Aquarium Maintenance & Tank Records application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Sites",
-                    "description": "Read-only reporting view bound to SQLite table \"sites\" in FL-139 · Aquarium Maintenance & Tank Records. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "site_code",
-                    "type": "short_text",
-                    "label": "Site Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "client_name",
-                    "type": "short_text",
-                    "label": "Client Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "address",
-                    "type": "long_text",
-                    "label": "Address",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "suburb",
-                    "type": "short_text",
-                    "label": "Suburb",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_name",
-                    "type": "short_text",
-                    "label": "Contact Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_phone",
-                    "type": "phone",
-                    "label": "Contact Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "portal_note",
-                    "type": "short_text",
-                    "label": "Portal Note",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "portal_note_by",
-                    "type": "short_text",
-                    "label": "Portal Note By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "service_rate_cents",
-                    "type": "number",
-                    "label": "Service Rate (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Sites",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:sites",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Sites by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:sites",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Sites",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:sites",
-                                "titleField": "site_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "tanks",
-            "title": "Tanks",
-            "icon": "Waves",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"tanks\" in FL-139 · Aquarium Maintenance & Tank Records.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Tanks",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-139-aquarium-maintenance-tanks-app",
-                    "table": "tanks",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "tank_code": "tank_code",
-                        "site_id": "site_id",
-                        "owner_user_id": "owner_user_id",
-                        "name": "name",
-                        "location_in_site": "location_in_site",
-                        "water_type": "water_type",
-                        "volume_litres": "volume_litres",
-                        "stocking_summary": "stocking_summary",
-                        "service_interval_days": "service_interval_days",
-                        "target_temp_min_tenths": "target_temp_min_tenths",
-                        "target_temp_max_tenths": "target_temp_max_tenths",
-                        "target_ph_min_hundredths": "target_ph_min_hundredths",
-                        "target_ph_max_hundredths": "target_ph_max_hundredths",
-                        "max_ammonia_hundredths": "max_ammonia_hundredths",
-                        "max_nitrite_hundredths": "max_nitrite_hundredths",
-                        "max_nitrate_tenths": "max_nitrate_tenths",
-                        "target_salinity_min_ten_thousandths": "target_salinity_min_ten_thousandths",
-                        "target_salinity_max_ten_thousandths": "target_salinity_max_ten_thousandths",
-                        "target_kh_min_tenths": "target_kh_min_tenths",
-                        "target_kh_max_tenths": "target_kh_max_tenths",
-                        "spec_sheet_url": "spec_sheet_url",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "lighting_schedule": "lighting_schedule"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-139 · Aquarium Maintenance & Tank Records application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Tanks",
-                    "description": "Read-only reporting view bound to SQLite table \"tanks\" in FL-139 · Aquarium Maintenance & Tank Records. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "tank_code",
-                    "type": "short_text",
-                    "label": "Tank Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "site_id",
-                    "type": "linked_record",
-                    "label": "Site",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:sites",
-                        "displayFieldIds": [
-                            "site_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "location_in_site",
-                    "type": "short_text",
-                    "label": "Location In Site",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "water_type",
-                    "type": "short_text",
-                    "label": "Water Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "volume_litres",
-                    "type": "number",
-                    "label": "Volume Litres",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "stocking_summary",
-                    "type": "long_text",
-                    "label": "Stocking Summary",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "service_interval_days",
-                    "type": "number",
-                    "label": "Service Interval Days",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "target_temp_min_tenths",
-                    "type": "number",
-                    "label": "Target Temp Min Tenths",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "target_temp_max_tenths",
-                    "type": "number",
-                    "label": "Target Temp Max Tenths",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "target_ph_min_hundredths",
-                    "type": "number",
-                    "label": "Target Ph Min Hundredths",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "target_ph_max_hundredths",
-                    "type": "number",
-                    "label": "Target Ph Max Hundredths",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "max_ammonia_hundredths",
-                    "type": "number",
-                    "label": "Max Ammonia Hundredths",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "max_nitrite_hundredths",
-                    "type": "number",
-                    "label": "Max Nitrite Hundredths",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "max_nitrate_tenths",
-                    "type": "number",
-                    "label": "Max Nitrate Tenths",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "target_salinity_min_ten_thousandths",
-                    "type": "number",
-                    "label": "Target Salinity Min Ten Thousandths",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "target_salinity_max_ten_thousandths",
-                    "type": "number",
-                    "label": "Target Salinity Max Ten Thousandths",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "target_kh_min_tenths",
-                    "type": "number",
-                    "label": "Target Kh Min Tenths",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "target_kh_max_tenths",
-                    "type": "number",
-                    "label": "Target Kh Max Tenths",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "spec_sheet_url",
-                    "type": "url",
-                    "label": "Spec Sheet URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "lighting_schedule",
-                    "type": "short_text",
-                    "label": "Lighting Schedule",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Tanks",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:tanks",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Tanks by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:tanks",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Tanks",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:tanks",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "equipment",
-            "title": "Equipment",
-            "icon": "Waves",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"equipment\" in FL-139 · Aquarium Maintenance & Tank Records.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Equipment",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-139-aquarium-maintenance-tanks-app",
-                    "table": "equipment",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "equipment_code": "equipment_code",
-                        "site_id": "site_id",
-                        "tank_id": "tank_id",
-                        "owner_user_id": "owner_user_id",
-                        "category": "category",
-                        "name": "name",
-                        "model_serial": "model_serial",
-                        "installed_date": "installed_date",
-                        "last_serviced_date": "last_serviced_date",
-                        "service_interval_days": "service_interval_days",
-                        "manual_url": "manual_url",
-                        "purchase_cost_cents": "purchase_cost_cents",
-                        "notes": "notes",
-                        "status": "status",
-                        "retired_at": "retired_at"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-139 · Aquarium Maintenance & Tank Records application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Equipment",
-                    "description": "Read-only reporting view bound to SQLite table \"equipment\" in FL-139 · Aquarium Maintenance & Tank Records. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "equipment_code",
-                    "type": "short_text",
-                    "label": "Equipment Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "site_id",
-                    "type": "linked_record",
-                    "label": "Site",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:sites",
-                        "displayFieldIds": [
-                            "site_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "tank_id",
-                    "type": "linked_record",
-                    "label": "Tank",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:tanks",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "category",
-                    "type": "short_text",
-                    "label": "Category",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "model_serial",
-                    "type": "short_text",
-                    "label": "Model Serial",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "installed_date",
-                    "type": "date",
-                    "label": "Installed Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "last_serviced_date",
-                    "type": "date",
-                    "label": "Last Serviced Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "service_interval_days",
-                    "type": "number",
-                    "label": "Service Interval Days",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "manual_url",
-                    "type": "url",
-                    "label": "Manual URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "purchase_cost_cents",
-                    "type": "number",
-                    "label": "Purchase Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "retired_at",
-                    "type": "short_text",
-                    "label": "Retired At",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Equipment",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:equipment",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Equipment by Category",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:equipment",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Equipment",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:equipment",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "visits",
-            "title": "Visits",
-            "icon": "Waves",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"visits\" in FL-139 · Aquarium Maintenance & Tank Records.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Visits",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-139-aquarium-maintenance-tanks-app",
-                    "table": "visits",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "visit_number": "visit_number",
-                        "site_id": "site_id",
-                        "owner_user_id": "owner_user_id",
-                        "visit_date": "visit_date",
-                        "technician_name": "technician_name",
-                        "visit_type": "visit_type",
-                        "water_change_pct": "water_change_pct",
-                        "summary_notes": "summary_notes",
-                        "internal_notes": "internal_notes",
-                        "service_fee_cents": "service_fee_cents",
-                        "chemicals_cost_cents": "chemicals_cost_cents",
-                        "parts_total_cents": "parts_total_cents",
-                        "margin_cents": "margin_cents",
-                        "paid_date": "paid_date",
-                        "payment_method": "payment_method",
-                        "payment_ref": "payment_ref",
-                        "recorded_by": "recorded_by",
-                        "status": "status",
-                        "completed_date": "completed_date",
-                        "cancelled_at": "cancelled_at",
-                        "cancel_reason": "cancel_reason",
-                        "next_visit_date": "next_visit_date"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-139 · Aquarium Maintenance & Tank Records application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Visits",
-                    "description": "Read-only reporting view bound to SQLite table \"visits\" in FL-139 · Aquarium Maintenance & Tank Records. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "visit_number",
-                    "type": "short_text",
-                    "label": "Visit Number",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "site_id",
-                    "type": "linked_record",
-                    "label": "Site",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:sites",
-                        "displayFieldIds": [
-                            "site_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "visit_date",
-                    "type": "date",
-                    "label": "Visit Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "technician_name",
-                    "type": "short_text",
-                    "label": "Technician Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "visit_type",
-                    "type": "short_text",
-                    "label": "Visit Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "water_change_pct",
-                    "type": "number",
-                    "label": "Water Change Pct",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "summary_notes",
-                    "type": "long_text",
-                    "label": "Summary Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "service_fee_cents",
-                    "type": "number",
-                    "label": "Service Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "chemicals_cost_cents",
-                    "type": "number",
-                    "label": "Chemicals Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "parts_total_cents",
-                    "type": "number",
-                    "label": "Parts Total (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "margin_cents",
-                    "type": "number",
-                    "label": "Margin (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_date",
-                    "type": "date",
-                    "label": "Paid Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_method",
-                    "type": "short_text",
-                    "label": "Payment Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_ref",
-                    "type": "short_text",
-                    "label": "Payment Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "completed_date",
-                    "type": "date",
-                    "label": "Completed Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancelled_at",
-                    "type": "short_text",
-                    "label": "Cancelled At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancel_reason",
-                    "type": "long_text",
-                    "label": "Cancel Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "next_visit_date",
-                    "type": "date",
-                    "label": "Next Visit Date",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Visits",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:visits",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Visits by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:visits",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Visits",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:visits",
-                                "titleField": "visit_number",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "readings",
-            "title": "Readings",
-            "icon": "Waves",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"readings\" in FL-139 · Aquarium Maintenance & Tank Records.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Readings",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-139-aquarium-maintenance-tanks-app",
-                    "table": "readings",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "reading_number": "reading_number",
-                        "site_id": "site_id",
-                        "tank_id": "tank_id",
-                        "visit_id": "visit_id",
-                        "owner_user_id": "owner_user_id",
-                        "recorded_date": "recorded_date",
-                        "recorded_time": "recorded_time",
-                        "temp_c_tenths": "temp_c_tenths",
-                        "ph_hundredths": "ph_hundredths",
-                        "ammonia_ppm_hundredths": "ammonia_ppm_hundredths",
-                        "nitrite_ppm_hundredths": "nitrite_ppm_hundredths",
-                        "nitrate_ppm_tenths": "nitrate_ppm_tenths",
-                        "salinity_sg_ten_thousandths": "salinity_sg_ten_thousandths",
-                        "kh_dkh_tenths": "kh_dkh_tenths",
-                        "water_change_litres": "water_change_litres",
-                        "dosing_actions": "dosing_actions",
-                        "livestock_notes": "livestock_notes",
-                        "equipment_notes": "equipment_notes",
-                        "out_of_range_count": "out_of_range_count",
-                        "out_of_range_flags": "out_of_range_flags",
-                        "recorded_by": "recorded_by",
-                        "status": "status",
-                        "voided_at": "voided_at",
-                        "void_reason": "void_reason",
-                        "phosphate_ppm_hundredths": "phosphate_ppm_hundredths"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-139 · Aquarium Maintenance & Tank Records application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Readings",
-                    "description": "Read-only reporting view bound to SQLite table \"readings\" in FL-139 · Aquarium Maintenance & Tank Records. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reading_number",
-                    "type": "short_text",
-                    "label": "Reading Number",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "site_id",
-                    "type": "linked_record",
-                    "label": "Site",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:sites",
-                        "displayFieldIds": [
-                            "site_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "tank_id",
-                    "type": "linked_record",
-                    "label": "Tank",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:tanks",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "visit_id",
-                    "type": "linked_record",
-                    "label": "Visit",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:visits",
-                        "displayFieldIds": [
-                            "visit_number",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_date",
-                    "type": "date",
-                    "label": "Recorded Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_time",
-                    "type": "time",
-                    "label": "Recorded Time",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "temp_c_tenths",
-                    "type": "number",
-                    "label": "Temp C Tenths",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "ph_hundredths",
-                    "type": "number",
-                    "label": "Ph Hundredths",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "ammonia_ppm_hundredths",
-                    "type": "number",
-                    "label": "Ammonia Ppm Hundredths",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "nitrite_ppm_hundredths",
-                    "type": "number",
-                    "label": "Nitrite Ppm Hundredths",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "nitrate_ppm_tenths",
-                    "type": "number",
-                    "label": "Nitrate Ppm Tenths",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "salinity_sg_ten_thousandths",
-                    "type": "number",
-                    "label": "Salinity Sg Ten Thousandths",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "kh_dkh_tenths",
-                    "type": "number",
-                    "label": "Kh Dkh Tenths",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "water_change_litres",
-                    "type": "number",
-                    "label": "Water Change Litres",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "dosing_actions",
-                    "type": "short_text",
-                    "label": "Dosing Actions",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "livestock_notes",
-                    "type": "long_text",
-                    "label": "Livestock Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "equipment_notes",
-                    "type": "long_text",
-                    "label": "Equipment Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "out_of_range_count",
-                    "type": "number",
-                    "label": "Out Of Range Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "out_of_range_flags",
-                    "type": "short_text",
-                    "label": "Out Of Range Flags",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided_at",
-                    "type": "short_text",
-                    "label": "Voided At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "phosphate_ppm_hundredths",
-                    "type": "number",
-                    "label": "Phosphate Ppm Hundredths",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Readings",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:readings",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Readings by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:readings",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Readings",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:readings",
-                                "titleField": "reading_number",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "parts",
-            "title": "Parts",
-            "icon": "Waves",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"parts\" in FL-139 · Aquarium Maintenance & Tank Records.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Parts",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-139-aquarium-maintenance-tanks-app",
-                    "table": "parts",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "part_number": "part_number",
-                        "site_id": "site_id",
-                        "tank_id": "tank_id",
-                        "visit_id": "visit_id",
-                        "equipment_id": "equipment_id",
-                        "owner_user_id": "owner_user_id",
-                        "part_name": "part_name",
-                        "sku": "sku",
-                        "quantity": "quantity",
-                        "unit": "unit",
-                        "priority": "priority",
-                        "requested_date": "requested_date",
-                        "needed_by_date": "needed_by_date",
-                        "unit_cost_cents": "unit_cost_cents",
-                        "unit_price_cents": "unit_price_cents",
-                        "line_cost_cents": "line_cost_cents",
-                        "line_price_cents": "line_price_cents",
-                        "supplier_url": "supplier_url",
-                        "notes": "notes",
-                        "status": "status",
-                        "installed_date": "installed_date",
-                        "cancelled_at": "cancelled_at",
-                        "cancel_reason": "cancel_reason"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-139 · Aquarium Maintenance & Tank Records application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Parts",
-                    "description": "Read-only reporting view bound to SQLite table \"parts\" in FL-139 · Aquarium Maintenance & Tank Records. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "part_number",
-                    "type": "short_text",
-                    "label": "Part Number",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "site_id",
-                    "type": "linked_record",
-                    "label": "Site",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:sites",
-                        "displayFieldIds": [
-                            "site_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "tank_id",
-                    "type": "linked_record",
-                    "label": "Tank",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:tanks",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "visit_id",
-                    "type": "linked_record",
-                    "label": "Visit",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:visits",
-                        "displayFieldIds": [
-                            "visit_number",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "equipment_id",
-                    "type": "linked_record",
-                    "label": "Equipment",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:equipment",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "part_name",
-                    "type": "short_text",
-                    "label": "Part Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "sku",
-                    "type": "short_text",
-                    "label": "SKU",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "quantity",
-                    "type": "number",
-                    "label": "Quantity",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit",
-                    "type": "short_text",
-                    "label": "Unit",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "priority",
-                    "type": "short_text",
-                    "label": "Priority",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "requested_date",
-                    "type": "date",
-                    "label": "Requested Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "needed_by_date",
-                    "type": "date",
-                    "label": "Needed By Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_cost_cents",
-                    "type": "number",
-                    "label": "Unit Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_price_cents",
-                    "type": "number",
-                    "label": "Unit Price (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "line_cost_cents",
-                    "type": "number",
-                    "label": "Line Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "line_price_cents",
-                    "type": "number",
-                    "label": "Line Price (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "supplier_url",
-                    "type": "url",
-                    "label": "Supplier URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "installed_date",
-                    "type": "date",
-                    "label": "Installed Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancelled_at",
-                    "type": "short_text",
-                    "label": "Cancelled At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancel_reason",
-                    "type": "long_text",
-                    "label": "Cancel Reason",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Parts",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:parts",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Parts by Priority",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:parts",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "priority",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Parts",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:parts",
-                                "titleField": "sku",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-139-aquarium-maintenance-tanks-app",
-            "name": "FL-139 · Aquarium Maintenance & Tank Records",
-            "description": "Commercial and residential aquarium maintenance service tracking multi-tank client sites, independent tank water-chemistry histories, visit comparisons, equipment logs, and next-round replacement parts.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-139-aquarium-maintenance-tanks-forms",
-            "name": "FL-139 · Aquarium Maintenance & Tank Records Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-139 · Aquarium Maintenance & Tank Records's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-139-aquarium-maintenance-tanks-app",
-                "linkedSoftnAppId": "@packApp:fl-139-aquarium-maintenance-tanks-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "sites",
-                    "displayName": "Sites",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "tanks",
-                    "displayName": "Tanks",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "equipment",
-                    "displayName": "Equipment",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "visits",
-                    "displayName": "Visits",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "readings",
-                    "displayName": "Readings",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "parts",
-                    "displayName": "Parts",
-                    "sortOrder": 5,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_sites",
-                    "kind": "chart",
-                    "name": "Total Sites",
-                    "spec": {
-                        "formId": "@pack:sites",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_sites",
-                    "kind": "chart",
-                    "name": "Sites by Status",
-                    "spec": {
-                        "formId": "@pack:sites",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_tanks",
-                    "kind": "chart",
-                    "name": "Total Tanks",
-                    "spec": {
-                        "formId": "@pack:tanks",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_tanks",
-                    "kind": "chart",
-                    "name": "Tanks by Status",
-                    "spec": {
-                        "formId": "@pack:tanks",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_equipment",
-                    "kind": "chart",
-                    "name": "Total Equipment",
-                    "spec": {
-                        "formId": "@pack:equipment",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_visits",
-                    "kind": "chart",
-                    "name": "Total Visits",
-                    "spec": {
-                        "formId": "@pack:visits",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Sites",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:sites",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Sites by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:sites",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Tanks",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:tanks",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Tanks by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:tanks",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Equipment",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:equipment",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Visits",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:visits",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "sites",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "sites",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "tanks",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "tanks",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "equipment",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "equipment",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "visits",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "visits",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "readings",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "readings",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "parts",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "parts",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "sites",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "sites",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "tanks",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "tanks",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "equipment",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "equipment",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "visits",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "visits",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "readings",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "readings",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "parts",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "parts",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-139-aquarium-maintenance-tanks",
+    "name": "FL-139 · Aquarium Maintenance & Tank Records (SoftN + Reports)",
+    "description": "Commercial and residential aquarium maintenance service tracking multi-tank client sites, independent tank water-chemistry histories, visit comparisons, equipment logs, and next-round replacement parts. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-139",
+      "FL-139",
+      "aquascaping",
+      "aquarium service",
+      "water chemistry",
+      "tank records",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "sites",
+      "title": "Sites",
+      "icon": "Waves",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"sites\" in FL-139 · Aquarium Maintenance & Tank Records.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Sites",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-139-aquarium-maintenance-tanks-app",
+          "table": "sites",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "site_code": "site_code",
+            "client_name": "client_name",
+            "address": "address",
+            "suburb": "suburb",
+            "contact_name": "contact_name",
+            "contact_phone": "contact_phone",
+            "owner_user_id": "owner_user_id",
+            "portal_note": "portal_note",
+            "portal_note_by": "portal_note_by",
+            "internal_notes": "internal_notes",
+            "service_rate_cents": "service_rate_cents",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-139 · Aquarium Maintenance & Tank Records application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Sites",
+          "description": "Read-only reporting view bound to SQLite table \"sites\" in FL-139 · Aquarium Maintenance & Tank Records. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "site_code",
+          "type": "short_text",
+          "label": "Site Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "client_name",
+          "type": "short_text",
+          "label": "Client Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "address",
+          "type": "long_text",
+          "label": "Address",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "suburb",
+          "type": "short_text",
+          "label": "Suburb",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_name",
+          "type": "short_text",
+          "label": "Contact Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_phone",
+          "type": "phone",
+          "label": "Contact Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "portal_note",
+          "type": "short_text",
+          "label": "Portal Note",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "portal_note_by",
+          "type": "short_text",
+          "label": "Portal Note By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "service_rate_cents",
+          "type": "number",
+          "label": "Service Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Sites",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:sites",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Sites by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:sites",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Sites",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:sites",
+                "titleField": "site_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "tanks",
+      "title": "Tanks",
+      "icon": "Waves",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"tanks\" in FL-139 · Aquarium Maintenance & Tank Records.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Tanks",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-139-aquarium-maintenance-tanks-app",
+          "table": "tanks",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "tank_code": "tank_code",
+            "site_id": "site_id",
+            "owner_user_id": "owner_user_id",
+            "name": "name",
+            "location_in_site": "location_in_site",
+            "water_type": "water_type",
+            "volume_litres": "volume_litres",
+            "stocking_summary": "stocking_summary",
+            "service_interval_days": "service_interval_days",
+            "target_temp_min_tenths": "target_temp_min_tenths",
+            "target_temp_max_tenths": "target_temp_max_tenths",
+            "target_ph_min_hundredths": "target_ph_min_hundredths",
+            "target_ph_max_hundredths": "target_ph_max_hundredths",
+            "max_ammonia_hundredths": "max_ammonia_hundredths",
+            "max_nitrite_hundredths": "max_nitrite_hundredths",
+            "max_nitrate_tenths": "max_nitrate_tenths",
+            "target_salinity_min_ten_thousandths": "target_salinity_min_ten_thousandths",
+            "target_salinity_max_ten_thousandths": "target_salinity_max_ten_thousandths",
+            "target_kh_min_tenths": "target_kh_min_tenths",
+            "target_kh_max_tenths": "target_kh_max_tenths",
+            "spec_sheet_url": "spec_sheet_url",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "lighting_schedule": "lighting_schedule"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-139 · Aquarium Maintenance & Tank Records application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Tanks",
+          "description": "Read-only reporting view bound to SQLite table \"tanks\" in FL-139 · Aquarium Maintenance & Tank Records. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "tank_code",
+          "type": "short_text",
+          "label": "Tank Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "site_id",
+          "type": "linked_record",
+          "label": "Site",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sites",
+            "displayFieldIds": [
+              "site_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "location_in_site",
+          "type": "short_text",
+          "label": "Location In Site",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "water_type",
+          "type": "short_text",
+          "label": "Water Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "volume_litres",
+          "type": "number",
+          "label": "Volume Litres",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "stocking_summary",
+          "type": "long_text",
+          "label": "Stocking Summary",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "service_interval_days",
+          "type": "number",
+          "label": "Service Interval Days",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "target_temp_min_tenths",
+          "type": "number",
+          "label": "Target Temp Min Tenths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "target_temp_max_tenths",
+          "type": "number",
+          "label": "Target Temp Max Tenths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "target_ph_min_hundredths",
+          "type": "number",
+          "label": "Target Ph Min Hundredths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "target_ph_max_hundredths",
+          "type": "number",
+          "label": "Target Ph Max Hundredths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "max_ammonia_hundredths",
+          "type": "number",
+          "label": "Max Ammonia Hundredths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "max_nitrite_hundredths",
+          "type": "number",
+          "label": "Max Nitrite Hundredths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "max_nitrate_tenths",
+          "type": "number",
+          "label": "Max Nitrate Tenths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "target_salinity_min_ten_thousandths",
+          "type": "number",
+          "label": "Target Salinity Min Ten Thousandths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "target_salinity_max_ten_thousandths",
+          "type": "number",
+          "label": "Target Salinity Max Ten Thousandths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "target_kh_min_tenths",
+          "type": "number",
+          "label": "Target Kh Min Tenths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "target_kh_max_tenths",
+          "type": "number",
+          "label": "Target Kh Max Tenths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "spec_sheet_url",
+          "type": "url",
+          "label": "Spec Sheet URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "lighting_schedule",
+          "type": "short_text",
+          "label": "Lighting Schedule",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Tanks",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:tanks",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Tanks by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:tanks",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Tanks",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:tanks",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "equipment",
+      "title": "Equipment",
+      "icon": "Waves",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"equipment\" in FL-139 · Aquarium Maintenance & Tank Records.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Equipment",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-139-aquarium-maintenance-tanks-app",
+          "table": "equipment",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "equipment_code": "equipment_code",
+            "site_id": "site_id",
+            "tank_id": "tank_id",
+            "owner_user_id": "owner_user_id",
+            "category": "category",
+            "name": "name",
+            "model_serial": "model_serial",
+            "installed_date": "installed_date",
+            "last_serviced_date": "last_serviced_date",
+            "service_interval_days": "service_interval_days",
+            "manual_url": "manual_url",
+            "purchase_cost_cents": "purchase_cost_cents",
+            "notes": "notes",
+            "status": "status",
+            "retired_at": "retired_at"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-139 · Aquarium Maintenance & Tank Records application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Equipment",
+          "description": "Read-only reporting view bound to SQLite table \"equipment\" in FL-139 · Aquarium Maintenance & Tank Records. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "equipment_code",
+          "type": "short_text",
+          "label": "Equipment Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "site_id",
+          "type": "linked_record",
+          "label": "Site",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sites",
+            "displayFieldIds": [
+              "site_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "tank_id",
+          "type": "linked_record",
+          "label": "Tank",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:tanks",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "model_serial",
+          "type": "short_text",
+          "label": "Model Serial",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "installed_date",
+          "type": "date",
+          "label": "Installed Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "last_serviced_date",
+          "type": "date",
+          "label": "Last Serviced Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "service_interval_days",
+          "type": "number",
+          "label": "Service Interval Days",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "manual_url",
+          "type": "url",
+          "label": "Manual URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "purchase_cost_cents",
+          "type": "number",
+          "label": "Purchase Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "retired_at",
+          "type": "short_text",
+          "label": "Retired At",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Equipment",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:equipment",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Equipment by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:equipment",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Equipment",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:equipment",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "visits",
+      "title": "Visits",
+      "icon": "Waves",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"visits\" in FL-139 · Aquarium Maintenance & Tank Records.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Visits",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-139-aquarium-maintenance-tanks-app",
+          "table": "visits",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "visit_number": "visit_number",
+            "site_id": "site_id",
+            "owner_user_id": "owner_user_id",
+            "visit_date": "visit_date",
+            "technician_name": "technician_name",
+            "visit_type": "visit_type",
+            "water_change_pct": "water_change_pct",
+            "summary_notes": "summary_notes",
+            "internal_notes": "internal_notes",
+            "service_fee_cents": "service_fee_cents",
+            "chemicals_cost_cents": "chemicals_cost_cents",
+            "parts_total_cents": "parts_total_cents",
+            "margin_cents": "margin_cents",
+            "paid_date": "paid_date",
+            "payment_method": "payment_method",
+            "payment_ref": "payment_ref",
+            "recorded_by": "recorded_by",
+            "status": "status",
+            "completed_date": "completed_date",
+            "cancelled_at": "cancelled_at",
+            "cancel_reason": "cancel_reason",
+            "next_visit_date": "next_visit_date"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-139 · Aquarium Maintenance & Tank Records application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Visits",
+          "description": "Read-only reporting view bound to SQLite table \"visits\" in FL-139 · Aquarium Maintenance & Tank Records. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "visit_number",
+          "type": "short_text",
+          "label": "Visit Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "site_id",
+          "type": "linked_record",
+          "label": "Site",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sites",
+            "displayFieldIds": [
+              "site_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "visit_date",
+          "type": "date",
+          "label": "Visit Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "technician_name",
+          "type": "short_text",
+          "label": "Technician Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "visit_type",
+          "type": "short_text",
+          "label": "Visit Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "water_change_pct",
+          "type": "number",
+          "label": "Water Change Pct",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "summary_notes",
+          "type": "long_text",
+          "label": "Summary Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "service_fee_cents",
+          "type": "number",
+          "label": "Service Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "chemicals_cost_cents",
+          "type": "number",
+          "label": "Chemicals Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "parts_total_cents",
+          "type": "number",
+          "label": "Parts Total (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "margin_cents",
+          "type": "number",
+          "label": "Margin (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_date",
+          "type": "date",
+          "label": "Paid Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_ref",
+          "type": "short_text",
+          "label": "Payment Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "completed_date",
+          "type": "date",
+          "label": "Completed Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancelled_at",
+          "type": "short_text",
+          "label": "Cancelled At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancel_reason",
+          "type": "long_text",
+          "label": "Cancel Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "next_visit_date",
+          "type": "date",
+          "label": "Next Visit Date",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Visits",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:visits",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Visits by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:visits",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Visits",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:visits",
+                "titleField": "visit_number",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "readings",
+      "title": "Readings",
+      "icon": "Waves",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"readings\" in FL-139 · Aquarium Maintenance & Tank Records.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Readings",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-139-aquarium-maintenance-tanks-app",
+          "table": "readings",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "reading_number": "reading_number",
+            "site_id": "site_id",
+            "tank_id": "tank_id",
+            "visit_id": "visit_id",
+            "owner_user_id": "owner_user_id",
+            "recorded_date": "recorded_date",
+            "recorded_time": "recorded_time",
+            "temp_c_tenths": "temp_c_tenths",
+            "ph_hundredths": "ph_hundredths",
+            "ammonia_ppm_hundredths": "ammonia_ppm_hundredths",
+            "nitrite_ppm_hundredths": "nitrite_ppm_hundredths",
+            "nitrate_ppm_tenths": "nitrate_ppm_tenths",
+            "salinity_sg_ten_thousandths": "salinity_sg_ten_thousandths",
+            "kh_dkh_tenths": "kh_dkh_tenths",
+            "water_change_litres": "water_change_litres",
+            "dosing_actions": "dosing_actions",
+            "livestock_notes": "livestock_notes",
+            "equipment_notes": "equipment_notes",
+            "out_of_range_count": "out_of_range_count",
+            "out_of_range_flags": "out_of_range_flags",
+            "recorded_by": "recorded_by",
+            "status": "status",
+            "voided_at": "voided_at",
+            "void_reason": "void_reason",
+            "phosphate_ppm_hundredths": "phosphate_ppm_hundredths"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-139 · Aquarium Maintenance & Tank Records application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Readings",
+          "description": "Read-only reporting view bound to SQLite table \"readings\" in FL-139 · Aquarium Maintenance & Tank Records. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reading_number",
+          "type": "short_text",
+          "label": "Reading Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "site_id",
+          "type": "linked_record",
+          "label": "Site",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sites",
+            "displayFieldIds": [
+              "site_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "tank_id",
+          "type": "linked_record",
+          "label": "Tank",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:tanks",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "visit_id",
+          "type": "linked_record",
+          "label": "Visit",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:visits",
+            "displayFieldIds": [
+              "visit_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_date",
+          "type": "date",
+          "label": "Recorded Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "recorded_time",
+          "type": "time",
+          "label": "Recorded Time",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "temp_c_tenths",
+          "type": "number",
+          "label": "Temp C Tenths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "ph_hundredths",
+          "type": "number",
+          "label": "Ph Hundredths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "ammonia_ppm_hundredths",
+          "type": "number",
+          "label": "Ammonia Ppm Hundredths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "nitrite_ppm_hundredths",
+          "type": "number",
+          "label": "Nitrite Ppm Hundredths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "nitrate_ppm_tenths",
+          "type": "number",
+          "label": "Nitrate Ppm Tenths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "salinity_sg_ten_thousandths",
+          "type": "number",
+          "label": "Salinity Sg Ten Thousandths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "kh_dkh_tenths",
+          "type": "number",
+          "label": "Kh Dkh Tenths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "water_change_litres",
+          "type": "number",
+          "label": "Water Change Litres",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "dosing_actions",
+          "type": "short_text",
+          "label": "Dosing Actions",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "livestock_notes",
+          "type": "long_text",
+          "label": "Livestock Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "equipment_notes",
+          "type": "long_text",
+          "label": "Equipment Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "out_of_range_count",
+          "type": "number",
+          "label": "Out Of Range Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "out_of_range_flags",
+          "type": "short_text",
+          "label": "Out Of Range Flags",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_at",
+          "type": "short_text",
+          "label": "Voided At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "phosphate_ppm_hundredths",
+          "type": "number",
+          "label": "Phosphate Ppm Hundredths",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Readings",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:readings",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Readings by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:readings",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Readings",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:readings",
+                "titleField": "reading_number",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "parts",
+      "title": "Parts",
+      "icon": "Waves",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"parts\" in FL-139 · Aquarium Maintenance & Tank Records.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Parts",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-139-aquarium-maintenance-tanks-app",
+          "table": "parts",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "part_number": "part_number",
+            "site_id": "site_id",
+            "tank_id": "tank_id",
+            "visit_id": "visit_id",
+            "equipment_id": "equipment_id",
+            "owner_user_id": "owner_user_id",
+            "part_name": "part_name",
+            "sku": "sku",
+            "quantity": "quantity",
+            "unit": "unit",
+            "priority": "priority",
+            "requested_date": "requested_date",
+            "needed_by_date": "needed_by_date",
+            "unit_cost_cents": "unit_cost_cents",
+            "unit_price_cents": "unit_price_cents",
+            "line_cost_cents": "line_cost_cents",
+            "line_price_cents": "line_price_cents",
+            "supplier_url": "supplier_url",
+            "notes": "notes",
+            "status": "status",
+            "installed_date": "installed_date",
+            "cancelled_at": "cancelled_at",
+            "cancel_reason": "cancel_reason"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-139 · Aquarium Maintenance & Tank Records application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Parts",
+          "description": "Read-only reporting view bound to SQLite table \"parts\" in FL-139 · Aquarium Maintenance & Tank Records. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "part_number",
+          "type": "short_text",
+          "label": "Part Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "site_id",
+          "type": "linked_record",
+          "label": "Site",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sites",
+            "displayFieldIds": [
+              "site_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "tank_id",
+          "type": "linked_record",
+          "label": "Tank",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:tanks",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "visit_id",
+          "type": "linked_record",
+          "label": "Visit",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:visits",
+            "displayFieldIds": [
+              "visit_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "equipment_id",
+          "type": "linked_record",
+          "label": "Equipment",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:equipment",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "part_name",
+          "type": "short_text",
+          "label": "Part Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "sku",
+          "type": "short_text",
+          "label": "SKU",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "quantity",
+          "type": "number",
+          "label": "Quantity",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit",
+          "type": "short_text",
+          "label": "Unit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "priority",
+          "type": "short_text",
+          "label": "Priority",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "requested_date",
+          "type": "date",
+          "label": "Requested Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "needed_by_date",
+          "type": "date",
+          "label": "Needed By Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_cost_cents",
+          "type": "number",
+          "label": "Unit Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_price_cents",
+          "type": "number",
+          "label": "Unit Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "line_cost_cents",
+          "type": "number",
+          "label": "Line Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "line_price_cents",
+          "type": "number",
+          "label": "Line Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "supplier_url",
+          "type": "url",
+          "label": "Supplier URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "installed_date",
+          "type": "date",
+          "label": "Installed Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancelled_at",
+          "type": "short_text",
+          "label": "Cancelled At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancel_reason",
+          "type": "long_text",
+          "label": "Cancel Reason",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Parts",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:parts",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Parts by Priority",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:parts",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "priority",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Parts",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:parts",
+                "titleField": "sku",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-139-aquarium-maintenance-tanks-app",
+      "name": "FL-139 · Aquarium Maintenance & Tank Records",
+      "description": "Commercial and residential aquarium maintenance service tracking multi-tank client sites, independent tank water-chemistry histories, visit comparisons, equipment logs, and next-round replacement parts.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-139-aquarium-maintenance-tanks-forms",
+      "name": "FL-139 · Aquarium Maintenance & Tank Records Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-139 · Aquarium Maintenance & Tank Records's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-139-aquarium-maintenance-tanks-app",
+        "linkedSoftnAppId": "@packApp:fl-139-aquarium-maintenance-tanks-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "sites",
+          "displayName": "Sites",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "tanks",
+          "displayName": "Tanks",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "equipment",
+          "displayName": "Equipment",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "visits",
+          "displayName": "Visits",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "readings",
+          "displayName": "Readings",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "parts",
+          "displayName": "Parts",
+          "sortOrder": 5,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_sites",
+          "kind": "chart",
+          "name": "Total Sites",
+          "spec": {
+            "formId": "@pack:sites",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_sites",
+          "kind": "chart",
+          "name": "Sites by Status",
+          "spec": {
+            "formId": "@pack:sites",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_tanks",
+          "kind": "chart",
+          "name": "Total Tanks",
+          "spec": {
+            "formId": "@pack:tanks",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_tanks",
+          "kind": "chart",
+          "name": "Tanks by Status",
+          "spec": {
+            "formId": "@pack:tanks",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_equipment",
+          "kind": "chart",
+          "name": "Total Equipment",
+          "spec": {
+            "formId": "@pack:equipment",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_visits",
+          "kind": "chart",
+          "name": "Total Visits",
+          "spec": {
+            "formId": "@pack:visits",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Sites",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:sites",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Sites by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:sites",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Tanks",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:tanks",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Tanks by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:tanks",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Equipment",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:equipment",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Visits",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:visits",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "sites",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "sites",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "tanks",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "tanks",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "equipment",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "equipment",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "visits",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "visits",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "readings",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "readings",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "parts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "parts",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "sites",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "sites",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "tanks",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "tanks",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "equipment",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "equipment",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "visits",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "visits",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "readings",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "readings",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "parts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "parts",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

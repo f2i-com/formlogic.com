@@ -13,11 +13,11 @@
     "dog training",
     "homework"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-138-dog-training-progress.softn",
-  "softnArchiveSha256": "15fd3badb8fac442d423c97c04c1f965572a1f4a2e152b0fc6923634b885c3ba",
+  "softnArchiveSha256": "28640baae7c9850c1c9e19458000aa45b1145d6e88742e5e7eb4e8399a760565",
   "softnPackAppId": "fl-138-dog-training-progress-app",
   "formsPackAppId": "fl-138-dog-training-progress-forms",
   "priceCents": 0,

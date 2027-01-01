@@ -1,2099 +1,2099 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-224-consulting-scope-milestones",
-        "name": "FL-224 · Consulting Project Scope & Milestone Acceptance (SoftN + Reports)",
-        "description": "Consulting scope baselines, milestone deliverables, acceptance criteria checklists, revision-tracked submissions, formal client sign-off decisions, and gated scope change extensions. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-224",
-            "FL-224",
-            "consultant",
-            "deliverable sign-off",
-            "scope change",
-            "milestones",
-            "advisory",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "projects",
-            "title": "Projects",
-            "icon": "ClipboardCheck",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"projects\" in FL-224 · Consulting Project Scope & Milestone Acceptance.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Projects",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-224-consulting-scope-milestones-app",
-                    "table": "projects",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "project_code": "project_code",
-                        "title": "title",
-                        "client_org": "client_org",
-                        "client_abn": "client_abn",
-                        "client_contact_name": "client_contact_name",
-                        "client_contact_email": "client_contact_email",
-                        "client_contact_phone": "client_contact_phone",
-                        "lead_consultant": "lead_consultant",
-                        "scope_baseline_summary": "scope_baseline_summary",
-                        "start_date": "start_date",
-                        "baseline_due_date": "baseline_due_date",
-                        "approved_due_date": "approved_due_date",
-                        "last_change_id": "last_change_id",
-                        "effort_unit": "effort_unit",
-                        "baseline_effort_tenths": "baseline_effort_tenths",
-                        "approved_effort_tenths": "approved_effort_tenths",
-                        "budget_cents": "budget_cents",
-                        "approved_variation_cents": "approved_variation_cents",
-                        "payment_status": "payment_status",
-                        "paid_date": "paid_date",
-                        "payment_method": "payment_method",
-                        "payment_ref": "payment_ref",
-                        "owner_user_id": "owner_user_id",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "governance_note": "governance_note"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-224 · Consulting Project Scope & Milestone Acceptance application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Projects",
-                    "description": "Read-only reporting view bound to SQLite table \"projects\" in FL-224 · Consulting Project Scope & Milestone Acceptance. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "project_code",
-                    "type": "short_text",
-                    "label": "Project Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "client_org",
-                    "type": "short_text",
-                    "label": "Client Org",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "client_abn",
-                    "type": "short_text",
-                    "label": "Client ABN",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "client_contact_name",
-                    "type": "short_text",
-                    "label": "Client Contact Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "client_contact_email",
-                    "type": "email",
-                    "label": "Client Contact Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "client_contact_phone",
-                    "type": "phone",
-                    "label": "Client Contact Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "lead_consultant",
-                    "type": "short_text",
-                    "label": "Lead Consultant",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "scope_baseline_summary",
-                    "type": "long_text",
-                    "label": "Scope Baseline Summary",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "start_date",
-                    "type": "date",
-                    "label": "Start Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "baseline_due_date",
-                    "type": "date",
-                    "label": "Baseline Due Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "approved_due_date",
-                    "type": "date",
-                    "label": "Approved Due Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "last_change_id",
-                    "type": "short_text",
-                    "label": "Last Change",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "effort_unit",
-                    "type": "short_text",
-                    "label": "Effort Unit",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "baseline_effort_tenths",
-                    "type": "number",
-                    "label": "Baseline Effort Tenths",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "approved_effort_tenths",
-                    "type": "number",
-                    "label": "Approved Effort Tenths",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "budget_cents",
-                    "type": "number",
-                    "label": "Budget (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "approved_variation_cents",
-                    "type": "number",
-                    "label": "Approved Variation (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_status",
-                    "type": "short_text",
-                    "label": "Payment Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_date",
-                    "type": "date",
-                    "label": "Paid Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_method",
-                    "type": "short_text",
-                    "label": "Payment Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_ref",
-                    "type": "short_text",
-                    "label": "Payment Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "governance_note",
-                    "type": "short_text",
-                    "label": "Governance Note",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Projects",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:projects",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Projects by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:projects",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Projects",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:projects",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "milestones",
-            "title": "Milestones",
-            "icon": "ClipboardCheck",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"milestones\" in FL-224 · Consulting Project Scope & Milestone Acceptance.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Milestones",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-224-consulting-scope-milestones-app",
-                    "table": "milestones",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "milestone_code": "milestone_code",
-                        "project_id": "project_id",
-                        "owner_user_id": "owner_user_id",
-                        "sequence_no": "sequence_no",
-                        "title": "title",
-                        "deliverable_summary": "deliverable_summary",
-                        "approver_name": "approver_name",
-                        "baseline_due_date": "baseline_due_date",
-                        "approved_due_date": "approved_due_date",
-                        "last_change_id": "last_change_id",
-                        "baseline_effort_tenths": "baseline_effort_tenths",
-                        "approved_effort_tenths": "approved_effort_tenths",
-                        "fee_cents": "fee_cents",
-                        "payment_status": "payment_status",
-                        "paid_date": "paid_date",
-                        "payment_method": "payment_method",
-                        "payment_ref": "payment_ref",
-                        "is_internal": "is_internal",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "accepted_at": "accepted_at",
-                        "accepted_by": "accepted_by",
-                        "signoff_certificate_ref": "signoff_certificate_ref"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-224 · Consulting Project Scope & Milestone Acceptance application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Milestones",
-                    "description": "Read-only reporting view bound to SQLite table \"milestones\" in FL-224 · Consulting Project Scope & Milestone Acceptance. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "milestone_code",
-                    "type": "short_text",
-                    "label": "Milestone Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "project_id",
-                    "type": "linked_record",
-                    "label": "Project",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:projects",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "sequence_no",
-                    "type": "number",
-                    "label": "Sequence No",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "deliverable_summary",
-                    "type": "long_text",
-                    "label": "Deliverable Summary",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "approver_name",
-                    "type": "short_text",
-                    "label": "Approver Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "baseline_due_date",
-                    "type": "date",
-                    "label": "Baseline Due Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "approved_due_date",
-                    "type": "date",
-                    "label": "Approved Due Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "last_change_id",
-                    "type": "short_text",
-                    "label": "Last Change",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "baseline_effort_tenths",
-                    "type": "number",
-                    "label": "Baseline Effort Tenths",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "approved_effort_tenths",
-                    "type": "number",
-                    "label": "Approved Effort Tenths",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "fee_cents",
-                    "type": "number",
-                    "label": "Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_status",
-                    "type": "short_text",
-                    "label": "Payment Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_date",
-                    "type": "date",
-                    "label": "Paid Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_method",
-                    "type": "short_text",
-                    "label": "Payment Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_ref",
-                    "type": "short_text",
-                    "label": "Payment Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_internal",
-                    "type": "number",
-                    "label": "Is Internal",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "accepted_at",
-                    "type": "short_text",
-                    "label": "Accepted At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "accepted_by",
-                    "type": "short_text",
-                    "label": "Accepted By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "signoff_certificate_ref",
-                    "type": "short_text",
-                    "label": "Signoff Certificate Ref",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Milestones",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:milestones",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Milestones by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:milestones",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Milestones",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:milestones",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "criteria",
-            "title": "Criteria",
-            "icon": "ClipboardCheck",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"criteria\" in FL-224 · Consulting Project Scope & Milestone Acceptance.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Criteria",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-224-consulting-scope-milestones-app",
-                    "table": "criteria",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "criterion_code": "criterion_code",
-                        "milestone_id": "milestone_id",
-                        "project_id": "project_id",
-                        "owner_user_id": "owner_user_id",
-                        "sort_order": "sort_order",
-                        "title": "title",
-                        "verification_method": "verification_method",
-                        "is_required": "is_required",
-                        "is_met": "is_met",
-                        "met_at": "met_at",
-                        "met_by": "met_by",
-                        "evidence_note": "evidence_note",
-                        "is_internal": "is_internal",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "evidence_ref": "evidence_ref"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-224 · Consulting Project Scope & Milestone Acceptance application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Criteria",
-                    "description": "Read-only reporting view bound to SQLite table \"criteria\" in FL-224 · Consulting Project Scope & Milestone Acceptance. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "criterion_code",
-                    "type": "short_text",
-                    "label": "Criterion Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "milestone_id",
-                    "type": "linked_record",
-                    "label": "Milestone",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:milestones",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "project_id",
-                    "type": "linked_record",
-                    "label": "Project",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:projects",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "sort_order",
-                    "type": "number",
-                    "label": "Sort Order",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "verification_method",
-                    "type": "short_text",
-                    "label": "Verification Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_required",
-                    "type": "number",
-                    "label": "Is Required",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_met",
-                    "type": "number",
-                    "label": "Is Met",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "met_at",
-                    "type": "short_text",
-                    "label": "Met At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "met_by",
-                    "type": "short_text",
-                    "label": "Met By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "evidence_note",
-                    "type": "long_text",
-                    "label": "Evidence Note",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_internal",
-                    "type": "number",
-                    "label": "Is Internal",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "evidence_ref",
-                    "type": "long_text",
-                    "label": "Evidence Ref",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Criteria",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:criteria",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Criteria by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:criteria",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Criteria",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:criteria",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "submissions",
-            "title": "Submissions",
-            "icon": "ClipboardCheck",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"submissions\" in FL-224 · Consulting Project Scope & Milestone Acceptance.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Submissions",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-224-consulting-scope-milestones-app",
-                    "table": "submissions",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "submission_code": "submission_code",
-                        "milestone_id": "milestone_id",
-                        "project_id": "project_id",
-                        "owner_user_id": "owner_user_id",
-                        "revision_no": "revision_no",
-                        "deliverable_title": "deliverable_title",
-                        "deliverable_url": "deliverable_url",
-                        "summary": "summary",
-                        "submitted_by": "submitted_by",
-                        "submitted_at": "submitted_at",
-                        "is_internal": "is_internal",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "checksum_ref": "checksum_ref"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-224 · Consulting Project Scope & Milestone Acceptance application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Submissions",
-                    "description": "Read-only reporting view bound to SQLite table \"submissions\" in FL-224 · Consulting Project Scope & Milestone Acceptance. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "submission_code",
-                    "type": "short_text",
-                    "label": "Submission Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "milestone_id",
-                    "type": "linked_record",
-                    "label": "Milestone",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:milestones",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "project_id",
-                    "type": "linked_record",
-                    "label": "Project",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:projects",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "revision_no",
-                    "type": "number",
-                    "label": "Revision No",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "deliverable_title",
-                    "type": "short_text",
-                    "label": "Deliverable Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "deliverable_url",
-                    "type": "url",
-                    "label": "Deliverable URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "summary",
-                    "type": "long_text",
-                    "label": "Summary",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "submitted_by",
-                    "type": "short_text",
-                    "label": "Submitted By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "submitted_at",
-                    "type": "short_text",
-                    "label": "Submitted At",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "is_internal",
-                    "type": "number",
-                    "label": "Is Internal",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "checksum_ref",
-                    "type": "short_text",
-                    "label": "Checksum Ref",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Submissions",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:submissions",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Submissions by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:submissions",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Submissions",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:submissions",
-                                "titleField": "submission_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "decisions",
-            "title": "Decisions",
-            "icon": "ClipboardCheck",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"decisions\" in FL-224 · Consulting Project Scope & Milestone Acceptance.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Decisions",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-224-consulting-scope-milestones-app",
-                    "table": "decisions",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "decision_code": "decision_code",
-                        "milestone_id": "milestone_id",
-                        "submission_id": "submission_id",
-                        "project_id": "project_id",
-                        "owner_user_id": "owner_user_id",
-                        "decision": "decision",
-                        "decided_by": "decided_by",
-                        "decided_role": "decided_role",
-                        "response_note": "response_note",
-                        "decided_at": "decided_at",
-                        "is_internal": "is_internal",
-                        "internal_notes": "internal_notes",
-                        "follow_up_due_date": "follow_up_due_date"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-224 · Consulting Project Scope & Milestone Acceptance application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Decisions",
-                    "description": "Read-only reporting view bound to SQLite table \"decisions\" in FL-224 · Consulting Project Scope & Milestone Acceptance. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "decision_code",
-                    "type": "short_text",
-                    "label": "Decision Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "milestone_id",
-                    "type": "linked_record",
-                    "label": "Milestone",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:milestones",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "submission_id",
-                    "type": "linked_record",
-                    "label": "Submission",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:submissions",
-                        "displayFieldIds": [
-                            "submission_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "project_id",
-                    "type": "linked_record",
-                    "label": "Project",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:projects",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "decision",
-                    "type": "short_text",
-                    "label": "Decision",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "decided_by",
-                    "type": "short_text",
-                    "label": "Decided By",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "decided_role",
-                    "type": "short_text",
-                    "label": "Decided Role",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "response_note",
-                    "type": "short_text",
-                    "label": "Response Note",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "decided_at",
-                    "type": "short_text",
-                    "label": "Decided At",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "is_internal",
-                    "type": "number",
-                    "label": "Is Internal",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "follow_up_due_date",
-                    "type": "date",
-                    "label": "Follow Up Due Date",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Decisions",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:decisions",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Decisions",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:decisions",
-                                "titleField": "decision_code",
-                                "limit": 10,
-                                "subtitleField": "decision"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "changes",
-            "title": "Changes",
-            "icon": "ClipboardCheck",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"changes\" in FL-224 · Consulting Project Scope & Milestone Acceptance.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Changes",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-224-consulting-scope-milestones-app",
-                    "table": "changes",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "change_code": "change_code",
-                        "project_id": "project_id",
-                        "milestone_id": "milestone_id",
-                        "owner_user_id": "owner_user_id",
-                        "change_type": "change_type",
-                        "title": "title",
-                        "rationale": "rationale",
-                        "prior_due_date": "prior_due_date",
-                        "proposed_due_date": "proposed_due_date",
-                        "extension_days": "extension_days",
-                        "proposed_project_due_date": "proposed_project_due_date",
-                        "effort_delta_tenths": "effort_delta_tenths",
-                        "fee_delta_cents": "fee_delta_cents",
-                        "proposed_by": "proposed_by",
-                        "proposed_at": "proposed_at",
-                        "decided_by": "decided_by",
-                        "decided_role": "decided_role",
-                        "decided_at": "decided_at",
-                        "decision_note": "decision_note",
-                        "is_internal": "is_internal",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "impact_summary": "impact_summary"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-224 · Consulting Project Scope & Milestone Acceptance application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Changes",
-                    "description": "Read-only reporting view bound to SQLite table \"changes\" in FL-224 · Consulting Project Scope & Milestone Acceptance. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "change_code",
-                    "type": "short_text",
-                    "label": "Change Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "project_id",
-                    "type": "linked_record",
-                    "label": "Project",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:projects",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "milestone_id",
-                    "type": "linked_record",
-                    "label": "Milestone",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:milestones",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "change_type",
-                    "type": "short_text",
-                    "label": "Change Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "rationale",
-                    "type": "short_text",
-                    "label": "Rationale",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "prior_due_date",
-                    "type": "date",
-                    "label": "Prior Due Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "proposed_due_date",
-                    "type": "date",
-                    "label": "Proposed Due Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "extension_days",
-                    "type": "number",
-                    "label": "Extension Days",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "proposed_project_due_date",
-                    "type": "date",
-                    "label": "Proposed Project Due Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "effort_delta_tenths",
-                    "type": "number",
-                    "label": "Effort Delta Tenths",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "fee_delta_cents",
-                    "type": "number",
-                    "label": "Fee Delta (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "proposed_by",
-                    "type": "short_text",
-                    "label": "Proposed By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "proposed_at",
-                    "type": "short_text",
-                    "label": "Proposed At",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "decided_by",
-                    "type": "short_text",
-                    "label": "Decided By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "decided_role",
-                    "type": "short_text",
-                    "label": "Decided Role",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "decided_at",
-                    "type": "short_text",
-                    "label": "Decided At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "decision_note",
-                    "type": "short_text",
-                    "label": "Decision Note",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_internal",
-                    "type": "number",
-                    "label": "Is Internal",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "impact_summary",
-                    "type": "long_text",
-                    "label": "Impact Summary",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Changes",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:changes",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Changes by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:changes",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Changes",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:changes",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-224-consulting-scope-milestones-app",
-            "name": "FL-224 · Consulting Project Scope & Milestone Acceptance",
-            "description": "Consulting scope baselines, milestone deliverables, acceptance criteria checklists, revision-tracked submissions, formal client sign-off decisions, and gated scope change extensions.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-224-consulting-scope-milestones-forms",
-            "name": "FL-224 · Consulting Project Scope & Milestone Acceptance Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-224 · Consulting Project Scope & Milestone Acceptance's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-224-consulting-scope-milestones-app",
-                "linkedSoftnAppId": "@packApp:fl-224-consulting-scope-milestones-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "projects",
-                    "displayName": "Projects",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "milestones",
-                    "displayName": "Milestones",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "criteria",
-                    "displayName": "Criteria",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "submissions",
-                    "displayName": "Submissions",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "decisions",
-                    "displayName": "Decisions",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "changes",
-                    "displayName": "Changes",
-                    "sortOrder": 5,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_projects",
-                    "kind": "chart",
-                    "name": "Total Projects",
-                    "spec": {
-                        "formId": "@pack:projects",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_projects",
-                    "kind": "chart",
-                    "name": "Projects by Status",
-                    "spec": {
-                        "formId": "@pack:projects",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_milestones",
-                    "kind": "chart",
-                    "name": "Total Milestones",
-                    "spec": {
-                        "formId": "@pack:milestones",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_milestones",
-                    "kind": "chart",
-                    "name": "Milestones by Status",
-                    "spec": {
-                        "formId": "@pack:milestones",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_criteria",
-                    "kind": "chart",
-                    "name": "Total Criteria",
-                    "spec": {
-                        "formId": "@pack:criteria",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_submissions",
-                    "kind": "chart",
-                    "name": "Total Submissions",
-                    "spec": {
-                        "formId": "@pack:submissions",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Projects",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:projects",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Projects by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:projects",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Milestones",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:milestones",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Milestones by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:milestones",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Criteria",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:criteria",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Submissions",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:submissions",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "projects",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "projects",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "milestones",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "milestones",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "criteria",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "criteria",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "submissions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "submissions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "decisions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "decisions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "changes",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "changes",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "projects",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "projects",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "milestones",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "milestones",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "criteria",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "criteria",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "submissions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "submissions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "decisions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "decisions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "changes",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "changes",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-224-consulting-scope-milestones",
+    "name": "FL-224 · Consulting Project Scope & Milestone Acceptance (SoftN + Reports)",
+    "description": "Consulting scope baselines, milestone deliverables, acceptance criteria checklists, revision-tracked submissions, formal client sign-off decisions, and gated scope change extensions. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-224",
+      "FL-224",
+      "consultant",
+      "deliverable sign-off",
+      "scope change",
+      "milestones",
+      "advisory",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "projects",
+      "title": "Projects",
+      "icon": "ClipboardCheck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"projects\" in FL-224 · Consulting Project Scope & Milestone Acceptance.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Projects",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-224-consulting-scope-milestones-app",
+          "table": "projects",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "project_code": "project_code",
+            "title": "title",
+            "client_org": "client_org",
+            "client_abn": "client_abn",
+            "client_contact_name": "client_contact_name",
+            "client_contact_email": "client_contact_email",
+            "client_contact_phone": "client_contact_phone",
+            "lead_consultant": "lead_consultant",
+            "scope_baseline_summary": "scope_baseline_summary",
+            "start_date": "start_date",
+            "baseline_due_date": "baseline_due_date",
+            "approved_due_date": "approved_due_date",
+            "last_change_id": "last_change_id",
+            "effort_unit": "effort_unit",
+            "baseline_effort_tenths": "baseline_effort_tenths",
+            "approved_effort_tenths": "approved_effort_tenths",
+            "budget_cents": "budget_cents",
+            "approved_variation_cents": "approved_variation_cents",
+            "payment_status": "payment_status",
+            "paid_date": "paid_date",
+            "payment_method": "payment_method",
+            "payment_ref": "payment_ref",
+            "owner_user_id": "owner_user_id",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "governance_note": "governance_note"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-224 · Consulting Project Scope & Milestone Acceptance application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Projects",
+          "description": "Read-only reporting view bound to SQLite table \"projects\" in FL-224 · Consulting Project Scope & Milestone Acceptance. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "project_code",
+          "type": "short_text",
+          "label": "Project Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "client_org",
+          "type": "short_text",
+          "label": "Client Org",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "client_abn",
+          "type": "short_text",
+          "label": "Client ABN",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "client_contact_name",
+          "type": "short_text",
+          "label": "Client Contact Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "client_contact_email",
+          "type": "email",
+          "label": "Client Contact Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "client_contact_phone",
+          "type": "phone",
+          "label": "Client Contact Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "lead_consultant",
+          "type": "short_text",
+          "label": "Lead Consultant",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "scope_baseline_summary",
+          "type": "long_text",
+          "label": "Scope Baseline Summary",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "start_date",
+          "type": "date",
+          "label": "Start Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "baseline_due_date",
+          "type": "date",
+          "label": "Baseline Due Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "approved_due_date",
+          "type": "date",
+          "label": "Approved Due Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "last_change_id",
+          "type": "short_text",
+          "label": "Last Change",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "effort_unit",
+          "type": "short_text",
+          "label": "Effort Unit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "baseline_effort_tenths",
+          "type": "number",
+          "label": "Baseline Effort Tenths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "approved_effort_tenths",
+          "type": "number",
+          "label": "Approved Effort Tenths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "budget_cents",
+          "type": "number",
+          "label": "Budget (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "approved_variation_cents",
+          "type": "number",
+          "label": "Approved Variation (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_status",
+          "type": "short_text",
+          "label": "Payment Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_date",
+          "type": "date",
+          "label": "Paid Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_ref",
+          "type": "short_text",
+          "label": "Payment Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "governance_note",
+          "type": "short_text",
+          "label": "Governance Note",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Projects",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:projects",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Projects by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:projects",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Projects",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:projects",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "milestones",
+      "title": "Milestones",
+      "icon": "ClipboardCheck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"milestones\" in FL-224 · Consulting Project Scope & Milestone Acceptance.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Milestones",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-224-consulting-scope-milestones-app",
+          "table": "milestones",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "milestone_code": "milestone_code",
+            "project_id": "project_id",
+            "owner_user_id": "owner_user_id",
+            "sequence_no": "sequence_no",
+            "title": "title",
+            "deliverable_summary": "deliverable_summary",
+            "approver_name": "approver_name",
+            "baseline_due_date": "baseline_due_date",
+            "approved_due_date": "approved_due_date",
+            "last_change_id": "last_change_id",
+            "baseline_effort_tenths": "baseline_effort_tenths",
+            "approved_effort_tenths": "approved_effort_tenths",
+            "fee_cents": "fee_cents",
+            "payment_status": "payment_status",
+            "paid_date": "paid_date",
+            "payment_method": "payment_method",
+            "payment_ref": "payment_ref",
+            "is_internal": "is_internal",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "accepted_at": "accepted_at",
+            "accepted_by": "accepted_by",
+            "signoff_certificate_ref": "signoff_certificate_ref"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-224 · Consulting Project Scope & Milestone Acceptance application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Milestones",
+          "description": "Read-only reporting view bound to SQLite table \"milestones\" in FL-224 · Consulting Project Scope & Milestone Acceptance. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "milestone_code",
+          "type": "short_text",
+          "label": "Milestone Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "project_id",
+          "type": "linked_record",
+          "label": "Project",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:projects",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "sequence_no",
+          "type": "number",
+          "label": "Sequence No",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "deliverable_summary",
+          "type": "long_text",
+          "label": "Deliverable Summary",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "approver_name",
+          "type": "short_text",
+          "label": "Approver Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "baseline_due_date",
+          "type": "date",
+          "label": "Baseline Due Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "approved_due_date",
+          "type": "date",
+          "label": "Approved Due Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "last_change_id",
+          "type": "short_text",
+          "label": "Last Change",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "baseline_effort_tenths",
+          "type": "number",
+          "label": "Baseline Effort Tenths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "approved_effort_tenths",
+          "type": "number",
+          "label": "Approved Effort Tenths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fee_cents",
+          "type": "number",
+          "label": "Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_status",
+          "type": "short_text",
+          "label": "Payment Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_date",
+          "type": "date",
+          "label": "Paid Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_ref",
+          "type": "short_text",
+          "label": "Payment Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "accepted_at",
+          "type": "short_text",
+          "label": "Accepted At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "accepted_by",
+          "type": "short_text",
+          "label": "Accepted By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "signoff_certificate_ref",
+          "type": "short_text",
+          "label": "Signoff Certificate Ref",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Milestones",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:milestones",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Milestones by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:milestones",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Milestones",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:milestones",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "criteria",
+      "title": "Criteria",
+      "icon": "ClipboardCheck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"criteria\" in FL-224 · Consulting Project Scope & Milestone Acceptance.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Criteria",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-224-consulting-scope-milestones-app",
+          "table": "criteria",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "criterion_code": "criterion_code",
+            "milestone_id": "milestone_id",
+            "project_id": "project_id",
+            "owner_user_id": "owner_user_id",
+            "sort_order": "sort_order",
+            "title": "title",
+            "verification_method": "verification_method",
+            "is_required": "is_required",
+            "is_met": "is_met",
+            "met_at": "met_at",
+            "met_by": "met_by",
+            "evidence_note": "evidence_note",
+            "is_internal": "is_internal",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "evidence_ref": "evidence_ref"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-224 · Consulting Project Scope & Milestone Acceptance application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Criteria",
+          "description": "Read-only reporting view bound to SQLite table \"criteria\" in FL-224 · Consulting Project Scope & Milestone Acceptance. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "criterion_code",
+          "type": "short_text",
+          "label": "Criterion Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "milestone_id",
+          "type": "linked_record",
+          "label": "Milestone",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:milestones",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "project_id",
+          "type": "linked_record",
+          "label": "Project",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:projects",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "sort_order",
+          "type": "number",
+          "label": "Sort Order",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "verification_method",
+          "type": "short_text",
+          "label": "Verification Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_required",
+          "type": "number",
+          "label": "Is Required",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_met",
+          "type": "number",
+          "label": "Is Met",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "met_at",
+          "type": "short_text",
+          "label": "Met At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "met_by",
+          "type": "short_text",
+          "label": "Met By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "evidence_note",
+          "type": "long_text",
+          "label": "Evidence Note",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "evidence_ref",
+          "type": "long_text",
+          "label": "Evidence Ref",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Criteria",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:criteria",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Criteria by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:criteria",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Criteria",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:criteria",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "submissions",
+      "title": "Submissions",
+      "icon": "ClipboardCheck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"submissions\" in FL-224 · Consulting Project Scope & Milestone Acceptance.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Submissions",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-224-consulting-scope-milestones-app",
+          "table": "submissions",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "submission_code": "submission_code",
+            "milestone_id": "milestone_id",
+            "project_id": "project_id",
+            "owner_user_id": "owner_user_id",
+            "revision_no": "revision_no",
+            "deliverable_title": "deliverable_title",
+            "deliverable_url": "deliverable_url",
+            "summary": "summary",
+            "submitted_by": "submitted_by",
+            "submitted_at": "submitted_at",
+            "is_internal": "is_internal",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "checksum_ref": "checksum_ref"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-224 · Consulting Project Scope & Milestone Acceptance application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Submissions",
+          "description": "Read-only reporting view bound to SQLite table \"submissions\" in FL-224 · Consulting Project Scope & Milestone Acceptance. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "submission_code",
+          "type": "short_text",
+          "label": "Submission Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "milestone_id",
+          "type": "linked_record",
+          "label": "Milestone",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:milestones",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "project_id",
+          "type": "linked_record",
+          "label": "Project",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:projects",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "revision_no",
+          "type": "number",
+          "label": "Revision No",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "deliverable_title",
+          "type": "short_text",
+          "label": "Deliverable Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "deliverable_url",
+          "type": "url",
+          "label": "Deliverable URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "summary",
+          "type": "long_text",
+          "label": "Summary",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "submitted_by",
+          "type": "short_text",
+          "label": "Submitted By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "submitted_at",
+          "type": "short_text",
+          "label": "Submitted At",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "checksum_ref",
+          "type": "short_text",
+          "label": "Checksum Ref",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Submissions",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:submissions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Submissions by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:submissions",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Submissions",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:submissions",
+                "titleField": "submission_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "decisions",
+      "title": "Decisions",
+      "icon": "ClipboardCheck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"decisions\" in FL-224 · Consulting Project Scope & Milestone Acceptance.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Decisions",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-224-consulting-scope-milestones-app",
+          "table": "decisions",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "decision_code": "decision_code",
+            "milestone_id": "milestone_id",
+            "submission_id": "submission_id",
+            "project_id": "project_id",
+            "owner_user_id": "owner_user_id",
+            "decision": "decision",
+            "decided_by": "decided_by",
+            "decided_role": "decided_role",
+            "response_note": "response_note",
+            "decided_at": "decided_at",
+            "is_internal": "is_internal",
+            "internal_notes": "internal_notes",
+            "follow_up_due_date": "follow_up_due_date"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-224 · Consulting Project Scope & Milestone Acceptance application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Decisions",
+          "description": "Read-only reporting view bound to SQLite table \"decisions\" in FL-224 · Consulting Project Scope & Milestone Acceptance. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "decision_code",
+          "type": "short_text",
+          "label": "Decision Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "milestone_id",
+          "type": "linked_record",
+          "label": "Milestone",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:milestones",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "submission_id",
+          "type": "linked_record",
+          "label": "Submission",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:submissions",
+            "displayFieldIds": [
+              "submission_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "project_id",
+          "type": "linked_record",
+          "label": "Project",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:projects",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "decision",
+          "type": "short_text",
+          "label": "Decision",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "decided_by",
+          "type": "short_text",
+          "label": "Decided By",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "decided_role",
+          "type": "short_text",
+          "label": "Decided Role",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "response_note",
+          "type": "short_text",
+          "label": "Response Note",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "decided_at",
+          "type": "short_text",
+          "label": "Decided At",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "follow_up_due_date",
+          "type": "date",
+          "label": "Follow Up Due Date",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Decisions",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:decisions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Decisions",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:decisions",
+                "titleField": "decision_code",
+                "limit": 10,
+                "subtitleField": "decision"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "changes",
+      "title": "Changes",
+      "icon": "ClipboardCheck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"changes\" in FL-224 · Consulting Project Scope & Milestone Acceptance.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Changes",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-224-consulting-scope-milestones-app",
+          "table": "changes",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "change_code": "change_code",
+            "project_id": "project_id",
+            "milestone_id": "milestone_id",
+            "owner_user_id": "owner_user_id",
+            "change_type": "change_type",
+            "title": "title",
+            "rationale": "rationale",
+            "prior_due_date": "prior_due_date",
+            "proposed_due_date": "proposed_due_date",
+            "extension_days": "extension_days",
+            "proposed_project_due_date": "proposed_project_due_date",
+            "effort_delta_tenths": "effort_delta_tenths",
+            "fee_delta_cents": "fee_delta_cents",
+            "proposed_by": "proposed_by",
+            "proposed_at": "proposed_at",
+            "decided_by": "decided_by",
+            "decided_role": "decided_role",
+            "decided_at": "decided_at",
+            "decision_note": "decision_note",
+            "is_internal": "is_internal",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "impact_summary": "impact_summary"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-224 · Consulting Project Scope & Milestone Acceptance application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Changes",
+          "description": "Read-only reporting view bound to SQLite table \"changes\" in FL-224 · Consulting Project Scope & Milestone Acceptance. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "change_code",
+          "type": "short_text",
+          "label": "Change Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "project_id",
+          "type": "linked_record",
+          "label": "Project",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:projects",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "milestone_id",
+          "type": "linked_record",
+          "label": "Milestone",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:milestones",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "change_type",
+          "type": "short_text",
+          "label": "Change Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "rationale",
+          "type": "short_text",
+          "label": "Rationale",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "prior_due_date",
+          "type": "date",
+          "label": "Prior Due Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "proposed_due_date",
+          "type": "date",
+          "label": "Proposed Due Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "extension_days",
+          "type": "number",
+          "label": "Extension Days",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "proposed_project_due_date",
+          "type": "date",
+          "label": "Proposed Project Due Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "effort_delta_tenths",
+          "type": "number",
+          "label": "Effort Delta Tenths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fee_delta_cents",
+          "type": "number",
+          "label": "Fee Delta (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "proposed_by",
+          "type": "short_text",
+          "label": "Proposed By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "proposed_at",
+          "type": "short_text",
+          "label": "Proposed At",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "decided_by",
+          "type": "short_text",
+          "label": "Decided By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "decided_role",
+          "type": "short_text",
+          "label": "Decided Role",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "decided_at",
+          "type": "short_text",
+          "label": "Decided At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "decision_note",
+          "type": "short_text",
+          "label": "Decision Note",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "impact_summary",
+          "type": "long_text",
+          "label": "Impact Summary",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Changes",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:changes",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Changes by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:changes",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Changes",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:changes",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-224-consulting-scope-milestones-app",
+      "name": "FL-224 · Consulting Project Scope & Milestone Acceptance",
+      "description": "Consulting scope baselines, milestone deliverables, acceptance criteria checklists, revision-tracked submissions, formal client sign-off decisions, and gated scope change extensions.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-224-consulting-scope-milestones-forms",
+      "name": "FL-224 · Consulting Project Scope & Milestone Acceptance Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-224 · Consulting Project Scope & Milestone Acceptance's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-224-consulting-scope-milestones-app",
+        "linkedSoftnAppId": "@packApp:fl-224-consulting-scope-milestones-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "projects",
+          "displayName": "Projects",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "milestones",
+          "displayName": "Milestones",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "criteria",
+          "displayName": "Criteria",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "submissions",
+          "displayName": "Submissions",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "decisions",
+          "displayName": "Decisions",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "changes",
+          "displayName": "Changes",
+          "sortOrder": 5,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_projects",
+          "kind": "chart",
+          "name": "Total Projects",
+          "spec": {
+            "formId": "@pack:projects",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_projects",
+          "kind": "chart",
+          "name": "Projects by Status",
+          "spec": {
+            "formId": "@pack:projects",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_milestones",
+          "kind": "chart",
+          "name": "Total Milestones",
+          "spec": {
+            "formId": "@pack:milestones",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_milestones",
+          "kind": "chart",
+          "name": "Milestones by Status",
+          "spec": {
+            "formId": "@pack:milestones",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_criteria",
+          "kind": "chart",
+          "name": "Total Criteria",
+          "spec": {
+            "formId": "@pack:criteria",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_submissions",
+          "kind": "chart",
+          "name": "Total Submissions",
+          "spec": {
+            "formId": "@pack:submissions",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Projects",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:projects",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Projects by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:projects",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Milestones",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:milestones",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Milestones by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:milestones",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Criteria",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:criteria",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Submissions",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:submissions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "projects",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "projects",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "milestones",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "milestones",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "criteria",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "criteria",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "submissions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "submissions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "decisions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "decisions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "changes",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "changes",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "projects",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "projects",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "milestones",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "milestones",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "criteria",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "criteria",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "submissions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "submissions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "decisions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "decisions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "changes",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "changes",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

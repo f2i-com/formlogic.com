@@ -15,7 +15,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-136-equestrian-stable-boarding.softn",
-  "softnArchiveSha256": "ed80857ebeb78d1964fe650fbec020dbc6534ee68dacad2734d0f9bcfc70c6b9",
+  "softnArchiveSha256": "74d0d8e3f94afe20ed9d27cb5dda51f9808e8e8a4e99d6c418a4450aec90a624",
   "softnPackAppId": "fl-136-equestrian-stable-boarding-app",
   "formsPackAppId": "fl-136-equestrian-stable-boarding-forms",
   "priceCents": 0,

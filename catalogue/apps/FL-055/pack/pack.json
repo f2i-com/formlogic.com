@@ -11,11 +11,11 @@
     "shared office",
     "hot desk booking"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-055-coworking-desks-credits.softn",
-  "softnArchiveSha256": "4ce6f5aad0bacfc0e78cc618fadad051d88f3e920cc03ae534cdf4e33f1f1b6a",
+  "softnArchiveSha256": "bde6d85ab35070e01a7354e612beafa93680a047a9cf7f4847227ee026e229d3",
   "softnPackAppId": "fl-055-coworking-desks-credits-app",
   "formsPackAppId": "fl-055-coworking-desks-credits-forms",
   "priceCents": 0,

@@ -11,11 +11,11 @@
     "entry report",
     "move-out inspection"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-053-rental-property-inspections.softn",
-  "softnArchiveSha256": "5fefa8b3fc50f4bceec6ec80a38d6198b11455c3c2535ee620894c9e6c8f1e14",
+  "softnArchiveSha256": "f8bd00c60e59ff5ceff6844d08a0ca2eb428e810cc3baa1097a459f763d8bef3",
   "softnPackAppId": "fl-053-rental-property-inspections-app",
   "formsPackAppId": "fl-053-rental-property-inspections-forms",
   "priceCents": 0,

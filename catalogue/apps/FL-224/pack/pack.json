@@ -14,11 +14,11 @@
     "milestones",
     "advisory"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-224-consulting-scope-milestones.softn",
-  "softnArchiveSha256": "cfc2b08004861e2921fbcd0608cb42f9bc446c0bc0f527585deb10cc9b09a2af",
+  "softnArchiveSha256": "83f2b40edeec71c33b334bac0d32cccfd7a0205776c1e1e58d946648af6217d6",
   "softnPackAppId": "fl-224-consulting-scope-milestones-app",
   "formsPackAppId": "fl-224-consulting-scope-milestones-forms",
   "priceCents": 0,

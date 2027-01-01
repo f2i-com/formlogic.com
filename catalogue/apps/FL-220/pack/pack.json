@@ -17,7 +17,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-220-shared-inbox-response-review.softn",
-  "softnArchiveSha256": "fe34e1883dfeb94d00b265c30ff2032b793e3062605afdd486695ceb0fe37830",
+  "softnArchiveSha256": "46aef0bc75045d90915d55e65404d350134ea4199cb71bb1da26a303ade85da6",
   "softnPackAppId": "fl-220-shared-inbox-response-review-app",
   "formsPackAppId": "fl-220-shared-inbox-response-review-forms",
   "priceCents": 0,

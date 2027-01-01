@@ -13,11 +13,11 @@
     "water chemistry",
     "tank records"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-139-aquarium-maintenance-tanks.softn",
-  "softnArchiveSha256": "00c649ad83bc26f45a938ce66b5e43953ae8f60aaeed38d9a68538cc0c8dab47",
+  "softnArchiveSha256": "6b6ef7f95e4dbfa43da9223600ebefdabd25450d9f41d410320c3aace680d52e",
   "softnPackAppId": "fl-139-aquarium-maintenance-tanks-app",
   "formsPackAppId": "fl-139-aquarium-maintenance-tanks-forms",
   "priceCents": 0,
