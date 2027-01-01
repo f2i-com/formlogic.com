@@ -1,2209 +1,2209 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-016-air-conditioning-service",
-        "name": "FL-016 · Air Conditioning Service & Warranty Register (SoftN + Reports)",
-        "description": "HVAC maintenance and air conditioning warranty register with site equipment trees linking outdoor condensers to indoor units, indoor replacement preserving outdoor history, site-grouped due-service scheduling, fault logs, ARCtick refrigerant logs, and printable single-unit warranty dossiers. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-016",
-            "FL-016",
-            "HVAC maintenance",
-            "aircon servicing",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "sites",
-            "title": "Sites",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"sites\" in FL-016 · Air Conditioning Service & Warranty Register.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Sites",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-016-air-conditioning-service-app",
-                    "table": "sites",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "site_code": "site_code",
-                        "external_ref_id": "external_ref_id",
-                        "site_name": "site_name",
-                        "customer_name": "customer_name",
-                        "customer_contact": "customer_contact",
-                        "customer_user_id": "customer_user_id",
-                        "address": "address",
-                        "site_type": "site_type",
-                        "access_notes": "access_notes",
-                        "status": "status",
-                        "billing_email": "billing_email"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-016 · Air Conditioning Service & Warranty Register application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Sites",
-                    "description": "Read-only reporting view bound to SQLite table \"sites\" in FL-016 · Air Conditioning Service & Warranty Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "site_code",
-                    "type": "short_text",
-                    "label": "Site Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "external_ref_id",
-                    "type": "short_text",
-                    "label": "External Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "site_name",
-                    "type": "short_text",
-                    "label": "Site Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "customer_name",
-                    "type": "short_text",
-                    "label": "Customer Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "customer_contact",
-                    "type": "short_text",
-                    "label": "Customer Contact",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "customer_user_id",
-                    "type": "short_text",
-                    "label": "Customer User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "address",
-                    "type": "long_text",
-                    "label": "Address",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "site_type",
-                    "type": "short_text",
-                    "label": "Site Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "access_notes",
-                    "type": "long_text",
-                    "label": "Access Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "billing_email",
-                    "type": "email",
-                    "label": "Billing Email",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Sites",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:sites",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Sites by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:sites",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Sites",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:sites",
-                                "titleField": "customer_name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "units",
-            "title": "Units",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"units\" in FL-016 · Air Conditioning Service & Warranty Register.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Units",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-016-air-conditioning-service-app",
-                    "table": "units",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "site_id": "site_id",
-                        "asset_tag": "asset_tag",
-                        "serial_number": "serial_number",
-                        "unit_role": "unit_role",
-                        "category": "category",
-                        "brand": "brand",
-                        "model_number": "model_number",
-                        "location_label": "location_label",
-                        "capacity_kw_tenths": "capacity_kw_tenths",
-                        "refrigerant_type": "refrigerant_type",
-                        "refrigerant_charge_grams": "refrigerant_charge_grams",
-                        "installed_on": "installed_on",
-                        "service_interval_months": "service_interval_months",
-                        "last_serviced_on": "last_serviced_on",
-                        "next_service_due_on": "next_service_due_on",
-                        "status": "status",
-                        "replaced_by_unit_id": "replaced_by_unit_id",
-                        "replaced_on": "replaced_on",
-                        "replacement_reason": "replacement_reason",
-                        "photo_url": "photo_url",
-                        "notes": "notes",
-                        "unit_snapshot_notes": "unit_snapshot_notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-016 · Air Conditioning Service & Warranty Register application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Units",
-                    "description": "Read-only reporting view bound to SQLite table \"units\" in FL-016 · Air Conditioning Service & Warranty Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "site_id",
-                    "type": "linked_record",
-                    "label": "Site",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:sites",
-                        "displayFieldIds": [
-                            "customer_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "asset_tag",
-                    "type": "short_text",
-                    "label": "Asset Tag",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "serial_number",
-                    "type": "short_text",
-                    "label": "Serial Number",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_role",
-                    "type": "short_text",
-                    "label": "Unit Role",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "category",
-                    "type": "short_text",
-                    "label": "Category",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "brand",
-                    "type": "short_text",
-                    "label": "Brand",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "model_number",
-                    "type": "short_text",
-                    "label": "Model Number",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "location_label",
-                    "type": "short_text",
-                    "label": "Location Label",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "capacity_kw_tenths",
-                    "type": "number",
-                    "label": "Capacity Kw Tenths",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "refrigerant_type",
-                    "type": "short_text",
-                    "label": "Refrigerant Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "refrigerant_charge_grams",
-                    "type": "number",
-                    "label": "Refrigerant Charge Grams",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "installed_on",
-                    "type": "short_text",
-                    "label": "Installed On",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "service_interval_months",
-                    "type": "number",
-                    "label": "Service Interval Months",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "last_serviced_on",
-                    "type": "short_text",
-                    "label": "Last Serviced On",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "next_service_due_on",
-                    "type": "short_text",
-                    "label": "Next Service Due On",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "replaced_by_unit_id",
-                    "type": "number",
-                    "label": "Replaced By Unit",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "replaced_on",
-                    "type": "short_text",
-                    "label": "Replaced On",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "replacement_reason",
-                    "type": "long_text",
-                    "label": "Replacement Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "photo_url",
-                    "type": "url",
-                    "label": "Photo URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_snapshot_notes",
-                    "type": "long_text",
-                    "label": "Unit Snapshot Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Units",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:units",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Units by Category",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:units",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Units",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:units",
-                                "titleField": "serial_number",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "unit-links",
-            "title": "Unit Links",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"unit_links\" in FL-016 · Air Conditioning Service & Warranty Register.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Unit Links",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-016-air-conditioning-service-app",
-                    "table": "unit_links",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "site_id": "site_id",
-                        "outdoor_unit_id": "outdoor_unit_id",
-                        "indoor_unit_id": "indoor_unit_id",
-                        "link_status": "link_status",
-                        "linked_on": "linked_on",
-                        "unlinked_on": "unlinked_on",
-                        "unlink_reason": "unlink_reason",
-                        "notes": "notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-016 · Air Conditioning Service & Warranty Register application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Unit Links",
-                    "description": "Read-only reporting view bound to SQLite table \"unit_links\" in FL-016 · Air Conditioning Service & Warranty Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "site_id",
-                    "type": "linked_record",
-                    "label": "Site",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:sites",
-                        "displayFieldIds": [
-                            "customer_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "outdoor_unit_id",
-                    "type": "number",
-                    "label": "Outdoor Unit",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "indoor_unit_id",
-                    "type": "number",
-                    "label": "Indoor Unit",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "link_status",
-                    "type": "short_text",
-                    "label": "Link Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "linked_on",
-                    "type": "short_text",
-                    "label": "Linked On",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "unlinked_on",
-                    "type": "short_text",
-                    "label": "Unlinked On",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unlink_reason",
-                    "type": "long_text",
-                    "label": "Unlink Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Unit Links",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:unit-links",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Unit Links",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:unit-links",
-                                "titleField": "link_status",
-                                "limit": 10,
-                                "subtitleField": "linked_on"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "warranties",
-            "title": "Warranties",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"warranties\" in FL-016 · Air Conditioning Service & Warranty Register.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Warranties",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-016-air-conditioning-service-app",
-                    "table": "warranties",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "unit_id": "unit_id",
-                        "warranty_type": "warranty_type",
-                        "provider_name": "provider_name",
-                        "certificate_ref": "certificate_ref",
-                        "starts_on": "starts_on",
-                        "expires_on": "expires_on",
-                        "coverage_terms": "coverage_terms",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-016 · Air Conditioning Service & Warranty Register application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Warranties",
-                    "description": "Read-only reporting view bound to SQLite table \"warranties\" in FL-016 · Air Conditioning Service & Warranty Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_id",
-                    "type": "linked_record",
-                    "label": "Unit",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:units",
-                        "displayFieldIds": [
-                            "serial_number",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "warranty_type",
-                    "type": "short_text",
-                    "label": "Warranty Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "provider_name",
-                    "type": "short_text",
-                    "label": "Provider Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "certificate_ref",
-                    "type": "short_text",
-                    "label": "Certificate Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "starts_on",
-                    "type": "short_text",
-                    "label": "Starts On",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "expires_on",
-                    "type": "short_text",
-                    "label": "Expires On",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "coverage_terms",
-                    "type": "short_text",
-                    "label": "Coverage Terms",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Warranties",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:warranties",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Warranties by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:warranties",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Warranties",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:warranties",
-                                "titleField": "certificate_ref",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "services",
-            "title": "Services",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"services\" in FL-016 · Air Conditioning Service & Warranty Register.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Services",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-016-air-conditioning-service-app",
-                    "table": "services",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "service_code": "service_code",
-                        "visit_group_code": "visit_group_code",
-                        "site_id": "site_id",
-                        "unit_id": "unit_id",
-                        "service_type": "service_type",
-                        "scheduled_on": "scheduled_on",
-                        "completed_on": "completed_on",
-                        "technician_name": "technician_name",
-                        "arctick_tech_id": "arctick_tech_id",
-                        "status": "status",
-                        "checklist_json": "checklist_json",
-                        "supply_temp_c_tenths": "supply_temp_c_tenths",
-                        "return_temp_c_tenths": "return_temp_c_tenths",
-                        "refrigerant_added_grams": "refrigerant_added_grams",
-                        "labour_fee_cents": "labour_fee_cents",
-                        "parts_fee_cents": "parts_fee_cents",
-                        "payment_status": "payment_status",
-                        "payment_method": "payment_method",
-                        "payment_reference": "payment_reference",
-                        "notes": "notes",
-                        "invoice_ref": "invoice_ref"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-016 · Air Conditioning Service & Warranty Register application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Services",
-                    "description": "Read-only reporting view bound to SQLite table \"services\" in FL-016 · Air Conditioning Service & Warranty Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "service_code",
-                    "type": "short_text",
-                    "label": "Service Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "visit_group_code",
-                    "type": "short_text",
-                    "label": "Visit Group Code",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "site_id",
-                    "type": "linked_record",
-                    "label": "Site",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:sites",
-                        "displayFieldIds": [
-                            "customer_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "unit_id",
-                    "type": "linked_record",
-                    "label": "Unit",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:units",
-                        "displayFieldIds": [
-                            "serial_number",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "service_type",
-                    "type": "short_text",
-                    "label": "Service Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "scheduled_on",
-                    "type": "short_text",
-                    "label": "Scheduled On",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "completed_on",
-                    "type": "short_text",
-                    "label": "Completed On",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "technician_name",
-                    "type": "short_text",
-                    "label": "Technician Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "arctick_tech_id",
-                    "type": "short_text",
-                    "label": "Arctick Tech",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "checklist_json",
-                    "type": "long_text",
-                    "label": "Checklist Json",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "supply_temp_c_tenths",
-                    "type": "number",
-                    "label": "Supply Temp C Tenths",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "return_temp_c_tenths",
-                    "type": "number",
-                    "label": "Return Temp C Tenths",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "refrigerant_added_grams",
-                    "type": "number",
-                    "label": "Refrigerant Added Grams",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "labour_fee_cents",
-                    "type": "number",
-                    "label": "Labour Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "parts_fee_cents",
-                    "type": "number",
-                    "label": "Parts Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_status",
-                    "type": "short_text",
-                    "label": "Payment Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_method",
-                    "type": "short_text",
-                    "label": "Payment Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_reference",
-                    "type": "short_text",
-                    "label": "Payment Reference",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "invoice_ref",
-                    "type": "short_text",
-                    "label": "Invoice Ref",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Services",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:services",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Services by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:services",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Services",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:services",
-                                "titleField": "service_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "faults",
-            "title": "Faults",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"faults\" in FL-016 · Air Conditioning Service & Warranty Register.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Faults",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-016-air-conditioning-service-app",
-                    "table": "faults",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "fault_code": "fault_code",
-                        "site_id": "site_id",
-                        "unit_id": "unit_id",
-                        "service_id": "service_id",
-                        "reported_on": "reported_on",
-                        "error_code": "error_code",
-                        "symptom": "symptom",
-                        "severity": "severity",
-                        "warranty_claim_ref": "warranty_claim_ref",
-                        "status": "status",
-                        "diagnosis_notes": "diagnosis_notes",
-                        "resolved_on": "resolved_on",
-                        "resolved_by": "resolved_by",
-                        "manufacturer_case_no": "manufacturer_case_no"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-016 · Air Conditioning Service & Warranty Register application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Faults",
-                    "description": "Read-only reporting view bound to SQLite table \"faults\" in FL-016 · Air Conditioning Service & Warranty Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "fault_code",
-                    "type": "short_text",
-                    "label": "Fault Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "site_id",
-                    "type": "linked_record",
-                    "label": "Site",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:sites",
-                        "displayFieldIds": [
-                            "customer_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "unit_id",
-                    "type": "linked_record",
-                    "label": "Unit",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:units",
-                        "displayFieldIds": [
-                            "serial_number",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "service_id",
-                    "type": "linked_record",
-                    "label": "Service",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:services",
-                        "displayFieldIds": [
-                            "service_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "reported_on",
-                    "type": "short_text",
-                    "label": "Reported On",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "error_code",
-                    "type": "short_text",
-                    "label": "Error Code",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "symptom",
-                    "type": "short_text",
-                    "label": "Symptom",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "severity",
-                    "type": "short_text",
-                    "label": "Severity",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "warranty_claim_ref",
-                    "type": "short_text",
-                    "label": "Warranty Claim Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "diagnosis_notes",
-                    "type": "long_text",
-                    "label": "Diagnosis Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "resolved_on",
-                    "type": "short_text",
-                    "label": "Resolved On",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "resolved_by",
-                    "type": "short_text",
-                    "label": "Resolved By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "manufacturer_case_no",
-                    "type": "short_text",
-                    "label": "Manufacturer Case No",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Faults",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:faults",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Faults by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:faults",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Faults",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:faults",
-                                "titleField": "fault_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "service-payments",
-            "title": "Service Payments",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"service_payments\" in FL-016 · Air Conditioning Service & Warranty Register.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Service Payments",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-016-air-conditioning-service-app",
-                    "table": "service_payments",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "service_id": "service_id",
-                        "site_id": "site_id",
-                        "amount_cents": "amount_cents",
-                        "payment_method": "payment_method",
-                        "reference": "reference",
-                        "paid_on": "paid_on",
-                        "recorded_by": "recorded_by",
-                        "voided": "voided",
-                        "void_reason": "void_reason"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-016 · Air Conditioning Service & Warranty Register application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Service Payments",
-                    "description": "Read-only reporting view bound to SQLite table \"service_payments\" in FL-016 · Air Conditioning Service & Warranty Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "service_id",
-                    "type": "linked_record",
-                    "label": "Service",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:services",
-                        "displayFieldIds": [
-                            "service_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "site_id",
-                    "type": "linked_record",
-                    "label": "Site",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:sites",
-                        "displayFieldIds": [
-                            "customer_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_method",
-                    "type": "short_text",
-                    "label": "Payment Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reference",
-                    "type": "short_text",
-                    "label": "Reference",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_on",
-                    "type": "short_text",
-                    "label": "Paid On",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided",
-                    "type": "number",
-                    "label": "Voided",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Service Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:service-payments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Service Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:service-payments",
-                                "titleField": "reference",
-                                "limit": 10
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "refrigerant-logs",
-            "title": "Refrigerant Logs",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"refrigerant_logs\" in FL-016 · Air Conditioning Service & Warranty Register.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Refrigerant Logs",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-016-air-conditioning-service-app",
-                    "table": "refrigerant_logs",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "unit_id": "unit_id",
-                        "service_id": "service_id",
-                        "logged_on": "logged_on",
-                        "action_type": "action_type",
-                        "refrigerant_type": "refrigerant_type",
-                        "grams": "grams",
-                        "technician_name": "technician_name",
-                        "arctick_tech_id": "arctick_tech_id",
-                        "notes": "notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-016 · Air Conditioning Service & Warranty Register application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Refrigerant Logs",
-                    "description": "Read-only reporting view bound to SQLite table \"refrigerant_logs\" in FL-016 · Air Conditioning Service & Warranty Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_id",
-                    "type": "linked_record",
-                    "label": "Unit",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:units",
-                        "displayFieldIds": [
-                            "serial_number",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "service_id",
-                    "type": "linked_record",
-                    "label": "Service",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:services",
-                        "displayFieldIds": [
-                            "service_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "logged_on",
-                    "type": "short_text",
-                    "label": "Logged On",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "action_type",
-                    "type": "short_text",
-                    "label": "Action Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "refrigerant_type",
-                    "type": "short_text",
-                    "label": "Refrigerant Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "grams",
-                    "type": "number",
-                    "label": "Grams",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "technician_name",
-                    "type": "short_text",
-                    "label": "Technician Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "arctick_tech_id",
-                    "type": "short_text",
-                    "label": "Arctick Tech",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Refrigerant Logs",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:refrigerant-logs",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Refrigerant Logs",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:refrigerant-logs",
-                                "titleField": "logged_on",
-                                "limit": 10,
-                                "subtitleField": "action_type"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-016-air-conditioning-service-app",
-            "name": "FL-016 · Air Conditioning Service & Warranty Register",
-            "description": "HVAC maintenance and air conditioning warranty register with site equipment trees linking outdoor condensers to indoor units, indoor replacement preserving outdoor history, site-grouped due-service scheduling, fault logs, ARCtick refrigerant logs, and printable single-unit warranty dossiers.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-016-air-conditioning-service-forms",
-            "name": "FL-016 · Air Conditioning Service & Warranty Register Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-016 · Air Conditioning Service & Warranty Register's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-016-air-conditioning-service-app",
-                "linkedSoftnAppId": "@packApp:fl-016-air-conditioning-service-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "sites",
-                    "displayName": "Sites",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "units",
-                    "displayName": "Units",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "unit-links",
-                    "displayName": "Unit Links",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "warranties",
-                    "displayName": "Warranties",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "services",
-                    "displayName": "Services",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "faults",
-                    "displayName": "Faults",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "service-payments",
-                    "displayName": "Service Payments",
-                    "sortOrder": 6,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "refrigerant-logs",
-                    "displayName": "Refrigerant Logs",
-                    "sortOrder": 7,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_sites",
-                    "kind": "chart",
-                    "name": "Total Sites",
-                    "spec": {
-                        "formId": "@pack:sites",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_sites",
-                    "kind": "chart",
-                    "name": "Sites by Status",
-                    "spec": {
-                        "formId": "@pack:sites",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_units",
-                    "kind": "chart",
-                    "name": "Total Units",
-                    "spec": {
-                        "formId": "@pack:units",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_units",
-                    "kind": "chart",
-                    "name": "Units by Category",
-                    "spec": {
-                        "formId": "@pack:units",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "category",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_unit_links",
-                    "kind": "chart",
-                    "name": "Total Unit Links",
-                    "spec": {
-                        "formId": "@pack:unit-links",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_warranties",
-                    "kind": "chart",
-                    "name": "Total Warranties",
-                    "spec": {
-                        "formId": "@pack:warranties",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Sites",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:sites",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Sites by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:sites",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Units",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:units",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Units by Category",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:units",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Unit Links",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:unit-links",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Warranties",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:warranties",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "sites",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "sites",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "units",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "units",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "unit-links",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "unit-links",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "warranties",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "warranties",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "services",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "services",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "faults",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "faults",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "service-payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "service-payments",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "refrigerant-logs",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "refrigerant-logs",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "sites",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "sites",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "units",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "units",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "unit-links",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "unit-links",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "warranties",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "warranties",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "services",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "services",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "faults",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "faults",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "service-payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "service-payments",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "refrigerant-logs",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "refrigerant-logs",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-016-air-conditioning-service",
+    "name": "FL-016 · Air Conditioning Service & Warranty Register (SoftN + Reports)",
+    "description": "HVAC maintenance and air conditioning warranty register with site equipment trees linking outdoor condensers to indoor units, indoor replacement preserving outdoor history, site-grouped due-service scheduling, fault logs, ARCtick refrigerant logs, and printable single-unit warranty dossiers. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-016",
+      "FL-016",
+      "HVAC maintenance",
+      "aircon servicing",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "sites",
+      "title": "Sites",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"sites\" in FL-016 · Air Conditioning Service & Warranty Register.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Sites",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-016-air-conditioning-service-app",
+          "table": "sites",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "site_code": "site_code",
+            "external_ref_id": "external_ref_id",
+            "site_name": "site_name",
+            "customer_name": "customer_name",
+            "customer_contact": "customer_contact",
+            "customer_user_id": "customer_user_id",
+            "address": "address",
+            "site_type": "site_type",
+            "access_notes": "access_notes",
+            "status": "status",
+            "billing_email": "billing_email"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-016 · Air Conditioning Service & Warranty Register application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Sites",
+          "description": "Read-only reporting view bound to SQLite table \"sites\" in FL-016 · Air Conditioning Service & Warranty Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "site_code",
+          "type": "short_text",
+          "label": "Site Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "external_ref_id",
+          "type": "short_text",
+          "label": "External Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "site_name",
+          "type": "short_text",
+          "label": "Site Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "customer_name",
+          "type": "short_text",
+          "label": "Customer Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "customer_contact",
+          "type": "short_text",
+          "label": "Customer Contact",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "customer_user_id",
+          "type": "short_text",
+          "label": "Customer User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "address",
+          "type": "long_text",
+          "label": "Address",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "site_type",
+          "type": "short_text",
+          "label": "Site Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "access_notes",
+          "type": "long_text",
+          "label": "Access Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "billing_email",
+          "type": "email",
+          "label": "Billing Email",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Sites",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:sites",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Sites by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:sites",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Sites",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:sites",
+                "titleField": "customer_name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "units",
+      "title": "Units",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"units\" in FL-016 · Air Conditioning Service & Warranty Register.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Units",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-016-air-conditioning-service-app",
+          "table": "units",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "site_id": "site_id",
+            "asset_tag": "asset_tag",
+            "serial_number": "serial_number",
+            "unit_role": "unit_role",
+            "category": "category",
+            "brand": "brand",
+            "model_number": "model_number",
+            "location_label": "location_label",
+            "capacity_kw_tenths": "capacity_kw_tenths",
+            "refrigerant_type": "refrigerant_type",
+            "refrigerant_charge_grams": "refrigerant_charge_grams",
+            "installed_on": "installed_on",
+            "service_interval_months": "service_interval_months",
+            "last_serviced_on": "last_serviced_on",
+            "next_service_due_on": "next_service_due_on",
+            "status": "status",
+            "replaced_by_unit_id": "replaced_by_unit_id",
+            "replaced_on": "replaced_on",
+            "replacement_reason": "replacement_reason",
+            "photo_url": "photo_url",
+            "notes": "notes",
+            "unit_snapshot_notes": "unit_snapshot_notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-016 · Air Conditioning Service & Warranty Register application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Units",
+          "description": "Read-only reporting view bound to SQLite table \"units\" in FL-016 · Air Conditioning Service & Warranty Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "site_id",
+          "type": "linked_record",
+          "label": "Site",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sites",
+            "displayFieldIds": [
+              "customer_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "asset_tag",
+          "type": "short_text",
+          "label": "Asset Tag",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "serial_number",
+          "type": "short_text",
+          "label": "Serial Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "unit_role",
+          "type": "short_text",
+          "label": "Unit Role",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "brand",
+          "type": "short_text",
+          "label": "Brand",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "model_number",
+          "type": "short_text",
+          "label": "Model Number",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "location_label",
+          "type": "short_text",
+          "label": "Location Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "capacity_kw_tenths",
+          "type": "number",
+          "label": "Capacity Kw Tenths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "refrigerant_type",
+          "type": "short_text",
+          "label": "Refrigerant Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "refrigerant_charge_grams",
+          "type": "number",
+          "label": "Refrigerant Charge Grams",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "installed_on",
+          "type": "short_text",
+          "label": "Installed On",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "service_interval_months",
+          "type": "number",
+          "label": "Service Interval Months",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "last_serviced_on",
+          "type": "short_text",
+          "label": "Last Serviced On",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "next_service_due_on",
+          "type": "short_text",
+          "label": "Next Service Due On",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "replaced_by_unit_id",
+          "type": "number",
+          "label": "Replaced By Unit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "replaced_on",
+          "type": "short_text",
+          "label": "Replaced On",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "replacement_reason",
+          "type": "long_text",
+          "label": "Replacement Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "photo_url",
+          "type": "url",
+          "label": "Photo URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_snapshot_notes",
+          "type": "long_text",
+          "label": "Unit Snapshot Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Units",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:units",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Units by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:units",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Units",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:units",
+                "titleField": "serial_number",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "unit-links",
+      "title": "Unit Links",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"unit_links\" in FL-016 · Air Conditioning Service & Warranty Register.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Unit Links",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-016-air-conditioning-service-app",
+          "table": "unit_links",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "site_id": "site_id",
+            "outdoor_unit_id": "outdoor_unit_id",
+            "indoor_unit_id": "indoor_unit_id",
+            "link_status": "link_status",
+            "linked_on": "linked_on",
+            "unlinked_on": "unlinked_on",
+            "unlink_reason": "unlink_reason",
+            "notes": "notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-016 · Air Conditioning Service & Warranty Register application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Unit Links",
+          "description": "Read-only reporting view bound to SQLite table \"unit_links\" in FL-016 · Air Conditioning Service & Warranty Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "site_id",
+          "type": "linked_record",
+          "label": "Site",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sites",
+            "displayFieldIds": [
+              "customer_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "outdoor_unit_id",
+          "type": "number",
+          "label": "Outdoor Unit",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "indoor_unit_id",
+          "type": "number",
+          "label": "Indoor Unit",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "link_status",
+          "type": "short_text",
+          "label": "Link Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "linked_on",
+          "type": "short_text",
+          "label": "Linked On",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "unlinked_on",
+          "type": "short_text",
+          "label": "Unlinked On",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unlink_reason",
+          "type": "long_text",
+          "label": "Unlink Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Unit Links",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:unit-links",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Unit Links",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:unit-links",
+                "titleField": "link_status",
+                "limit": 10,
+                "subtitleField": "linked_on"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "warranties",
+      "title": "Warranties",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"warranties\" in FL-016 · Air Conditioning Service & Warranty Register.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Warranties",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-016-air-conditioning-service-app",
+          "table": "warranties",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "unit_id": "unit_id",
+            "warranty_type": "warranty_type",
+            "provider_name": "provider_name",
+            "certificate_ref": "certificate_ref",
+            "starts_on": "starts_on",
+            "expires_on": "expires_on",
+            "coverage_terms": "coverage_terms",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-016 · Air Conditioning Service & Warranty Register application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Warranties",
+          "description": "Read-only reporting view bound to SQLite table \"warranties\" in FL-016 · Air Conditioning Service & Warranty Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_id",
+          "type": "linked_record",
+          "label": "Unit",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:units",
+            "displayFieldIds": [
+              "serial_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "warranty_type",
+          "type": "short_text",
+          "label": "Warranty Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "provider_name",
+          "type": "short_text",
+          "label": "Provider Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "certificate_ref",
+          "type": "short_text",
+          "label": "Certificate Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "starts_on",
+          "type": "short_text",
+          "label": "Starts On",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "expires_on",
+          "type": "short_text",
+          "label": "Expires On",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "coverage_terms",
+          "type": "short_text",
+          "label": "Coverage Terms",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Warranties",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:warranties",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Warranties by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:warranties",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Warranties",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:warranties",
+                "titleField": "certificate_ref",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "services",
+      "title": "Services",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"services\" in FL-016 · Air Conditioning Service & Warranty Register.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Services",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-016-air-conditioning-service-app",
+          "table": "services",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "service_code": "service_code",
+            "visit_group_code": "visit_group_code",
+            "site_id": "site_id",
+            "unit_id": "unit_id",
+            "service_type": "service_type",
+            "scheduled_on": "scheduled_on",
+            "completed_on": "completed_on",
+            "technician_name": "technician_name",
+            "arctick_tech_id": "arctick_tech_id",
+            "status": "status",
+            "checklist_json": "checklist_json",
+            "supply_temp_c_tenths": "supply_temp_c_tenths",
+            "return_temp_c_tenths": "return_temp_c_tenths",
+            "refrigerant_added_grams": "refrigerant_added_grams",
+            "labour_fee_cents": "labour_fee_cents",
+            "parts_fee_cents": "parts_fee_cents",
+            "payment_status": "payment_status",
+            "payment_method": "payment_method",
+            "payment_reference": "payment_reference",
+            "notes": "notes",
+            "invoice_ref": "invoice_ref"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-016 · Air Conditioning Service & Warranty Register application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Services",
+          "description": "Read-only reporting view bound to SQLite table \"services\" in FL-016 · Air Conditioning Service & Warranty Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "service_code",
+          "type": "short_text",
+          "label": "Service Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "visit_group_code",
+          "type": "short_text",
+          "label": "Visit Group Code",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "site_id",
+          "type": "linked_record",
+          "label": "Site",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sites",
+            "displayFieldIds": [
+              "customer_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "unit_id",
+          "type": "linked_record",
+          "label": "Unit",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:units",
+            "displayFieldIds": [
+              "serial_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "service_type",
+          "type": "short_text",
+          "label": "Service Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "scheduled_on",
+          "type": "short_text",
+          "label": "Scheduled On",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "completed_on",
+          "type": "short_text",
+          "label": "Completed On",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "technician_name",
+          "type": "short_text",
+          "label": "Technician Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "arctick_tech_id",
+          "type": "short_text",
+          "label": "Arctick Tech",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "checklist_json",
+          "type": "long_text",
+          "label": "Checklist Json",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "supply_temp_c_tenths",
+          "type": "number",
+          "label": "Supply Temp C Tenths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "return_temp_c_tenths",
+          "type": "number",
+          "label": "Return Temp C Tenths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "refrigerant_added_grams",
+          "type": "number",
+          "label": "Refrigerant Added Grams",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "labour_fee_cents",
+          "type": "number",
+          "label": "Labour Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "parts_fee_cents",
+          "type": "number",
+          "label": "Parts Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_status",
+          "type": "short_text",
+          "label": "Payment Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_reference",
+          "type": "short_text",
+          "label": "Payment Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "invoice_ref",
+          "type": "short_text",
+          "label": "Invoice Ref",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Services",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:services",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Services by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:services",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Services",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:services",
+                "titleField": "service_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "faults",
+      "title": "Faults",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"faults\" in FL-016 · Air Conditioning Service & Warranty Register.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Faults",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-016-air-conditioning-service-app",
+          "table": "faults",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "fault_code": "fault_code",
+            "site_id": "site_id",
+            "unit_id": "unit_id",
+            "service_id": "service_id",
+            "reported_on": "reported_on",
+            "error_code": "error_code",
+            "symptom": "symptom",
+            "severity": "severity",
+            "warranty_claim_ref": "warranty_claim_ref",
+            "status": "status",
+            "diagnosis_notes": "diagnosis_notes",
+            "resolved_on": "resolved_on",
+            "resolved_by": "resolved_by",
+            "manufacturer_case_no": "manufacturer_case_no"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-016 · Air Conditioning Service & Warranty Register application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Faults",
+          "description": "Read-only reporting view bound to SQLite table \"faults\" in FL-016 · Air Conditioning Service & Warranty Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fault_code",
+          "type": "short_text",
+          "label": "Fault Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "site_id",
+          "type": "linked_record",
+          "label": "Site",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sites",
+            "displayFieldIds": [
+              "customer_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "unit_id",
+          "type": "linked_record",
+          "label": "Unit",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:units",
+            "displayFieldIds": [
+              "serial_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "service_id",
+          "type": "linked_record",
+          "label": "Service",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:services",
+            "displayFieldIds": [
+              "service_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "reported_on",
+          "type": "short_text",
+          "label": "Reported On",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "error_code",
+          "type": "short_text",
+          "label": "Error Code",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "symptom",
+          "type": "short_text",
+          "label": "Symptom",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "severity",
+          "type": "short_text",
+          "label": "Severity",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "warranty_claim_ref",
+          "type": "short_text",
+          "label": "Warranty Claim Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "diagnosis_notes",
+          "type": "long_text",
+          "label": "Diagnosis Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "resolved_on",
+          "type": "short_text",
+          "label": "Resolved On",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "resolved_by",
+          "type": "short_text",
+          "label": "Resolved By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "manufacturer_case_no",
+          "type": "short_text",
+          "label": "Manufacturer Case No",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Faults",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:faults",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Faults by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:faults",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Faults",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:faults",
+                "titleField": "fault_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "service-payments",
+      "title": "Service Payments",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"service_payments\" in FL-016 · Air Conditioning Service & Warranty Register.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Service Payments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-016-air-conditioning-service-app",
+          "table": "service_payments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "service_id": "service_id",
+            "site_id": "site_id",
+            "amount_cents": "amount_cents",
+            "payment_method": "payment_method",
+            "reference": "reference",
+            "paid_on": "paid_on",
+            "recorded_by": "recorded_by",
+            "voided": "voided",
+            "void_reason": "void_reason"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-016 · Air Conditioning Service & Warranty Register application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Service Payments",
+          "description": "Read-only reporting view bound to SQLite table \"service_payments\" in FL-016 · Air Conditioning Service & Warranty Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "service_id",
+          "type": "linked_record",
+          "label": "Service",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:services",
+            "displayFieldIds": [
+              "service_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "site_id",
+          "type": "linked_record",
+          "label": "Site",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sites",
+            "displayFieldIds": [
+              "customer_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reference",
+          "type": "short_text",
+          "label": "Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_on",
+          "type": "short_text",
+          "label": "Paid On",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided",
+          "type": "number",
+          "label": "Voided",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Service Payments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:service-payments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Service Payments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:service-payments",
+                "titleField": "reference",
+                "limit": 10
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "refrigerant-logs",
+      "title": "Refrigerant Logs",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"refrigerant_logs\" in FL-016 · Air Conditioning Service & Warranty Register.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Refrigerant Logs",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-016-air-conditioning-service-app",
+          "table": "refrigerant_logs",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "unit_id": "unit_id",
+            "service_id": "service_id",
+            "logged_on": "logged_on",
+            "action_type": "action_type",
+            "refrigerant_type": "refrigerant_type",
+            "grams": "grams",
+            "technician_name": "technician_name",
+            "arctick_tech_id": "arctick_tech_id",
+            "notes": "notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-016 · Air Conditioning Service & Warranty Register application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Refrigerant Logs",
+          "description": "Read-only reporting view bound to SQLite table \"refrigerant_logs\" in FL-016 · Air Conditioning Service & Warranty Register. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_id",
+          "type": "linked_record",
+          "label": "Unit",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:units",
+            "displayFieldIds": [
+              "serial_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "service_id",
+          "type": "linked_record",
+          "label": "Service",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:services",
+            "displayFieldIds": [
+              "service_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "logged_on",
+          "type": "short_text",
+          "label": "Logged On",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "action_type",
+          "type": "short_text",
+          "label": "Action Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "refrigerant_type",
+          "type": "short_text",
+          "label": "Refrigerant Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "grams",
+          "type": "number",
+          "label": "Grams",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "technician_name",
+          "type": "short_text",
+          "label": "Technician Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "arctick_tech_id",
+          "type": "short_text",
+          "label": "Arctick Tech",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Refrigerant Logs",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:refrigerant-logs",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Refrigerant Logs",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:refrigerant-logs",
+                "titleField": "logged_on",
+                "limit": 10,
+                "subtitleField": "action_type"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-016-air-conditioning-service-app",
+      "name": "FL-016 · Air Conditioning Service & Warranty Register",
+      "description": "HVAC maintenance and air conditioning warranty register with site equipment trees linking outdoor condensers to indoor units, indoor replacement preserving outdoor history, site-grouped due-service scheduling, fault logs, ARCtick refrigerant logs, and printable single-unit warranty dossiers.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-016-air-conditioning-service-forms",
+      "name": "FL-016 · Air Conditioning Service & Warranty Register Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-016 · Air Conditioning Service & Warranty Register's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-016-air-conditioning-service-app",
+        "linkedSoftnAppId": "@packApp:fl-016-air-conditioning-service-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "sites",
+          "displayName": "Sites",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "units",
+          "displayName": "Units",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "unit-links",
+          "displayName": "Unit Links",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "warranties",
+          "displayName": "Warranties",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "services",
+          "displayName": "Services",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "faults",
+          "displayName": "Faults",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "service-payments",
+          "displayName": "Service Payments",
+          "sortOrder": 6,
+          "isVisible": true
+        },
+        {
+          "packFormId": "refrigerant-logs",
+          "displayName": "Refrigerant Logs",
+          "sortOrder": 7,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_sites",
+          "kind": "chart",
+          "name": "Total Sites",
+          "spec": {
+            "formId": "@pack:sites",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_sites",
+          "kind": "chart",
+          "name": "Sites by Status",
+          "spec": {
+            "formId": "@pack:sites",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_units",
+          "kind": "chart",
+          "name": "Total Units",
+          "spec": {
+            "formId": "@pack:units",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_units",
+          "kind": "chart",
+          "name": "Units by Category",
+          "spec": {
+            "formId": "@pack:units",
+            "viz": "bar",
+            "groupBy": {
+              "field": "category",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_unit_links",
+          "kind": "chart",
+          "name": "Total Unit Links",
+          "spec": {
+            "formId": "@pack:unit-links",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_warranties",
+          "kind": "chart",
+          "name": "Total Warranties",
+          "spec": {
+            "formId": "@pack:warranties",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Sites",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:sites",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Sites by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:sites",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Units",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:units",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Units by Category",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:units",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Unit Links",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:unit-links",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Warranties",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:warranties",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "sites",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "sites",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "units",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "units",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "unit-links",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "unit-links",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "warranties",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "warranties",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "services",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "services",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "faults",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "faults",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "service-payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "service-payments",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "refrigerant-logs",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "refrigerant-logs",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "sites",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "sites",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "units",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "units",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "unit-links",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "unit-links",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "warranties",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "warranties",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "services",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "services",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "faults",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "faults",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "service-payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "service-payments",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "refrigerant-logs",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "refrigerant-logs",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

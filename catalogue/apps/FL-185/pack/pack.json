@@ -16,11 +16,11 @@
     "agenda",
     "action register"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-185-committee-meetings-minutes.softn",
-  "softnArchiveSha256": "add36854c2c7cfbc9106da6372956029e28cd0fd7d1413fd9d5cd510c1104100",
+  "softnArchiveSha256": "746d4ff9b6d02042791b702081ad5b1f0e27cf993d67e5fa5f18da981c42c874",
   "softnPackAppId": "fl-185-committee-meetings-minutes-app",
   "formsPackAppId": "fl-185-committee-meetings-minutes-forms",
   "priceCents": 0,

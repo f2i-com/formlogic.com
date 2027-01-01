@@ -11,11 +11,11 @@
     "hvac maintenance",
     "aircon servicing"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-016-air-conditioning-service.softn",
-  "softnArchiveSha256": "30b556efd4c65ffd1fe93803e371488b51fd7934ac6727dcccaf1f5ea66de46f",
+  "softnArchiveSha256": "1bbd520f82ee4b490fa3a188cea05ed3f923e0123d14edfe26e558efd3c965df",
   "softnPackAppId": "fl-016-air-conditioning-service-app",
   "formsPackAppId": "fl-016-air-conditioning-service-forms",
   "priceCents": 0,

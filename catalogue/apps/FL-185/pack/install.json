@@ -1,2109 +1,2109 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-185-committee-meetings-minutes",
-        "name": "FL-185 · Committee Meetings & Action Minutes (SoftN + Reports)",
-        "description": "Committee agenda editor, motion and vote recorder, immutable dated approved minutes editions, member submission portal, and live action register with automatic carry-forward. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-185",
-            "FL-185",
-            "board papers",
-            "meeting minutes",
-            "committee",
-            "meetings",
-            "minutes",
-            "agenda",
-            "action register",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "committees",
-            "title": "Committees",
-            "icon": "FileText",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"committees\" in FL-185 · Committee Meetings & Action Minutes.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Committees",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-185-committee-meetings-minutes-app",
-                    "table": "committees",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "committee_code": "committee_code",
-                        "name": "name",
-                        "chair_name": "chair_name",
-                        "quorum_count": "quorum_count",
-                        "meeting_cadence": "meeting_cadence",
-                        "default_location": "default_location",
-                        "charter_url": "charter_url",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "annual_budget_cents": "annual_budget_cents",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-185 · Committee Meetings & Action Minutes application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Committees",
-                    "description": "Read-only reporting view bound to SQLite table \"committees\" in FL-185 · Committee Meetings & Action Minutes. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "committee_code",
-                    "type": "short_text",
-                    "label": "Committee Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "chair_name",
-                    "type": "short_text",
-                    "label": "Chair Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "quorum_count",
-                    "type": "number",
-                    "label": "Quorum Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "meeting_cadence",
-                    "type": "short_text",
-                    "label": "Meeting Cadence",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "default_location",
-                    "type": "short_text",
-                    "label": "Default Location",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "charter_url",
-                    "type": "url",
-                    "label": "Charter URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "annual_budget_cents",
-                    "type": "number",
-                    "label": "Annual Budget (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Committees",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:committees",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Committees by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:committees",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Committees",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:committees",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "members",
-            "title": "Members",
-            "icon": "FileText",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"members\" in FL-185 · Committee Meetings & Action Minutes.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Members",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-185-committee-meetings-minutes-app",
-                    "table": "members",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "member_code": "member_code",
-                        "committee_id": "committee_id",
-                        "full_name": "full_name",
-                        "committee_role": "committee_role",
-                        "email": "email",
-                        "phone": "phone",
-                        "owner_user_id": "owner_user_id",
-                        "attendance_status": "attendance_status",
-                        "sitting_fee_cents": "sitting_fee_cents",
-                        "fee_status": "fee_status",
-                        "paid_date": "paid_date",
-                        "payment_method": "payment_method",
-                        "payment_ref": "payment_ref",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "voting_eligible": "voting_eligible"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-185 · Committee Meetings & Action Minutes application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Members",
-                    "description": "Read-only reporting view bound to SQLite table \"members\" in FL-185 · Committee Meetings & Action Minutes. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "member_code",
-                    "type": "short_text",
-                    "label": "Member Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "committee_id",
-                    "type": "linked_record",
-                    "label": "Committee",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:committees",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "full_name",
-                    "type": "short_text",
-                    "label": "Full Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "committee_role",
-                    "type": "short_text",
-                    "label": "Committee Role",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "email",
-                    "type": "email",
-                    "label": "Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "phone",
-                    "type": "phone",
-                    "label": "Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "attendance_status",
-                    "type": "short_text",
-                    "label": "Attendance Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "sitting_fee_cents",
-                    "type": "number",
-                    "label": "Sitting Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "fee_status",
-                    "type": "short_text",
-                    "label": "Fee Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_date",
-                    "type": "date",
-                    "label": "Paid Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_method",
-                    "type": "short_text",
-                    "label": "Payment Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_ref",
-                    "type": "short_text",
-                    "label": "Payment Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voting_eligible",
-                    "type": "number",
-                    "label": "Voting Eligible",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Members",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:members",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Members by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:members",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Members",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:members",
-                                "titleField": "full_name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "meetings",
-            "title": "Meetings",
-            "icon": "FileText",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"meetings\" in FL-185 · Committee Meetings & Action Minutes.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Meetings",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-185-committee-meetings-minutes-app",
-                    "table": "meetings",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "meeting_code": "meeting_code",
-                        "committee_id": "committee_id",
-                        "title": "title",
-                        "meeting_date": "meeting_date",
-                        "start_time": "start_time",
-                        "duration_min": "duration_min",
-                        "location": "location",
-                        "chair_name": "chair_name",
-                        "quorum_required": "quorum_required",
-                        "attendees_present_count": "attendees_present_count",
-                        "agenda_sections_json": "agenda_sections_json",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "venue_cost_cents": "venue_cost_cents",
-                        "status": "status",
-                        "approved_edition_id": "approved_edition_id",
-                        "approved_at": "approved_at",
-                        "approved_by": "approved_by",
-                        "quorum_met": "quorum_met"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-185 · Committee Meetings & Action Minutes application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Meetings",
-                    "description": "Read-only reporting view bound to SQLite table \"meetings\" in FL-185 · Committee Meetings & Action Minutes. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "meeting_code",
-                    "type": "short_text",
-                    "label": "Meeting Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "committee_id",
-                    "type": "linked_record",
-                    "label": "Committee",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:committees",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "meeting_date",
-                    "type": "date",
-                    "label": "Meeting Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "start_time",
-                    "type": "time",
-                    "label": "Start Time",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "duration_min",
-                    "type": "number",
-                    "label": "Duration Min",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "location",
-                    "type": "short_text",
-                    "label": "Location",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "chair_name",
-                    "type": "short_text",
-                    "label": "Chair Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "quorum_required",
-                    "type": "number",
-                    "label": "Quorum Required",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "attendees_present_count",
-                    "type": "number",
-                    "label": "Attendees Present Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "agenda_sections_json",
-                    "type": "long_text",
-                    "label": "Agenda Sections Json",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "venue_cost_cents",
-                    "type": "number",
-                    "label": "Venue Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "approved_edition_id",
-                    "type": "short_text",
-                    "label": "Approved Edition",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "approved_at",
-                    "type": "short_text",
-                    "label": "Approved At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "approved_by",
-                    "type": "short_text",
-                    "label": "Approved By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "quorum_met",
-                    "type": "number",
-                    "label": "Quorum Met",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Meetings",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:meetings",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Meetings by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:meetings",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Meetings",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:meetings",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "actions",
-            "title": "Actions",
-            "icon": "FileText",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"actions\" in FL-185 · Committee Meetings & Action Minutes.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Actions",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-185-committee-meetings-minutes-app",
-                    "table": "actions",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "action_code": "action_code",
-                        "committee_id": "committee_id",
-                        "origin_meeting_id": "origin_meeting_id",
-                        "origin_agenda_item_id": "origin_agenda_item_id",
-                        "origin_motion_id": "origin_motion_id",
-                        "assigned_member_id": "assigned_member_id",
-                        "owner_user_id": "owner_user_id",
-                        "title": "title",
-                        "description": "description",
-                        "due_date": "due_date",
-                        "priority": "priority",
-                        "status": "status",
-                        "closed_at": "closed_at",
-                        "closed_by": "closed_by",
-                        "closure_note": "closure_note",
-                        "evidence_url": "evidence_url"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-185 · Committee Meetings & Action Minutes application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Actions",
-                    "description": "Read-only reporting view bound to SQLite table \"actions\" in FL-185 · Committee Meetings & Action Minutes. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "action_code",
-                    "type": "short_text",
-                    "label": "Action Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "committee_id",
-                    "type": "linked_record",
-                    "label": "Committee",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:committees",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "origin_meeting_id",
-                    "type": "short_text",
-                    "label": "Origin Meeting",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "origin_agenda_item_id",
-                    "type": "short_text",
-                    "label": "Origin Agenda Item",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "origin_motion_id",
-                    "type": "short_text",
-                    "label": "Origin Motion",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "assigned_member_id",
-                    "type": "short_text",
-                    "label": "Assigned Member",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "description",
-                    "type": "long_text",
-                    "label": "Description",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "due_date",
-                    "type": "date",
-                    "label": "Due Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "priority",
-                    "type": "short_text",
-                    "label": "Priority",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "closed_at",
-                    "type": "short_text",
-                    "label": "Closed At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "closed_by",
-                    "type": "short_text",
-                    "label": "Closed By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "closure_note",
-                    "type": "short_text",
-                    "label": "Closure Note",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "evidence_url",
-                    "type": "url",
-                    "label": "Evidence URL",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Actions",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:actions",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Actions by Priority",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:actions",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "priority",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Actions",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:actions",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "agenda-items",
-            "title": "Agenda Items",
-            "icon": "FileText",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"agenda_items\" in FL-185 · Committee Meetings & Action Minutes.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Agenda Items",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-185-committee-meetings-minutes-app",
-                    "table": "agenda_items",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "item_code": "item_code",
-                        "meeting_id": "meeting_id",
-                        "committee_id": "committee_id",
-                        "section_name": "section_name",
-                        "sort_order": "sort_order",
-                        "title": "title",
-                        "presenter_name": "presenter_name",
-                        "allocated_min": "allocated_min",
-                        "item_type": "item_type",
-                        "source_action_id": "source_action_id",
-                        "submitted_by_member_id": "submitted_by_member_id",
-                        "owner_user_id": "owner_user_id",
-                        "discussion_notes": "discussion_notes",
-                        "decision_summary": "decision_summary",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-185 · Committee Meetings & Action Minutes application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Agenda Items",
-                    "description": "Read-only reporting view bound to SQLite table \"agenda_items\" in FL-185 · Committee Meetings & Action Minutes. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "item_code",
-                    "type": "short_text",
-                    "label": "Item Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "meeting_id",
-                    "type": "linked_record",
-                    "label": "Meeting",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:meetings",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "committee_id",
-                    "type": "linked_record",
-                    "label": "Committee",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:committees",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "section_name",
-                    "type": "short_text",
-                    "label": "Section Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "sort_order",
-                    "type": "number",
-                    "label": "Sort Order",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "presenter_name",
-                    "type": "short_text",
-                    "label": "Presenter Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "allocated_min",
-                    "type": "number",
-                    "label": "Allocated Min",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "item_type",
-                    "type": "short_text",
-                    "label": "Item Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "source_action_id",
-                    "type": "short_text",
-                    "label": "Source Action",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "submitted_by_member_id",
-                    "type": "short_text",
-                    "label": "Submitted By Member",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "discussion_notes",
-                    "type": "long_text",
-                    "label": "Discussion Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "decision_summary",
-                    "type": "long_text",
-                    "label": "Decision Summary",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Agenda Items",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:agenda-items",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Agenda Items by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:agenda-items",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Agenda Items",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:agenda-items",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "motions",
-            "title": "Motions",
-            "icon": "FileText",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"motions\" in FL-185 · Committee Meetings & Action Minutes.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Motions",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-185-committee-meetings-minutes-app",
-                    "table": "motions",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "motion_code": "motion_code",
-                        "meeting_id": "meeting_id",
-                        "agenda_item_id": "agenda_item_id",
-                        "committee_id": "committee_id",
-                        "motion_text": "motion_text",
-                        "mover_name": "mover_name",
-                        "seconder_name": "seconder_name",
-                        "votes_for": "votes_for",
-                        "votes_against": "votes_against",
-                        "votes_abstain": "votes_abstain",
-                        "outcome": "outcome",
-                        "resolution_notes": "resolution_notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-185 · Committee Meetings & Action Minutes application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Motions",
-                    "description": "Read-only reporting view bound to SQLite table \"motions\" in FL-185 · Committee Meetings & Action Minutes. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "motion_code",
-                    "type": "short_text",
-                    "label": "Motion Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "meeting_id",
-                    "type": "linked_record",
-                    "label": "Meeting",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:meetings",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "agenda_item_id",
-                    "type": "linked_record",
-                    "label": "Agenda Item",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:agenda-items",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "committee_id",
-                    "type": "linked_record",
-                    "label": "Committee",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:committees",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "motion_text",
-                    "type": "short_text",
-                    "label": "Motion Text",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "mover_name",
-                    "type": "short_text",
-                    "label": "Mover Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "seconder_name",
-                    "type": "short_text",
-                    "label": "Seconder Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "votes_for",
-                    "type": "number",
-                    "label": "Votes For",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "votes_against",
-                    "type": "number",
-                    "label": "Votes Against",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "votes_abstain",
-                    "type": "number",
-                    "label": "Votes Abstain",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "outcome",
-                    "type": "short_text",
-                    "label": "Outcome",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "resolution_notes",
-                    "type": "long_text",
-                    "label": "Resolution Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Motions",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:motions",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Motions",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:motions",
-                                "titleField": "motion_code",
-                                "limit": 10,
-                                "subtitleField": "motion_text"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "editions",
-            "title": "Editions",
-            "icon": "FileText",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"editions\" in FL-185 · Committee Meetings & Action Minutes.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Editions",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-185-committee-meetings-minutes-app",
-                    "table": "editions",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "edition_code": "edition_code",
-                        "meeting_id": "meeting_id",
-                        "committee_id": "committee_id",
-                        "edition_number": "edition_number",
-                        "approved_date": "approved_date",
-                        "approved_by": "approved_by",
-                        "snapshot_json": "snapshot_json",
-                        "minutes_summary": "minutes_summary",
-                        "actions_recorded_count": "actions_recorded_count",
-                        "motions_carried_count": "motions_carried_count",
-                        "status": "status",
-                        "corrigendum_note": "corrigendum_note"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-185 · Committee Meetings & Action Minutes application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Editions",
-                    "description": "Read-only reporting view bound to SQLite table \"editions\" in FL-185 · Committee Meetings & Action Minutes. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "edition_code",
-                    "type": "short_text",
-                    "label": "Edition Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "meeting_id",
-                    "type": "linked_record",
-                    "label": "Meeting",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:meetings",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "committee_id",
-                    "type": "linked_record",
-                    "label": "Committee",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:committees",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "edition_number",
-                    "type": "number",
-                    "label": "Edition Number",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "approved_date",
-                    "type": "date",
-                    "label": "Approved Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "approved_by",
-                    "type": "short_text",
-                    "label": "Approved By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "snapshot_json",
-                    "type": "long_text",
-                    "label": "Snapshot Json",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "minutes_summary",
-                    "type": "long_text",
-                    "label": "Minutes Summary",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "actions_recorded_count",
-                    "type": "number",
-                    "label": "Actions Recorded Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "motions_carried_count",
-                    "type": "number",
-                    "label": "Motions Carried Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "corrigendum_note",
-                    "type": "short_text",
-                    "label": "Corrigendum Note",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Editions",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:editions",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Editions by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:editions",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Editions",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:editions",
-                                "titleField": "edition_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-185-committee-meetings-minutes-app",
-            "name": "FL-185 · Committee Meetings & Action Minutes",
-            "description": "Committee agenda editor, motion and vote recorder, immutable dated approved minutes editions, member submission portal, and live action register with automatic carry-forward.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-185-committee-meetings-minutes-forms",
-            "name": "FL-185 · Committee Meetings & Action Minutes Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-185 · Committee Meetings & Action Minutes's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-185-committee-meetings-minutes-app",
-                "linkedSoftnAppId": "@packApp:fl-185-committee-meetings-minutes-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "committees",
-                    "displayName": "Committees",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "members",
-                    "displayName": "Members",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "meetings",
-                    "displayName": "Meetings",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "actions",
-                    "displayName": "Actions",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "agenda-items",
-                    "displayName": "Agenda Items",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "motions",
-                    "displayName": "Motions",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "editions",
-                    "displayName": "Editions",
-                    "sortOrder": 6,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_committees",
-                    "kind": "chart",
-                    "name": "Total Committees",
-                    "spec": {
-                        "formId": "@pack:committees",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_committees",
-                    "kind": "chart",
-                    "name": "Committees by Status",
-                    "spec": {
-                        "formId": "@pack:committees",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_members",
-                    "kind": "chart",
-                    "name": "Total Members",
-                    "spec": {
-                        "formId": "@pack:members",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_members",
-                    "kind": "chart",
-                    "name": "Members by Status",
-                    "spec": {
-                        "formId": "@pack:members",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_meetings",
-                    "kind": "chart",
-                    "name": "Total Meetings",
-                    "spec": {
-                        "formId": "@pack:meetings",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_actions",
-                    "kind": "chart",
-                    "name": "Total Actions",
-                    "spec": {
-                        "formId": "@pack:actions",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Committees",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:committees",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Committees by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:committees",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Members",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:members",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Members by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:members",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Meetings",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:meetings",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Actions",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:actions",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "committees",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "committees",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "members",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "members",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "meetings",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "meetings",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "actions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "actions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "agenda-items",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "agenda-items",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "motions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "motions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "editions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "editions",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "committees",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "committees",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "members",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "members",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "meetings",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "meetings",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "actions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "actions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "agenda-items",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "agenda-items",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "motions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "motions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "editions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "editions",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-185-committee-meetings-minutes",
+    "name": "FL-185 · Committee Meetings & Action Minutes (SoftN + Reports)",
+    "description": "Committee agenda editor, motion and vote recorder, immutable dated approved minutes editions, member submission portal, and live action register with automatic carry-forward. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-185",
+      "FL-185",
+      "board papers",
+      "meeting minutes",
+      "committee",
+      "meetings",
+      "minutes",
+      "agenda",
+      "action register",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "committees",
+      "title": "Committees",
+      "icon": "FileText",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"committees\" in FL-185 · Committee Meetings & Action Minutes.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Committees",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-185-committee-meetings-minutes-app",
+          "table": "committees",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "committee_code": "committee_code",
+            "name": "name",
+            "chair_name": "chair_name",
+            "quorum_count": "quorum_count",
+            "meeting_cadence": "meeting_cadence",
+            "default_location": "default_location",
+            "charter_url": "charter_url",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "annual_budget_cents": "annual_budget_cents",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-185 · Committee Meetings & Action Minutes application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Committees",
+          "description": "Read-only reporting view bound to SQLite table \"committees\" in FL-185 · Committee Meetings & Action Minutes. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "committee_code",
+          "type": "short_text",
+          "label": "Committee Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "chair_name",
+          "type": "short_text",
+          "label": "Chair Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "quorum_count",
+          "type": "number",
+          "label": "Quorum Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "meeting_cadence",
+          "type": "short_text",
+          "label": "Meeting Cadence",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "default_location",
+          "type": "short_text",
+          "label": "Default Location",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "charter_url",
+          "type": "url",
+          "label": "Charter URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "annual_budget_cents",
+          "type": "number",
+          "label": "Annual Budget (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Committees",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:committees",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Committees by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:committees",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Committees",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:committees",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "members",
+      "title": "Members",
+      "icon": "FileText",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"members\" in FL-185 · Committee Meetings & Action Minutes.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Members",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-185-committee-meetings-minutes-app",
+          "table": "members",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "member_code": "member_code",
+            "committee_id": "committee_id",
+            "full_name": "full_name",
+            "committee_role": "committee_role",
+            "email": "email",
+            "phone": "phone",
+            "owner_user_id": "owner_user_id",
+            "attendance_status": "attendance_status",
+            "sitting_fee_cents": "sitting_fee_cents",
+            "fee_status": "fee_status",
+            "paid_date": "paid_date",
+            "payment_method": "payment_method",
+            "payment_ref": "payment_ref",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "voting_eligible": "voting_eligible"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-185 · Committee Meetings & Action Minutes application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Members",
+          "description": "Read-only reporting view bound to SQLite table \"members\" in FL-185 · Committee Meetings & Action Minutes. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "member_code",
+          "type": "short_text",
+          "label": "Member Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "committee_id",
+          "type": "linked_record",
+          "label": "Committee",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:committees",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "full_name",
+          "type": "short_text",
+          "label": "Full Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "committee_role",
+          "type": "short_text",
+          "label": "Committee Role",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "email",
+          "type": "email",
+          "label": "Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "phone",
+          "type": "phone",
+          "label": "Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "attendance_status",
+          "type": "short_text",
+          "label": "Attendance Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "sitting_fee_cents",
+          "type": "number",
+          "label": "Sitting Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fee_status",
+          "type": "short_text",
+          "label": "Fee Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_date",
+          "type": "date",
+          "label": "Paid Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_ref",
+          "type": "short_text",
+          "label": "Payment Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voting_eligible",
+          "type": "number",
+          "label": "Voting Eligible",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Members",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:members",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Members by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:members",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Members",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:members",
+                "titleField": "full_name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "meetings",
+      "title": "Meetings",
+      "icon": "FileText",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"meetings\" in FL-185 · Committee Meetings & Action Minutes.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Meetings",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-185-committee-meetings-minutes-app",
+          "table": "meetings",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "meeting_code": "meeting_code",
+            "committee_id": "committee_id",
+            "title": "title",
+            "meeting_date": "meeting_date",
+            "start_time": "start_time",
+            "duration_min": "duration_min",
+            "location": "location",
+            "chair_name": "chair_name",
+            "quorum_required": "quorum_required",
+            "attendees_present_count": "attendees_present_count",
+            "agenda_sections_json": "agenda_sections_json",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "venue_cost_cents": "venue_cost_cents",
+            "status": "status",
+            "approved_edition_id": "approved_edition_id",
+            "approved_at": "approved_at",
+            "approved_by": "approved_by",
+            "quorum_met": "quorum_met"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-185 · Committee Meetings & Action Minutes application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Meetings",
+          "description": "Read-only reporting view bound to SQLite table \"meetings\" in FL-185 · Committee Meetings & Action Minutes. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "meeting_code",
+          "type": "short_text",
+          "label": "Meeting Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "committee_id",
+          "type": "linked_record",
+          "label": "Committee",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:committees",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "meeting_date",
+          "type": "date",
+          "label": "Meeting Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "start_time",
+          "type": "time",
+          "label": "Start Time",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "duration_min",
+          "type": "number",
+          "label": "Duration Min",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "location",
+          "type": "short_text",
+          "label": "Location",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "chair_name",
+          "type": "short_text",
+          "label": "Chair Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "quorum_required",
+          "type": "number",
+          "label": "Quorum Required",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "attendees_present_count",
+          "type": "number",
+          "label": "Attendees Present Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "agenda_sections_json",
+          "type": "long_text",
+          "label": "Agenda Sections Json",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "venue_cost_cents",
+          "type": "number",
+          "label": "Venue Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "approved_edition_id",
+          "type": "short_text",
+          "label": "Approved Edition",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "approved_at",
+          "type": "short_text",
+          "label": "Approved At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "approved_by",
+          "type": "short_text",
+          "label": "Approved By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "quorum_met",
+          "type": "number",
+          "label": "Quorum Met",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Meetings",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:meetings",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Meetings by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:meetings",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Meetings",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:meetings",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "actions",
+      "title": "Actions",
+      "icon": "FileText",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"actions\" in FL-185 · Committee Meetings & Action Minutes.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Actions",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-185-committee-meetings-minutes-app",
+          "table": "actions",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "action_code": "action_code",
+            "committee_id": "committee_id",
+            "origin_meeting_id": "origin_meeting_id",
+            "origin_agenda_item_id": "origin_agenda_item_id",
+            "origin_motion_id": "origin_motion_id",
+            "assigned_member_id": "assigned_member_id",
+            "owner_user_id": "owner_user_id",
+            "title": "title",
+            "description": "description",
+            "due_date": "due_date",
+            "priority": "priority",
+            "status": "status",
+            "closed_at": "closed_at",
+            "closed_by": "closed_by",
+            "closure_note": "closure_note",
+            "evidence_url": "evidence_url"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-185 · Committee Meetings & Action Minutes application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Actions",
+          "description": "Read-only reporting view bound to SQLite table \"actions\" in FL-185 · Committee Meetings & Action Minutes. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "action_code",
+          "type": "short_text",
+          "label": "Action Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "committee_id",
+          "type": "linked_record",
+          "label": "Committee",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:committees",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "origin_meeting_id",
+          "type": "short_text",
+          "label": "Origin Meeting",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "origin_agenda_item_id",
+          "type": "short_text",
+          "label": "Origin Agenda Item",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "origin_motion_id",
+          "type": "short_text",
+          "label": "Origin Motion",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "assigned_member_id",
+          "type": "short_text",
+          "label": "Assigned Member",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "description",
+          "type": "long_text",
+          "label": "Description",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "due_date",
+          "type": "date",
+          "label": "Due Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "priority",
+          "type": "short_text",
+          "label": "Priority",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "closed_at",
+          "type": "short_text",
+          "label": "Closed At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "closed_by",
+          "type": "short_text",
+          "label": "Closed By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "closure_note",
+          "type": "short_text",
+          "label": "Closure Note",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "evidence_url",
+          "type": "url",
+          "label": "Evidence URL",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Actions",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:actions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Actions by Priority",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:actions",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "priority",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Actions",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:actions",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "agenda-items",
+      "title": "Agenda Items",
+      "icon": "FileText",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"agenda_items\" in FL-185 · Committee Meetings & Action Minutes.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Agenda Items",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-185-committee-meetings-minutes-app",
+          "table": "agenda_items",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "item_code": "item_code",
+            "meeting_id": "meeting_id",
+            "committee_id": "committee_id",
+            "section_name": "section_name",
+            "sort_order": "sort_order",
+            "title": "title",
+            "presenter_name": "presenter_name",
+            "allocated_min": "allocated_min",
+            "item_type": "item_type",
+            "source_action_id": "source_action_id",
+            "submitted_by_member_id": "submitted_by_member_id",
+            "owner_user_id": "owner_user_id",
+            "discussion_notes": "discussion_notes",
+            "decision_summary": "decision_summary",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-185 · Committee Meetings & Action Minutes application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Agenda Items",
+          "description": "Read-only reporting view bound to SQLite table \"agenda_items\" in FL-185 · Committee Meetings & Action Minutes. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "item_code",
+          "type": "short_text",
+          "label": "Item Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "meeting_id",
+          "type": "linked_record",
+          "label": "Meeting",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:meetings",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "committee_id",
+          "type": "linked_record",
+          "label": "Committee",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:committees",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "section_name",
+          "type": "short_text",
+          "label": "Section Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "sort_order",
+          "type": "number",
+          "label": "Sort Order",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "presenter_name",
+          "type": "short_text",
+          "label": "Presenter Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "allocated_min",
+          "type": "number",
+          "label": "Allocated Min",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "item_type",
+          "type": "short_text",
+          "label": "Item Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "source_action_id",
+          "type": "short_text",
+          "label": "Source Action",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "submitted_by_member_id",
+          "type": "short_text",
+          "label": "Submitted By Member",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "discussion_notes",
+          "type": "long_text",
+          "label": "Discussion Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "decision_summary",
+          "type": "long_text",
+          "label": "Decision Summary",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Agenda Items",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:agenda-items",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Agenda Items by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:agenda-items",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Agenda Items",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:agenda-items",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "motions",
+      "title": "Motions",
+      "icon": "FileText",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"motions\" in FL-185 · Committee Meetings & Action Minutes.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Motions",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-185-committee-meetings-minutes-app",
+          "table": "motions",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "motion_code": "motion_code",
+            "meeting_id": "meeting_id",
+            "agenda_item_id": "agenda_item_id",
+            "committee_id": "committee_id",
+            "motion_text": "motion_text",
+            "mover_name": "mover_name",
+            "seconder_name": "seconder_name",
+            "votes_for": "votes_for",
+            "votes_against": "votes_against",
+            "votes_abstain": "votes_abstain",
+            "outcome": "outcome",
+            "resolution_notes": "resolution_notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-185 · Committee Meetings & Action Minutes application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Motions",
+          "description": "Read-only reporting view bound to SQLite table \"motions\" in FL-185 · Committee Meetings & Action Minutes. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "motion_code",
+          "type": "short_text",
+          "label": "Motion Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "meeting_id",
+          "type": "linked_record",
+          "label": "Meeting",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:meetings",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "agenda_item_id",
+          "type": "linked_record",
+          "label": "Agenda Item",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:agenda-items",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "committee_id",
+          "type": "linked_record",
+          "label": "Committee",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:committees",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "motion_text",
+          "type": "short_text",
+          "label": "Motion Text",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "mover_name",
+          "type": "short_text",
+          "label": "Mover Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "seconder_name",
+          "type": "short_text",
+          "label": "Seconder Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "votes_for",
+          "type": "number",
+          "label": "Votes For",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "votes_against",
+          "type": "number",
+          "label": "Votes Against",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "votes_abstain",
+          "type": "number",
+          "label": "Votes Abstain",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "outcome",
+          "type": "short_text",
+          "label": "Outcome",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "resolution_notes",
+          "type": "long_text",
+          "label": "Resolution Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Motions",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:motions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Motions",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:motions",
+                "titleField": "motion_code",
+                "limit": 10,
+                "subtitleField": "motion_text"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "editions",
+      "title": "Editions",
+      "icon": "FileText",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"editions\" in FL-185 · Committee Meetings & Action Minutes.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Editions",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-185-committee-meetings-minutes-app",
+          "table": "editions",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "edition_code": "edition_code",
+            "meeting_id": "meeting_id",
+            "committee_id": "committee_id",
+            "edition_number": "edition_number",
+            "approved_date": "approved_date",
+            "approved_by": "approved_by",
+            "snapshot_json": "snapshot_json",
+            "minutes_summary": "minutes_summary",
+            "actions_recorded_count": "actions_recorded_count",
+            "motions_carried_count": "motions_carried_count",
+            "status": "status",
+            "corrigendum_note": "corrigendum_note"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-185 · Committee Meetings & Action Minutes application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Editions",
+          "description": "Read-only reporting view bound to SQLite table \"editions\" in FL-185 · Committee Meetings & Action Minutes. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "edition_code",
+          "type": "short_text",
+          "label": "Edition Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "meeting_id",
+          "type": "linked_record",
+          "label": "Meeting",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:meetings",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "committee_id",
+          "type": "linked_record",
+          "label": "Committee",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:committees",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "edition_number",
+          "type": "number",
+          "label": "Edition Number",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "approved_date",
+          "type": "date",
+          "label": "Approved Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "approved_by",
+          "type": "short_text",
+          "label": "Approved By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "snapshot_json",
+          "type": "long_text",
+          "label": "Snapshot Json",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "minutes_summary",
+          "type": "long_text",
+          "label": "Minutes Summary",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "actions_recorded_count",
+          "type": "number",
+          "label": "Actions Recorded Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "motions_carried_count",
+          "type": "number",
+          "label": "Motions Carried Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "corrigendum_note",
+          "type": "short_text",
+          "label": "Corrigendum Note",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Editions",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:editions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Editions by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:editions",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Editions",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:editions",
+                "titleField": "edition_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-185-committee-meetings-minutes-app",
+      "name": "FL-185 · Committee Meetings & Action Minutes",
+      "description": "Committee agenda editor, motion and vote recorder, immutable dated approved minutes editions, member submission portal, and live action register with automatic carry-forward.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-185-committee-meetings-minutes-forms",
+      "name": "FL-185 · Committee Meetings & Action Minutes Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-185 · Committee Meetings & Action Minutes's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-185-committee-meetings-minutes-app",
+        "linkedSoftnAppId": "@packApp:fl-185-committee-meetings-minutes-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "committees",
+          "displayName": "Committees",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "members",
+          "displayName": "Members",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "meetings",
+          "displayName": "Meetings",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "actions",
+          "displayName": "Actions",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "agenda-items",
+          "displayName": "Agenda Items",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "motions",
+          "displayName": "Motions",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "editions",
+          "displayName": "Editions",
+          "sortOrder": 6,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_committees",
+          "kind": "chart",
+          "name": "Total Committees",
+          "spec": {
+            "formId": "@pack:committees",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_committees",
+          "kind": "chart",
+          "name": "Committees by Status",
+          "spec": {
+            "formId": "@pack:committees",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_members",
+          "kind": "chart",
+          "name": "Total Members",
+          "spec": {
+            "formId": "@pack:members",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_members",
+          "kind": "chart",
+          "name": "Members by Status",
+          "spec": {
+            "formId": "@pack:members",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_meetings",
+          "kind": "chart",
+          "name": "Total Meetings",
+          "spec": {
+            "formId": "@pack:meetings",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_actions",
+          "kind": "chart",
+          "name": "Total Actions",
+          "spec": {
+            "formId": "@pack:actions",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Committees",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:committees",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Committees by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:committees",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Members",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:members",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Members by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:members",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Meetings",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:meetings",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Actions",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:actions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "committees",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "committees",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "members",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "members",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "meetings",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "meetings",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "actions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "actions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "agenda-items",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "agenda-items",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "motions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "motions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "editions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "editions",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "committees",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "committees",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "members",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "members",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "meetings",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "meetings",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "actions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "actions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "agenda-items",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "agenda-items",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "motions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "motions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "editions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "editions",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }
