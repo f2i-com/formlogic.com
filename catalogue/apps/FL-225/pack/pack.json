@@ -12,11 +12,11 @@
     "loss inventory",
     "insurance evidence"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-225-insurance-claim-evidence.softn",
-  "softnArchiveSha256": "9843a05a160ed46c26ed1524e048a254af3d9c6d37ad62a3622e521ecfd81990",
+  "softnArchiveSha256": "67e78b7d853afd2ef60759ce0d18aa6b45d55ffdb93457b049a00a7d92ebc86b",
   "softnPackAppId": "fl-225-insurance-claim-evidence-app",
   "formsPackAppId": "fl-225-insurance-claim-evidence-forms",
   "priceCents": 0,

@@ -1,2731 +1,2731 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-140-livestock-show-judging",
-        "name": "FL-140 · Livestock Show Entries & Judging (SoftN + Reports)",
-        "description": "Show secretaries register exhibitors and animals, check entry classes and prepare numbered ring lists. Judges enter placings separately from entrant details. Officials approve corrections before publication and print a results sheet by class and exhibitor. Includes the standalone SoftN v2 application plus 9 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-140",
-            "FL-140",
-            "agricultural show",
-            "show ring",
-            "livestock judging",
-            "ring list",
-            "placings",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "officials",
-            "title": "Officials",
-            "icon": "Award",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"officials\" in FL-140 · Livestock Show Entries & Judging.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Officials",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-140-livestock-show-judging-app",
-                    "table": "officials",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "official_code": "official_code",
-                        "full_name": "full_name",
-                        "role_type": "role_type",
-                        "section_specialty": "section_specialty",
-                        "accreditation_ref": "accreditation_ref",
-                        "can_enter_placings": "can_enter_placings",
-                        "can_approve_results": "can_approve_results",
-                        "private_email": "private_email",
-                        "private_phone": "private_phone",
-                        "stipend_cents": "stipend_cents",
-                        "internal_notes": "internal_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-140 · Livestock Show Entries & Judging application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Officials",
-                    "description": "Read-only reporting view bound to SQLite table \"officials\" in FL-140 · Livestock Show Entries & Judging. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "official_code",
-                    "type": "short_text",
-                    "label": "Official Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "full_name",
-                    "type": "short_text",
-                    "label": "Full Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "role_type",
-                    "type": "short_text",
-                    "label": "Role Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "section_specialty",
-                    "type": "short_text",
-                    "label": "Section Specialty",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "accreditation_ref",
-                    "type": "short_text",
-                    "label": "Accreditation Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "can_enter_placings",
-                    "type": "number",
-                    "label": "Can Enter Placings",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "can_approve_results",
-                    "type": "number",
-                    "label": "Can Approve Results",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "private_email",
-                    "type": "email",
-                    "label": "Private Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "private_phone",
-                    "type": "phone",
-                    "label": "Private Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "stipend_cents",
-                    "type": "number",
-                    "label": "Stipend (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Officials",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:officials",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Officials by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:officials",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Officials",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:officials",
-                                "titleField": "full_name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "exhibitors",
-            "title": "Exhibitors",
-            "icon": "Award",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"exhibitors\" in FL-140 · Livestock Show Entries & Judging.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Exhibitors",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-140-livestock-show-judging-app",
-                    "table": "exhibitors",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "exhibitor_code": "exhibitor_code",
-                        "name": "name",
-                        "stud_prefix": "stud_prefix",
-                        "pic_code": "pic_code",
-                        "contact_name": "contact_name",
-                        "suburb": "suburb",
-                        "state_code": "state_code",
-                        "owner_user_id": "owner_user_id",
-                        "private_email": "private_email",
-                        "private_phone": "private_phone",
-                        "bank_bsb_notes": "bank_bsb_notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-140 · Livestock Show Entries & Judging application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Exhibitors",
-                    "description": "Read-only reporting view bound to SQLite table \"exhibitors\" in FL-140 · Livestock Show Entries & Judging. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "exhibitor_code",
-                    "type": "short_text",
-                    "label": "Exhibitor Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "stud_prefix",
-                    "type": "short_text",
-                    "label": "Stud Prefix",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pic_code",
-                    "type": "short_text",
-                    "label": "Pic Code",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_name",
-                    "type": "short_text",
-                    "label": "Contact Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "suburb",
-                    "type": "short_text",
-                    "label": "Suburb",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "state_code",
-                    "type": "short_text",
-                    "label": "State Code",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "private_email",
-                    "type": "email",
-                    "label": "Private Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "private_phone",
-                    "type": "phone",
-                    "label": "Private Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bank_bsb_notes",
-                    "type": "long_text",
-                    "label": "Bank Bsb Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Exhibitors",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:exhibitors",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Exhibitors by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:exhibitors",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Exhibitors",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:exhibitors",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "animals",
-            "title": "Animals",
-            "icon": "Award",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"animals\" in FL-140 · Livestock Show Entries & Judging.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Animals",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-140-livestock-show-judging-app",
-                    "table": "animals",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "animal_code": "animal_code",
-                        "exhibitor_id": "exhibitor_id",
-                        "exhibitor_owner_user_id": "exhibitor_owner_user_id",
-                        "name": "name",
-                        "species": "species",
-                        "breed": "breed",
-                        "sex": "sex",
-                        "date_of_birth": "date_of_birth",
-                        "ear_tag_nlis": "ear_tag_nlis",
-                        "registration_no": "registration_no",
-                        "weight_grams": "weight_grams",
-                        "health_clearance_status": "health_clearance_status",
-                        "health_clearance_date": "health_clearance_date",
-                        "pedigree_url": "pedigree_url",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-140 · Livestock Show Entries & Judging application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Animals",
-                    "description": "Read-only reporting view bound to SQLite table \"animals\" in FL-140 · Livestock Show Entries & Judging. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "animal_code",
-                    "type": "short_text",
-                    "label": "Animal Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "exhibitor_id",
-                    "type": "linked_record",
-                    "label": "Exhibitor",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:exhibitors",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "exhibitor_owner_user_id",
-                    "type": "short_text",
-                    "label": "Exhibitor Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "species",
-                    "type": "short_text",
-                    "label": "Species",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "breed",
-                    "type": "short_text",
-                    "label": "Breed",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "sex",
-                    "type": "short_text",
-                    "label": "Sex",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "date_of_birth",
-                    "type": "short_text",
-                    "label": "Date Of Birth",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "ear_tag_nlis",
-                    "type": "short_text",
-                    "label": "Ear Tag Nlis",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "registration_no",
-                    "type": "short_text",
-                    "label": "Registration No",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "weight_grams",
-                    "type": "number",
-                    "label": "Weight Grams",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "health_clearance_status",
-                    "type": "short_text",
-                    "label": "Health Clearance Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "health_clearance_date",
-                    "type": "date",
-                    "label": "Health Clearance Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pedigree_url",
-                    "type": "url",
-                    "label": "Pedigree URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Animals",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:animals",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Animals by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:animals",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Animals",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:animals",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "classes",
-            "title": "Classes",
-            "icon": "Award",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"classes\" in FL-140 · Livestock Show Entries & Judging.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Classes",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-140-livestock-show-judging-app",
-                    "table": "classes",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "class_code": "class_code",
-                        "section_name": "section_name",
-                        "name": "name",
-                        "species": "species",
-                        "ring_name": "ring_name",
-                        "judging_date": "judging_date",
-                        "start_time": "start_time",
-                        "max_entries": "max_entries",
-                        "entry_fee_cents": "entry_fee_cents",
-                        "prize_pool_cents": "prize_pool_cents",
-                        "schedule_url": "schedule_url",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "judging_status": "judging_status",
-                        "published_at": "published_at",
-                        "published_by_name": "published_by_name",
-                        "trophy_sponsor": "trophy_sponsor"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-140 · Livestock Show Entries & Judging application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Classes",
-                    "description": "Read-only reporting view bound to SQLite table \"classes\" in FL-140 · Livestock Show Entries & Judging. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "class_code",
-                    "type": "short_text",
-                    "label": "Class Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "section_name",
-                    "type": "short_text",
-                    "label": "Section Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "species",
-                    "type": "short_text",
-                    "label": "Species",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "ring_name",
-                    "type": "short_text",
-                    "label": "Ring Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "judging_date",
-                    "type": "date",
-                    "label": "Judging Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "start_time",
-                    "type": "time",
-                    "label": "Start Time",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "max_entries",
-                    "type": "number",
-                    "label": "Max Entries",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "entry_fee_cents",
-                    "type": "number",
-                    "label": "Entry Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "prize_pool_cents",
-                    "type": "number",
-                    "label": "Prize Pool (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "schedule_url",
-                    "type": "url",
-                    "label": "Schedule URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "judging_status",
-                    "type": "short_text",
-                    "label": "Judging Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "published_at",
-                    "type": "short_text",
-                    "label": "Published At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "published_by_name",
-                    "type": "short_text",
-                    "label": "Published By Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "trophy_sponsor",
-                    "type": "short_text",
-                    "label": "Trophy Sponsor",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Classes",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:classes",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Classes",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:classes",
-                                "titleField": "name",
-                                "limit": 10
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "entries",
-            "title": "Entries",
-            "icon": "Award",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"entries\" in FL-140 · Livestock Show Entries & Judging.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Entries",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-140-livestock-show-judging-app",
-                    "table": "entries",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "entry_code": "entry_code",
-                        "class_id": "class_id",
-                        "animal_id": "animal_id",
-                        "exhibitor_id": "exhibitor_id",
-                        "exhibitor_owner_user_id": "exhibitor_owner_user_id",
-                        "exhibitor_name_snapshot": "exhibitor_name_snapshot",
-                        "animal_name_snapshot": "animal_name_snapshot",
-                        "ear_tag_snapshot": "ear_tag_snapshot",
-                        "ring_number": "ring_number",
-                        "entry_date": "entry_date",
-                        "checked_in_date": "checked_in_date",
-                        "vet_checked": "vet_checked",
-                        "entry_fee_cents": "entry_fee_cents",
-                        "paid_cents": "paid_cents",
-                        "paid_date": "paid_date",
-                        "payment_method": "payment_method",
-                        "payment_ref": "payment_ref",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "scratch_reason": "scratch_reason"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-140 · Livestock Show Entries & Judging application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Entries",
-                    "description": "Read-only reporting view bound to SQLite table \"entries\" in FL-140 · Livestock Show Entries & Judging. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "entry_code",
-                    "type": "short_text",
-                    "label": "Entry Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "class_id",
-                    "type": "linked_record",
-                    "label": "Class",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:classes",
-                        "displayFieldIds": [
-                            "name"
-                        ]
-                    }
-                },
-                {
-                    "id": "animal_id",
-                    "type": "linked_record",
-                    "label": "Animal",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:animals",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "exhibitor_id",
-                    "type": "linked_record",
-                    "label": "Exhibitor",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:exhibitors",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "exhibitor_owner_user_id",
-                    "type": "short_text",
-                    "label": "Exhibitor Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "exhibitor_name_snapshot",
-                    "type": "short_text",
-                    "label": "Exhibitor Name Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "animal_name_snapshot",
-                    "type": "short_text",
-                    "label": "Animal Name Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "ear_tag_snapshot",
-                    "type": "short_text",
-                    "label": "Ear Tag Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "ring_number",
-                    "type": "number",
-                    "label": "Ring Number",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "entry_date",
-                    "type": "date",
-                    "label": "Entry Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "checked_in_date",
-                    "type": "date",
-                    "label": "Checked In Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "vet_checked",
-                    "type": "number",
-                    "label": "Vet Checked",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "entry_fee_cents",
-                    "type": "number",
-                    "label": "Entry Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_cents",
-                    "type": "number",
-                    "label": "Paid (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_date",
-                    "type": "date",
-                    "label": "Paid Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_method",
-                    "type": "short_text",
-                    "label": "Payment Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_ref",
-                    "type": "short_text",
-                    "label": "Payment Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "scratch_reason",
-                    "type": "long_text",
-                    "label": "Scratch Reason",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Entries",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:entries",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Entries by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:entries",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Entries",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:entries",
-                                "titleField": "ring_number",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "placings",
-            "title": "Placings",
-            "icon": "Award",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"placings\" in FL-140 · Livestock Show Entries & Judging.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Placings",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-140-livestock-show-judging-app",
-                    "table": "placings",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "placing_code": "placing_code",
-                        "class_id": "class_id",
-                        "entry_id": "entry_id",
-                        "animal_id": "animal_id",
-                        "exhibitor_id": "exhibitor_id",
-                        "exhibitor_owner_user_id": "exhibitor_owner_user_id",
-                        "ring_number_snapshot": "ring_number_snapshot",
-                        "place_rank": "place_rank",
-                        "ribbon_label": "ribbon_label",
-                        "score_tenths": "score_tenths",
-                        "prize_money_cents": "prize_money_cents",
-                        "judge_official_id": "judge_official_id",
-                        "judge_name_snapshot": "judge_name_snapshot",
-                        "judged_date": "judged_date",
-                        "judge_notes": "judge_notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "void_reason": "void_reason",
-                        "championship_eligible": "championship_eligible"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-140 · Livestock Show Entries & Judging application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Placings",
-                    "description": "Read-only reporting view bound to SQLite table \"placings\" in FL-140 · Livestock Show Entries & Judging. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "placing_code",
-                    "type": "short_text",
-                    "label": "Placing Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "class_id",
-                    "type": "linked_record",
-                    "label": "Class",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:classes",
-                        "displayFieldIds": [
-                            "name"
-                        ]
-                    }
-                },
-                {
-                    "id": "entry_id",
-                    "type": "linked_record",
-                    "label": "Entry",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:entries",
-                        "displayFieldIds": [
-                            "ring_number",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "animal_id",
-                    "type": "linked_record",
-                    "label": "Animal",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:animals",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "exhibitor_id",
-                    "type": "linked_record",
-                    "label": "Exhibitor",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:exhibitors",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "exhibitor_owner_user_id",
-                    "type": "short_text",
-                    "label": "Exhibitor Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "ring_number_snapshot",
-                    "type": "number",
-                    "label": "Ring Number Snapshot",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "place_rank",
-                    "type": "number",
-                    "label": "Place Rank",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "ribbon_label",
-                    "type": "short_text",
-                    "label": "Ribbon Label",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "score_tenths",
-                    "type": "number",
-                    "label": "Score Tenths",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "prize_money_cents",
-                    "type": "number",
-                    "label": "Prize Money (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "judge_official_id",
-                    "type": "short_text",
-                    "label": "Judge Official",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "judge_name_snapshot",
-                    "type": "short_text",
-                    "label": "Judge Name Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "judged_date",
-                    "type": "date",
-                    "label": "Judged Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "judge_notes",
-                    "type": "long_text",
-                    "label": "Judge Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "championship_eligible",
-                    "type": "number",
-                    "label": "Championship Eligible",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Placings",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:placings",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Placings by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:placings",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Placings",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:placings",
-                                "titleField": "placing_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "approvals",
-            "title": "Approvals",
-            "icon": "Award",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"approvals\" in FL-140 · Livestock Show Entries & Judging.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Approvals",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-140-livestock-show-judging-app",
-                    "table": "approvals",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "approval_code": "approval_code",
-                        "class_id": "class_id",
-                        "approval_type": "approval_type",
-                        "target_placing_id": "target_placing_id",
-                        "proposed_entry_id": "proposed_entry_id",
-                        "proposed_place_rank": "proposed_place_rank",
-                        "requested_date": "requested_date",
-                        "requested_by_name": "requested_by_name",
-                        "reason": "reason",
-                        "reviewer_official_id": "reviewer_official_id",
-                        "reviewer_name_snapshot": "reviewer_name_snapshot",
-                        "decision_date": "decision_date",
-                        "decision_notes": "decision_notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "void_reason": "void_reason"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-140 · Livestock Show Entries & Judging application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Approvals",
-                    "description": "Read-only reporting view bound to SQLite table \"approvals\" in FL-140 · Livestock Show Entries & Judging. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "approval_code",
-                    "type": "short_text",
-                    "label": "Approval Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "class_id",
-                    "type": "linked_record",
-                    "label": "Class",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:classes",
-                        "displayFieldIds": [
-                            "name"
-                        ]
-                    }
-                },
-                {
-                    "id": "approval_type",
-                    "type": "short_text",
-                    "label": "Approval Type",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "target_placing_id",
-                    "type": "short_text",
-                    "label": "Target Placing",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "proposed_entry_id",
-                    "type": "short_text",
-                    "label": "Proposed Entry",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "proposed_place_rank",
-                    "type": "number",
-                    "label": "Proposed Place Rank",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "requested_date",
-                    "type": "date",
-                    "label": "Requested Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "requested_by_name",
-                    "type": "short_text",
-                    "label": "Requested By Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reason",
-                    "type": "long_text",
-                    "label": "Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reviewer_official_id",
-                    "type": "short_text",
-                    "label": "Reviewer Official",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reviewer_name_snapshot",
-                    "type": "short_text",
-                    "label": "Reviewer Name Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "decision_date",
-                    "type": "date",
-                    "label": "Decision Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "decision_notes",
-                    "type": "long_text",
-                    "label": "Decision Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Approvals",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:approvals",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Approvals by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:approvals",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Approvals",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:approvals",
-                                "titleField": "approval_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "championship-awards",
-            "title": "Championship Awards",
-            "icon": "Award",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"championship_awards\" in FL-140 · Livestock Show Entries & Judging.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Championship Awards",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-140-livestock-show-judging-app",
-                    "table": "championship_awards",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "award_code": "award_code",
-                        "section_name": "section_name",
-                        "award_title": "award_title",
-                        "class_id": "class_id",
-                        "placing_id": "placing_id",
-                        "animal_id": "animal_id",
-                        "exhibitor_id": "exhibitor_id",
-                        "exhibitor_owner_user_id": "exhibitor_owner_user_id",
-                        "judge_official_id": "judge_official_id",
-                        "judge_name_snapshot": "judge_name_snapshot",
-                        "awarded_date": "awarded_date",
-                        "sponsor_name": "sponsor_name",
-                        "trophy_value_cents": "trophy_value_cents",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "void_reason": "void_reason"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-140 · Livestock Show Entries & Judging application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Championship Awards",
-                    "description": "Read-only reporting view bound to SQLite table \"championship_awards\" in FL-140 · Livestock Show Entries & Judging. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "award_code",
-                    "type": "short_text",
-                    "label": "Award Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "section_name",
-                    "type": "short_text",
-                    "label": "Section Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "award_title",
-                    "type": "short_text",
-                    "label": "Award Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "class_id",
-                    "type": "linked_record",
-                    "label": "Class",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:classes",
-                        "displayFieldIds": [
-                            "name"
-                        ]
-                    }
-                },
-                {
-                    "id": "placing_id",
-                    "type": "linked_record",
-                    "label": "Placing",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:placings",
-                        "displayFieldIds": [
-                            "placing_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "animal_id",
-                    "type": "linked_record",
-                    "label": "Animal",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:animals",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "exhibitor_id",
-                    "type": "linked_record",
-                    "label": "Exhibitor",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:exhibitors",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "exhibitor_owner_user_id",
-                    "type": "short_text",
-                    "label": "Exhibitor Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "judge_official_id",
-                    "type": "short_text",
-                    "label": "Judge Official",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "judge_name_snapshot",
-                    "type": "short_text",
-                    "label": "Judge Name Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "awarded_date",
-                    "type": "date",
-                    "label": "Awarded Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "sponsor_name",
-                    "type": "short_text",
-                    "label": "Sponsor Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "trophy_value_cents",
-                    "type": "number",
-                    "label": "Trophy Value (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Championship Awards",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:championship-awards",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Championship Awards by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:championship-awards",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Championship Awards",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:championship-awards",
-                                "titleField": "award_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "ring-steward-notes",
-            "title": "Ring Steward Notes",
-            "icon": "Award",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"ring_steward_notes\" in FL-140 · Livestock Show Entries & Judging.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Ring Steward Notes",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-140-livestock-show-judging-app",
-                    "table": "ring_steward_notes",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "note_code": "note_code",
-                        "class_id": "class_id",
-                        "entry_id": "entry_id",
-                        "recorded_date": "recorded_date",
-                        "steward_name": "steward_name",
-                        "note_category": "note_category",
-                        "summary": "summary",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "void_reason": "void_reason"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-140 · Livestock Show Entries & Judging application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Ring Steward Notes",
-                    "description": "Read-only reporting view bound to SQLite table \"ring_steward_notes\" in FL-140 · Livestock Show Entries & Judging. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "note_code",
-                    "type": "short_text",
-                    "label": "Note Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "class_id",
-                    "type": "linked_record",
-                    "label": "Class",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:classes",
-                        "displayFieldIds": [
-                            "name"
-                        ]
-                    }
-                },
-                {
-                    "id": "entry_id",
-                    "type": "linked_record",
-                    "label": "Entry",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:entries",
-                        "displayFieldIds": [
-                            "ring_number",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "recorded_date",
-                    "type": "date",
-                    "label": "Recorded Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "steward_name",
-                    "type": "short_text",
-                    "label": "Steward Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "note_category",
-                    "type": "short_text",
-                    "label": "Note Category",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "summary",
-                    "type": "long_text",
-                    "label": "Summary",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Ring Steward Notes",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:ring-steward-notes",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Ring Steward Notes by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:ring-steward-notes",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Ring Steward Notes",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:ring-steward-notes",
-                                "titleField": "note_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-140-livestock-show-judging-app",
-            "name": "FL-140 · Livestock Show Entries & Judging",
-            "description": "Show secretaries register exhibitors and animals, check entry classes and prepare numbered ring lists. Judges enter placings separately from entrant details. Officials approve corrections before publication and print a results sheet by class and exhibitor.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-140-livestock-show-judging-forms",
-            "name": "FL-140 · Livestock Show Entries & Judging Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-140 · Livestock Show Entries & Judging's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-140-livestock-show-judging-app",
-                "linkedSoftnAppId": "@packApp:fl-140-livestock-show-judging-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "officials",
-                    "displayName": "Officials",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "exhibitors",
-                    "displayName": "Exhibitors",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "animals",
-                    "displayName": "Animals",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "classes",
-                    "displayName": "Classes",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "entries",
-                    "displayName": "Entries",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "placings",
-                    "displayName": "Placings",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "approvals",
-                    "displayName": "Approvals",
-                    "sortOrder": 6,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "championship-awards",
-                    "displayName": "Championship Awards",
-                    "sortOrder": 7,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "ring-steward-notes",
-                    "displayName": "Ring Steward Notes",
-                    "sortOrder": 8,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_officials",
-                    "kind": "chart",
-                    "name": "Total Officials",
-                    "spec": {
-                        "formId": "@pack:officials",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_officials",
-                    "kind": "chart",
-                    "name": "Officials by Status",
-                    "spec": {
-                        "formId": "@pack:officials",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_exhibitors",
-                    "kind": "chart",
-                    "name": "Total Exhibitors",
-                    "spec": {
-                        "formId": "@pack:exhibitors",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_exhibitors",
-                    "kind": "chart",
-                    "name": "Exhibitors by Status",
-                    "spec": {
-                        "formId": "@pack:exhibitors",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_animals",
-                    "kind": "chart",
-                    "name": "Total Animals",
-                    "spec": {
-                        "formId": "@pack:animals",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_classes",
-                    "kind": "chart",
-                    "name": "Total Classes",
-                    "spec": {
-                        "formId": "@pack:classes",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Officials",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:officials",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Officials by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:officials",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Exhibitors",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:exhibitors",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Exhibitors by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:exhibitors",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Animals",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:animals",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Classes",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:classes",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "officials",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "officials",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "exhibitors",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "exhibitors",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "animals",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "animals",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "classes",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "classes",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "entries",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "entries",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "placings",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "placings",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "approvals",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "approvals",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "championship-awards",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "championship-awards",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "ring-steward-notes",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "ring-steward-notes",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "officials",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "officials",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "exhibitors",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "exhibitors",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "animals",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "animals",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "classes",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "classes",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "entries",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "entries",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "placings",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "placings",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "approvals",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "approvals",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "championship-awards",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "championship-awards",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "ring-steward-notes",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "ring-steward-notes",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-140-livestock-show-judging",
+    "name": "FL-140 · Livestock Show Entries & Judging (SoftN + Reports)",
+    "description": "Show secretaries register exhibitors and animals, check entry classes and prepare numbered ring lists. Judges enter placings separately from entrant details. Officials approve corrections before publication and print a results sheet by class and exhibitor. Includes the standalone SoftN v2 application plus 9 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-140",
+      "FL-140",
+      "agricultural show",
+      "show ring",
+      "livestock judging",
+      "ring list",
+      "placings",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "officials",
+      "title": "Officials",
+      "icon": "Award",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"officials\" in FL-140 · Livestock Show Entries & Judging.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Officials",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-140-livestock-show-judging-app",
+          "table": "officials",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "official_code": "official_code",
+            "full_name": "full_name",
+            "role_type": "role_type",
+            "section_specialty": "section_specialty",
+            "accreditation_ref": "accreditation_ref",
+            "can_enter_placings": "can_enter_placings",
+            "can_approve_results": "can_approve_results",
+            "private_email": "private_email",
+            "private_phone": "private_phone",
+            "stipend_cents": "stipend_cents",
+            "internal_notes": "internal_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-140 · Livestock Show Entries & Judging application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Officials",
+          "description": "Read-only reporting view bound to SQLite table \"officials\" in FL-140 · Livestock Show Entries & Judging. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "official_code",
+          "type": "short_text",
+          "label": "Official Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "full_name",
+          "type": "short_text",
+          "label": "Full Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "role_type",
+          "type": "short_text",
+          "label": "Role Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "section_specialty",
+          "type": "short_text",
+          "label": "Section Specialty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "accreditation_ref",
+          "type": "short_text",
+          "label": "Accreditation Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "can_enter_placings",
+          "type": "number",
+          "label": "Can Enter Placings",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "can_approve_results",
+          "type": "number",
+          "label": "Can Approve Results",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "private_email",
+          "type": "email",
+          "label": "Private Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "private_phone",
+          "type": "phone",
+          "label": "Private Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "stipend_cents",
+          "type": "number",
+          "label": "Stipend (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Officials",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:officials",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Officials by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:officials",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Officials",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:officials",
+                "titleField": "full_name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "exhibitors",
+      "title": "Exhibitors",
+      "icon": "Award",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"exhibitors\" in FL-140 · Livestock Show Entries & Judging.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Exhibitors",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-140-livestock-show-judging-app",
+          "table": "exhibitors",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "exhibitor_code": "exhibitor_code",
+            "name": "name",
+            "stud_prefix": "stud_prefix",
+            "pic_code": "pic_code",
+            "contact_name": "contact_name",
+            "suburb": "suburb",
+            "state_code": "state_code",
+            "owner_user_id": "owner_user_id",
+            "private_email": "private_email",
+            "private_phone": "private_phone",
+            "bank_bsb_notes": "bank_bsb_notes",
+            "internal_notes": "internal_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-140 · Livestock Show Entries & Judging application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Exhibitors",
+          "description": "Read-only reporting view bound to SQLite table \"exhibitors\" in FL-140 · Livestock Show Entries & Judging. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "exhibitor_code",
+          "type": "short_text",
+          "label": "Exhibitor Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "stud_prefix",
+          "type": "short_text",
+          "label": "Stud Prefix",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pic_code",
+          "type": "short_text",
+          "label": "Pic Code",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_name",
+          "type": "short_text",
+          "label": "Contact Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "suburb",
+          "type": "short_text",
+          "label": "Suburb",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "state_code",
+          "type": "short_text",
+          "label": "State Code",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "private_email",
+          "type": "email",
+          "label": "Private Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "private_phone",
+          "type": "phone",
+          "label": "Private Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bank_bsb_notes",
+          "type": "long_text",
+          "label": "Bank Bsb Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Exhibitors",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:exhibitors",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Exhibitors by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:exhibitors",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Exhibitors",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:exhibitors",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "animals",
+      "title": "Animals",
+      "icon": "Award",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"animals\" in FL-140 · Livestock Show Entries & Judging.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Animals",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-140-livestock-show-judging-app",
+          "table": "animals",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "animal_code": "animal_code",
+            "exhibitor_id": "exhibitor_id",
+            "exhibitor_owner_user_id": "exhibitor_owner_user_id",
+            "name": "name",
+            "species": "species",
+            "breed": "breed",
+            "sex": "sex",
+            "date_of_birth": "date_of_birth",
+            "ear_tag_nlis": "ear_tag_nlis",
+            "registration_no": "registration_no",
+            "weight_grams": "weight_grams",
+            "health_clearance_status": "health_clearance_status",
+            "health_clearance_date": "health_clearance_date",
+            "pedigree_url": "pedigree_url",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-140 · Livestock Show Entries & Judging application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Animals",
+          "description": "Read-only reporting view bound to SQLite table \"animals\" in FL-140 · Livestock Show Entries & Judging. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "animal_code",
+          "type": "short_text",
+          "label": "Animal Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "exhibitor_id",
+          "type": "linked_record",
+          "label": "Exhibitor",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:exhibitors",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "exhibitor_owner_user_id",
+          "type": "short_text",
+          "label": "Exhibitor Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "species",
+          "type": "short_text",
+          "label": "Species",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "breed",
+          "type": "short_text",
+          "label": "Breed",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "sex",
+          "type": "short_text",
+          "label": "Sex",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "date_of_birth",
+          "type": "short_text",
+          "label": "Date Of Birth",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "ear_tag_nlis",
+          "type": "short_text",
+          "label": "Ear Tag Nlis",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "registration_no",
+          "type": "short_text",
+          "label": "Registration No",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "weight_grams",
+          "type": "number",
+          "label": "Weight Grams",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "health_clearance_status",
+          "type": "short_text",
+          "label": "Health Clearance Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "health_clearance_date",
+          "type": "date",
+          "label": "Health Clearance Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pedigree_url",
+          "type": "url",
+          "label": "Pedigree URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Animals",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:animals",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Animals by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:animals",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Animals",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:animals",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "classes",
+      "title": "Classes",
+      "icon": "Award",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"classes\" in FL-140 · Livestock Show Entries & Judging.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Classes",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-140-livestock-show-judging-app",
+          "table": "classes",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "class_code": "class_code",
+            "section_name": "section_name",
+            "name": "name",
+            "species": "species",
+            "ring_name": "ring_name",
+            "judging_date": "judging_date",
+            "start_time": "start_time",
+            "max_entries": "max_entries",
+            "entry_fee_cents": "entry_fee_cents",
+            "prize_pool_cents": "prize_pool_cents",
+            "schedule_url": "schedule_url",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "judging_status": "judging_status",
+            "published_at": "published_at",
+            "published_by_name": "published_by_name",
+            "trophy_sponsor": "trophy_sponsor"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-140 · Livestock Show Entries & Judging application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Classes",
+          "description": "Read-only reporting view bound to SQLite table \"classes\" in FL-140 · Livestock Show Entries & Judging. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "class_code",
+          "type": "short_text",
+          "label": "Class Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "section_name",
+          "type": "short_text",
+          "label": "Section Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "species",
+          "type": "short_text",
+          "label": "Species",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "ring_name",
+          "type": "short_text",
+          "label": "Ring Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "judging_date",
+          "type": "date",
+          "label": "Judging Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "start_time",
+          "type": "time",
+          "label": "Start Time",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "max_entries",
+          "type": "number",
+          "label": "Max Entries",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "entry_fee_cents",
+          "type": "number",
+          "label": "Entry Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "prize_pool_cents",
+          "type": "number",
+          "label": "Prize Pool (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "schedule_url",
+          "type": "url",
+          "label": "Schedule URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "judging_status",
+          "type": "short_text",
+          "label": "Judging Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "published_at",
+          "type": "short_text",
+          "label": "Published At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "published_by_name",
+          "type": "short_text",
+          "label": "Published By Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "trophy_sponsor",
+          "type": "short_text",
+          "label": "Trophy Sponsor",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Classes",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:classes",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Classes",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:classes",
+                "titleField": "name",
+                "limit": 10
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "entries",
+      "title": "Entries",
+      "icon": "Award",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"entries\" in FL-140 · Livestock Show Entries & Judging.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Entries",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-140-livestock-show-judging-app",
+          "table": "entries",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "entry_code": "entry_code",
+            "class_id": "class_id",
+            "animal_id": "animal_id",
+            "exhibitor_id": "exhibitor_id",
+            "exhibitor_owner_user_id": "exhibitor_owner_user_id",
+            "exhibitor_name_snapshot": "exhibitor_name_snapshot",
+            "animal_name_snapshot": "animal_name_snapshot",
+            "ear_tag_snapshot": "ear_tag_snapshot",
+            "ring_number": "ring_number",
+            "entry_date": "entry_date",
+            "checked_in_date": "checked_in_date",
+            "vet_checked": "vet_checked",
+            "entry_fee_cents": "entry_fee_cents",
+            "paid_cents": "paid_cents",
+            "paid_date": "paid_date",
+            "payment_method": "payment_method",
+            "payment_ref": "payment_ref",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "scratch_reason": "scratch_reason"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-140 · Livestock Show Entries & Judging application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Entries",
+          "description": "Read-only reporting view bound to SQLite table \"entries\" in FL-140 · Livestock Show Entries & Judging. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "entry_code",
+          "type": "short_text",
+          "label": "Entry Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "class_id",
+          "type": "linked_record",
+          "label": "Class",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:classes",
+            "displayFieldIds": [
+              "name"
+            ]
+          }
+        },
+        {
+          "id": "animal_id",
+          "type": "linked_record",
+          "label": "Animal",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:animals",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "exhibitor_id",
+          "type": "linked_record",
+          "label": "Exhibitor",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:exhibitors",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "exhibitor_owner_user_id",
+          "type": "short_text",
+          "label": "Exhibitor Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "exhibitor_name_snapshot",
+          "type": "short_text",
+          "label": "Exhibitor Name Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "animal_name_snapshot",
+          "type": "short_text",
+          "label": "Animal Name Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "ear_tag_snapshot",
+          "type": "short_text",
+          "label": "Ear Tag Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "ring_number",
+          "type": "number",
+          "label": "Ring Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "entry_date",
+          "type": "date",
+          "label": "Entry Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "checked_in_date",
+          "type": "date",
+          "label": "Checked In Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "vet_checked",
+          "type": "number",
+          "label": "Vet Checked",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "entry_fee_cents",
+          "type": "number",
+          "label": "Entry Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_cents",
+          "type": "number",
+          "label": "Paid (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_date",
+          "type": "date",
+          "label": "Paid Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_ref",
+          "type": "short_text",
+          "label": "Payment Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "scratch_reason",
+          "type": "long_text",
+          "label": "Scratch Reason",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Entries",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:entries",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Entries by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:entries",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Entries",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:entries",
+                "titleField": "ring_number",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "placings",
+      "title": "Placings",
+      "icon": "Award",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"placings\" in FL-140 · Livestock Show Entries & Judging.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Placings",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-140-livestock-show-judging-app",
+          "table": "placings",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "placing_code": "placing_code",
+            "class_id": "class_id",
+            "entry_id": "entry_id",
+            "animal_id": "animal_id",
+            "exhibitor_id": "exhibitor_id",
+            "exhibitor_owner_user_id": "exhibitor_owner_user_id",
+            "ring_number_snapshot": "ring_number_snapshot",
+            "place_rank": "place_rank",
+            "ribbon_label": "ribbon_label",
+            "score_tenths": "score_tenths",
+            "prize_money_cents": "prize_money_cents",
+            "judge_official_id": "judge_official_id",
+            "judge_name_snapshot": "judge_name_snapshot",
+            "judged_date": "judged_date",
+            "judge_notes": "judge_notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "void_reason": "void_reason",
+            "championship_eligible": "championship_eligible"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-140 · Livestock Show Entries & Judging application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Placings",
+          "description": "Read-only reporting view bound to SQLite table \"placings\" in FL-140 · Livestock Show Entries & Judging. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "placing_code",
+          "type": "short_text",
+          "label": "Placing Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "class_id",
+          "type": "linked_record",
+          "label": "Class",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:classes",
+            "displayFieldIds": [
+              "name"
+            ]
+          }
+        },
+        {
+          "id": "entry_id",
+          "type": "linked_record",
+          "label": "Entry",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:entries",
+            "displayFieldIds": [
+              "ring_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "animal_id",
+          "type": "linked_record",
+          "label": "Animal",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:animals",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "exhibitor_id",
+          "type": "linked_record",
+          "label": "Exhibitor",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:exhibitors",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "exhibitor_owner_user_id",
+          "type": "short_text",
+          "label": "Exhibitor Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "ring_number_snapshot",
+          "type": "number",
+          "label": "Ring Number Snapshot",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "place_rank",
+          "type": "number",
+          "label": "Place Rank",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "ribbon_label",
+          "type": "short_text",
+          "label": "Ribbon Label",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "score_tenths",
+          "type": "number",
+          "label": "Score Tenths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "prize_money_cents",
+          "type": "number",
+          "label": "Prize Money (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "judge_official_id",
+          "type": "short_text",
+          "label": "Judge Official",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "judge_name_snapshot",
+          "type": "short_text",
+          "label": "Judge Name Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "judged_date",
+          "type": "date",
+          "label": "Judged Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "judge_notes",
+          "type": "long_text",
+          "label": "Judge Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "championship_eligible",
+          "type": "number",
+          "label": "Championship Eligible",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Placings",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:placings",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Placings by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:placings",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Placings",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:placings",
+                "titleField": "placing_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "approvals",
+      "title": "Approvals",
+      "icon": "Award",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"approvals\" in FL-140 · Livestock Show Entries & Judging.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Approvals",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-140-livestock-show-judging-app",
+          "table": "approvals",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "approval_code": "approval_code",
+            "class_id": "class_id",
+            "approval_type": "approval_type",
+            "target_placing_id": "target_placing_id",
+            "proposed_entry_id": "proposed_entry_id",
+            "proposed_place_rank": "proposed_place_rank",
+            "requested_date": "requested_date",
+            "requested_by_name": "requested_by_name",
+            "reason": "reason",
+            "reviewer_official_id": "reviewer_official_id",
+            "reviewer_name_snapshot": "reviewer_name_snapshot",
+            "decision_date": "decision_date",
+            "decision_notes": "decision_notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "void_reason": "void_reason"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-140 · Livestock Show Entries & Judging application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Approvals",
+          "description": "Read-only reporting view bound to SQLite table \"approvals\" in FL-140 · Livestock Show Entries & Judging. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "approval_code",
+          "type": "short_text",
+          "label": "Approval Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "class_id",
+          "type": "linked_record",
+          "label": "Class",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:classes",
+            "displayFieldIds": [
+              "name"
+            ]
+          }
+        },
+        {
+          "id": "approval_type",
+          "type": "short_text",
+          "label": "Approval Type",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "target_placing_id",
+          "type": "short_text",
+          "label": "Target Placing",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "proposed_entry_id",
+          "type": "short_text",
+          "label": "Proposed Entry",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "proposed_place_rank",
+          "type": "number",
+          "label": "Proposed Place Rank",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "requested_date",
+          "type": "date",
+          "label": "Requested Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "requested_by_name",
+          "type": "short_text",
+          "label": "Requested By Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reason",
+          "type": "long_text",
+          "label": "Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reviewer_official_id",
+          "type": "short_text",
+          "label": "Reviewer Official",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reviewer_name_snapshot",
+          "type": "short_text",
+          "label": "Reviewer Name Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "decision_date",
+          "type": "date",
+          "label": "Decision Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "decision_notes",
+          "type": "long_text",
+          "label": "Decision Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Approvals",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:approvals",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Approvals by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:approvals",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Approvals",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:approvals",
+                "titleField": "approval_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "championship-awards",
+      "title": "Championship Awards",
+      "icon": "Award",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"championship_awards\" in FL-140 · Livestock Show Entries & Judging.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Championship Awards",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-140-livestock-show-judging-app",
+          "table": "championship_awards",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "award_code": "award_code",
+            "section_name": "section_name",
+            "award_title": "award_title",
+            "class_id": "class_id",
+            "placing_id": "placing_id",
+            "animal_id": "animal_id",
+            "exhibitor_id": "exhibitor_id",
+            "exhibitor_owner_user_id": "exhibitor_owner_user_id",
+            "judge_official_id": "judge_official_id",
+            "judge_name_snapshot": "judge_name_snapshot",
+            "awarded_date": "awarded_date",
+            "sponsor_name": "sponsor_name",
+            "trophy_value_cents": "trophy_value_cents",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "void_reason": "void_reason"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-140 · Livestock Show Entries & Judging application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Championship Awards",
+          "description": "Read-only reporting view bound to SQLite table \"championship_awards\" in FL-140 · Livestock Show Entries & Judging. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "award_code",
+          "type": "short_text",
+          "label": "Award Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "section_name",
+          "type": "short_text",
+          "label": "Section Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "award_title",
+          "type": "short_text",
+          "label": "Award Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "class_id",
+          "type": "linked_record",
+          "label": "Class",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:classes",
+            "displayFieldIds": [
+              "name"
+            ]
+          }
+        },
+        {
+          "id": "placing_id",
+          "type": "linked_record",
+          "label": "Placing",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:placings",
+            "displayFieldIds": [
+              "placing_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "animal_id",
+          "type": "linked_record",
+          "label": "Animal",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:animals",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "exhibitor_id",
+          "type": "linked_record",
+          "label": "Exhibitor",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:exhibitors",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "exhibitor_owner_user_id",
+          "type": "short_text",
+          "label": "Exhibitor Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "judge_official_id",
+          "type": "short_text",
+          "label": "Judge Official",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "judge_name_snapshot",
+          "type": "short_text",
+          "label": "Judge Name Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "awarded_date",
+          "type": "date",
+          "label": "Awarded Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "sponsor_name",
+          "type": "short_text",
+          "label": "Sponsor Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "trophy_value_cents",
+          "type": "number",
+          "label": "Trophy Value (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Championship Awards",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:championship-awards",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Championship Awards by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:championship-awards",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Championship Awards",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:championship-awards",
+                "titleField": "award_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "ring-steward-notes",
+      "title": "Ring Steward Notes",
+      "icon": "Award",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"ring_steward_notes\" in FL-140 · Livestock Show Entries & Judging.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Ring Steward Notes",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-140-livestock-show-judging-app",
+          "table": "ring_steward_notes",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "note_code": "note_code",
+            "class_id": "class_id",
+            "entry_id": "entry_id",
+            "recorded_date": "recorded_date",
+            "steward_name": "steward_name",
+            "note_category": "note_category",
+            "summary": "summary",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "void_reason": "void_reason"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-140 · Livestock Show Entries & Judging application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Ring Steward Notes",
+          "description": "Read-only reporting view bound to SQLite table \"ring_steward_notes\" in FL-140 · Livestock Show Entries & Judging. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "note_code",
+          "type": "short_text",
+          "label": "Note Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "class_id",
+          "type": "linked_record",
+          "label": "Class",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:classes",
+            "displayFieldIds": [
+              "name"
+            ]
+          }
+        },
+        {
+          "id": "entry_id",
+          "type": "linked_record",
+          "label": "Entry",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:entries",
+            "displayFieldIds": [
+              "ring_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "recorded_date",
+          "type": "date",
+          "label": "Recorded Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "steward_name",
+          "type": "short_text",
+          "label": "Steward Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "note_category",
+          "type": "short_text",
+          "label": "Note Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "summary",
+          "type": "long_text",
+          "label": "Summary",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Ring Steward Notes",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:ring-steward-notes",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Ring Steward Notes by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:ring-steward-notes",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Ring Steward Notes",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:ring-steward-notes",
+                "titleField": "note_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-140-livestock-show-judging-app",
+      "name": "FL-140 · Livestock Show Entries & Judging",
+      "description": "Show secretaries register exhibitors and animals, check entry classes and prepare numbered ring lists. Judges enter placings separately from entrant details. Officials approve corrections before publication and print a results sheet by class and exhibitor.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-140-livestock-show-judging-forms",
+      "name": "FL-140 · Livestock Show Entries & Judging Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-140 · Livestock Show Entries & Judging's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-140-livestock-show-judging-app",
+        "linkedSoftnAppId": "@packApp:fl-140-livestock-show-judging-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "officials",
+          "displayName": "Officials",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "exhibitors",
+          "displayName": "Exhibitors",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "animals",
+          "displayName": "Animals",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "classes",
+          "displayName": "Classes",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "entries",
+          "displayName": "Entries",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "placings",
+          "displayName": "Placings",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "approvals",
+          "displayName": "Approvals",
+          "sortOrder": 6,
+          "isVisible": true
+        },
+        {
+          "packFormId": "championship-awards",
+          "displayName": "Championship Awards",
+          "sortOrder": 7,
+          "isVisible": true
+        },
+        {
+          "packFormId": "ring-steward-notes",
+          "displayName": "Ring Steward Notes",
+          "sortOrder": 8,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_officials",
+          "kind": "chart",
+          "name": "Total Officials",
+          "spec": {
+            "formId": "@pack:officials",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_officials",
+          "kind": "chart",
+          "name": "Officials by Status",
+          "spec": {
+            "formId": "@pack:officials",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_exhibitors",
+          "kind": "chart",
+          "name": "Total Exhibitors",
+          "spec": {
+            "formId": "@pack:exhibitors",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_exhibitors",
+          "kind": "chart",
+          "name": "Exhibitors by Status",
+          "spec": {
+            "formId": "@pack:exhibitors",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_animals",
+          "kind": "chart",
+          "name": "Total Animals",
+          "spec": {
+            "formId": "@pack:animals",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_classes",
+          "kind": "chart",
+          "name": "Total Classes",
+          "spec": {
+            "formId": "@pack:classes",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Officials",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:officials",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Officials by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:officials",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Exhibitors",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:exhibitors",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Exhibitors by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:exhibitors",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Animals",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:animals",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Classes",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:classes",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "officials",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "officials",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "exhibitors",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "exhibitors",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "animals",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "animals",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "classes",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "classes",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "entries",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "entries",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "placings",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "placings",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "approvals",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "approvals",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "championship-awards",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "championship-awards",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "ring-steward-notes",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "ring-steward-notes",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "officials",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "officials",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "exhibitors",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "exhibitors",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "animals",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "animals",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "classes",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "classes",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "entries",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "entries",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "placings",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "placings",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "approvals",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "approvals",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "championship-awards",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "championship-awards",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "ring-steward-notes",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "ring-steward-notes",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

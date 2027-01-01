@@ -14,11 +14,11 @@
     "ring list",
     "placings"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-140-livestock-show-judging.softn",
-  "softnArchiveSha256": "90586cf5c23cb9a5c5439c9c3e294eda0d52ce0a022af8f350aa27504a585fa8",
+  "softnArchiveSha256": "e9946f2f33cca61afad04be6cfbbfdbbee65d38b23256c6446158a9ddc2cc19b",
   "softnPackAppId": "fl-140-livestock-show-judging-app",
   "formsPackAppId": "fl-140-livestock-show-judging-forms",
   "priceCents": 0,
