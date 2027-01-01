@@ -13,11 +13,11 @@
     "bespoke hairpieces",
     "custom specifications"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-155-wig-hairpiece-orders.softn",
-  "softnArchiveSha256": "15a757d9c587f87f45656cba55f0ecae874e182ce223504b0799e78eb712c24a",
+  "softnArchiveSha256": "be15926350be6e0b506efc04a091a5470372b0691c3a4842076c688deca551fb",
   "softnPackAppId": "fl-155-wig-hairpiece-orders-app",
   "formsPackAppId": "fl-155-wig-hairpiece-orders-forms",
   "priceCents": 0,

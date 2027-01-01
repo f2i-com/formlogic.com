@@ -4,7 +4,7 @@
     "id": "fl-240-employee-leave-planning",
     "name": "FL-240 · Employee Availability & Seasonal Leave Planning (SoftN + Reports)",
     "description": "Seasonal leave planning with team minimum coverage rules, ranked employee time-off preferences, non-destructive trial approval previews, explicit manager publish with coverage gates, and a privacy-limited shared absence calendar. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-    "version": "1.0.2",
+    "version": "1.1.0",
     "author": "FormLogic",
     "tags": [
       "fl-240",

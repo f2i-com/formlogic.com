@@ -11,11 +11,11 @@
     "bread orders",
     "bakery planning"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-071-bakery-wholesale-orders.softn",
-  "softnArchiveSha256": "3e7b83032ec9c3f8826817d2e8b44cab305f9992dce4f5751ac64e34c14f1f32",
+  "softnArchiveSha256": "c719b2c78af67c4b7f51f01720f9c85c65ef36810e730099cb5ef0f6dddf76e7",
   "softnPackAppId": "fl-071-bakery-wholesale-orders-app",
   "formsPackAppId": "fl-071-bakery-wholesale-orders-forms",
   "priceCents": 0,

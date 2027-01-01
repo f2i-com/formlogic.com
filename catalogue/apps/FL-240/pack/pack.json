@@ -14,11 +14,11 @@
     "employee availability",
     "time off"
   ],
-  "version": "1.0.2",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-240-employee-leave-planning.softn",
-  "softnArchiveSha256": "e3609a68ce9c40c48ca52768e2d7c2366c46fba378d68ccb834b327b05c944ed",
+  "softnArchiveSha256": "895ae232043a06c223555b51db4f3eda7a715673a2d68b4899bd62810dacd52f",
   "softnPackAppId": "fl-240-employee-leave-planning-app",
   "formsPackAppId": "fl-240-employee-leave-planning-forms",
   "priceCents": 0,

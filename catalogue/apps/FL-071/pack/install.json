@@ -1,2216 +1,2216 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-071-bakery-wholesale-orders",
-        "name": "FL-071 · Bakery Wholesale Orders & Production Runs (SoftN + Reports)",
-        "description": "Manage recurring wholesale cafe standing orders and date-specific bake overrides before daily cutoff, calculate total dough and tray requirements by product, and generate per-customer packing slips and delivery runs. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-071",
-            "FL-071",
-            "bread orders",
-            "bakery planning",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "products",
-            "title": "Products",
-            "icon": "Croissant",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"products\" in FL-071 · Bakery Wholesale Orders & Production Runs.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Products",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-071-bakery-wholesale-orders-app",
-                    "table": "products",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "sku": "sku",
-                        "product_name": "product_name",
-                        "category": "category",
-                        "unit_label": "unit_label",
-                        "dough_weight_grams": "dough_weight_grams",
-                        "units_per_tray": "units_per_tray",
-                        "wholesale_price_cents": "wholesale_price_cents",
-                        "ingredient_cost_cents": "ingredient_cost_cents",
-                        "gst_taxable": "gst_taxable",
-                        "notes": "notes",
-                        "internal_baker_notes": "internal_baker_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-071 · Bakery Wholesale Orders & Production Runs application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Products",
-                    "description": "Read-only reporting view bound to SQLite table \"products\" in FL-071 · Bakery Wholesale Orders & Production Runs. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "sku",
-                    "type": "short_text",
-                    "label": "SKU",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "product_name",
-                    "type": "short_text",
-                    "label": "Product Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "category",
-                    "type": "short_text",
-                    "label": "Category",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_label",
-                    "type": "short_text",
-                    "label": "Unit Label",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "dough_weight_grams",
-                    "type": "number",
-                    "label": "Dough Weight Grams",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "units_per_tray",
-                    "type": "number",
-                    "label": "Units Per Tray",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "wholesale_price_cents",
-                    "type": "number",
-                    "label": "Wholesale Price (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "ingredient_cost_cents",
-                    "type": "number",
-                    "label": "Ingredient Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "gst_taxable",
-                    "type": "number",
-                    "label": "GST Taxable",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_baker_notes",
-                    "type": "long_text",
-                    "label": "Internal Baker Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Products",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:products",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Products by Category",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:products",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Products",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:products",
-                                "titleField": "sku",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "recipes",
-            "title": "Recipes",
-            "icon": "Croissant",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"recipes\" in FL-071 · Bakery Wholesale Orders & Production Runs.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Recipes",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-071-bakery-wholesale-orders-app",
-                    "table": "recipes",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "product_id": "product_id",
-                        "dough_type": "dough_type",
-                        "flour_grams_per_unit": "flour_grams_per_unit",
-                        "water_grams_per_unit": "water_grams_per_unit",
-                        "starter_grams_per_unit": "starter_grams_per_unit",
-                        "enrichment_grams_per_unit": "enrichment_grams_per_unit",
-                        "bulk_ferment_hours": "bulk_ferment_hours",
-                        "bake_temp_c": "bake_temp_c",
-                        "bake_minutes": "bake_minutes",
-                        "recipe_notes": "recipe_notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-071 · Bakery Wholesale Orders & Production Runs application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Recipes",
-                    "description": "Read-only reporting view bound to SQLite table \"recipes\" in FL-071 · Bakery Wholesale Orders & Production Runs. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "product_id",
-                    "type": "linked_record",
-                    "label": "Product",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:products",
-                        "displayFieldIds": [
-                            "sku",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "dough_type",
-                    "type": "short_text",
-                    "label": "Dough Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "flour_grams_per_unit",
-                    "type": "number",
-                    "label": "Flour Grams Per Unit",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "water_grams_per_unit",
-                    "type": "number",
-                    "label": "Water Grams Per Unit",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "starter_grams_per_unit",
-                    "type": "number",
-                    "label": "Starter Grams Per Unit",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "enrichment_grams_per_unit",
-                    "type": "number",
-                    "label": "Enrichment Grams Per Unit",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bulk_ferment_hours",
-                    "type": "number",
-                    "label": "Bulk Ferment Hours",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bake_temp_c",
-                    "type": "number",
-                    "label": "Bake Temp C",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bake_minutes",
-                    "type": "number",
-                    "label": "Bake Minutes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recipe_notes",
-                    "type": "long_text",
-                    "label": "Recipe Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Recipes",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:recipes",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Recipes",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:recipes",
-                                "titleField": "dough_type",
-                                "limit": 10,
-                                "subtitleField": "flour_grams_per_unit"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "accounts",
-            "title": "Accounts",
-            "icon": "Croissant",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"accounts\" in FL-071 · Bakery Wholesale Orders & Production Runs.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Accounts",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-071-bakery-wholesale-orders-app",
-                    "table": "accounts",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "account_code": "account_code",
-                        "business_name": "business_name",
-                        "contact_name": "contact_name",
-                        "email": "email",
-                        "phone": "phone",
-                        "delivery_address": "delivery_address",
-                        "delivery_round": "delivery_round",
-                        "delivery_instructions": "delivery_instructions",
-                        "internal_account_notes": "internal_account_notes",
-                        "owner_user_id": "owner_user_id",
-                        "credit_limit_cents": "credit_limit_cents",
-                        "payment_terms_days": "payment_terms_days",
-                        "abn": "abn",
-                        "status": "status",
-                        "billing_email": "billing_email",
-                        "order_portal_url": "order_portal_url"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-071 · Bakery Wholesale Orders & Production Runs application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Accounts",
-                    "description": "Read-only reporting view bound to SQLite table \"accounts\" in FL-071 · Bakery Wholesale Orders & Production Runs. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "account_code",
-                    "type": "short_text",
-                    "label": "Account Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "business_name",
-                    "type": "short_text",
-                    "label": "Business Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_name",
-                    "type": "short_text",
-                    "label": "Contact Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "email",
-                    "type": "email",
-                    "label": "Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "phone",
-                    "type": "phone",
-                    "label": "Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "delivery_address",
-                    "type": "long_text",
-                    "label": "Delivery Address",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "delivery_round",
-                    "type": "short_text",
-                    "label": "Delivery Round",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "delivery_instructions",
-                    "type": "short_text",
-                    "label": "Delivery Instructions",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_account_notes",
-                    "type": "long_text",
-                    "label": "Internal Account Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "credit_limit_cents",
-                    "type": "number",
-                    "label": "Credit Limit (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_terms_days",
-                    "type": "number",
-                    "label": "Payment Terms Days",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "abn",
-                    "type": "short_text",
-                    "label": "ABN",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "billing_email",
-                    "type": "email",
-                    "label": "Billing Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "order_portal_url",
-                    "type": "url",
-                    "label": "Order Portal URL",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Accounts",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:accounts",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Accounts by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:accounts",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Accounts",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:accounts",
-                                "titleField": "account_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "standing-orders",
-            "title": "Standing Orders",
-            "icon": "Croissant",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"standing_orders\" in FL-071 · Bakery Wholesale Orders & Production Runs.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Standing Orders",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-071-bakery-wholesale-orders-app",
-                    "table": "standing_orders",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "account_id": "account_id",
-                        "product_id": "product_id",
-                        "owner_user_id": "owner_user_id",
-                        "day_of_week": "day_of_week",
-                        "quantity": "quantity",
-                        "notes": "notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-071 · Bakery Wholesale Orders & Production Runs application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Standing Orders",
-                    "description": "Read-only reporting view bound to SQLite table \"standing_orders\" in FL-071 · Bakery Wholesale Orders & Production Runs. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "account_id",
-                    "type": "linked_record",
-                    "label": "Account",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:accounts",
-                        "displayFieldIds": [
-                            "account_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "product_id",
-                    "type": "linked_record",
-                    "label": "Product",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:products",
-                        "displayFieldIds": [
-                            "sku",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "day_of_week",
-                    "type": "number",
-                    "label": "Day Of Week",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "quantity",
-                    "type": "number",
-                    "label": "Quantity",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Standing Orders",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:standing-orders",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Standing Orders by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:standing-orders",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Standing Orders",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:standing-orders",
-                                "titleField": "day_of_week",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "exceptions",
-            "title": "Exceptions",
-            "icon": "Croissant",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"exceptions\" in FL-071 · Bakery Wholesale Orders & Production Runs.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Exceptions",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-071-bakery-wholesale-orders-app",
-                    "table": "exceptions",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "exception_ref": "exception_ref",
-                        "account_id": "account_id",
-                        "product_id": "product_id",
-                        "owner_user_id": "owner_user_id",
-                        "bake_date": "bake_date",
-                        "override_type": "override_type",
-                        "quantity_delta": "quantity_delta",
-                        "override_quantity": "override_quantity",
-                        "reason": "reason",
-                        "cutoff_overridden": "cutoff_overridden",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-071 · Bakery Wholesale Orders & Production Runs application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Exceptions",
-                    "description": "Read-only reporting view bound to SQLite table \"exceptions\" in FL-071 · Bakery Wholesale Orders & Production Runs. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "exception_ref",
-                    "type": "short_text",
-                    "label": "Exception Ref",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "account_id",
-                    "type": "linked_record",
-                    "label": "Account",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:accounts",
-                        "displayFieldIds": [
-                            "account_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "product_id",
-                    "type": "linked_record",
-                    "label": "Product",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:products",
-                        "displayFieldIds": [
-                            "sku",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bake_date",
-                    "type": "date",
-                    "label": "Bake Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "override_type",
-                    "type": "short_text",
-                    "label": "Override Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "quantity_delta",
-                    "type": "number",
-                    "label": "Quantity Delta",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "override_quantity",
-                    "type": "number",
-                    "label": "Override Quantity",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reason",
-                    "type": "long_text",
-                    "label": "Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cutoff_overridden",
-                    "type": "number",
-                    "label": "Cutoff Overridden",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Exceptions",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:exceptions",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Exceptions by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:exceptions",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Exceptions",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:exceptions",
-                                "titleField": "exception_ref",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "batches",
-            "title": "Batches",
-            "icon": "Croissant",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"batches\" in FL-071 · Bakery Wholesale Orders & Production Runs.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Batches",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-071-bakery-wholesale-orders-app",
-                    "table": "batches",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "batch_ref": "batch_ref",
-                        "bake_date": "bake_date",
-                        "product_id": "product_id",
-                        "standing_qty": "standing_qty",
-                        "exception_delta_qty": "exception_delta_qty",
-                        "total_qty": "total_qty",
-                        "dough_total_grams": "dough_total_grams",
-                        "flour_total_grams": "flour_total_grams",
-                        "water_total_grams": "water_total_grams",
-                        "starter_total_grams": "starter_total_grams",
-                        "trays_required": "trays_required",
-                        "unit_price_snapshot_cents": "unit_price_snapshot_cents",
-                        "ingredient_cost_snapshot_cents": "ingredient_cost_snapshot_cents",
-                        "status": "status",
-                        "baker_notes": "baker_notes",
-                        "locked_at": "locked_at",
-                        "baked_at": "baked_at"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-071 · Bakery Wholesale Orders & Production Runs application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Batches",
-                    "description": "Read-only reporting view bound to SQLite table \"batches\" in FL-071 · Bakery Wholesale Orders & Production Runs. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "batch_ref",
-                    "type": "short_text",
-                    "label": "Batch Ref",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "bake_date",
-                    "type": "date",
-                    "label": "Bake Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "product_id",
-                    "type": "linked_record",
-                    "label": "Product",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:products",
-                        "displayFieldIds": [
-                            "sku",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "standing_qty",
-                    "type": "number",
-                    "label": "Standing Qty",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "exception_delta_qty",
-                    "type": "number",
-                    "label": "Exception Delta Qty",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "total_qty",
-                    "type": "number",
-                    "label": "Total Qty",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "dough_total_grams",
-                    "type": "number",
-                    "label": "Dough Total Grams",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "flour_total_grams",
-                    "type": "number",
-                    "label": "Flour Total Grams",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "water_total_grams",
-                    "type": "number",
-                    "label": "Water Total Grams",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "starter_total_grams",
-                    "type": "number",
-                    "label": "Starter Total Grams",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "trays_required",
-                    "type": "number",
-                    "label": "Trays Required",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_price_snapshot_cents",
-                    "type": "number",
-                    "label": "Unit Price Snapshot (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "ingredient_cost_snapshot_cents",
-                    "type": "number",
-                    "label": "Ingredient Cost Snapshot (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "baker_notes",
-                    "type": "long_text",
-                    "label": "Baker Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "locked_at",
-                    "type": "short_text",
-                    "label": "Locked At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "baked_at",
-                    "type": "short_text",
-                    "label": "Baked At",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Batches",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:batches",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Batches by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:batches",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Batches",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:batches",
-                                "titleField": "batch_ref",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "packs",
-            "title": "Packs",
-            "icon": "Croissant",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"packs\" in FL-071 · Bakery Wholesale Orders & Production Runs.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Packs",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-071-bakery-wholesale-orders-app",
-                    "table": "packs",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "pack_ref": "pack_ref",
-                        "bake_date": "bake_date",
-                        "account_id": "account_id",
-                        "owner_user_id": "owner_user_id",
-                        "delivery_round": "delivery_round",
-                        "total_units": "total_units",
-                        "lines_json": "lines_json",
-                        "subtotal_cents": "subtotal_cents",
-                        "delivery_fee_cents": "delivery_fee_cents",
-                        "gst_cents": "gst_cents",
-                        "total_inc_gst_cents": "total_inc_gst_cents",
-                        "status": "status",
-                        "packed_at": "packed_at",
-                        "packed_by": "packed_by",
-                        "dispatched_at": "dispatched_at",
-                        "delivered_at": "delivered_at",
-                        "signed_by": "signed_by",
-                        "packing_notes": "packing_notes",
-                        "internal_notes": "internal_notes",
-                        "invoice_ref": "invoice_ref",
-                        "delivery_proof_url": "delivery_proof_url"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-071 · Bakery Wholesale Orders & Production Runs application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Packs",
-                    "description": "Read-only reporting view bound to SQLite table \"packs\" in FL-071 · Bakery Wholesale Orders & Production Runs. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pack_ref",
-                    "type": "short_text",
-                    "label": "Pack Ref",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "bake_date",
-                    "type": "date",
-                    "label": "Bake Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "account_id",
-                    "type": "linked_record",
-                    "label": "Account",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:accounts",
-                        "displayFieldIds": [
-                            "account_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "delivery_round",
-                    "type": "short_text",
-                    "label": "Delivery Round",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "total_units",
-                    "type": "number",
-                    "label": "Total Units",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "lines_json",
-                    "type": "long_text",
-                    "label": "Lines Json",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "subtotal_cents",
-                    "type": "number",
-                    "label": "Subtotal (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "delivery_fee_cents",
-                    "type": "number",
-                    "label": "Delivery Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "gst_cents",
-                    "type": "number",
-                    "label": "GST (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "total_inc_gst_cents",
-                    "type": "number",
-                    "label": "Total Inc GST (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "packed_at",
-                    "type": "short_text",
-                    "label": "Packed At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "packed_by",
-                    "type": "short_text",
-                    "label": "Packed By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "dispatched_at",
-                    "type": "short_text",
-                    "label": "Dispatched At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "delivered_at",
-                    "type": "short_text",
-                    "label": "Delivered At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "signed_by",
-                    "type": "short_text",
-                    "label": "Signed By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "packing_notes",
-                    "type": "long_text",
-                    "label": "Packing Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "invoice_ref",
-                    "type": "short_text",
-                    "label": "Invoice Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "delivery_proof_url",
-                    "type": "url",
-                    "label": "Delivery Proof URL",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Packs",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:packs",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Packs by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:packs",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Packs",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:packs",
-                                "titleField": "pack_ref",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "payments",
-            "title": "Payments",
-            "icon": "Croissant",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-071 · Bakery Wholesale Orders & Production Runs.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Payments",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-071-bakery-wholesale-orders-app",
-                    "table": "payments",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "pack_id": "pack_id",
-                        "account_id": "account_id",
-                        "owner_user_id": "owner_user_id",
-                        "payment_date": "payment_date",
-                        "amount_cents": "amount_cents",
-                        "method": "method",
-                        "reference_no": "reference_no",
-                        "notes": "notes",
-                        "status": "status",
-                        "void_reason": "void_reason"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-071 · Bakery Wholesale Orders & Production Runs application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Payments",
-                    "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-071 · Bakery Wholesale Orders & Production Runs. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pack_id",
-                    "type": "linked_record",
-                    "label": "Pack",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:packs",
-                        "displayFieldIds": [
-                            "pack_ref",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "account_id",
-                    "type": "linked_record",
-                    "label": "Account",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:accounts",
-                        "displayFieldIds": [
-                            "account_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_date",
-                    "type": "date",
-                    "label": "Payment Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "method",
-                    "type": "short_text",
-                    "label": "Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reference_no",
-                    "type": "short_text",
-                    "label": "Reference No",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Payments by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payments",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:payments",
-                                "titleField": "reference_no",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-071-bakery-wholesale-orders-app",
-            "name": "FL-071 · Bakery Wholesale Orders & Production Runs",
-            "description": "Manage recurring wholesale cafe standing orders and date-specific bake overrides before daily cutoff, calculate total dough and tray requirements by product, and generate per-customer packing slips and delivery runs.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-071-bakery-wholesale-orders-forms",
-            "name": "FL-071 · Bakery Wholesale Orders & Production Runs Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-071 · Bakery Wholesale Orders & Production Runs's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-071-bakery-wholesale-orders-app",
-                "linkedSoftnAppId": "@packApp:fl-071-bakery-wholesale-orders-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "products",
-                    "displayName": "Products",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "recipes",
-                    "displayName": "Recipes",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "accounts",
-                    "displayName": "Accounts",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "standing-orders",
-                    "displayName": "Standing Orders",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "exceptions",
-                    "displayName": "Exceptions",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "batches",
-                    "displayName": "Batches",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "packs",
-                    "displayName": "Packs",
-                    "sortOrder": 6,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "payments",
-                    "displayName": "Payments",
-                    "sortOrder": 7,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_products",
-                    "kind": "chart",
-                    "name": "Total Products",
-                    "spec": {
-                        "formId": "@pack:products",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_products",
-                    "kind": "chart",
-                    "name": "Products by Category",
-                    "spec": {
-                        "formId": "@pack:products",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "category",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_recipes",
-                    "kind": "chart",
-                    "name": "Total Recipes",
-                    "spec": {
-                        "formId": "@pack:recipes",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "kpi_accounts",
-                    "kind": "chart",
-                    "name": "Total Accounts",
-                    "spec": {
-                        "formId": "@pack:accounts",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_standing_orders",
-                    "kind": "chart",
-                    "name": "Total Standing Orders",
-                    "spec": {
-                        "formId": "@pack:standing-orders",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Products",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:products",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Products by Category",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:products",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Recipes",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:recipes",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Accounts",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:accounts",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Standing Orders",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:standing-orders",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "products",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "products",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "recipes",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "recipes",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "accounts",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "accounts",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "standing-orders",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "standing-orders",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "exceptions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "exceptions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "batches",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "batches",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "packs",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "packs",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "products",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "products",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "recipes",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "recipes",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "accounts",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "accounts",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "standing-orders",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "standing-orders",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "exceptions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "exceptions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "batches",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "batches",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "packs",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "packs",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-071-bakery-wholesale-orders",
+    "name": "FL-071 · Bakery Wholesale Orders & Production Runs (SoftN + Reports)",
+    "description": "Manage recurring wholesale cafe standing orders and date-specific bake overrides before daily cutoff, calculate total dough and tray requirements by product, and generate per-customer packing slips and delivery runs. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-071",
+      "FL-071",
+      "bread orders",
+      "bakery planning",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "products",
+      "title": "Products",
+      "icon": "Croissant",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"products\" in FL-071 · Bakery Wholesale Orders & Production Runs.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Products",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-071-bakery-wholesale-orders-app",
+          "table": "products",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "sku": "sku",
+            "product_name": "product_name",
+            "category": "category",
+            "unit_label": "unit_label",
+            "dough_weight_grams": "dough_weight_grams",
+            "units_per_tray": "units_per_tray",
+            "wholesale_price_cents": "wholesale_price_cents",
+            "ingredient_cost_cents": "ingredient_cost_cents",
+            "gst_taxable": "gst_taxable",
+            "notes": "notes",
+            "internal_baker_notes": "internal_baker_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-071 · Bakery Wholesale Orders & Production Runs application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Products",
+          "description": "Read-only reporting view bound to SQLite table \"products\" in FL-071 · Bakery Wholesale Orders & Production Runs. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "sku",
+          "type": "short_text",
+          "label": "SKU",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "product_name",
+          "type": "short_text",
+          "label": "Product Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_label",
+          "type": "short_text",
+          "label": "Unit Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "dough_weight_grams",
+          "type": "number",
+          "label": "Dough Weight Grams",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "units_per_tray",
+          "type": "number",
+          "label": "Units Per Tray",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "wholesale_price_cents",
+          "type": "number",
+          "label": "Wholesale Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "ingredient_cost_cents",
+          "type": "number",
+          "label": "Ingredient Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gst_taxable",
+          "type": "number",
+          "label": "GST Taxable",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_baker_notes",
+          "type": "long_text",
+          "label": "Internal Baker Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Products",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:products",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Products by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:products",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Products",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:products",
+                "titleField": "sku",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "recipes",
+      "title": "Recipes",
+      "icon": "Croissant",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"recipes\" in FL-071 · Bakery Wholesale Orders & Production Runs.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Recipes",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-071-bakery-wholesale-orders-app",
+          "table": "recipes",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "product_id": "product_id",
+            "dough_type": "dough_type",
+            "flour_grams_per_unit": "flour_grams_per_unit",
+            "water_grams_per_unit": "water_grams_per_unit",
+            "starter_grams_per_unit": "starter_grams_per_unit",
+            "enrichment_grams_per_unit": "enrichment_grams_per_unit",
+            "bulk_ferment_hours": "bulk_ferment_hours",
+            "bake_temp_c": "bake_temp_c",
+            "bake_minutes": "bake_minutes",
+            "recipe_notes": "recipe_notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-071 · Bakery Wholesale Orders & Production Runs application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Recipes",
+          "description": "Read-only reporting view bound to SQLite table \"recipes\" in FL-071 · Bakery Wholesale Orders & Production Runs. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "product_id",
+          "type": "linked_record",
+          "label": "Product",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:products",
+            "displayFieldIds": [
+              "sku",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "dough_type",
+          "type": "short_text",
+          "label": "Dough Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "flour_grams_per_unit",
+          "type": "number",
+          "label": "Flour Grams Per Unit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "water_grams_per_unit",
+          "type": "number",
+          "label": "Water Grams Per Unit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "starter_grams_per_unit",
+          "type": "number",
+          "label": "Starter Grams Per Unit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "enrichment_grams_per_unit",
+          "type": "number",
+          "label": "Enrichment Grams Per Unit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bulk_ferment_hours",
+          "type": "number",
+          "label": "Bulk Ferment Hours",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bake_temp_c",
+          "type": "number",
+          "label": "Bake Temp C",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bake_minutes",
+          "type": "number",
+          "label": "Bake Minutes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recipe_notes",
+          "type": "long_text",
+          "label": "Recipe Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Recipes",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:recipes",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Recipes",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:recipes",
+                "titleField": "dough_type",
+                "limit": 10,
+                "subtitleField": "flour_grams_per_unit"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "accounts",
+      "title": "Accounts",
+      "icon": "Croissant",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"accounts\" in FL-071 · Bakery Wholesale Orders & Production Runs.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Accounts",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-071-bakery-wholesale-orders-app",
+          "table": "accounts",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "account_code": "account_code",
+            "business_name": "business_name",
+            "contact_name": "contact_name",
+            "email": "email",
+            "phone": "phone",
+            "delivery_address": "delivery_address",
+            "delivery_round": "delivery_round",
+            "delivery_instructions": "delivery_instructions",
+            "internal_account_notes": "internal_account_notes",
+            "owner_user_id": "owner_user_id",
+            "credit_limit_cents": "credit_limit_cents",
+            "payment_terms_days": "payment_terms_days",
+            "abn": "abn",
+            "status": "status",
+            "billing_email": "billing_email",
+            "order_portal_url": "order_portal_url"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-071 · Bakery Wholesale Orders & Production Runs application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Accounts",
+          "description": "Read-only reporting view bound to SQLite table \"accounts\" in FL-071 · Bakery Wholesale Orders & Production Runs. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "account_code",
+          "type": "short_text",
+          "label": "Account Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "business_name",
+          "type": "short_text",
+          "label": "Business Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "contact_name",
+          "type": "short_text",
+          "label": "Contact Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "email",
+          "type": "email",
+          "label": "Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "phone",
+          "type": "phone",
+          "label": "Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "delivery_address",
+          "type": "long_text",
+          "label": "Delivery Address",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "delivery_round",
+          "type": "short_text",
+          "label": "Delivery Round",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "delivery_instructions",
+          "type": "short_text",
+          "label": "Delivery Instructions",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_account_notes",
+          "type": "long_text",
+          "label": "Internal Account Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "credit_limit_cents",
+          "type": "number",
+          "label": "Credit Limit (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_terms_days",
+          "type": "number",
+          "label": "Payment Terms Days",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "abn",
+          "type": "short_text",
+          "label": "ABN",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "billing_email",
+          "type": "email",
+          "label": "Billing Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "order_portal_url",
+          "type": "url",
+          "label": "Order Portal URL",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Accounts",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:accounts",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Accounts by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:accounts",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Accounts",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:accounts",
+                "titleField": "account_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "standing-orders",
+      "title": "Standing Orders",
+      "icon": "Croissant",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"standing_orders\" in FL-071 · Bakery Wholesale Orders & Production Runs.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Standing Orders",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-071-bakery-wholesale-orders-app",
+          "table": "standing_orders",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "account_id": "account_id",
+            "product_id": "product_id",
+            "owner_user_id": "owner_user_id",
+            "day_of_week": "day_of_week",
+            "quantity": "quantity",
+            "notes": "notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-071 · Bakery Wholesale Orders & Production Runs application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Standing Orders",
+          "description": "Read-only reporting view bound to SQLite table \"standing_orders\" in FL-071 · Bakery Wholesale Orders & Production Runs. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "account_id",
+          "type": "linked_record",
+          "label": "Account",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:accounts",
+            "displayFieldIds": [
+              "account_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "product_id",
+          "type": "linked_record",
+          "label": "Product",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:products",
+            "displayFieldIds": [
+              "sku",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "day_of_week",
+          "type": "number",
+          "label": "Day Of Week",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "quantity",
+          "type": "number",
+          "label": "Quantity",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Standing Orders",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:standing-orders",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Standing Orders by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:standing-orders",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Standing Orders",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:standing-orders",
+                "titleField": "day_of_week",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "exceptions",
+      "title": "Exceptions",
+      "icon": "Croissant",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"exceptions\" in FL-071 · Bakery Wholesale Orders & Production Runs.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Exceptions",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-071-bakery-wholesale-orders-app",
+          "table": "exceptions",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "exception_ref": "exception_ref",
+            "account_id": "account_id",
+            "product_id": "product_id",
+            "owner_user_id": "owner_user_id",
+            "bake_date": "bake_date",
+            "override_type": "override_type",
+            "quantity_delta": "quantity_delta",
+            "override_quantity": "override_quantity",
+            "reason": "reason",
+            "cutoff_overridden": "cutoff_overridden",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-071 · Bakery Wholesale Orders & Production Runs application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Exceptions",
+          "description": "Read-only reporting view bound to SQLite table \"exceptions\" in FL-071 · Bakery Wholesale Orders & Production Runs. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "exception_ref",
+          "type": "short_text",
+          "label": "Exception Ref",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "account_id",
+          "type": "linked_record",
+          "label": "Account",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:accounts",
+            "displayFieldIds": [
+              "account_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "product_id",
+          "type": "linked_record",
+          "label": "Product",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:products",
+            "displayFieldIds": [
+              "sku",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bake_date",
+          "type": "date",
+          "label": "Bake Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "override_type",
+          "type": "short_text",
+          "label": "Override Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "quantity_delta",
+          "type": "number",
+          "label": "Quantity Delta",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "override_quantity",
+          "type": "number",
+          "label": "Override Quantity",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reason",
+          "type": "long_text",
+          "label": "Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cutoff_overridden",
+          "type": "number",
+          "label": "Cutoff Overridden",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Exceptions",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:exceptions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Exceptions by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:exceptions",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Exceptions",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:exceptions",
+                "titleField": "exception_ref",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "batches",
+      "title": "Batches",
+      "icon": "Croissant",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"batches\" in FL-071 · Bakery Wholesale Orders & Production Runs.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Batches",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-071-bakery-wholesale-orders-app",
+          "table": "batches",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "batch_ref": "batch_ref",
+            "bake_date": "bake_date",
+            "product_id": "product_id",
+            "standing_qty": "standing_qty",
+            "exception_delta_qty": "exception_delta_qty",
+            "total_qty": "total_qty",
+            "dough_total_grams": "dough_total_grams",
+            "flour_total_grams": "flour_total_grams",
+            "water_total_grams": "water_total_grams",
+            "starter_total_grams": "starter_total_grams",
+            "trays_required": "trays_required",
+            "unit_price_snapshot_cents": "unit_price_snapshot_cents",
+            "ingredient_cost_snapshot_cents": "ingredient_cost_snapshot_cents",
+            "status": "status",
+            "baker_notes": "baker_notes",
+            "locked_at": "locked_at",
+            "baked_at": "baked_at"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-071 · Bakery Wholesale Orders & Production Runs application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Batches",
+          "description": "Read-only reporting view bound to SQLite table \"batches\" in FL-071 · Bakery Wholesale Orders & Production Runs. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "batch_ref",
+          "type": "short_text",
+          "label": "Batch Ref",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "bake_date",
+          "type": "date",
+          "label": "Bake Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "product_id",
+          "type": "linked_record",
+          "label": "Product",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:products",
+            "displayFieldIds": [
+              "sku",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "standing_qty",
+          "type": "number",
+          "label": "Standing Qty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "exception_delta_qty",
+          "type": "number",
+          "label": "Exception Delta Qty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_qty",
+          "type": "number",
+          "label": "Total Qty",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "dough_total_grams",
+          "type": "number",
+          "label": "Dough Total Grams",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "flour_total_grams",
+          "type": "number",
+          "label": "Flour Total Grams",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "water_total_grams",
+          "type": "number",
+          "label": "Water Total Grams",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "starter_total_grams",
+          "type": "number",
+          "label": "Starter Total Grams",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "trays_required",
+          "type": "number",
+          "label": "Trays Required",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_price_snapshot_cents",
+          "type": "number",
+          "label": "Unit Price Snapshot (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "ingredient_cost_snapshot_cents",
+          "type": "number",
+          "label": "Ingredient Cost Snapshot (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "baker_notes",
+          "type": "long_text",
+          "label": "Baker Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "locked_at",
+          "type": "short_text",
+          "label": "Locked At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "baked_at",
+          "type": "short_text",
+          "label": "Baked At",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Batches",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:batches",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Batches by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:batches",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Batches",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:batches",
+                "titleField": "batch_ref",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "packs",
+      "title": "Packs",
+      "icon": "Croissant",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"packs\" in FL-071 · Bakery Wholesale Orders & Production Runs.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Packs",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-071-bakery-wholesale-orders-app",
+          "table": "packs",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "pack_ref": "pack_ref",
+            "bake_date": "bake_date",
+            "account_id": "account_id",
+            "owner_user_id": "owner_user_id",
+            "delivery_round": "delivery_round",
+            "total_units": "total_units",
+            "lines_json": "lines_json",
+            "subtotal_cents": "subtotal_cents",
+            "delivery_fee_cents": "delivery_fee_cents",
+            "gst_cents": "gst_cents",
+            "total_inc_gst_cents": "total_inc_gst_cents",
+            "status": "status",
+            "packed_at": "packed_at",
+            "packed_by": "packed_by",
+            "dispatched_at": "dispatched_at",
+            "delivered_at": "delivered_at",
+            "signed_by": "signed_by",
+            "packing_notes": "packing_notes",
+            "internal_notes": "internal_notes",
+            "invoice_ref": "invoice_ref",
+            "delivery_proof_url": "delivery_proof_url"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-071 · Bakery Wholesale Orders & Production Runs application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Packs",
+          "description": "Read-only reporting view bound to SQLite table \"packs\" in FL-071 · Bakery Wholesale Orders & Production Runs. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pack_ref",
+          "type": "short_text",
+          "label": "Pack Ref",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "bake_date",
+          "type": "date",
+          "label": "Bake Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "account_id",
+          "type": "linked_record",
+          "label": "Account",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:accounts",
+            "displayFieldIds": [
+              "account_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "delivery_round",
+          "type": "short_text",
+          "label": "Delivery Round",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_units",
+          "type": "number",
+          "label": "Total Units",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "lines_json",
+          "type": "long_text",
+          "label": "Lines Json",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "subtotal_cents",
+          "type": "number",
+          "label": "Subtotal (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "delivery_fee_cents",
+          "type": "number",
+          "label": "Delivery Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gst_cents",
+          "type": "number",
+          "label": "GST (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_inc_gst_cents",
+          "type": "number",
+          "label": "Total Inc GST (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "packed_at",
+          "type": "short_text",
+          "label": "Packed At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "packed_by",
+          "type": "short_text",
+          "label": "Packed By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "dispatched_at",
+          "type": "short_text",
+          "label": "Dispatched At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "delivered_at",
+          "type": "short_text",
+          "label": "Delivered At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "signed_by",
+          "type": "short_text",
+          "label": "Signed By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "packing_notes",
+          "type": "long_text",
+          "label": "Packing Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "invoice_ref",
+          "type": "short_text",
+          "label": "Invoice Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "delivery_proof_url",
+          "type": "url",
+          "label": "Delivery Proof URL",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Packs",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:packs",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Packs by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:packs",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Packs",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:packs",
+                "titleField": "pack_ref",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "payments",
+      "title": "Payments",
+      "icon": "Croissant",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-071 · Bakery Wholesale Orders & Production Runs.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Payments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-071-bakery-wholesale-orders-app",
+          "table": "payments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "pack_id": "pack_id",
+            "account_id": "account_id",
+            "owner_user_id": "owner_user_id",
+            "payment_date": "payment_date",
+            "amount_cents": "amount_cents",
+            "method": "method",
+            "reference_no": "reference_no",
+            "notes": "notes",
+            "status": "status",
+            "void_reason": "void_reason"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-071 · Bakery Wholesale Orders & Production Runs application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Payments",
+          "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-071 · Bakery Wholesale Orders & Production Runs. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pack_id",
+          "type": "linked_record",
+          "label": "Pack",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:packs",
+            "displayFieldIds": [
+              "pack_ref",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "account_id",
+          "type": "linked_record",
+          "label": "Account",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:accounts",
+            "displayFieldIds": [
+              "account_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_date",
+          "type": "date",
+          "label": "Payment Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "method",
+          "type": "short_text",
+          "label": "Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reference_no",
+          "type": "short_text",
+          "label": "Reference No",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Payments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Payments by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Payments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:payments",
+                "titleField": "reference_no",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-071-bakery-wholesale-orders-app",
+      "name": "FL-071 · Bakery Wholesale Orders & Production Runs",
+      "description": "Manage recurring wholesale cafe standing orders and date-specific bake overrides before daily cutoff, calculate total dough and tray requirements by product, and generate per-customer packing slips and delivery runs.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-071-bakery-wholesale-orders-forms",
+      "name": "FL-071 · Bakery Wholesale Orders & Production Runs Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-071 · Bakery Wholesale Orders & Production Runs's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-071-bakery-wholesale-orders-app",
+        "linkedSoftnAppId": "@packApp:fl-071-bakery-wholesale-orders-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "products",
+          "displayName": "Products",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "recipes",
+          "displayName": "Recipes",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "accounts",
+          "displayName": "Accounts",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "standing-orders",
+          "displayName": "Standing Orders",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "exceptions",
+          "displayName": "Exceptions",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "batches",
+          "displayName": "Batches",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "packs",
+          "displayName": "Packs",
+          "sortOrder": 6,
+          "isVisible": true
+        },
+        {
+          "packFormId": "payments",
+          "displayName": "Payments",
+          "sortOrder": 7,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_products",
+          "kind": "chart",
+          "name": "Total Products",
+          "spec": {
+            "formId": "@pack:products",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_products",
+          "kind": "chart",
+          "name": "Products by Category",
+          "spec": {
+            "formId": "@pack:products",
+            "viz": "bar",
+            "groupBy": {
+              "field": "category",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_recipes",
+          "kind": "chart",
+          "name": "Total Recipes",
+          "spec": {
+            "formId": "@pack:recipes",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "kpi_accounts",
+          "kind": "chart",
+          "name": "Total Accounts",
+          "spec": {
+            "formId": "@pack:accounts",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_standing_orders",
+          "kind": "chart",
+          "name": "Total Standing Orders",
+          "spec": {
+            "formId": "@pack:standing-orders",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Products",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:products",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Products by Category",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:products",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Recipes",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:recipes",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Accounts",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:accounts",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Standing Orders",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:standing-orders",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "products",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "products",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "recipes",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "recipes",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "accounts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "accounts",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "standing-orders",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "standing-orders",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "exceptions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "exceptions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "batches",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "batches",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "packs",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "packs",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "products",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "products",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "recipes",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "recipes",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "accounts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "accounts",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "standing-orders",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "standing-orders",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "exceptions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "exceptions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "batches",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "batches",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "packs",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "packs",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }
