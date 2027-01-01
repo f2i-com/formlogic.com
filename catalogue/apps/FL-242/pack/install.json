@@ -4,7 +4,7 @@
     "id": "fl-242-online-quotes-options",
     "name": "FL-242 · Online Quotes & Customer Option Selection (SoftN + Reports)",
     "description": "Send versioned quotes with comparable packages and selectable optional extras, calculate live GST totals as customers toggle options, lock accepted pricing immutably against later price-list changes, and generate an office work sheet that excludes every declined extra. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-    "version": "1.0.2",
+    "version": "1.1.0",
     "author": "FormLogic",
     "tags": [
       "fl-242",

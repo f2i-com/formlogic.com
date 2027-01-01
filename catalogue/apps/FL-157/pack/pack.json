@@ -11,11 +11,11 @@
     "day spa",
     "gift cards"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-157-spa-packages-vouchers.softn",
-  "softnArchiveSha256": "9b264ada84728d811e5dcd5889d02eee6605bd35d17ef48c0359ac3992e8bd6e",
+  "softnArchiveSha256": "bfc097eb67e3ff250b6f7296536ef1c3ca054b6c2245334e94115ba0735dea3f",
   "softnPackAppId": "fl-157-spa-packages-vouchers-app",
   "formsPackAppId": "fl-157-spa-packages-vouchers-forms",
   "priceCents": 0,

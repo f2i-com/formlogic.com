@@ -11,11 +11,11 @@
     "meal prep",
     "weekly meal boxes"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-074-meal-prep-subscriptions.softn",
-  "softnArchiveSha256": "cf3b78804fbce7e782749396b88e1a6e4df585aa835a3ffed8ac98f55d53ce62",
+  "softnArchiveSha256": "5c014dfa38db74e34110ada764137b932bb0fd929e2a29581c1a266d309c1792",
   "softnPackAppId": "fl-074-meal-prep-subscriptions-app",
   "formsPackAppId": "fl-074-meal-prep-subscriptions-forms",
   "priceCents": 0,

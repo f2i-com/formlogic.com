@@ -13,11 +13,11 @@
     "quotes",
     "options"
   ],
-  "version": "1.0.2",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-242-online-quotes-options.softn",
-  "softnArchiveSha256": "5c343e4eebedde77f880e77dac718e34149ebf8a5fa801d67ad377154824c28e",
+  "softnArchiveSha256": "2c37006981d8dc0d3927b849ee8028cc998c7c163b5fd24614421f3c0764e597",
   "softnPackAppId": "fl-242-online-quotes-options-app",
   "formsPackAppId": "fl-242-online-quotes-options-forms",
   "priceCents": 0,
