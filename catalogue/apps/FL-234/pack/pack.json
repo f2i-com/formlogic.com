@@ -13,11 +13,11 @@
     "timesheets",
     "project allocation"
   ],
-  "version": "1.0.2",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-234-timesheet-project-allocation.softn",
-  "softnArchiveSha256": "192b2b91444810033a744c94eca6fe9a92d6795439a359e8f9cf9eade05901b6",
+  "softnArchiveSha256": "45e39f3566693cf8a1b99a79d94e850eb24506fd58e0bc5818b544d4c19c1455",
   "softnPackAppId": "fl-234-timesheet-project-allocation-app",
   "formsPackAppId": "fl-234-timesheet-project-allocation-forms",
   "priceCents": 0,

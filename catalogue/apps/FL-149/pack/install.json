@@ -1,2425 +1,2425 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-149-practice-room-bookings",
-        "name": "FL-149 · Practice Room & Shared Equipment Bookings (SoftN + Reports)",
-        "description": "Independent practitioners reserve consulting rooms and optional shared equipment against a weekly availability grid. Reception handles recurring sessions, one-off releases and invoices for occupied periods. A utilisation view shows which rooms sit unused during peak hours. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.1.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-149",
-            "FL-149",
-            "consulting suites",
-            "therapy rooms",
-            "practice rooms",
-            "shared equipment",
-            "utilisation",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "rooms",
-            "title": "Rooms",
-            "icon": "Calendar",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"rooms\" in FL-149 · Practice Room & Shared Equipment Bookings.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Rooms",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-149-practice-room-bookings-app",
-                    "table": "rooms",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "room_code": "room_code",
-                        "name": "name",
-                        "room_type": "room_type",
-                        "floor_wing": "floor_wing",
-                        "capacity_people": "capacity_people",
-                        "area_sqm": "area_sqm",
-                        "hourly_rate_cents": "hourly_rate_cents",
-                        "half_day_rate_cents": "half_day_rate_cents",
-                        "accessibility_notes": "accessibility_notes",
-                        "floorplan_url": "floorplan_url",
-                        "operating_cost_cents": "operating_cost_cents",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "pre_archive_status": "pre_archive_status",
-                        "cleaning_turnaround_min": "cleaning_turnaround_min"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-149 · Practice Room & Shared Equipment Bookings application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Rooms",
-                    "description": "Read-only reporting view bound to SQLite table \"rooms\" in FL-149 · Practice Room & Shared Equipment Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "room_code",
-                    "type": "short_text",
-                    "label": "Room Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "room_type",
-                    "type": "short_text",
-                    "label": "Room Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "floor_wing",
-                    "type": "short_text",
-                    "label": "Floor Wing",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "capacity_people",
-                    "type": "number",
-                    "label": "Capacity People",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "area_sqm",
-                    "type": "number",
-                    "label": "Area Sqm",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "hourly_rate_cents",
-                    "type": "number",
-                    "label": "Hourly Rate (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "half_day_rate_cents",
-                    "type": "number",
-                    "label": "Half Day Rate (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "accessibility_notes",
-                    "type": "long_text",
-                    "label": "Accessibility Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "floorplan_url",
-                    "type": "url",
-                    "label": "Floorplan URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "operating_cost_cents",
-                    "type": "number",
-                    "label": "Operating Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pre_archive_status",
-                    "type": "short_text",
-                    "label": "Pre Archive Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cleaning_turnaround_min",
-                    "type": "number",
-                    "label": "Cleaning Turnaround Min",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Rooms",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:rooms",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Rooms by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:rooms",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Rooms",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:rooms",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "practitioners",
-            "title": "Practitioners",
-            "icon": "Calendar",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"practitioners\" in FL-149 · Practice Room & Shared Equipment Bookings.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Practitioners",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-149-practice-room-bookings-app",
-                    "table": "practitioners",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "practitioner_code": "practitioner_code",
-                        "full_name": "full_name",
-                        "specialty": "specialty",
-                        "registration_no": "registration_no",
-                        "preferred_room_type": "preferred_room_type",
-                        "billing_terms_days": "billing_terms_days",
-                        "rate_discount_bps": "rate_discount_bps",
-                        "owner_user_id": "owner_user_id",
-                        "private_email": "private_email",
-                        "private_phone": "private_phone",
-                        "abn_number": "abn_number",
-                        "bank_bsb_notes": "bank_bsb_notes",
-                        "internal_notes": "internal_notes",
-                        "profile_url": "profile_url",
-                        "status": "status",
-                        "pre_archive_status": "pre_archive_status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-149 · Practice Room & Shared Equipment Bookings application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Practitioners",
-                    "description": "Read-only reporting view bound to SQLite table \"practitioners\" in FL-149 · Practice Room & Shared Equipment Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "practitioner_code",
-                    "type": "short_text",
-                    "label": "Practitioner Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "full_name",
-                    "type": "short_text",
-                    "label": "Full Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "specialty",
-                    "type": "short_text",
-                    "label": "Specialty",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "registration_no",
-                    "type": "short_text",
-                    "label": "Registration No",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "preferred_room_type",
-                    "type": "short_text",
-                    "label": "Preferred Room Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "billing_terms_days",
-                    "type": "number",
-                    "label": "Billing Terms Days",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "rate_discount_bps",
-                    "type": "number",
-                    "label": "Rate Discount Bps",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "private_email",
-                    "type": "email",
-                    "label": "Private Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "private_phone",
-                    "type": "phone",
-                    "label": "Private Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "abn_number",
-                    "type": "short_text",
-                    "label": "ABN Number",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bank_bsb_notes",
-                    "type": "long_text",
-                    "label": "Bank Bsb Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "profile_url",
-                    "type": "url",
-                    "label": "Profile URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pre_archive_status",
-                    "type": "short_text",
-                    "label": "Pre Archive Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Practitioners",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:practitioners",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Practitioners by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:practitioners",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Practitioners",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:practitioners",
-                                "titleField": "full_name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "resources",
-            "title": "Resources",
-            "icon": "Calendar",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"resources\" in FL-149 · Practice Room & Shared Equipment Bookings.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Resources",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-149-practice-room-bookings-app",
-                    "table": "resources",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "resource_code": "resource_code",
-                        "name": "name",
-                        "category": "category",
-                        "is_portable": "is_portable",
-                        "home_room_id": "home_room_id",
-                        "asset_tag": "asset_tag",
-                        "serial_number": "serial_number",
-                        "session_fee_cents": "session_fee_cents",
-                        "calibration_due_date": "calibration_due_date",
-                        "manual_url": "manual_url",
-                        "purchase_cost_cents": "purchase_cost_cents",
-                        "supplier_notes": "supplier_notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "pre_archive_status": "pre_archive_status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-149 · Practice Room & Shared Equipment Bookings application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Resources",
-                    "description": "Read-only reporting view bound to SQLite table \"resources\" in FL-149 · Practice Room & Shared Equipment Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "resource_code",
-                    "type": "short_text",
-                    "label": "Resource Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "category",
-                    "type": "short_text",
-                    "label": "Category",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_portable",
-                    "type": "number",
-                    "label": "Is Portable",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "home_room_id",
-                    "type": "short_text",
-                    "label": "Home Room",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "asset_tag",
-                    "type": "short_text",
-                    "label": "Asset Tag",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "serial_number",
-                    "type": "short_text",
-                    "label": "Serial Number",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "session_fee_cents",
-                    "type": "number",
-                    "label": "Session Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "calibration_due_date",
-                    "type": "date",
-                    "label": "Calibration Due Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "manual_url",
-                    "type": "url",
-                    "label": "Manual URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "purchase_cost_cents",
-                    "type": "number",
-                    "label": "Purchase Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "supplier_notes",
-                    "type": "long_text",
-                    "label": "Supplier Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pre_archive_status",
-                    "type": "short_text",
-                    "label": "Pre Archive Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Resources",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:resources",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Resources by Category",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:resources",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Resources",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:resources",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "serial_number"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "series",
-            "title": "Series",
-            "icon": "Calendar",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"series\" in FL-149 · Practice Room & Shared Equipment Bookings.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Series",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-149-practice-room-bookings-app",
-                    "table": "series",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "series_code": "series_code",
-                        "practitioner_id": "practitioner_id",
-                        "practitioner_owner_user_id": "practitioner_owner_user_id",
-                        "room_id": "room_id",
-                        "title": "title",
-                        "recurrence_pattern": "recurrence_pattern",
-                        "day_of_week": "day_of_week",
-                        "start_min": "start_min",
-                        "end_min": "end_min",
-                        "start_date": "start_date",
-                        "end_date": "end_date",
-                        "default_resource_ids_json": "default_resource_ids_json",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "pre_archive_status": "pre_archive_status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-149 · Practice Room & Shared Equipment Bookings application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Series",
-                    "description": "Read-only reporting view bound to SQLite table \"series\" in FL-149 · Practice Room & Shared Equipment Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "series_code",
-                    "type": "short_text",
-                    "label": "Series Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "practitioner_id",
-                    "type": "linked_record",
-                    "label": "Practitioner",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:practitioners",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "practitioner_owner_user_id",
-                    "type": "short_text",
-                    "label": "Practitioner Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "room_id",
-                    "type": "linked_record",
-                    "label": "Room",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:rooms",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "recurrence_pattern",
-                    "type": "short_text",
-                    "label": "Recurrence Pattern",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "day_of_week",
-                    "type": "number",
-                    "label": "Day Of Week",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "start_min",
-                    "type": "number",
-                    "label": "Start Min",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "end_min",
-                    "type": "number",
-                    "label": "End Min",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "start_date",
-                    "type": "date",
-                    "label": "Start Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "end_date",
-                    "type": "date",
-                    "label": "End Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "default_resource_ids_json",
-                    "type": "long_text",
-                    "label": "Default Resource Ids Json",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pre_archive_status",
-                    "type": "short_text",
-                    "label": "Pre Archive Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Series",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:series",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Series by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:series",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Series",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:series",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "bookings",
-            "title": "Bookings",
-            "icon": "Calendar",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"bookings\" in FL-149 · Practice Room & Shared Equipment Bookings.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Bookings",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-149-practice-room-bookings-app",
-                    "table": "bookings",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "booking_code": "booking_code",
-                        "series_id": "series_id",
-                        "practitioner_id": "practitioner_id",
-                        "practitioner_owner_user_id": "practitioner_owner_user_id",
-                        "room_id": "room_id",
-                        "booking_date": "booking_date",
-                        "start_min": "start_min",
-                        "end_min": "end_min",
-                        "session_title": "session_title",
-                        "booking_type": "booking_type",
-                        "room_fee_cents": "room_fee_cents",
-                        "equipment_fee_cents": "equipment_fee_cents",
-                        "checked_in_at": "checked_in_at",
-                        "completed_at": "completed_at",
-                        "released_at": "released_at",
-                        "release_reason": "release_reason",
-                        "released_by_name": "released_by_name",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "pre_archive_status": "pre_archive_status",
-                        "release_credit_cents": "release_credit_cents"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-149 · Practice Room & Shared Equipment Bookings application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Bookings",
-                    "description": "Read-only reporting view bound to SQLite table \"bookings\" in FL-149 · Practice Room & Shared Equipment Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "booking_code",
-                    "type": "short_text",
-                    "label": "Booking Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "series_id",
-                    "type": "linked_record",
-                    "label": "Series",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:series",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "practitioner_id",
-                    "type": "linked_record",
-                    "label": "Practitioner",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:practitioners",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "practitioner_owner_user_id",
-                    "type": "short_text",
-                    "label": "Practitioner Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "room_id",
-                    "type": "linked_record",
-                    "label": "Room",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:rooms",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "booking_date",
-                    "type": "date",
-                    "label": "Booking Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "start_min",
-                    "type": "number",
-                    "label": "Start Min",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "end_min",
-                    "type": "number",
-                    "label": "End Min",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "session_title",
-                    "type": "short_text",
-                    "label": "Session Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "booking_type",
-                    "type": "short_text",
-                    "label": "Booking Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "room_fee_cents",
-                    "type": "number",
-                    "label": "Room Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "equipment_fee_cents",
-                    "type": "number",
-                    "label": "Equipment Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "checked_in_at",
-                    "type": "short_text",
-                    "label": "Checked In At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "completed_at",
-                    "type": "short_text",
-                    "label": "Completed At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "released_at",
-                    "type": "short_text",
-                    "label": "Released At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "release_reason",
-                    "type": "long_text",
-                    "label": "Release Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "released_by_name",
-                    "type": "short_text",
-                    "label": "Released By Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pre_archive_status",
-                    "type": "short_text",
-                    "label": "Pre Archive Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "release_credit_cents",
-                    "type": "number",
-                    "label": "Release Credit (Cents)",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Bookings",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:bookings",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Bookings by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:bookings",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Bookings",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:bookings",
-                                "titleField": "booking_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "booking-resources",
-            "title": "Booking Resources",
-            "icon": "Calendar",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"booking_resources\" in FL-149 · Practice Room & Shared Equipment Bookings.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Booking Resources",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-149-practice-room-bookings-app",
-                    "table": "booking_resources",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "booking_id": "booking_id",
-                        "resource_id": "resource_id",
-                        "fee_cents": "fee_cents",
-                        "handover_notes": "handover_notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-149 · Practice Room & Shared Equipment Bookings application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Booking Resources",
-                    "description": "Read-only reporting view bound to SQLite table \"booking_resources\" in FL-149 · Practice Room & Shared Equipment Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "booking_id",
-                    "type": "linked_record",
-                    "label": "Booking",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:bookings",
-                        "displayFieldIds": [
-                            "booking_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "resource_id",
-                    "type": "linked_record",
-                    "label": "Resource",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:resources",
-                        "displayFieldIds": [
-                            "name",
-                            "serial_number"
-                        ]
-                    }
-                },
-                {
-                    "id": "fee_cents",
-                    "type": "number",
-                    "label": "Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "handover_notes",
-                    "type": "long_text",
-                    "label": "Handover Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Booking Resources",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:booking-resources",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Booking Resources",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:booking-resources",
-                                "titleField": "fee_cents",
-                                "limit": 10,
-                                "subtitleField": "handover_notes"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "charges",
-            "title": "Charges",
-            "icon": "Calendar",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"charges\" in FL-149 · Practice Room & Shared Equipment Bookings.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Charges",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-149-practice-room-bookings-app",
-                    "table": "charges",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "invoice_code": "invoice_code",
-                        "practitioner_id": "practitioner_id",
-                        "practitioner_owner_user_id": "practitioner_owner_user_id",
-                        "booking_id": "booking_id",
-                        "period_start": "period_start",
-                        "period_end": "period_end",
-                        "issue_date": "issue_date",
-                        "due_date": "due_date",
-                        "room_amount_cents": "room_amount_cents",
-                        "equipment_amount_cents": "equipment_amount_cents",
-                        "adjustment_cents": "adjustment_cents",
-                        "tax_cents": "tax_cents",
-                        "total_cents": "total_cents",
-                        "paid_cents": "paid_cents",
-                        "paid_date": "paid_date",
-                        "payment_method": "payment_method",
-                        "payment_reference": "payment_reference",
-                        "cost_allocation_cents": "cost_allocation_cents",
-                        "bank_remittance_notes": "bank_remittance_notes",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "pre_archive_status": "pre_archive_status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-149 · Practice Room & Shared Equipment Bookings application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Charges",
-                    "description": "Read-only reporting view bound to SQLite table \"charges\" in FL-149 · Practice Room & Shared Equipment Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "invoice_code",
-                    "type": "short_text",
-                    "label": "Invoice Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "practitioner_id",
-                    "type": "linked_record",
-                    "label": "Practitioner",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:practitioners",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "practitioner_owner_user_id",
-                    "type": "short_text",
-                    "label": "Practitioner Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "booking_id",
-                    "type": "linked_record",
-                    "label": "Booking",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:bookings",
-                        "displayFieldIds": [
-                            "booking_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "period_start",
-                    "type": "short_text",
-                    "label": "Period Start",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "period_end",
-                    "type": "short_text",
-                    "label": "Period End",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "issue_date",
-                    "type": "date",
-                    "label": "Issue Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "due_date",
-                    "type": "date",
-                    "label": "Due Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "room_amount_cents",
-                    "type": "number",
-                    "label": "Room Amount (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "equipment_amount_cents",
-                    "type": "number",
-                    "label": "Equipment Amount (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "adjustment_cents",
-                    "type": "number",
-                    "label": "Adjustment (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "tax_cents",
-                    "type": "number",
-                    "label": "Tax (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "total_cents",
-                    "type": "number",
-                    "label": "Total (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_cents",
-                    "type": "number",
-                    "label": "Paid (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_date",
-                    "type": "date",
-                    "label": "Paid Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_method",
-                    "type": "short_text",
-                    "label": "Payment Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_reference",
-                    "type": "short_text",
-                    "label": "Payment Reference",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cost_allocation_cents",
-                    "type": "number",
-                    "label": "Cost Allocation (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bank_remittance_notes",
-                    "type": "long_text",
-                    "label": "Bank Remittance Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pre_archive_status",
-                    "type": "short_text",
-                    "label": "Pre Archive Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Charges",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:charges",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Charges by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:charges",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Charges",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:charges",
-                                "titleField": "invoice_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "equipment-holds",
-            "title": "Equipment Holds",
-            "icon": "Calendar",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"equipment_holds\" in FL-149 · Practice Room & Shared Equipment Bookings.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Equipment Holds",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-149-practice-room-bookings-app",
-                    "table": "equipment_holds",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "hold_code": "hold_code",
-                        "target_type": "target_type",
-                        "room_id": "room_id",
-                        "resource_id": "resource_id",
-                        "hold_date": "hold_date",
-                        "start_min": "start_min",
-                        "end_min": "end_min",
-                        "reason": "reason",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "pre_archive_status": "pre_archive_status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-149 · Practice Room & Shared Equipment Bookings application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Equipment Holds",
-                    "description": "Read-only reporting view bound to SQLite table \"equipment_holds\" in FL-149 · Practice Room & Shared Equipment Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "hold_code",
-                    "type": "short_text",
-                    "label": "Hold Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "target_type",
-                    "type": "short_text",
-                    "label": "Target Type",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "room_id",
-                    "type": "linked_record",
-                    "label": "Room",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:rooms",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "resource_id",
-                    "type": "linked_record",
-                    "label": "Resource",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:resources",
-                        "displayFieldIds": [
-                            "name",
-                            "serial_number"
-                        ]
-                    }
-                },
-                {
-                    "id": "hold_date",
-                    "type": "date",
-                    "label": "Hold Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "start_min",
-                    "type": "number",
-                    "label": "Start Min",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "end_min",
-                    "type": "number",
-                    "label": "End Min",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "reason",
-                    "type": "long_text",
-                    "label": "Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pre_archive_status",
-                    "type": "short_text",
-                    "label": "Pre Archive Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Equipment Holds",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:equipment-holds",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Equipment Holds by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:equipment-holds",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Equipment Holds",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:equipment-holds",
-                                "titleField": "hold_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-149-practice-room-bookings-app",
-            "name": "FL-149 · Practice Room & Shared Equipment Bookings",
-            "description": "Independent practitioners reserve consulting rooms and optional shared equipment against a weekly availability grid. Reception handles recurring sessions, one-off releases and invoices for occupied periods. A utilisation view shows which rooms sit unused during peak hours.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-149-practice-room-bookings-forms",
-            "name": "FL-149 · Practice Room & Shared Equipment Bookings Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-149 · Practice Room & Shared Equipment Bookings's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-149-practice-room-bookings-app",
-                "linkedSoftnAppId": "@packApp:fl-149-practice-room-bookings-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "rooms",
-                    "displayName": "Rooms",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "practitioners",
-                    "displayName": "Practitioners",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "resources",
-                    "displayName": "Resources",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "series",
-                    "displayName": "Series",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "bookings",
-                    "displayName": "Bookings",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "booking-resources",
-                    "displayName": "Booking Resources",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "charges",
-                    "displayName": "Charges",
-                    "sortOrder": 6,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "equipment-holds",
-                    "displayName": "Equipment Holds",
-                    "sortOrder": 7,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_rooms",
-                    "kind": "chart",
-                    "name": "Total Rooms",
-                    "spec": {
-                        "formId": "@pack:rooms",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_rooms",
-                    "kind": "chart",
-                    "name": "Rooms by Status",
-                    "spec": {
-                        "formId": "@pack:rooms",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_practitioners",
-                    "kind": "chart",
-                    "name": "Total Practitioners",
-                    "spec": {
-                        "formId": "@pack:practitioners",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_practitioners",
-                    "kind": "chart",
-                    "name": "Practitioners by Status",
-                    "spec": {
-                        "formId": "@pack:practitioners",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_resources",
-                    "kind": "chart",
-                    "name": "Total Resources",
-                    "spec": {
-                        "formId": "@pack:resources",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_series",
-                    "kind": "chart",
-                    "name": "Total Series",
-                    "spec": {
-                        "formId": "@pack:series",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Rooms",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:rooms",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Rooms by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:rooms",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Practitioners",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:practitioners",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Practitioners by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:practitioners",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Resources",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:resources",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Series",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:series",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "rooms",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "rooms",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "practitioners",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "practitioners",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "resources",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "resources",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "series",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "series",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "bookings",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "bookings",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "booking-resources",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "booking-resources",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "charges",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "charges",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "equipment-holds",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "equipment-holds",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "rooms",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "rooms",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "practitioners",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "practitioners",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "resources",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "resources",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "series",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "series",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "bookings",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "bookings",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "booking-resources",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "booking-resources",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "charges",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "charges",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "equipment-holds",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "equipment-holds",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-149-practice-room-bookings",
+    "name": "FL-149 · Practice Room & Shared Equipment Bookings (SoftN + Reports)",
+    "description": "Independent practitioners reserve consulting rooms and optional shared equipment against a weekly availability grid. Reception handles recurring sessions, one-off releases and invoices for occupied periods. A utilisation view shows which rooms sit unused during peak hours. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.2.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-149",
+      "FL-149",
+      "consulting suites",
+      "therapy rooms",
+      "practice rooms",
+      "shared equipment",
+      "utilisation",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "rooms",
+      "title": "Rooms",
+      "icon": "Calendar",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"rooms\" in FL-149 · Practice Room & Shared Equipment Bookings.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Rooms",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-149-practice-room-bookings-app",
+          "table": "rooms",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "room_code": "room_code",
+            "name": "name",
+            "room_type": "room_type",
+            "floor_wing": "floor_wing",
+            "capacity_people": "capacity_people",
+            "area_sqm": "area_sqm",
+            "hourly_rate_cents": "hourly_rate_cents",
+            "half_day_rate_cents": "half_day_rate_cents",
+            "accessibility_notes": "accessibility_notes",
+            "floorplan_url": "floorplan_url",
+            "operating_cost_cents": "operating_cost_cents",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "pre_archive_status": "pre_archive_status",
+            "cleaning_turnaround_min": "cleaning_turnaround_min"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-149 · Practice Room & Shared Equipment Bookings application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Rooms",
+          "description": "Read-only reporting view bound to SQLite table \"rooms\" in FL-149 · Practice Room & Shared Equipment Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "room_code",
+          "type": "short_text",
+          "label": "Room Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "room_type",
+          "type": "short_text",
+          "label": "Room Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "floor_wing",
+          "type": "short_text",
+          "label": "Floor Wing",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "capacity_people",
+          "type": "number",
+          "label": "Capacity People",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "area_sqm",
+          "type": "number",
+          "label": "Area Sqm",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "hourly_rate_cents",
+          "type": "number",
+          "label": "Hourly Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "half_day_rate_cents",
+          "type": "number",
+          "label": "Half Day Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "accessibility_notes",
+          "type": "long_text",
+          "label": "Accessibility Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "floorplan_url",
+          "type": "url",
+          "label": "Floorplan URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "operating_cost_cents",
+          "type": "number",
+          "label": "Operating Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pre_archive_status",
+          "type": "short_text",
+          "label": "Pre Archive Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cleaning_turnaround_min",
+          "type": "number",
+          "label": "Cleaning Turnaround Min",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Rooms",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:rooms",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Rooms by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:rooms",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Rooms",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:rooms",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "practitioners",
+      "title": "Practitioners",
+      "icon": "Calendar",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"practitioners\" in FL-149 · Practice Room & Shared Equipment Bookings.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Practitioners",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-149-practice-room-bookings-app",
+          "table": "practitioners",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "practitioner_code": "practitioner_code",
+            "full_name": "full_name",
+            "specialty": "specialty",
+            "registration_no": "registration_no",
+            "preferred_room_type": "preferred_room_type",
+            "billing_terms_days": "billing_terms_days",
+            "rate_discount_bps": "rate_discount_bps",
+            "owner_user_id": "owner_user_id",
+            "private_email": "private_email",
+            "private_phone": "private_phone",
+            "abn_number": "abn_number",
+            "bank_bsb_notes": "bank_bsb_notes",
+            "internal_notes": "internal_notes",
+            "profile_url": "profile_url",
+            "status": "status",
+            "pre_archive_status": "pre_archive_status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-149 · Practice Room & Shared Equipment Bookings application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Practitioners",
+          "description": "Read-only reporting view bound to SQLite table \"practitioners\" in FL-149 · Practice Room & Shared Equipment Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "practitioner_code",
+          "type": "short_text",
+          "label": "Practitioner Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "full_name",
+          "type": "short_text",
+          "label": "Full Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "specialty",
+          "type": "short_text",
+          "label": "Specialty",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "registration_no",
+          "type": "short_text",
+          "label": "Registration No",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "preferred_room_type",
+          "type": "short_text",
+          "label": "Preferred Room Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "billing_terms_days",
+          "type": "number",
+          "label": "Billing Terms Days",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rate_discount_bps",
+          "type": "number",
+          "label": "Rate Discount Bps",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "private_email",
+          "type": "email",
+          "label": "Private Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "private_phone",
+          "type": "phone",
+          "label": "Private Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "abn_number",
+          "type": "short_text",
+          "label": "ABN Number",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bank_bsb_notes",
+          "type": "long_text",
+          "label": "Bank Bsb Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "profile_url",
+          "type": "url",
+          "label": "Profile URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pre_archive_status",
+          "type": "short_text",
+          "label": "Pre Archive Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Practitioners",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:practitioners",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Practitioners by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:practitioners",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Practitioners",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:practitioners",
+                "titleField": "full_name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "resources",
+      "title": "Resources",
+      "icon": "Calendar",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"resources\" in FL-149 · Practice Room & Shared Equipment Bookings.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Resources",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-149-practice-room-bookings-app",
+          "table": "resources",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "resource_code": "resource_code",
+            "name": "name",
+            "category": "category",
+            "is_portable": "is_portable",
+            "home_room_id": "home_room_id",
+            "asset_tag": "asset_tag",
+            "serial_number": "serial_number",
+            "session_fee_cents": "session_fee_cents",
+            "calibration_due_date": "calibration_due_date",
+            "manual_url": "manual_url",
+            "purchase_cost_cents": "purchase_cost_cents",
+            "supplier_notes": "supplier_notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "pre_archive_status": "pre_archive_status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-149 · Practice Room & Shared Equipment Bookings application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Resources",
+          "description": "Read-only reporting view bound to SQLite table \"resources\" in FL-149 · Practice Room & Shared Equipment Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "resource_code",
+          "type": "short_text",
+          "label": "Resource Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_portable",
+          "type": "number",
+          "label": "Is Portable",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "home_room_id",
+          "type": "short_text",
+          "label": "Home Room",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "asset_tag",
+          "type": "short_text",
+          "label": "Asset Tag",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "serial_number",
+          "type": "short_text",
+          "label": "Serial Number",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "session_fee_cents",
+          "type": "number",
+          "label": "Session Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "calibration_due_date",
+          "type": "date",
+          "label": "Calibration Due Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "manual_url",
+          "type": "url",
+          "label": "Manual URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "purchase_cost_cents",
+          "type": "number",
+          "label": "Purchase Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "supplier_notes",
+          "type": "long_text",
+          "label": "Supplier Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pre_archive_status",
+          "type": "short_text",
+          "label": "Pre Archive Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Resources",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:resources",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Resources by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:resources",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Resources",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:resources",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "serial_number"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "series",
+      "title": "Series",
+      "icon": "Calendar",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"series\" in FL-149 · Practice Room & Shared Equipment Bookings.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Series",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-149-practice-room-bookings-app",
+          "table": "series",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "series_code": "series_code",
+            "practitioner_id": "practitioner_id",
+            "practitioner_owner_user_id": "practitioner_owner_user_id",
+            "room_id": "room_id",
+            "title": "title",
+            "recurrence_pattern": "recurrence_pattern",
+            "day_of_week": "day_of_week",
+            "start_min": "start_min",
+            "end_min": "end_min",
+            "start_date": "start_date",
+            "end_date": "end_date",
+            "default_resource_ids_json": "default_resource_ids_json",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "pre_archive_status": "pre_archive_status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-149 · Practice Room & Shared Equipment Bookings application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Series",
+          "description": "Read-only reporting view bound to SQLite table \"series\" in FL-149 · Practice Room & Shared Equipment Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "series_code",
+          "type": "short_text",
+          "label": "Series Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "practitioner_id",
+          "type": "linked_record",
+          "label": "Practitioner",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:practitioners",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "practitioner_owner_user_id",
+          "type": "short_text",
+          "label": "Practitioner Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "room_id",
+          "type": "linked_record",
+          "label": "Room",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:rooms",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "recurrence_pattern",
+          "type": "short_text",
+          "label": "Recurrence Pattern",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "day_of_week",
+          "type": "number",
+          "label": "Day Of Week",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "start_min",
+          "type": "number",
+          "label": "Start Min",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_min",
+          "type": "number",
+          "label": "End Min",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "start_date",
+          "type": "date",
+          "label": "Start Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_date",
+          "type": "date",
+          "label": "End Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "default_resource_ids_json",
+          "type": "long_text",
+          "label": "Default Resource Ids Json",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pre_archive_status",
+          "type": "short_text",
+          "label": "Pre Archive Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Series",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:series",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Series by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:series",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Series",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:series",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "bookings",
+      "title": "Bookings",
+      "icon": "Calendar",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"bookings\" in FL-149 · Practice Room & Shared Equipment Bookings.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Bookings",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-149-practice-room-bookings-app",
+          "table": "bookings",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "booking_code": "booking_code",
+            "series_id": "series_id",
+            "practitioner_id": "practitioner_id",
+            "practitioner_owner_user_id": "practitioner_owner_user_id",
+            "room_id": "room_id",
+            "booking_date": "booking_date",
+            "start_min": "start_min",
+            "end_min": "end_min",
+            "session_title": "session_title",
+            "booking_type": "booking_type",
+            "room_fee_cents": "room_fee_cents",
+            "equipment_fee_cents": "equipment_fee_cents",
+            "checked_in_at": "checked_in_at",
+            "completed_at": "completed_at",
+            "released_at": "released_at",
+            "release_reason": "release_reason",
+            "released_by_name": "released_by_name",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "pre_archive_status": "pre_archive_status",
+            "release_credit_cents": "release_credit_cents"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-149 · Practice Room & Shared Equipment Bookings application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Bookings",
+          "description": "Read-only reporting view bound to SQLite table \"bookings\" in FL-149 · Practice Room & Shared Equipment Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "booking_code",
+          "type": "short_text",
+          "label": "Booking Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "series_id",
+          "type": "linked_record",
+          "label": "Series",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:series",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "practitioner_id",
+          "type": "linked_record",
+          "label": "Practitioner",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:practitioners",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "practitioner_owner_user_id",
+          "type": "short_text",
+          "label": "Practitioner Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "room_id",
+          "type": "linked_record",
+          "label": "Room",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:rooms",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "booking_date",
+          "type": "date",
+          "label": "Booking Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "start_min",
+          "type": "number",
+          "label": "Start Min",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_min",
+          "type": "number",
+          "label": "End Min",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "session_title",
+          "type": "short_text",
+          "label": "Session Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "booking_type",
+          "type": "short_text",
+          "label": "Booking Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "room_fee_cents",
+          "type": "number",
+          "label": "Room Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "equipment_fee_cents",
+          "type": "number",
+          "label": "Equipment Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "checked_in_at",
+          "type": "short_text",
+          "label": "Checked In At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "completed_at",
+          "type": "short_text",
+          "label": "Completed At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "released_at",
+          "type": "short_text",
+          "label": "Released At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "release_reason",
+          "type": "long_text",
+          "label": "Release Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "released_by_name",
+          "type": "short_text",
+          "label": "Released By Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pre_archive_status",
+          "type": "short_text",
+          "label": "Pre Archive Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "release_credit_cents",
+          "type": "number",
+          "label": "Release Credit (Cents)",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Bookings",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:bookings",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Bookings by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:bookings",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Bookings",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:bookings",
+                "titleField": "booking_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "booking-resources",
+      "title": "Booking Resources",
+      "icon": "Calendar",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"booking_resources\" in FL-149 · Practice Room & Shared Equipment Bookings.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Booking Resources",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-149-practice-room-bookings-app",
+          "table": "booking_resources",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "booking_id": "booking_id",
+            "resource_id": "resource_id",
+            "fee_cents": "fee_cents",
+            "handover_notes": "handover_notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-149 · Practice Room & Shared Equipment Bookings application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Booking Resources",
+          "description": "Read-only reporting view bound to SQLite table \"booking_resources\" in FL-149 · Practice Room & Shared Equipment Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "booking_id",
+          "type": "linked_record",
+          "label": "Booking",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:bookings",
+            "displayFieldIds": [
+              "booking_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "resource_id",
+          "type": "linked_record",
+          "label": "Resource",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:resources",
+            "displayFieldIds": [
+              "name",
+              "serial_number"
+            ]
+          }
+        },
+        {
+          "id": "fee_cents",
+          "type": "number",
+          "label": "Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "handover_notes",
+          "type": "long_text",
+          "label": "Handover Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Booking Resources",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:booking-resources",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Booking Resources",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:booking-resources",
+                "titleField": "fee_cents",
+                "limit": 10,
+                "subtitleField": "handover_notes"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "charges",
+      "title": "Charges",
+      "icon": "Calendar",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"charges\" in FL-149 · Practice Room & Shared Equipment Bookings.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Charges",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-149-practice-room-bookings-app",
+          "table": "charges",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "invoice_code": "invoice_code",
+            "practitioner_id": "practitioner_id",
+            "practitioner_owner_user_id": "practitioner_owner_user_id",
+            "booking_id": "booking_id",
+            "period_start": "period_start",
+            "period_end": "period_end",
+            "issue_date": "issue_date",
+            "due_date": "due_date",
+            "room_amount_cents": "room_amount_cents",
+            "equipment_amount_cents": "equipment_amount_cents",
+            "adjustment_cents": "adjustment_cents",
+            "tax_cents": "tax_cents",
+            "total_cents": "total_cents",
+            "paid_cents": "paid_cents",
+            "paid_date": "paid_date",
+            "payment_method": "payment_method",
+            "payment_reference": "payment_reference",
+            "cost_allocation_cents": "cost_allocation_cents",
+            "bank_remittance_notes": "bank_remittance_notes",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "pre_archive_status": "pre_archive_status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-149 · Practice Room & Shared Equipment Bookings application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Charges",
+          "description": "Read-only reporting view bound to SQLite table \"charges\" in FL-149 · Practice Room & Shared Equipment Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "invoice_code",
+          "type": "short_text",
+          "label": "Invoice Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "practitioner_id",
+          "type": "linked_record",
+          "label": "Practitioner",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:practitioners",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "practitioner_owner_user_id",
+          "type": "short_text",
+          "label": "Practitioner Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "booking_id",
+          "type": "linked_record",
+          "label": "Booking",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:bookings",
+            "displayFieldIds": [
+              "booking_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "period_start",
+          "type": "short_text",
+          "label": "Period Start",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "period_end",
+          "type": "short_text",
+          "label": "Period End",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "issue_date",
+          "type": "date",
+          "label": "Issue Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "due_date",
+          "type": "date",
+          "label": "Due Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "room_amount_cents",
+          "type": "number",
+          "label": "Room Amount (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "equipment_amount_cents",
+          "type": "number",
+          "label": "Equipment Amount (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "adjustment_cents",
+          "type": "number",
+          "label": "Adjustment (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "tax_cents",
+          "type": "number",
+          "label": "Tax (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_cents",
+          "type": "number",
+          "label": "Total (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_cents",
+          "type": "number",
+          "label": "Paid (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_date",
+          "type": "date",
+          "label": "Paid Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_reference",
+          "type": "short_text",
+          "label": "Payment Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cost_allocation_cents",
+          "type": "number",
+          "label": "Cost Allocation (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bank_remittance_notes",
+          "type": "long_text",
+          "label": "Bank Remittance Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pre_archive_status",
+          "type": "short_text",
+          "label": "Pre Archive Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Charges",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:charges",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Charges by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:charges",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Charges",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:charges",
+                "titleField": "invoice_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "equipment-holds",
+      "title": "Equipment Holds",
+      "icon": "Calendar",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"equipment_holds\" in FL-149 · Practice Room & Shared Equipment Bookings.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Equipment Holds",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-149-practice-room-bookings-app",
+          "table": "equipment_holds",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "hold_code": "hold_code",
+            "target_type": "target_type",
+            "room_id": "room_id",
+            "resource_id": "resource_id",
+            "hold_date": "hold_date",
+            "start_min": "start_min",
+            "end_min": "end_min",
+            "reason": "reason",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "pre_archive_status": "pre_archive_status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-149 · Practice Room & Shared Equipment Bookings application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Equipment Holds",
+          "description": "Read-only reporting view bound to SQLite table \"equipment_holds\" in FL-149 · Practice Room & Shared Equipment Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "hold_code",
+          "type": "short_text",
+          "label": "Hold Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "target_type",
+          "type": "short_text",
+          "label": "Target Type",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "room_id",
+          "type": "linked_record",
+          "label": "Room",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:rooms",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "resource_id",
+          "type": "linked_record",
+          "label": "Resource",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:resources",
+            "displayFieldIds": [
+              "name",
+              "serial_number"
+            ]
+          }
+        },
+        {
+          "id": "hold_date",
+          "type": "date",
+          "label": "Hold Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "start_min",
+          "type": "number",
+          "label": "Start Min",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_min",
+          "type": "number",
+          "label": "End Min",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "reason",
+          "type": "long_text",
+          "label": "Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pre_archive_status",
+          "type": "short_text",
+          "label": "Pre Archive Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Equipment Holds",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:equipment-holds",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Equipment Holds by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:equipment-holds",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Equipment Holds",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:equipment-holds",
+                "titleField": "hold_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-149-practice-room-bookings-app",
+      "name": "FL-149 · Practice Room & Shared Equipment Bookings",
+      "description": "Independent practitioners reserve consulting rooms and optional shared equipment against a weekly availability grid. Reception handles recurring sessions, one-off releases and invoices for occupied periods. A utilisation view shows which rooms sit unused during peak hours.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-149-practice-room-bookings-forms",
+      "name": "FL-149 · Practice Room & Shared Equipment Bookings Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-149 · Practice Room & Shared Equipment Bookings's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-149-practice-room-bookings-app",
+        "linkedSoftnAppId": "@packApp:fl-149-practice-room-bookings-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "rooms",
+          "displayName": "Rooms",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "practitioners",
+          "displayName": "Practitioners",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "resources",
+          "displayName": "Resources",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "series",
+          "displayName": "Series",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "bookings",
+          "displayName": "Bookings",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "booking-resources",
+          "displayName": "Booking Resources",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "charges",
+          "displayName": "Charges",
+          "sortOrder": 6,
+          "isVisible": true
+        },
+        {
+          "packFormId": "equipment-holds",
+          "displayName": "Equipment Holds",
+          "sortOrder": 7,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_rooms",
+          "kind": "chart",
+          "name": "Total Rooms",
+          "spec": {
+            "formId": "@pack:rooms",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_rooms",
+          "kind": "chart",
+          "name": "Rooms by Status",
+          "spec": {
+            "formId": "@pack:rooms",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_practitioners",
+          "kind": "chart",
+          "name": "Total Practitioners",
+          "spec": {
+            "formId": "@pack:practitioners",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_practitioners",
+          "kind": "chart",
+          "name": "Practitioners by Status",
+          "spec": {
+            "formId": "@pack:practitioners",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_resources",
+          "kind": "chart",
+          "name": "Total Resources",
+          "spec": {
+            "formId": "@pack:resources",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_series",
+          "kind": "chart",
+          "name": "Total Series",
+          "spec": {
+            "formId": "@pack:series",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Rooms",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:rooms",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Rooms by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:rooms",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Practitioners",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:practitioners",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Practitioners by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:practitioners",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Resources",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:resources",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Series",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:series",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "rooms",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "rooms",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "practitioners",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "practitioners",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "resources",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "resources",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "series",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "series",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "bookings",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "bookings",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "booking-resources",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "booking-resources",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "charges",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "charges",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "equipment-holds",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "equipment-holds",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "rooms",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "rooms",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "practitioners",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "practitioners",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "resources",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "resources",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "series",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "series",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "bookings",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "bookings",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "booking-resources",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "booking-resources",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "charges",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "charges",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "equipment-holds",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "equipment-holds",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

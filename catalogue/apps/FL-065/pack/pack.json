@@ -11,11 +11,11 @@
     "linen hire",
     "serviced apartments"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-065-holiday-house-linen-exchange.softn",
-  "softnArchiveSha256": "5ea4146acaa1031948047320bf87fdecf26088b211d6c2a9a47fa735c6ebc3bc",
+  "softnArchiveSha256": "7fc1b9aeae164881d10ac64ff950f5ff998d8368083306c33ac37a34d918347c",
   "softnPackAppId": "fl-065-holiday-house-linen-exchange-app",
   "formsPackAppId": "fl-065-holiday-house-linen-exchange-forms",
   "priceCents": 0,

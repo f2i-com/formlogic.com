@@ -14,11 +14,11 @@
     "shared equipment",
     "utilisation"
   ],
-  "version": "1.1.0",
+  "version": "1.2.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-149-practice-room-bookings.softn",
-  "softnArchiveSha256": "d4d130d52645877a8e7d224cfa072d9724278a594ee6a0741ac8971962320cb6",
+  "softnArchiveSha256": "24f9bdd24e951c25ef10ae48cb3ac798bd619d05aac0eec08d467adec7cb5616",
   "softnPackAppId": "fl-149-practice-room-bookings-app",
   "formsPackAppId": "fl-149-practice-room-bookings-forms",
   "priceCents": 0,

@@ -1,2433 +1,2433 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-065-holiday-house-linen-exchange",
-        "name": "FL-065 · Holiday House Linen Exchange (SoftN + Reports)",
-        "description": "Holiday house linen packing bench, live twin-to-king bed-setup BOM recalculation, clean bundle delivery runs, soiled linen collection reconciliation, shortage/loss tracking by SKU, and manual billing. Includes the standalone SoftN v2 application plus 9 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-065",
-            "FL-065",
-            "linen hire",
-            "serviced apartments",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "linen-types",
-            "title": "Linen Types",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"linen_types\" in FL-065 · Holiday House Linen Exchange.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Linen Types",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-065-holiday-house-linen-exchange-app",
-                    "table": "linen_types",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "sku_code": "sku_code",
-                        "item_name": "item_name",
-                        "category": "category",
-                        "hire_rate_cents": "hire_rate_cents",
-                        "replacement_cost_cents": "replacement_cost_cents",
-                        "wholesale_wash_cost_cents": "wholesale_wash_cost_cents",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-065 · Holiday House Linen Exchange application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Linen Types",
-                    "description": "Read-only reporting view bound to SQLite table \"linen_types\" in FL-065 · Holiday House Linen Exchange. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "sku_code",
-                    "type": "short_text",
-                    "label": "SKU Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "item_name",
-                    "type": "short_text",
-                    "label": "Item Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "category",
-                    "type": "short_text",
-                    "label": "Category",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "hire_rate_cents",
-                    "type": "number",
-                    "label": "Hire Rate (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "replacement_cost_cents",
-                    "type": "number",
-                    "label": "Replacement Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "wholesale_wash_cost_cents",
-                    "type": "number",
-                    "label": "Wholesale Wash Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Linen Types",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:linen-types",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Linen Types by Category",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:linen-types",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Linen Types",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:linen-types",
-                                "titleField": "sku_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "properties",
-            "title": "Properties",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"properties\" in FL-065 · Holiday House Linen Exchange.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Properties",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-065-holiday-house-linen-exchange-app",
-                    "table": "properties",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "property_code": "property_code",
-                        "property_name": "property_name",
-                        "street_address": "street_address",
-                        "suburb_state": "suburb_state",
-                        "delivery_round": "delivery_round",
-                        "bathrooms_count": "bathrooms_count",
-                        "owner_name": "owner_name",
-                        "owner_email": "owner_email",
-                        "owner_phone": "owner_phone",
-                        "owner_user_id": "owner_user_id",
-                        "access_notes": "access_notes",
-                        "internal_margin_notes": "internal_margin_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-065 · Holiday House Linen Exchange application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Properties",
-                    "description": "Read-only reporting view bound to SQLite table \"properties\" in FL-065 · Holiday House Linen Exchange. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "property_code",
-                    "type": "short_text",
-                    "label": "Property Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "property_name",
-                    "type": "short_text",
-                    "label": "Property Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "street_address",
-                    "type": "long_text",
-                    "label": "Street Address",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "suburb_state",
-                    "type": "short_text",
-                    "label": "Suburb State",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "delivery_round",
-                    "type": "short_text",
-                    "label": "Delivery Round",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bathrooms_count",
-                    "type": "number",
-                    "label": "Bathrooms Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_name",
-                    "type": "short_text",
-                    "label": "Owner Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_email",
-                    "type": "email",
-                    "label": "Owner Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_phone",
-                    "type": "phone",
-                    "label": "Owner Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "access_notes",
-                    "type": "long_text",
-                    "label": "Access Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_margin_notes",
-                    "type": "long_text",
-                    "label": "Internal Margin Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Properties",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:properties",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Properties by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:properties",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Properties",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:properties",
-                                "titleField": "property_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "property-bedrooms",
-            "title": "Property Bedrooms",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"property_bedrooms\" in FL-065 · Holiday House Linen Exchange.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Property Bedrooms",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-065-holiday-house-linen-exchange-app",
-                    "table": "property_bedrooms",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "property_id": "property_id",
-                        "room_label": "room_label",
-                        "sort_order": "sort_order",
-                        "setup_type": "setup_type"
-                    },
-                    "createdAtColumn": null,
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-065 · Holiday House Linen Exchange application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Property Bedrooms",
-                    "description": "Read-only reporting view bound to SQLite table \"property_bedrooms\" in FL-065 · Holiday House Linen Exchange. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "property_id",
-                    "type": "linked_record",
-                    "label": "Property",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:properties",
-                        "displayFieldIds": [
-                            "property_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "room_label",
-                    "type": "short_text",
-                    "label": "Room Label",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "sort_order",
-                    "type": "number",
-                    "label": "Sort Order",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "setup_type",
-                    "type": "short_text",
-                    "label": "Setup Type",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Property Bedrooms",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:property-bedrooms",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Property Bedrooms",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:property-bedrooms",
-                                "titleField": "room_label",
-                                "limit": 10,
-                                "subtitleField": "sort_order"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "packs",
-            "title": "Packs",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"packs\" in FL-065 · Holiday House Linen Exchange.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Packs",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-065-holiday-house-linen-exchange-app",
-                    "table": "packs",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "pack_code": "pack_code",
-                        "property_id": "property_id",
-                        "owner_user_id": "owner_user_id",
-                        "external_ref_id": "external_ref_id",
-                        "delivery_round": "delivery_round",
-                        "delivery_date": "delivery_date",
-                        "arrival_date": "arrival_date",
-                        "pickup_date": "pickup_date",
-                        "status": "status",
-                        "bed_config_json": "bed_config_json",
-                        "bedrooms_summary": "bedrooms_summary",
-                        "bathrooms_count_snapshot": "bathrooms_count_snapshot",
-                        "subtotal_cents": "subtotal_cents",
-                        "loss_charges_cents": "loss_charges_cents",
-                        "gst_percent_snapshot": "gst_percent_snapshot",
-                        "gst_cents": "gst_cents",
-                        "total_inc_gst_cents": "total_inc_gst_cents",
-                        "paid_cents": "paid_cents",
-                        "outstanding_cents": "outstanding_cents",
-                        "payment_status": "payment_status",
-                        "internal_wash_cost_cents": "internal_wash_cost_cents",
-                        "driver_notes": "driver_notes",
-                        "internal_notes": "internal_notes",
-                        "cancel_reason": "cancel_reason",
-                        "reconciled_at": "reconciled_at",
-                        "reconciled_by": "reconciled_by",
-                        "invoice_reference": "invoice_reference"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-065 · Holiday House Linen Exchange application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Packs",
-                    "description": "Read-only reporting view bound to SQLite table \"packs\" in FL-065 · Holiday House Linen Exchange. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pack_code",
-                    "type": "short_text",
-                    "label": "Pack Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "property_id",
-                    "type": "linked_record",
-                    "label": "Property",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:properties",
-                        "displayFieldIds": [
-                            "property_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "external_ref_id",
-                    "type": "short_text",
-                    "label": "External Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "delivery_round",
-                    "type": "short_text",
-                    "label": "Delivery Round",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "delivery_date",
-                    "type": "date",
-                    "label": "Delivery Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "arrival_date",
-                    "type": "date",
-                    "label": "Arrival Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pickup_date",
-                    "type": "date",
-                    "label": "Pickup Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bed_config_json",
-                    "type": "long_text",
-                    "label": "Bed Config Json",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bedrooms_summary",
-                    "type": "long_text",
-                    "label": "Bedrooms Summary",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bathrooms_count_snapshot",
-                    "type": "number",
-                    "label": "Bathrooms Count Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "subtotal_cents",
-                    "type": "number",
-                    "label": "Subtotal (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "loss_charges_cents",
-                    "type": "number",
-                    "label": "Loss Charges (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "gst_percent_snapshot",
-                    "type": "number",
-                    "label": "GST Percent Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "gst_cents",
-                    "type": "number",
-                    "label": "GST (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "total_inc_gst_cents",
-                    "type": "number",
-                    "label": "Total Inc GST (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_cents",
-                    "type": "number",
-                    "label": "Paid (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "outstanding_cents",
-                    "type": "number",
-                    "label": "Outstanding (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_status",
-                    "type": "short_text",
-                    "label": "Payment Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_wash_cost_cents",
-                    "type": "number",
-                    "label": "Internal Wash Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "driver_notes",
-                    "type": "long_text",
-                    "label": "Driver Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancel_reason",
-                    "type": "long_text",
-                    "label": "Cancel Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reconciled_at",
-                    "type": "short_text",
-                    "label": "Reconciled At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reconciled_by",
-                    "type": "short_text",
-                    "label": "Reconciled By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "invoice_reference",
-                    "type": "short_text",
-                    "label": "Invoice Reference",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Packs",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:packs",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Packs by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:packs",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Packs",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:packs",
-                                "titleField": "pack_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "pack-lines",
-            "title": "Pack Lines",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"pack_lines\" in FL-065 · Holiday House Linen Exchange.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Pack Lines",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-065-holiday-house-linen-exchange-app",
-                    "table": "pack_lines",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "pack_id": "pack_id",
-                        "linen_type_id": "linen_type_id",
-                        "sku_code": "sku_code",
-                        "item_name": "item_name",
-                        "category": "category",
-                        "qty_packed": "qty_packed",
-                        "qty_delivered": "qty_delivered",
-                        "qty_collected": "qty_collected",
-                        "qty_short": "qty_short",
-                        "unit_hire_rate_cents": "unit_hire_rate_cents",
-                        "unit_replacement_cents": "unit_replacement_cents",
-                        "unit_wash_cost_cents": "unit_wash_cost_cents",
-                        "line_total_cents": "line_total_cents"
-                    },
-                    "createdAtColumn": null,
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-065 · Holiday House Linen Exchange application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Pack Lines",
-                    "description": "Read-only reporting view bound to SQLite table \"pack_lines\" in FL-065 · Holiday House Linen Exchange. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pack_id",
-                    "type": "linked_record",
-                    "label": "Pack",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:packs",
-                        "displayFieldIds": [
-                            "pack_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "linen_type_id",
-                    "type": "linked_record",
-                    "label": "Linen Type",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:linen-types",
-                        "displayFieldIds": [
-                            "sku_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "sku_code",
-                    "type": "short_text",
-                    "label": "SKU Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "item_name",
-                    "type": "short_text",
-                    "label": "Item Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "category",
-                    "type": "short_text",
-                    "label": "Category",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "qty_packed",
-                    "type": "number",
-                    "label": "Qty Packed",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "qty_delivered",
-                    "type": "number",
-                    "label": "Qty Delivered",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "qty_collected",
-                    "type": "number",
-                    "label": "Qty Collected",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "qty_short",
-                    "type": "number",
-                    "label": "Qty Short",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_hire_rate_cents",
-                    "type": "number",
-                    "label": "Unit Hire Rate (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_replacement_cents",
-                    "type": "number",
-                    "label": "Unit Replacement (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_wash_cost_cents",
-                    "type": "number",
-                    "label": "Unit Wash Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "line_total_cents",
-                    "type": "number",
-                    "label": "Line Total (Cents)",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Pack Lines",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:pack-lines",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Pack Lines by Category",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:pack-lines",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Pack Lines",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:pack-lines",
-                                "titleField": "sku_code",
-                                "limit": 10,
-                                "subtitleField": "item_name"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "deliveries",
-            "title": "Deliveries",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"deliveries\" in FL-065 · Holiday House Linen Exchange.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Deliveries",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-065-holiday-house-linen-exchange-app",
-                    "table": "deliveries",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "delivery_code": "delivery_code",
-                        "pack_id": "pack_id",
-                        "property_id": "property_id",
-                        "owner_user_id": "owner_user_id",
-                        "delivery_round": "delivery_round",
-                        "delivery_date": "delivery_date",
-                        "driver_name": "driver_name",
-                        "bundles_delivered": "bundles_delivered",
-                        "proof_photo_url": "proof_photo_url",
-                        "status": "status",
-                        "delivered_at": "delivered_at",
-                        "notes": "notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-065 · Holiday House Linen Exchange application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Deliveries",
-                    "description": "Read-only reporting view bound to SQLite table \"deliveries\" in FL-065 · Holiday House Linen Exchange. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "delivery_code",
-                    "type": "short_text",
-                    "label": "Delivery Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "pack_id",
-                    "type": "linked_record",
-                    "label": "Pack",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:packs",
-                        "displayFieldIds": [
-                            "pack_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "property_id",
-                    "type": "linked_record",
-                    "label": "Property",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:properties",
-                        "displayFieldIds": [
-                            "property_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "delivery_round",
-                    "type": "short_text",
-                    "label": "Delivery Round",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "delivery_date",
-                    "type": "date",
-                    "label": "Delivery Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "driver_name",
-                    "type": "short_text",
-                    "label": "Driver Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bundles_delivered",
-                    "type": "number",
-                    "label": "Bundles Delivered",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "proof_photo_url",
-                    "type": "url",
-                    "label": "Proof Photo URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "delivered_at",
-                    "type": "short_text",
-                    "label": "Delivered At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Deliveries",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:deliveries",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Deliveries by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:deliveries",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Deliveries",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:deliveries",
-                                "titleField": "delivery_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "collections",
-            "title": "Collections",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"collections\" in FL-065 · Holiday House Linen Exchange.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Collections",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-065-holiday-house-linen-exchange-app",
-                    "table": "collections",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "collection_code": "collection_code",
-                        "pack_id": "pack_id",
-                        "property_id": "property_id",
-                        "owner_user_id": "owner_user_id",
-                        "collection_date": "collection_date",
-                        "driver_name": "driver_name",
-                        "soiled_bags_collected": "soiled_bags_collected",
-                        "notes": "notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-065 · Holiday House Linen Exchange application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Collections",
-                    "description": "Read-only reporting view bound to SQLite table \"collections\" in FL-065 · Holiday House Linen Exchange. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "collection_code",
-                    "type": "short_text",
-                    "label": "Collection Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "pack_id",
-                    "type": "linked_record",
-                    "label": "Pack",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:packs",
-                        "displayFieldIds": [
-                            "pack_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "property_id",
-                    "type": "linked_record",
-                    "label": "Property",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:properties",
-                        "displayFieldIds": [
-                            "property_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "collection_date",
-                    "type": "date",
-                    "label": "Collection Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "driver_name",
-                    "type": "short_text",
-                    "label": "Driver Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "soiled_bags_collected",
-                    "type": "number",
-                    "label": "Soiled Bags Collected",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Collections",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:collections",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Collections",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:collections",
-                                "titleField": "collection_code",
-                                "limit": 10,
-                                "subtitleField": "collection_date"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "losses",
-            "title": "Losses",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"losses\" in FL-065 · Holiday House Linen Exchange.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Losses",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-065-holiday-house-linen-exchange-app",
-                    "table": "losses",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "pack_id": "pack_id",
-                        "pack_line_id": "pack_line_id",
-                        "property_id": "property_id",
-                        "owner_user_id": "owner_user_id",
-                        "linen_type_id": "linen_type_id",
-                        "sku_code": "sku_code",
-                        "item_name": "item_name",
-                        "loss_type": "loss_type",
-                        "qty_lost": "qty_lost",
-                        "unit_replacement_cents": "unit_replacement_cents",
-                        "charge_cents": "charge_cents",
-                        "status": "status",
-                        "evidence_photo_url": "evidence_photo_url",
-                        "notes": "notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-065 · Holiday House Linen Exchange application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Losses",
-                    "description": "Read-only reporting view bound to SQLite table \"losses\" in FL-065 · Holiday House Linen Exchange. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pack_id",
-                    "type": "linked_record",
-                    "label": "Pack",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:packs",
-                        "displayFieldIds": [
-                            "pack_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "pack_line_id",
-                    "type": "linked_record",
-                    "label": "Pack Line",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:pack-lines",
-                        "displayFieldIds": [
-                            "sku_code",
-                            "item_name"
-                        ]
-                    }
-                },
-                {
-                    "id": "property_id",
-                    "type": "linked_record",
-                    "label": "Property",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:properties",
-                        "displayFieldIds": [
-                            "property_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "linen_type_id",
-                    "type": "linked_record",
-                    "label": "Linen Type",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:linen-types",
-                        "displayFieldIds": [
-                            "sku_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "sku_code",
-                    "type": "short_text",
-                    "label": "SKU Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "item_name",
-                    "type": "short_text",
-                    "label": "Item Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "loss_type",
-                    "type": "short_text",
-                    "label": "Loss Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "qty_lost",
-                    "type": "number",
-                    "label": "Qty Lost",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_replacement_cents",
-                    "type": "number",
-                    "label": "Unit Replacement (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "charge_cents",
-                    "type": "number",
-                    "label": "Charge (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "evidence_photo_url",
-                    "type": "url",
-                    "label": "Evidence Photo URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Losses",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:losses",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Losses by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:losses",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Losses",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:losses",
-                                "titleField": "sku_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "payments",
-            "title": "Payments",
-            "icon": "Layers",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-065 · Holiday House Linen Exchange.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Payments",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-065-holiday-house-linen-exchange-app",
-                    "table": "payments",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "pack_id": "pack_id",
-                        "owner_user_id": "owner_user_id",
-                        "payment_date": "payment_date",
-                        "amount_cents": "amount_cents",
-                        "method": "method",
-                        "reference": "reference",
-                        "notes": "notes",
-                        "status": "status",
-                        "void_reason": "void_reason",
-                        "voided_at": "voided_at",
-                        "voided_by": "voided_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-065 · Holiday House Linen Exchange application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Payments",
-                    "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-065 · Holiday House Linen Exchange. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pack_id",
-                    "type": "linked_record",
-                    "label": "Pack",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:packs",
-                        "displayFieldIds": [
-                            "pack_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_date",
-                    "type": "date",
-                    "label": "Payment Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "method",
-                    "type": "short_text",
-                    "label": "Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reference",
-                    "type": "short_text",
-                    "label": "Reference",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided_at",
-                    "type": "short_text",
-                    "label": "Voided At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided_by",
-                    "type": "short_text",
-                    "label": "Voided By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Payments by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payments",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:payments",
-                                "titleField": "reference",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-065-holiday-house-linen-exchange-app",
-            "name": "FL-065 · Holiday House Linen Exchange",
-            "description": "Holiday house linen packing bench, live twin-to-king bed-setup BOM recalculation, clean bundle delivery runs, soiled linen collection reconciliation, shortage/loss tracking by SKU, and manual billing.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-065-holiday-house-linen-exchange-forms",
-            "name": "FL-065 · Holiday House Linen Exchange Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-065 · Holiday House Linen Exchange's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-065-holiday-house-linen-exchange-app",
-                "linkedSoftnAppId": "@packApp:fl-065-holiday-house-linen-exchange-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "linen-types",
-                    "displayName": "Linen Types",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "properties",
-                    "displayName": "Properties",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "property-bedrooms",
-                    "displayName": "Property Bedrooms",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "packs",
-                    "displayName": "Packs",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "pack-lines",
-                    "displayName": "Pack Lines",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "deliveries",
-                    "displayName": "Deliveries",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "collections",
-                    "displayName": "Collections",
-                    "sortOrder": 6,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "losses",
-                    "displayName": "Losses",
-                    "sortOrder": 7,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "payments",
-                    "displayName": "Payments",
-                    "sortOrder": 8,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_linen_types",
-                    "kind": "chart",
-                    "name": "Total Linen Types",
-                    "spec": {
-                        "formId": "@pack:linen-types",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_linen_types",
-                    "kind": "chart",
-                    "name": "Linen Types by Category",
-                    "spec": {
-                        "formId": "@pack:linen-types",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "category",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_properties",
-                    "kind": "chart",
-                    "name": "Total Properties",
-                    "spec": {
-                        "formId": "@pack:properties",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_properties",
-                    "kind": "chart",
-                    "name": "Properties by Status",
-                    "spec": {
-                        "formId": "@pack:properties",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_property_bedrooms",
-                    "kind": "chart",
-                    "name": "Total Property Bedrooms",
-                    "spec": {
-                        "formId": "@pack:property-bedrooms",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_packs",
-                    "kind": "chart",
-                    "name": "Total Packs",
-                    "spec": {
-                        "formId": "@pack:packs",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Linen Types",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:linen-types",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Linen Types by Category",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:linen-types",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Properties",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:properties",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Properties by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:properties",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Property Bedrooms",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:property-bedrooms",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Packs",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:packs",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "linen-types",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "linen-types",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "properties",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "properties",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "property-bedrooms",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "property-bedrooms",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "packs",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "packs",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "pack-lines",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "pack-lines",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "deliveries",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "deliveries",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "collections",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "collections",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "losses",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "losses",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "linen-types",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "linen-types",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "properties",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "properties",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "property-bedrooms",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "property-bedrooms",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "packs",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "packs",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "pack-lines",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "pack-lines",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "deliveries",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "deliveries",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "collections",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "collections",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "losses",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "losses",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-065-holiday-house-linen-exchange",
+    "name": "FL-065 · Holiday House Linen Exchange (SoftN + Reports)",
+    "description": "Holiday house linen packing bench, live twin-to-king bed-setup BOM recalculation, clean bundle delivery runs, soiled linen collection reconciliation, shortage/loss tracking by SKU, and manual billing. Includes the standalone SoftN v2 application plus 9 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-065",
+      "FL-065",
+      "linen hire",
+      "serviced apartments",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "linen-types",
+      "title": "Linen Types",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"linen_types\" in FL-065 · Holiday House Linen Exchange.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Linen Types",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-065-holiday-house-linen-exchange-app",
+          "table": "linen_types",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "sku_code": "sku_code",
+            "item_name": "item_name",
+            "category": "category",
+            "hire_rate_cents": "hire_rate_cents",
+            "replacement_cost_cents": "replacement_cost_cents",
+            "wholesale_wash_cost_cents": "wholesale_wash_cost_cents",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-065 · Holiday House Linen Exchange application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Linen Types",
+          "description": "Read-only reporting view bound to SQLite table \"linen_types\" in FL-065 · Holiday House Linen Exchange. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "sku_code",
+          "type": "short_text",
+          "label": "SKU Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "item_name",
+          "type": "short_text",
+          "label": "Item Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "hire_rate_cents",
+          "type": "number",
+          "label": "Hire Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "replacement_cost_cents",
+          "type": "number",
+          "label": "Replacement Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "wholesale_wash_cost_cents",
+          "type": "number",
+          "label": "Wholesale Wash Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Linen Types",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:linen-types",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Linen Types by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:linen-types",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Linen Types",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:linen-types",
+                "titleField": "sku_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "properties",
+      "title": "Properties",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"properties\" in FL-065 · Holiday House Linen Exchange.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Properties",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-065-holiday-house-linen-exchange-app",
+          "table": "properties",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "property_code": "property_code",
+            "property_name": "property_name",
+            "street_address": "street_address",
+            "suburb_state": "suburb_state",
+            "delivery_round": "delivery_round",
+            "bathrooms_count": "bathrooms_count",
+            "owner_name": "owner_name",
+            "owner_email": "owner_email",
+            "owner_phone": "owner_phone",
+            "owner_user_id": "owner_user_id",
+            "access_notes": "access_notes",
+            "internal_margin_notes": "internal_margin_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-065 · Holiday House Linen Exchange application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Properties",
+          "description": "Read-only reporting view bound to SQLite table \"properties\" in FL-065 · Holiday House Linen Exchange. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "property_code",
+          "type": "short_text",
+          "label": "Property Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "property_name",
+          "type": "short_text",
+          "label": "Property Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "street_address",
+          "type": "long_text",
+          "label": "Street Address",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "suburb_state",
+          "type": "short_text",
+          "label": "Suburb State",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "delivery_round",
+          "type": "short_text",
+          "label": "Delivery Round",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bathrooms_count",
+          "type": "number",
+          "label": "Bathrooms Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_name",
+          "type": "short_text",
+          "label": "Owner Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_email",
+          "type": "email",
+          "label": "Owner Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_phone",
+          "type": "phone",
+          "label": "Owner Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "access_notes",
+          "type": "long_text",
+          "label": "Access Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_margin_notes",
+          "type": "long_text",
+          "label": "Internal Margin Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Properties",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:properties",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Properties by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:properties",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Properties",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:properties",
+                "titleField": "property_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "property-bedrooms",
+      "title": "Property Bedrooms",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"property_bedrooms\" in FL-065 · Holiday House Linen Exchange.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Property Bedrooms",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-065-holiday-house-linen-exchange-app",
+          "table": "property_bedrooms",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "property_id": "property_id",
+            "room_label": "room_label",
+            "sort_order": "sort_order",
+            "setup_type": "setup_type"
+          },
+          "createdAtColumn": null,
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-065 · Holiday House Linen Exchange application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Property Bedrooms",
+          "description": "Read-only reporting view bound to SQLite table \"property_bedrooms\" in FL-065 · Holiday House Linen Exchange. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "property_id",
+          "type": "linked_record",
+          "label": "Property",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:properties",
+            "displayFieldIds": [
+              "property_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "room_label",
+          "type": "short_text",
+          "label": "Room Label",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "sort_order",
+          "type": "number",
+          "label": "Sort Order",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "setup_type",
+          "type": "short_text",
+          "label": "Setup Type",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Property Bedrooms",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:property-bedrooms",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Property Bedrooms",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:property-bedrooms",
+                "titleField": "room_label",
+                "limit": 10,
+                "subtitleField": "sort_order"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "packs",
+      "title": "Packs",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"packs\" in FL-065 · Holiday House Linen Exchange.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Packs",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-065-holiday-house-linen-exchange-app",
+          "table": "packs",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "pack_code": "pack_code",
+            "property_id": "property_id",
+            "owner_user_id": "owner_user_id",
+            "external_ref_id": "external_ref_id",
+            "delivery_round": "delivery_round",
+            "delivery_date": "delivery_date",
+            "arrival_date": "arrival_date",
+            "pickup_date": "pickup_date",
+            "status": "status",
+            "bed_config_json": "bed_config_json",
+            "bedrooms_summary": "bedrooms_summary",
+            "bathrooms_count_snapshot": "bathrooms_count_snapshot",
+            "subtotal_cents": "subtotal_cents",
+            "loss_charges_cents": "loss_charges_cents",
+            "gst_percent_snapshot": "gst_percent_snapshot",
+            "gst_cents": "gst_cents",
+            "total_inc_gst_cents": "total_inc_gst_cents",
+            "paid_cents": "paid_cents",
+            "outstanding_cents": "outstanding_cents",
+            "payment_status": "payment_status",
+            "internal_wash_cost_cents": "internal_wash_cost_cents",
+            "driver_notes": "driver_notes",
+            "internal_notes": "internal_notes",
+            "cancel_reason": "cancel_reason",
+            "reconciled_at": "reconciled_at",
+            "reconciled_by": "reconciled_by",
+            "invoice_reference": "invoice_reference"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-065 · Holiday House Linen Exchange application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Packs",
+          "description": "Read-only reporting view bound to SQLite table \"packs\" in FL-065 · Holiday House Linen Exchange. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pack_code",
+          "type": "short_text",
+          "label": "Pack Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "property_id",
+          "type": "linked_record",
+          "label": "Property",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:properties",
+            "displayFieldIds": [
+              "property_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "external_ref_id",
+          "type": "short_text",
+          "label": "External Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "delivery_round",
+          "type": "short_text",
+          "label": "Delivery Round",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "delivery_date",
+          "type": "date",
+          "label": "Delivery Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "arrival_date",
+          "type": "date",
+          "label": "Arrival Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pickup_date",
+          "type": "date",
+          "label": "Pickup Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bed_config_json",
+          "type": "long_text",
+          "label": "Bed Config Json",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bedrooms_summary",
+          "type": "long_text",
+          "label": "Bedrooms Summary",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bathrooms_count_snapshot",
+          "type": "number",
+          "label": "Bathrooms Count Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "subtotal_cents",
+          "type": "number",
+          "label": "Subtotal (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "loss_charges_cents",
+          "type": "number",
+          "label": "Loss Charges (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gst_percent_snapshot",
+          "type": "number",
+          "label": "GST Percent Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gst_cents",
+          "type": "number",
+          "label": "GST (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_inc_gst_cents",
+          "type": "number",
+          "label": "Total Inc GST (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_cents",
+          "type": "number",
+          "label": "Paid (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "outstanding_cents",
+          "type": "number",
+          "label": "Outstanding (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_status",
+          "type": "short_text",
+          "label": "Payment Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_wash_cost_cents",
+          "type": "number",
+          "label": "Internal Wash Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "driver_notes",
+          "type": "long_text",
+          "label": "Driver Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancel_reason",
+          "type": "long_text",
+          "label": "Cancel Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reconciled_at",
+          "type": "short_text",
+          "label": "Reconciled At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reconciled_by",
+          "type": "short_text",
+          "label": "Reconciled By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "invoice_reference",
+          "type": "short_text",
+          "label": "Invoice Reference",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Packs",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:packs",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Packs by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:packs",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Packs",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:packs",
+                "titleField": "pack_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "pack-lines",
+      "title": "Pack Lines",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"pack_lines\" in FL-065 · Holiday House Linen Exchange.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Pack Lines",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-065-holiday-house-linen-exchange-app",
+          "table": "pack_lines",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "pack_id": "pack_id",
+            "linen_type_id": "linen_type_id",
+            "sku_code": "sku_code",
+            "item_name": "item_name",
+            "category": "category",
+            "qty_packed": "qty_packed",
+            "qty_delivered": "qty_delivered",
+            "qty_collected": "qty_collected",
+            "qty_short": "qty_short",
+            "unit_hire_rate_cents": "unit_hire_rate_cents",
+            "unit_replacement_cents": "unit_replacement_cents",
+            "unit_wash_cost_cents": "unit_wash_cost_cents",
+            "line_total_cents": "line_total_cents"
+          },
+          "createdAtColumn": null,
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-065 · Holiday House Linen Exchange application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Pack Lines",
+          "description": "Read-only reporting view bound to SQLite table \"pack_lines\" in FL-065 · Holiday House Linen Exchange. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pack_id",
+          "type": "linked_record",
+          "label": "Pack",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:packs",
+            "displayFieldIds": [
+              "pack_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "linen_type_id",
+          "type": "linked_record",
+          "label": "Linen Type",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:linen-types",
+            "displayFieldIds": [
+              "sku_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "sku_code",
+          "type": "short_text",
+          "label": "SKU Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "item_name",
+          "type": "short_text",
+          "label": "Item Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "qty_packed",
+          "type": "number",
+          "label": "Qty Packed",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "qty_delivered",
+          "type": "number",
+          "label": "Qty Delivered",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "qty_collected",
+          "type": "number",
+          "label": "Qty Collected",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "qty_short",
+          "type": "number",
+          "label": "Qty Short",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_hire_rate_cents",
+          "type": "number",
+          "label": "Unit Hire Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_replacement_cents",
+          "type": "number",
+          "label": "Unit Replacement (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_wash_cost_cents",
+          "type": "number",
+          "label": "Unit Wash Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "line_total_cents",
+          "type": "number",
+          "label": "Line Total (Cents)",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Pack Lines",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:pack-lines",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Pack Lines by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:pack-lines",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Pack Lines",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:pack-lines",
+                "titleField": "sku_code",
+                "limit": 10,
+                "subtitleField": "item_name"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "deliveries",
+      "title": "Deliveries",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"deliveries\" in FL-065 · Holiday House Linen Exchange.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Deliveries",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-065-holiday-house-linen-exchange-app",
+          "table": "deliveries",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "delivery_code": "delivery_code",
+            "pack_id": "pack_id",
+            "property_id": "property_id",
+            "owner_user_id": "owner_user_id",
+            "delivery_round": "delivery_round",
+            "delivery_date": "delivery_date",
+            "driver_name": "driver_name",
+            "bundles_delivered": "bundles_delivered",
+            "proof_photo_url": "proof_photo_url",
+            "status": "status",
+            "delivered_at": "delivered_at",
+            "notes": "notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-065 · Holiday House Linen Exchange application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Deliveries",
+          "description": "Read-only reporting view bound to SQLite table \"deliveries\" in FL-065 · Holiday House Linen Exchange. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "delivery_code",
+          "type": "short_text",
+          "label": "Delivery Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "pack_id",
+          "type": "linked_record",
+          "label": "Pack",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:packs",
+            "displayFieldIds": [
+              "pack_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "property_id",
+          "type": "linked_record",
+          "label": "Property",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:properties",
+            "displayFieldIds": [
+              "property_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "delivery_round",
+          "type": "short_text",
+          "label": "Delivery Round",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "delivery_date",
+          "type": "date",
+          "label": "Delivery Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "driver_name",
+          "type": "short_text",
+          "label": "Driver Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bundles_delivered",
+          "type": "number",
+          "label": "Bundles Delivered",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "proof_photo_url",
+          "type": "url",
+          "label": "Proof Photo URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "delivered_at",
+          "type": "short_text",
+          "label": "Delivered At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Deliveries",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:deliveries",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Deliveries by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:deliveries",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Deliveries",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:deliveries",
+                "titleField": "delivery_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "collections",
+      "title": "Collections",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"collections\" in FL-065 · Holiday House Linen Exchange.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Collections",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-065-holiday-house-linen-exchange-app",
+          "table": "collections",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "collection_code": "collection_code",
+            "pack_id": "pack_id",
+            "property_id": "property_id",
+            "owner_user_id": "owner_user_id",
+            "collection_date": "collection_date",
+            "driver_name": "driver_name",
+            "soiled_bags_collected": "soiled_bags_collected",
+            "notes": "notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-065 · Holiday House Linen Exchange application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Collections",
+          "description": "Read-only reporting view bound to SQLite table \"collections\" in FL-065 · Holiday House Linen Exchange. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "collection_code",
+          "type": "short_text",
+          "label": "Collection Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "pack_id",
+          "type": "linked_record",
+          "label": "Pack",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:packs",
+            "displayFieldIds": [
+              "pack_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "property_id",
+          "type": "linked_record",
+          "label": "Property",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:properties",
+            "displayFieldIds": [
+              "property_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "collection_date",
+          "type": "date",
+          "label": "Collection Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "driver_name",
+          "type": "short_text",
+          "label": "Driver Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "soiled_bags_collected",
+          "type": "number",
+          "label": "Soiled Bags Collected",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Collections",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:collections",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Collections",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:collections",
+                "titleField": "collection_code",
+                "limit": 10,
+                "subtitleField": "collection_date"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "losses",
+      "title": "Losses",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"losses\" in FL-065 · Holiday House Linen Exchange.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Losses",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-065-holiday-house-linen-exchange-app",
+          "table": "losses",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "pack_id": "pack_id",
+            "pack_line_id": "pack_line_id",
+            "property_id": "property_id",
+            "owner_user_id": "owner_user_id",
+            "linen_type_id": "linen_type_id",
+            "sku_code": "sku_code",
+            "item_name": "item_name",
+            "loss_type": "loss_type",
+            "qty_lost": "qty_lost",
+            "unit_replacement_cents": "unit_replacement_cents",
+            "charge_cents": "charge_cents",
+            "status": "status",
+            "evidence_photo_url": "evidence_photo_url",
+            "notes": "notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-065 · Holiday House Linen Exchange application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Losses",
+          "description": "Read-only reporting view bound to SQLite table \"losses\" in FL-065 · Holiday House Linen Exchange. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pack_id",
+          "type": "linked_record",
+          "label": "Pack",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:packs",
+            "displayFieldIds": [
+              "pack_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "pack_line_id",
+          "type": "linked_record",
+          "label": "Pack Line",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:pack-lines",
+            "displayFieldIds": [
+              "sku_code",
+              "item_name"
+            ]
+          }
+        },
+        {
+          "id": "property_id",
+          "type": "linked_record",
+          "label": "Property",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:properties",
+            "displayFieldIds": [
+              "property_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "linen_type_id",
+          "type": "linked_record",
+          "label": "Linen Type",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:linen-types",
+            "displayFieldIds": [
+              "sku_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "sku_code",
+          "type": "short_text",
+          "label": "SKU Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "item_name",
+          "type": "short_text",
+          "label": "Item Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "loss_type",
+          "type": "short_text",
+          "label": "Loss Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "qty_lost",
+          "type": "number",
+          "label": "Qty Lost",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_replacement_cents",
+          "type": "number",
+          "label": "Unit Replacement (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "charge_cents",
+          "type": "number",
+          "label": "Charge (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "evidence_photo_url",
+          "type": "url",
+          "label": "Evidence Photo URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Losses",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:losses",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Losses by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:losses",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Losses",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:losses",
+                "titleField": "sku_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "payments",
+      "title": "Payments",
+      "icon": "Layers",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-065 · Holiday House Linen Exchange.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Payments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-065-holiday-house-linen-exchange-app",
+          "table": "payments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "pack_id": "pack_id",
+            "owner_user_id": "owner_user_id",
+            "payment_date": "payment_date",
+            "amount_cents": "amount_cents",
+            "method": "method",
+            "reference": "reference",
+            "notes": "notes",
+            "status": "status",
+            "void_reason": "void_reason",
+            "voided_at": "voided_at",
+            "voided_by": "voided_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-065 · Holiday House Linen Exchange application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Payments",
+          "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-065 · Holiday House Linen Exchange. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pack_id",
+          "type": "linked_record",
+          "label": "Pack",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:packs",
+            "displayFieldIds": [
+              "pack_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_date",
+          "type": "date",
+          "label": "Payment Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "method",
+          "type": "short_text",
+          "label": "Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reference",
+          "type": "short_text",
+          "label": "Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_at",
+          "type": "short_text",
+          "label": "Voided At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_by",
+          "type": "short_text",
+          "label": "Voided By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Payments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Payments by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Payments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:payments",
+                "titleField": "reference",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-065-holiday-house-linen-exchange-app",
+      "name": "FL-065 · Holiday House Linen Exchange",
+      "description": "Holiday house linen packing bench, live twin-to-king bed-setup BOM recalculation, clean bundle delivery runs, soiled linen collection reconciliation, shortage/loss tracking by SKU, and manual billing.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-065-holiday-house-linen-exchange-forms",
+      "name": "FL-065 · Holiday House Linen Exchange Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-065 · Holiday House Linen Exchange's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-065-holiday-house-linen-exchange-app",
+        "linkedSoftnAppId": "@packApp:fl-065-holiday-house-linen-exchange-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "linen-types",
+          "displayName": "Linen Types",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "properties",
+          "displayName": "Properties",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "property-bedrooms",
+          "displayName": "Property Bedrooms",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "packs",
+          "displayName": "Packs",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "pack-lines",
+          "displayName": "Pack Lines",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "deliveries",
+          "displayName": "Deliveries",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "collections",
+          "displayName": "Collections",
+          "sortOrder": 6,
+          "isVisible": true
+        },
+        {
+          "packFormId": "losses",
+          "displayName": "Losses",
+          "sortOrder": 7,
+          "isVisible": true
+        },
+        {
+          "packFormId": "payments",
+          "displayName": "Payments",
+          "sortOrder": 8,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_linen_types",
+          "kind": "chart",
+          "name": "Total Linen Types",
+          "spec": {
+            "formId": "@pack:linen-types",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_linen_types",
+          "kind": "chart",
+          "name": "Linen Types by Category",
+          "spec": {
+            "formId": "@pack:linen-types",
+            "viz": "bar",
+            "groupBy": {
+              "field": "category",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_properties",
+          "kind": "chart",
+          "name": "Total Properties",
+          "spec": {
+            "formId": "@pack:properties",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_properties",
+          "kind": "chart",
+          "name": "Properties by Status",
+          "spec": {
+            "formId": "@pack:properties",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_property_bedrooms",
+          "kind": "chart",
+          "name": "Total Property Bedrooms",
+          "spec": {
+            "formId": "@pack:property-bedrooms",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_packs",
+          "kind": "chart",
+          "name": "Total Packs",
+          "spec": {
+            "formId": "@pack:packs",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Linen Types",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:linen-types",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Linen Types by Category",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:linen-types",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Properties",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:properties",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Properties by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:properties",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Property Bedrooms",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:property-bedrooms",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Packs",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:packs",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "linen-types",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "linen-types",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "properties",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "properties",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "property-bedrooms",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "property-bedrooms",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "packs",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "packs",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "pack-lines",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "pack-lines",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "deliveries",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "deliveries",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "collections",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "collections",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "losses",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "losses",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "linen-types",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "linen-types",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "properties",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "properties",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "property-bedrooms",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "property-bedrooms",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "packs",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "packs",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "pack-lines",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "pack-lines",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "deliveries",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "deliveries",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "collections",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "collections",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "losses",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "losses",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

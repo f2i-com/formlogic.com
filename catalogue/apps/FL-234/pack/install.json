@@ -4,7 +4,7 @@
     "id": "fl-234-timesheet-project-allocation",
     "name": "FL-234 · Timesheet Approval & Project Cost Allocation (SoftN + Reports)",
     "description": "Weekly timesheet entry, row-level supervisor approval and rejection with reasons, rate retention at the time of approval, exact integer-cent project cost allocation, locked finance export batches, strict 3-tier Owner / Project-Ops Staff / Employee Portal separation, and formula-safe CSV exports. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-    "version": "1.0.2",
+    "version": "1.1.0",
     "author": "FormLogic",
     "tags": [
       "fl-234",
