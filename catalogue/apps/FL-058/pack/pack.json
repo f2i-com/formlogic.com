@@ -11,11 +11,11 @@
     "holiday letting",
     "owner reporting"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-058-holiday-home-owner-statements.softn",
-  "softnArchiveSha256": "6bd01425a83f5e1839c5c04c2890c0121d96695942d25b8a8f40d3af10ec315d",
+  "softnArchiveSha256": "2ab00a066d21a7e11676caffc1e8360a1a0e0b48e1c6b0312da20fa6e9259522",
   "softnPackAppId": "fl-058-holiday-home-owner-statements-app",
   "formsPackAppId": "fl-058-holiday-home-owner-statements-forms",
   "priceCents": 0,

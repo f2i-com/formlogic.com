@@ -1,2299 +1,2299 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-143-dental-lab-case-tracking",
-        "name": "FL-143 · Dental Laboratory Case & Courier Tracking (SoftN + Reports)",
-        "description": "Dental laboratories receive coded case references from practices, record requested work and assign bench stages. Staff track incoming impressions or files, dispatch dates and remakes. A practice portal shows progress for its own orders without displaying other practices’ work. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-143",
-            "FL-143",
-            "dental lab",
-            "prosthetics orders",
-            "case tracking",
-            "courier manifest",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "stages",
-            "title": "Stages",
-            "icon": "Package",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"stages\" in FL-143 · Dental Laboratory Case & Courier Tracking.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Stages",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-143-dental-lab-case-tracking-app",
-                    "table": "stages",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "stage_code": "stage_code",
-                        "name": "name",
-                        "sort_order": "sort_order",
-                        "department": "department",
-                        "target_hours": "target_hours",
-                        "internal_notes": "internal_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-143 · Dental Laboratory Case & Courier Tracking application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Stages",
-                    "description": "Read-only reporting view bound to SQLite table \"stages\" in FL-143 · Dental Laboratory Case & Courier Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "stage_code",
-                    "type": "short_text",
-                    "label": "Stage Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "sort_order",
-                    "type": "number",
-                    "label": "Sort Order",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "department",
-                    "type": "short_text",
-                    "label": "Department",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "target_hours",
-                    "type": "number",
-                    "label": "Target Hours",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Stages",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:stages",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Stages by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:stages",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Stages",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:stages",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "practices",
-            "title": "Practices",
-            "icon": "Package",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"practices\" in FL-143 · Dental Laboratory Case & Courier Tracking.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Practices",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-143-dental-lab-case-tracking-app",
-                    "table": "practices",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "practice_code": "practice_code",
-                        "name": "name",
-                        "clinician_name": "clinician_name",
-                        "phone": "phone",
-                        "email": "email",
-                        "delivery_address": "delivery_address",
-                        "delivery_zone": "delivery_zone",
-                        "default_courier_round": "default_courier_round",
-                        "owner_user_id": "owner_user_id",
-                        "internal_notes": "internal_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-143 · Dental Laboratory Case & Courier Tracking application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Practices",
-                    "description": "Read-only reporting view bound to SQLite table \"practices\" in FL-143 · Dental Laboratory Case & Courier Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "practice_code",
-                    "type": "short_text",
-                    "label": "Practice Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "clinician_name",
-                    "type": "short_text",
-                    "label": "Clinician Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "phone",
-                    "type": "phone",
-                    "label": "Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "email",
-                    "type": "email",
-                    "label": "Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "delivery_address",
-                    "type": "long_text",
-                    "label": "Delivery Address",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "delivery_zone",
-                    "type": "short_text",
-                    "label": "Delivery Zone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "default_courier_round",
-                    "type": "short_text",
-                    "label": "Default Courier Round",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Practices",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:practices",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Practices by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:practices",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Practices",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:practices",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "cases",
-            "title": "Cases",
-            "icon": "Package",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"cases\" in FL-143 · Dental Laboratory Case & Courier Tracking.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Cases",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-143-dental-lab-case-tracking-app",
-                    "table": "cases",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "case_code": "case_code",
-                        "practice_id": "practice_id",
-                        "owner_user_id_snapshot": "owner_user_id_snapshot",
-                        "practice_ref": "practice_ref",
-                        "clinician_name": "clinician_name",
-                        "tray_number": "tray_number",
-                        "restoration_type": "restoration_type",
-                        "tooth_notation": "tooth_notation",
-                        "shade_code": "shade_code",
-                        "units_count": "units_count",
-                        "current_stage_id": "current_stage_id",
-                        "assigned_technician": "assigned_technician",
-                        "received_date": "received_date",
-                        "due_date": "due_date",
-                        "is_remake": "is_remake",
-                        "original_case_id": "original_case_id",
-                        "remake_reason": "remake_reason",
-                        "warranty_remake": "warranty_remake",
-                        "status": "status",
-                        "completed_date": "completed_date",
-                        "completed_at": "completed_at",
-                        "completion_qc_notes": "completion_qc_notes",
-                        "cancel_reason": "cancel_reason",
-                        "currency": "currency",
-                        "fee_cents": "fee_cents",
-                        "material_cost_cents": "material_cost_cents",
-                        "instructions": "instructions",
-                        "internal_notes": "internal_notes",
-                        "recorded_by": "recorded_by",
-                        "paid_cents": "paid_cents",
-                        "payment_status": "payment_status",
-                        "courier_round_id": "courier_round_id"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-143 · Dental Laboratory Case & Courier Tracking application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Cases",
-                    "description": "Read-only reporting view bound to SQLite table \"cases\" in FL-143 · Dental Laboratory Case & Courier Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "case_code",
-                    "type": "short_text",
-                    "label": "Case Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "practice_id",
-                    "type": "linked_record",
-                    "label": "Practice",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:practices",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id_snapshot",
-                    "type": "short_text",
-                    "label": "Owner User Id Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "practice_ref",
-                    "type": "short_text",
-                    "label": "Practice Ref",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "clinician_name",
-                    "type": "short_text",
-                    "label": "Clinician Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "tray_number",
-                    "type": "short_text",
-                    "label": "Tray Number",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "restoration_type",
-                    "type": "short_text",
-                    "label": "Restoration Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "tooth_notation",
-                    "type": "short_text",
-                    "label": "Tooth Notation",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "shade_code",
-                    "type": "short_text",
-                    "label": "Shade Code",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "units_count",
-                    "type": "number",
-                    "label": "Units Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "current_stage_id",
-                    "type": "short_text",
-                    "label": "Current Stage",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "assigned_technician",
-                    "type": "short_text",
-                    "label": "Assigned Technician",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "received_date",
-                    "type": "date",
-                    "label": "Received Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "due_date",
-                    "type": "date",
-                    "label": "Due Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "is_remake",
-                    "type": "number",
-                    "label": "Is Remake",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "original_case_id",
-                    "type": "short_text",
-                    "label": "Original Case",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "remake_reason",
-                    "type": "long_text",
-                    "label": "Remake Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "warranty_remake",
-                    "type": "number",
-                    "label": "Warranty Remake",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "completed_date",
-                    "type": "date",
-                    "label": "Completed Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "completed_at",
-                    "type": "short_text",
-                    "label": "Completed At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "completion_qc_notes",
-                    "type": "long_text",
-                    "label": "Completion Qc Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancel_reason",
-                    "type": "long_text",
-                    "label": "Cancel Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "currency",
-                    "type": "short_text",
-                    "label": "Currency",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "fee_cents",
-                    "type": "number",
-                    "label": "Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "material_cost_cents",
-                    "type": "number",
-                    "label": "Material Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "instructions",
-                    "type": "short_text",
-                    "label": "Instructions",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_cents",
-                    "type": "number",
-                    "label": "Paid (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_status",
-                    "type": "short_text",
-                    "label": "Payment Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "courier_round_id",
-                    "type": "linked_record",
-                    "label": "Courier Round",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:courier-rounds",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Cases",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:cases",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Cases by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:cases",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Cases",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:cases",
-                                "titleField": "case_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "inputs",
-            "title": "Inputs",
-            "icon": "Package",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"inputs\" in FL-143 · Dental Laboratory Case & Courier Tracking.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Inputs",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-143-dental-lab-case-tracking-app",
-                    "table": "inputs",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "input_code": "input_code",
-                        "case_id": "case_id",
-                        "practice_id": "practice_id",
-                        "owner_user_id_snapshot": "owner_user_id_snapshot",
-                        "input_type": "input_type",
-                        "received_date": "received_date",
-                        "condition_status": "condition_status",
-                        "file_url": "file_url",
-                        "notes": "notes",
-                        "status": "status",
-                        "void_reason": "void_reason",
-                        "recorded_by": "recorded_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-143 · Dental Laboratory Case & Courier Tracking application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Inputs",
-                    "description": "Read-only reporting view bound to SQLite table \"inputs\" in FL-143 · Dental Laboratory Case & Courier Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "input_code",
-                    "type": "short_text",
-                    "label": "Input Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "case_id",
-                    "type": "linked_record",
-                    "label": "Case",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:cases",
-                        "displayFieldIds": [
-                            "case_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "practice_id",
-                    "type": "linked_record",
-                    "label": "Practice",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:practices",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id_snapshot",
-                    "type": "short_text",
-                    "label": "Owner User Id Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "input_type",
-                    "type": "short_text",
-                    "label": "Input Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "received_date",
-                    "type": "date",
-                    "label": "Received Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "condition_status",
-                    "type": "short_text",
-                    "label": "Condition Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "file_url",
-                    "type": "url",
-                    "label": "File URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Inputs",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:inputs",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Inputs by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:inputs",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Inputs",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:inputs",
-                                "titleField": "input_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "dispatches",
-            "title": "Dispatches",
-            "icon": "Package",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"dispatches\" in FL-143 · Dental Laboratory Case & Courier Tracking.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Dispatches",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-143-dental-lab-case-tracking-app",
-                    "table": "dispatches",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "dispatch_code": "dispatch_code",
-                        "case_id": "case_id",
-                        "practice_id": "practice_id",
-                        "owner_user_id_snapshot": "owner_user_id_snapshot",
-                        "courier_round_name": "courier_round_name",
-                        "courier_name": "courier_name",
-                        "tracking_ref": "tracking_ref",
-                        "dispatch_date": "dispatch_date",
-                        "delivered_date": "delivered_date",
-                        "delivery_status": "delivery_status",
-                        "recipient_name": "recipient_name",
-                        "tracking_url": "tracking_url",
-                        "notes": "notes",
-                        "void_reason": "void_reason",
-                        "recorded_by": "recorded_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-143 · Dental Laboratory Case & Courier Tracking application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Dispatches",
-                    "description": "Read-only reporting view bound to SQLite table \"dispatches\" in FL-143 · Dental Laboratory Case & Courier Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "dispatch_code",
-                    "type": "short_text",
-                    "label": "Dispatch Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "case_id",
-                    "type": "linked_record",
-                    "label": "Case",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:cases",
-                        "displayFieldIds": [
-                            "case_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "practice_id",
-                    "type": "linked_record",
-                    "label": "Practice",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:practices",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id_snapshot",
-                    "type": "short_text",
-                    "label": "Owner User Id Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "courier_round_name",
-                    "type": "short_text",
-                    "label": "Courier Round Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "courier_name",
-                    "type": "short_text",
-                    "label": "Courier Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "tracking_ref",
-                    "type": "short_text",
-                    "label": "Tracking Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "dispatch_date",
-                    "type": "date",
-                    "label": "Dispatch Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "delivered_date",
-                    "type": "date",
-                    "label": "Delivered Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "delivery_status",
-                    "type": "short_text",
-                    "label": "Delivery Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recipient_name",
-                    "type": "short_text",
-                    "label": "Recipient Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "tracking_url",
-                    "type": "url",
-                    "label": "Tracking URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Dispatches",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:dispatches",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Dispatches",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:dispatches",
-                                "titleField": "dispatch_code",
-                                "limit": 10,
-                                "subtitleField": "owner_user_id_snapshot"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "remakes",
-            "title": "Remakes",
-            "icon": "Package",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"remakes\" in FL-143 · Dental Laboratory Case & Courier Tracking.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Remakes",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-143-dental-lab-case-tracking-app",
-                    "table": "remakes",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "remake_code": "remake_code",
-                        "original_case_id": "original_case_id",
-                        "remake_case_id": "remake_case_id",
-                        "practice_id": "practice_id",
-                        "owner_user_id_snapshot": "owner_user_id_snapshot",
-                        "reason_category": "reason_category",
-                        "reason_notes": "reason_notes",
-                        "warranty_covered": "warranty_covered",
-                        "requested_date": "requested_date",
-                        "original_completed_date_snapshot": "original_completed_date_snapshot",
-                        "original_completed_at_snapshot": "original_completed_at_snapshot",
-                        "recorded_by": "recorded_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-143 · Dental Laboratory Case & Courier Tracking application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Remakes",
-                    "description": "Read-only reporting view bound to SQLite table \"remakes\" in FL-143 · Dental Laboratory Case & Courier Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "remake_code",
-                    "type": "short_text",
-                    "label": "Remake Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "original_case_id",
-                    "type": "short_text",
-                    "label": "Original Case",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "remake_case_id",
-                    "type": "short_text",
-                    "label": "Remake Case",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "practice_id",
-                    "type": "linked_record",
-                    "label": "Practice",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:practices",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id_snapshot",
-                    "type": "short_text",
-                    "label": "Owner User Id Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reason_category",
-                    "type": "long_text",
-                    "label": "Reason Category",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reason_notes",
-                    "type": "long_text",
-                    "label": "Reason Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "warranty_covered",
-                    "type": "number",
-                    "label": "Warranty Covered",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "requested_date",
-                    "type": "date",
-                    "label": "Requested Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "original_completed_date_snapshot",
-                    "type": "short_text",
-                    "label": "Original Completed Date Snapshot",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "original_completed_at_snapshot",
-                    "type": "short_text",
-                    "label": "Original Completed At Snapshot",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Remakes",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:remakes",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Remakes",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:remakes",
-                                "titleField": "remake_code",
-                                "limit": 10,
-                                "subtitleField": "owner_user_id_snapshot"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "courier-rounds",
-            "title": "Courier Rounds",
-            "icon": "Package",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"courier_rounds\" in FL-143 · Dental Laboratory Case & Courier Tracking.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Courier Rounds",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-143-dental-lab-case-tracking-app",
-                    "table": "courier_rounds",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "round_code": "round_code",
-                        "name": "name",
-                        "zone": "zone",
-                        "cutoff_time": "cutoff_time",
-                        "departure_time": "departure_time",
-                        "driver_name": "driver_name",
-                        "vehicle_ref": "vehicle_ref",
-                        "internal_notes": "internal_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-143 · Dental Laboratory Case & Courier Tracking application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Courier Rounds",
-                    "description": "Read-only reporting view bound to SQLite table \"courier_rounds\" in FL-143 · Dental Laboratory Case & Courier Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "round_code",
-                    "type": "short_text",
-                    "label": "Round Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "zone",
-                    "type": "short_text",
-                    "label": "Zone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cutoff_time",
-                    "type": "time",
-                    "label": "Cutoff Time",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "departure_time",
-                    "type": "time",
-                    "label": "Departure Time",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "driver_name",
-                    "type": "short_text",
-                    "label": "Driver Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "vehicle_ref",
-                    "type": "short_text",
-                    "label": "Vehicle Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Courier Rounds",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:courier-rounds",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Courier Rounds by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:courier-rounds",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Courier Rounds",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:courier-rounds",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "payments",
-            "title": "Payments",
-            "icon": "Package",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-143 · Dental Laboratory Case & Courier Tracking.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Payments",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-143-dental-lab-case-tracking-app",
-                    "table": "payments",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "payment_code": "payment_code",
-                        "case_id": "case_id",
-                        "practice_id": "practice_id",
-                        "owner_user_id_snapshot": "owner_user_id_snapshot",
-                        "amount_cents": "amount_cents",
-                        "payment_method": "payment_method",
-                        "payment_ref": "payment_ref",
-                        "paid_date": "paid_date",
-                        "notes": "notes",
-                        "status": "status",
-                        "void_reason": "void_reason",
-                        "voided_by": "voided_by",
-                        "voided_at": "voided_at",
-                        "recorded_by": "recorded_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-143 · Dental Laboratory Case & Courier Tracking application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Payments",
-                    "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-143 · Dental Laboratory Case & Courier Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_code",
-                    "type": "short_text",
-                    "label": "Payment Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "case_id",
-                    "type": "linked_record",
-                    "label": "Case",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:cases",
-                        "displayFieldIds": [
-                            "case_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "practice_id",
-                    "type": "linked_record",
-                    "label": "Practice",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:practices",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id_snapshot",
-                    "type": "short_text",
-                    "label": "Owner User Id Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_method",
-                    "type": "short_text",
-                    "label": "Payment Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_ref",
-                    "type": "short_text",
-                    "label": "Payment Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_date",
-                    "type": "date",
-                    "label": "Paid Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided_by",
-                    "type": "short_text",
-                    "label": "Voided By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided_at",
-                    "type": "short_text",
-                    "label": "Voided At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Payments by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payments",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:payments",
-                                "titleField": "payment_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-143-dental-lab-case-tracking-app",
-            "name": "FL-143 · Dental Laboratory Case & Courier Tracking",
-            "description": "Dental laboratories receive coded case references from practices, record requested work and assign bench stages. Staff track incoming impressions or files, dispatch dates and remakes. A practice portal shows progress for its own orders without displaying other practices’ work.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-143-dental-lab-case-tracking-forms",
-            "name": "FL-143 · Dental Laboratory Case & Courier Tracking Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-143 · Dental Laboratory Case & Courier Tracking's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-143-dental-lab-case-tracking-app",
-                "linkedSoftnAppId": "@packApp:fl-143-dental-lab-case-tracking-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "stages",
-                    "displayName": "Stages",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "practices",
-                    "displayName": "Practices",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "cases",
-                    "displayName": "Cases",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "inputs",
-                    "displayName": "Inputs",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "dispatches",
-                    "displayName": "Dispatches",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "remakes",
-                    "displayName": "Remakes",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "courier-rounds",
-                    "displayName": "Courier Rounds",
-                    "sortOrder": 6,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "payments",
-                    "displayName": "Payments",
-                    "sortOrder": 7,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_stages",
-                    "kind": "chart",
-                    "name": "Total Stages",
-                    "spec": {
-                        "formId": "@pack:stages",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_stages",
-                    "kind": "chart",
-                    "name": "Stages by Status",
-                    "spec": {
-                        "formId": "@pack:stages",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_practices",
-                    "kind": "chart",
-                    "name": "Total Practices",
-                    "spec": {
-                        "formId": "@pack:practices",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_practices",
-                    "kind": "chart",
-                    "name": "Practices by Status",
-                    "spec": {
-                        "formId": "@pack:practices",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_cases",
-                    "kind": "chart",
-                    "name": "Total Cases",
-                    "spec": {
-                        "formId": "@pack:cases",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_inputs",
-                    "kind": "chart",
-                    "name": "Total Inputs",
-                    "spec": {
-                        "formId": "@pack:inputs",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Stages",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:stages",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Stages by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:stages",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Practices",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:practices",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Practices by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:practices",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Cases",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:cases",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Inputs",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:inputs",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "stages",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "stages",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "practices",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "practices",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "cases",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "cases",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "inputs",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "inputs",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "dispatches",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "dispatches",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "remakes",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "remakes",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "courier-rounds",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "courier-rounds",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "stages",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "stages",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "practices",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "practices",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "cases",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "cases",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "inputs",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "inputs",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "dispatches",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "dispatches",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "remakes",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "remakes",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "courier-rounds",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "courier-rounds",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-143-dental-lab-case-tracking",
+    "name": "FL-143 · Dental Laboratory Case & Courier Tracking (SoftN + Reports)",
+    "description": "Dental laboratories receive coded case references from practices, record requested work and assign bench stages. Staff track incoming impressions or files, dispatch dates and remakes. A practice portal shows progress for its own orders without displaying other practices’ work. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-143",
+      "FL-143",
+      "dental lab",
+      "prosthetics orders",
+      "case tracking",
+      "courier manifest",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "stages",
+      "title": "Stages",
+      "icon": "Package",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"stages\" in FL-143 · Dental Laboratory Case & Courier Tracking.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Stages",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-143-dental-lab-case-tracking-app",
+          "table": "stages",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "stage_code": "stage_code",
+            "name": "name",
+            "sort_order": "sort_order",
+            "department": "department",
+            "target_hours": "target_hours",
+            "internal_notes": "internal_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-143 · Dental Laboratory Case & Courier Tracking application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Stages",
+          "description": "Read-only reporting view bound to SQLite table \"stages\" in FL-143 · Dental Laboratory Case & Courier Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "stage_code",
+          "type": "short_text",
+          "label": "Stage Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "sort_order",
+          "type": "number",
+          "label": "Sort Order",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "department",
+          "type": "short_text",
+          "label": "Department",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "target_hours",
+          "type": "number",
+          "label": "Target Hours",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Stages",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:stages",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Stages by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:stages",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Stages",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:stages",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "practices",
+      "title": "Practices",
+      "icon": "Package",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"practices\" in FL-143 · Dental Laboratory Case & Courier Tracking.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Practices",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-143-dental-lab-case-tracking-app",
+          "table": "practices",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "practice_code": "practice_code",
+            "name": "name",
+            "clinician_name": "clinician_name",
+            "phone": "phone",
+            "email": "email",
+            "delivery_address": "delivery_address",
+            "delivery_zone": "delivery_zone",
+            "default_courier_round": "default_courier_round",
+            "owner_user_id": "owner_user_id",
+            "internal_notes": "internal_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-143 · Dental Laboratory Case & Courier Tracking application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Practices",
+          "description": "Read-only reporting view bound to SQLite table \"practices\" in FL-143 · Dental Laboratory Case & Courier Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "practice_code",
+          "type": "short_text",
+          "label": "Practice Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "clinician_name",
+          "type": "short_text",
+          "label": "Clinician Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "phone",
+          "type": "phone",
+          "label": "Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "email",
+          "type": "email",
+          "label": "Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "delivery_address",
+          "type": "long_text",
+          "label": "Delivery Address",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "delivery_zone",
+          "type": "short_text",
+          "label": "Delivery Zone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "default_courier_round",
+          "type": "short_text",
+          "label": "Default Courier Round",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Practices",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:practices",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Practices by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:practices",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Practices",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:practices",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "cases",
+      "title": "Cases",
+      "icon": "Package",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"cases\" in FL-143 · Dental Laboratory Case & Courier Tracking.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Cases",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-143-dental-lab-case-tracking-app",
+          "table": "cases",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "case_code": "case_code",
+            "practice_id": "practice_id",
+            "owner_user_id_snapshot": "owner_user_id_snapshot",
+            "practice_ref": "practice_ref",
+            "clinician_name": "clinician_name",
+            "tray_number": "tray_number",
+            "restoration_type": "restoration_type",
+            "tooth_notation": "tooth_notation",
+            "shade_code": "shade_code",
+            "units_count": "units_count",
+            "current_stage_id": "current_stage_id",
+            "assigned_technician": "assigned_technician",
+            "received_date": "received_date",
+            "due_date": "due_date",
+            "is_remake": "is_remake",
+            "original_case_id": "original_case_id",
+            "remake_reason": "remake_reason",
+            "warranty_remake": "warranty_remake",
+            "status": "status",
+            "completed_date": "completed_date",
+            "completed_at": "completed_at",
+            "completion_qc_notes": "completion_qc_notes",
+            "cancel_reason": "cancel_reason",
+            "currency": "currency",
+            "fee_cents": "fee_cents",
+            "material_cost_cents": "material_cost_cents",
+            "instructions": "instructions",
+            "internal_notes": "internal_notes",
+            "recorded_by": "recorded_by",
+            "paid_cents": "paid_cents",
+            "payment_status": "payment_status",
+            "courier_round_id": "courier_round_id"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-143 · Dental Laboratory Case & Courier Tracking application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Cases",
+          "description": "Read-only reporting view bound to SQLite table \"cases\" in FL-143 · Dental Laboratory Case & Courier Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "case_code",
+          "type": "short_text",
+          "label": "Case Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "practice_id",
+          "type": "linked_record",
+          "label": "Practice",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:practices",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id_snapshot",
+          "type": "short_text",
+          "label": "Owner User Id Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "practice_ref",
+          "type": "short_text",
+          "label": "Practice Ref",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "clinician_name",
+          "type": "short_text",
+          "label": "Clinician Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "tray_number",
+          "type": "short_text",
+          "label": "Tray Number",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "restoration_type",
+          "type": "short_text",
+          "label": "Restoration Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "tooth_notation",
+          "type": "short_text",
+          "label": "Tooth Notation",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "shade_code",
+          "type": "short_text",
+          "label": "Shade Code",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "units_count",
+          "type": "number",
+          "label": "Units Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "current_stage_id",
+          "type": "short_text",
+          "label": "Current Stage",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "assigned_technician",
+          "type": "short_text",
+          "label": "Assigned Technician",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "received_date",
+          "type": "date",
+          "label": "Received Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "due_date",
+          "type": "date",
+          "label": "Due Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "is_remake",
+          "type": "number",
+          "label": "Is Remake",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "original_case_id",
+          "type": "short_text",
+          "label": "Original Case",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "remake_reason",
+          "type": "long_text",
+          "label": "Remake Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "warranty_remake",
+          "type": "number",
+          "label": "Warranty Remake",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "completed_date",
+          "type": "date",
+          "label": "Completed Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "completed_at",
+          "type": "short_text",
+          "label": "Completed At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "completion_qc_notes",
+          "type": "long_text",
+          "label": "Completion Qc Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancel_reason",
+          "type": "long_text",
+          "label": "Cancel Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "currency",
+          "type": "short_text",
+          "label": "Currency",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fee_cents",
+          "type": "number",
+          "label": "Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "material_cost_cents",
+          "type": "number",
+          "label": "Material Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "instructions",
+          "type": "short_text",
+          "label": "Instructions",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_cents",
+          "type": "number",
+          "label": "Paid (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_status",
+          "type": "short_text",
+          "label": "Payment Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "courier_round_id",
+          "type": "linked_record",
+          "label": "Courier Round",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:courier-rounds",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Cases",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:cases",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Cases by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:cases",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Cases",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:cases",
+                "titleField": "case_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "inputs",
+      "title": "Inputs",
+      "icon": "Package",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"inputs\" in FL-143 · Dental Laboratory Case & Courier Tracking.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Inputs",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-143-dental-lab-case-tracking-app",
+          "table": "inputs",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "input_code": "input_code",
+            "case_id": "case_id",
+            "practice_id": "practice_id",
+            "owner_user_id_snapshot": "owner_user_id_snapshot",
+            "input_type": "input_type",
+            "received_date": "received_date",
+            "condition_status": "condition_status",
+            "file_url": "file_url",
+            "notes": "notes",
+            "status": "status",
+            "void_reason": "void_reason",
+            "recorded_by": "recorded_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-143 · Dental Laboratory Case & Courier Tracking application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Inputs",
+          "description": "Read-only reporting view bound to SQLite table \"inputs\" in FL-143 · Dental Laboratory Case & Courier Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "input_code",
+          "type": "short_text",
+          "label": "Input Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "case_id",
+          "type": "linked_record",
+          "label": "Case",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:cases",
+            "displayFieldIds": [
+              "case_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "practice_id",
+          "type": "linked_record",
+          "label": "Practice",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:practices",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id_snapshot",
+          "type": "short_text",
+          "label": "Owner User Id Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "input_type",
+          "type": "short_text",
+          "label": "Input Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "received_date",
+          "type": "date",
+          "label": "Received Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "condition_status",
+          "type": "short_text",
+          "label": "Condition Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "file_url",
+          "type": "url",
+          "label": "File URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Inputs",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:inputs",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Inputs by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:inputs",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Inputs",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:inputs",
+                "titleField": "input_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "dispatches",
+      "title": "Dispatches",
+      "icon": "Package",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"dispatches\" in FL-143 · Dental Laboratory Case & Courier Tracking.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Dispatches",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-143-dental-lab-case-tracking-app",
+          "table": "dispatches",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "dispatch_code": "dispatch_code",
+            "case_id": "case_id",
+            "practice_id": "practice_id",
+            "owner_user_id_snapshot": "owner_user_id_snapshot",
+            "courier_round_name": "courier_round_name",
+            "courier_name": "courier_name",
+            "tracking_ref": "tracking_ref",
+            "dispatch_date": "dispatch_date",
+            "delivered_date": "delivered_date",
+            "delivery_status": "delivery_status",
+            "recipient_name": "recipient_name",
+            "tracking_url": "tracking_url",
+            "notes": "notes",
+            "void_reason": "void_reason",
+            "recorded_by": "recorded_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-143 · Dental Laboratory Case & Courier Tracking application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Dispatches",
+          "description": "Read-only reporting view bound to SQLite table \"dispatches\" in FL-143 · Dental Laboratory Case & Courier Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "dispatch_code",
+          "type": "short_text",
+          "label": "Dispatch Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "case_id",
+          "type": "linked_record",
+          "label": "Case",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:cases",
+            "displayFieldIds": [
+              "case_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "practice_id",
+          "type": "linked_record",
+          "label": "Practice",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:practices",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id_snapshot",
+          "type": "short_text",
+          "label": "Owner User Id Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "courier_round_name",
+          "type": "short_text",
+          "label": "Courier Round Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "courier_name",
+          "type": "short_text",
+          "label": "Courier Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "tracking_ref",
+          "type": "short_text",
+          "label": "Tracking Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "dispatch_date",
+          "type": "date",
+          "label": "Dispatch Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "delivered_date",
+          "type": "date",
+          "label": "Delivered Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "delivery_status",
+          "type": "short_text",
+          "label": "Delivery Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recipient_name",
+          "type": "short_text",
+          "label": "Recipient Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "tracking_url",
+          "type": "url",
+          "label": "Tracking URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Dispatches",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:dispatches",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Dispatches",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:dispatches",
+                "titleField": "dispatch_code",
+                "limit": 10,
+                "subtitleField": "owner_user_id_snapshot"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "remakes",
+      "title": "Remakes",
+      "icon": "Package",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"remakes\" in FL-143 · Dental Laboratory Case & Courier Tracking.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Remakes",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-143-dental-lab-case-tracking-app",
+          "table": "remakes",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "remake_code": "remake_code",
+            "original_case_id": "original_case_id",
+            "remake_case_id": "remake_case_id",
+            "practice_id": "practice_id",
+            "owner_user_id_snapshot": "owner_user_id_snapshot",
+            "reason_category": "reason_category",
+            "reason_notes": "reason_notes",
+            "warranty_covered": "warranty_covered",
+            "requested_date": "requested_date",
+            "original_completed_date_snapshot": "original_completed_date_snapshot",
+            "original_completed_at_snapshot": "original_completed_at_snapshot",
+            "recorded_by": "recorded_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-143 · Dental Laboratory Case & Courier Tracking application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Remakes",
+          "description": "Read-only reporting view bound to SQLite table \"remakes\" in FL-143 · Dental Laboratory Case & Courier Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "remake_code",
+          "type": "short_text",
+          "label": "Remake Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "original_case_id",
+          "type": "short_text",
+          "label": "Original Case",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "remake_case_id",
+          "type": "short_text",
+          "label": "Remake Case",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "practice_id",
+          "type": "linked_record",
+          "label": "Practice",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:practices",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id_snapshot",
+          "type": "short_text",
+          "label": "Owner User Id Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reason_category",
+          "type": "long_text",
+          "label": "Reason Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reason_notes",
+          "type": "long_text",
+          "label": "Reason Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "warranty_covered",
+          "type": "number",
+          "label": "Warranty Covered",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "requested_date",
+          "type": "date",
+          "label": "Requested Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "original_completed_date_snapshot",
+          "type": "short_text",
+          "label": "Original Completed Date Snapshot",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "original_completed_at_snapshot",
+          "type": "short_text",
+          "label": "Original Completed At Snapshot",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Remakes",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:remakes",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Remakes",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:remakes",
+                "titleField": "remake_code",
+                "limit": 10,
+                "subtitleField": "owner_user_id_snapshot"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "courier-rounds",
+      "title": "Courier Rounds",
+      "icon": "Package",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"courier_rounds\" in FL-143 · Dental Laboratory Case & Courier Tracking.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Courier Rounds",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-143-dental-lab-case-tracking-app",
+          "table": "courier_rounds",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "round_code": "round_code",
+            "name": "name",
+            "zone": "zone",
+            "cutoff_time": "cutoff_time",
+            "departure_time": "departure_time",
+            "driver_name": "driver_name",
+            "vehicle_ref": "vehicle_ref",
+            "internal_notes": "internal_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-143 · Dental Laboratory Case & Courier Tracking application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Courier Rounds",
+          "description": "Read-only reporting view bound to SQLite table \"courier_rounds\" in FL-143 · Dental Laboratory Case & Courier Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "round_code",
+          "type": "short_text",
+          "label": "Round Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "zone",
+          "type": "short_text",
+          "label": "Zone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cutoff_time",
+          "type": "time",
+          "label": "Cutoff Time",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "departure_time",
+          "type": "time",
+          "label": "Departure Time",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "driver_name",
+          "type": "short_text",
+          "label": "Driver Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "vehicle_ref",
+          "type": "short_text",
+          "label": "Vehicle Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Courier Rounds",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:courier-rounds",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Courier Rounds by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:courier-rounds",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Courier Rounds",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:courier-rounds",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "payments",
+      "title": "Payments",
+      "icon": "Package",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-143 · Dental Laboratory Case & Courier Tracking.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Payments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-143-dental-lab-case-tracking-app",
+          "table": "payments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "payment_code": "payment_code",
+            "case_id": "case_id",
+            "practice_id": "practice_id",
+            "owner_user_id_snapshot": "owner_user_id_snapshot",
+            "amount_cents": "amount_cents",
+            "payment_method": "payment_method",
+            "payment_ref": "payment_ref",
+            "paid_date": "paid_date",
+            "notes": "notes",
+            "status": "status",
+            "void_reason": "void_reason",
+            "voided_by": "voided_by",
+            "voided_at": "voided_at",
+            "recorded_by": "recorded_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-143 · Dental Laboratory Case & Courier Tracking application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Payments",
+          "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-143 · Dental Laboratory Case & Courier Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_code",
+          "type": "short_text",
+          "label": "Payment Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "case_id",
+          "type": "linked_record",
+          "label": "Case",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:cases",
+            "displayFieldIds": [
+              "case_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "practice_id",
+          "type": "linked_record",
+          "label": "Practice",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:practices",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id_snapshot",
+          "type": "short_text",
+          "label": "Owner User Id Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_ref",
+          "type": "short_text",
+          "label": "Payment Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_date",
+          "type": "date",
+          "label": "Paid Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_by",
+          "type": "short_text",
+          "label": "Voided By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_at",
+          "type": "short_text",
+          "label": "Voided At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Payments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Payments by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Payments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:payments",
+                "titleField": "payment_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-143-dental-lab-case-tracking-app",
+      "name": "FL-143 · Dental Laboratory Case & Courier Tracking",
+      "description": "Dental laboratories receive coded case references from practices, record requested work and assign bench stages. Staff track incoming impressions or files, dispatch dates and remakes. A practice portal shows progress for its own orders without displaying other practices’ work.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-143-dental-lab-case-tracking-forms",
+      "name": "FL-143 · Dental Laboratory Case & Courier Tracking Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-143 · Dental Laboratory Case & Courier Tracking's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-143-dental-lab-case-tracking-app",
+        "linkedSoftnAppId": "@packApp:fl-143-dental-lab-case-tracking-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "stages",
+          "displayName": "Stages",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "practices",
+          "displayName": "Practices",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "cases",
+          "displayName": "Cases",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "inputs",
+          "displayName": "Inputs",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "dispatches",
+          "displayName": "Dispatches",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "remakes",
+          "displayName": "Remakes",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "courier-rounds",
+          "displayName": "Courier Rounds",
+          "sortOrder": 6,
+          "isVisible": true
+        },
+        {
+          "packFormId": "payments",
+          "displayName": "Payments",
+          "sortOrder": 7,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_stages",
+          "kind": "chart",
+          "name": "Total Stages",
+          "spec": {
+            "formId": "@pack:stages",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_stages",
+          "kind": "chart",
+          "name": "Stages by Status",
+          "spec": {
+            "formId": "@pack:stages",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_practices",
+          "kind": "chart",
+          "name": "Total Practices",
+          "spec": {
+            "formId": "@pack:practices",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_practices",
+          "kind": "chart",
+          "name": "Practices by Status",
+          "spec": {
+            "formId": "@pack:practices",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_cases",
+          "kind": "chart",
+          "name": "Total Cases",
+          "spec": {
+            "formId": "@pack:cases",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_inputs",
+          "kind": "chart",
+          "name": "Total Inputs",
+          "spec": {
+            "formId": "@pack:inputs",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Stages",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:stages",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Stages by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:stages",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Practices",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:practices",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Practices by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:practices",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Cases",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:cases",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Inputs",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:inputs",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "stages",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "stages",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "practices",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "practices",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "cases",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "cases",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "inputs",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "inputs",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "dispatches",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "dispatches",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "remakes",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "remakes",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "courier-rounds",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "courier-rounds",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "stages",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "stages",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "practices",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "practices",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "cases",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "cases",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "inputs",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "inputs",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "dispatches",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "dispatches",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "remakes",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "remakes",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "courier-rounds",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "courier-rounds",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

@@ -15,7 +15,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-059-parking-permits-visitor-bookings.softn",
-  "softnArchiveSha256": "143b01889d2ad78b47b2cbd1a5f976cd168f4012db49b5e9de98c1385fd7efe4",
+  "softnArchiveSha256": "027bc2a2ab9cd72f740eddb1553bc54238681a05f08ebc7ec3408d480eff5cf8",
   "softnPackAppId": "fl-059-parking-permits-visitor-bookings-app",
   "formsPackAppId": "fl-059-parking-permits-visitor-bookings-forms",
   "priceCents": 0,

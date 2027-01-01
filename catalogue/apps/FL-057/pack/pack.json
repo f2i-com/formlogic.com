@@ -11,11 +11,11 @@
     "rent review",
     "lease diary"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-057-commercial-lease-milestones.softn",
-  "softnArchiveSha256": "787e363646893fed95ff1a07a2bf27a4a9f8bb08161d509041072f90d24def0d",
+  "softnArchiveSha256": "49c0215d2da391d3df9390adf036aceb6dd53329591a94004ac7ddccedb559b3",
   "softnPackAppId": "fl-057-commercial-lease-milestones-app",
   "formsPackAppId": "fl-057-commercial-lease-milestones-forms",
   "priceCents": 0,

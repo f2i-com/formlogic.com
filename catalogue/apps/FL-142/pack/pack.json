@@ -13,11 +13,11 @@
     "mobility equipment",
     "quarantine review"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-142-mobility-equipment-loans.softn",
-  "softnArchiveSha256": "bc97a6b1eb5316e7401d58d68c789827aebcf44db423bfeaa1679bcb441fbc6c",
+  "softnArchiveSha256": "4d1ad62798d8fa155faba65f961f480d39720cf833a5936124b927125f05a070",
   "softnPackAppId": "fl-142-mobility-equipment-loans-app",
   "formsPackAppId": "fl-142-mobility-equipment-loans-forms",
   "priceCents": 0,

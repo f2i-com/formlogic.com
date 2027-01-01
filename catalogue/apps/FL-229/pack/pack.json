@@ -15,11 +15,11 @@
     "submission pack",
     "rft"
   ],
-  "version": "1.0.1",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-229-tender-response-coordination.softn",
-  "softnArchiveSha256": "9fc7297d6f38eb0dadb1c3cf223c364b37aaca8ad2f94c26e7eedf5ea6bb07ef",
+  "softnArchiveSha256": "10ecc65a9d7275b66e160cfdb3f73f89385658fbb396f6fdb4f79e2ab48b1533",
   "softnPackAppId": "fl-229-tender-response-coordination-app",
   "formsPackAppId": "fl-229-tender-response-coordination-forms",
   "priceCents": 0,

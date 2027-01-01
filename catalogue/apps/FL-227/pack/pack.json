@@ -15,11 +15,11 @@
     "information memorandum",
     "confidentiality"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-227-brokerage-enquiry-access.softn",
-  "softnArchiveSha256": "ea4e44431b34144e0c5df451cbac6914e5e08f34bb85affa34cfeb49bab03c65",
+  "softnArchiveSha256": "9c7fa4c19d934db0aafd4f7e315f9731650afe9362867ad5b351473b7f5eab14",
   "softnPackAppId": "fl-227-brokerage-enquiry-access-app",
   "formsPackAppId": "fl-227-brokerage-enquiry-access-forms",
   "priceCents": 0,

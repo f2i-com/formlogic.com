@@ -11,11 +11,11 @@
     "accessible transport",
     "volunteer drivers"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-144-community-transport-bookings.softn",
-  "softnArchiveSha256": "e4ea355a875eaf80dce31e39957d9065d32e9317aa3eded9df339b6527f58442",
+  "softnArchiveSha256": "91b2523d55b421ebf275ad4ab33ce2cfe9d225e0e587f655b8a2c47915f26f94",
   "softnPackAppId": "fl-144-community-transport-bookings-app",
   "formsPackAppId": "fl-144-community-transport-bookings-forms",
   "priceCents": 0,

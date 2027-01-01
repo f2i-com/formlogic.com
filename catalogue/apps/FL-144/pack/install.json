@@ -1,1996 +1,1996 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-144-community-transport-bookings",
-        "name": "FL-144 · Community Transport Passenger Bookings (SoftN + Reports)",
-        "description": "Community transport coordinator and volunteer driver workspace managing accessible vehicles and seating layouts, passenger trip requests with mandatory companion seat accounting, outbound and return leg scheduling with stranded-return alerts, minimal daily driver manifests, and formula-safe CSV exports. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-144",
-            "FL-144",
-            "accessible transport",
-            "volunteer drivers",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "vehicles",
-            "title": "Vehicles",
-            "icon": "Bus",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"vehicles\" in FL-144 · Community Transport Passenger Bookings.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Vehicles",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-144-community-transport-bookings-app",
-                    "table": "vehicles",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "vehicle_code": "vehicle_code",
-                        "name": "name",
-                        "registration_no": "registration_no",
-                        "layout_type": "layout_type",
-                        "standard_seats": "standard_seats",
-                        "wheelchair_bays": "wheelchair_bays",
-                        "folding_aid_spaces": "folding_aid_spaces",
-                        "seating_layout_notes": "seating_layout_notes",
-                        "cost_per_km_cents": "cost_per_km_cents",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-144 · Community Transport Passenger Bookings application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Vehicles",
-                    "description": "Read-only reporting view bound to SQLite table \"vehicles\" in FL-144 · Community Transport Passenger Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "vehicle_code",
-                    "type": "short_text",
-                    "label": "Vehicle Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "registration_no",
-                    "type": "short_text",
-                    "label": "Registration No",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "layout_type",
-                    "type": "short_text",
-                    "label": "Layout Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "standard_seats",
-                    "type": "number",
-                    "label": "Standard Seats",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "wheelchair_bays",
-                    "type": "number",
-                    "label": "Wheelchair Bays",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "folding_aid_spaces",
-                    "type": "number",
-                    "label": "Folding Aid Spaces",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "seating_layout_notes",
-                    "type": "long_text",
-                    "label": "Seating Layout Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cost_per_km_cents",
-                    "type": "number",
-                    "label": "Cost Per Km (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Vehicles",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:vehicles",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Vehicles by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:vehicles",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Vehicles",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:vehicles",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "passengers",
-            "title": "Passengers",
-            "icon": "Bus",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"passengers\" in FL-144 · Community Transport Passenger Bookings.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Passengers",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-144-community-transport-bookings-app",
-                    "table": "passengers",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "passenger_code": "passenger_code",
-                        "full_name": "full_name",
-                        "contact_phone": "contact_phone",
-                        "suburb": "suburb",
-                        "mobility_profile": "mobility_profile",
-                        "default_companion_count": "default_companion_count",
-                        "emergency_contact": "emergency_contact",
-                        "owner_user_id": "owner_user_id",
-                        "private_support_notes": "private_support_notes",
-                        "internal_notes": "internal_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-144 · Community Transport Passenger Bookings application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Passengers",
-                    "description": "Read-only reporting view bound to SQLite table \"passengers\" in FL-144 · Community Transport Passenger Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "passenger_code",
-                    "type": "short_text",
-                    "label": "Passenger Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "full_name",
-                    "type": "short_text",
-                    "label": "Full Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_phone",
-                    "type": "phone",
-                    "label": "Contact Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "suburb",
-                    "type": "short_text",
-                    "label": "Suburb",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "mobility_profile",
-                    "type": "short_text",
-                    "label": "Mobility Profile",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "default_companion_count",
-                    "type": "number",
-                    "label": "Default Companion Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "emergency_contact",
-                    "type": "short_text",
-                    "label": "Emergency Contact",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "private_support_notes",
-                    "type": "long_text",
-                    "label": "Private Support Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Passengers",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:passengers",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Passengers by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:passengers",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Passengers",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:passengers",
-                                "titleField": "full_name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "requests",
-            "title": "Requests",
-            "icon": "Bus",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"requests\" in FL-144 · Community Transport Passenger Bookings.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Requests",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-144-community-transport-bookings-app",
-                    "table": "requests",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "request_code": "request_code",
-                        "passenger_id": "passenger_id",
-                        "service_date": "service_date",
-                        "pickup_window_start": "pickup_window_start",
-                        "pickup_window_end": "pickup_window_end",
-                        "pickup_suburb": "pickup_suburb",
-                        "dropoff_suburb": "dropoff_suburb",
-                        "purpose": "purpose",
-                        "companion_count": "companion_count",
-                        "companion_label": "companion_label",
-                        "seats_required": "seats_required",
-                        "wheelchair_bays_required": "wheelchair_bays_required",
-                        "requires_return": "requires_return",
-                        "return_window_start": "return_window_start",
-                        "return_window_end": "return_window_end",
-                        "estimated_fare_cents": "estimated_fare_cents",
-                        "notes": "notes",
-                        "owner_user_id": "owner_user_id",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "cancel_reason": "cancel_reason"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-144 · Community Transport Passenger Bookings application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Requests",
-                    "description": "Read-only reporting view bound to SQLite table \"requests\" in FL-144 · Community Transport Passenger Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "request_code",
-                    "type": "short_text",
-                    "label": "Request Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "passenger_id",
-                    "type": "linked_record",
-                    "label": "Passenger",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:passengers",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "service_date",
-                    "type": "date",
-                    "label": "Service Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "pickup_window_start",
-                    "type": "short_text",
-                    "label": "Pickup Window Start",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "pickup_window_end",
-                    "type": "short_text",
-                    "label": "Pickup Window End",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "pickup_suburb",
-                    "type": "short_text",
-                    "label": "Pickup Suburb",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "dropoff_suburb",
-                    "type": "short_text",
-                    "label": "Dropoff Suburb",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "purpose",
-                    "type": "short_text",
-                    "label": "Purpose",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "companion_count",
-                    "type": "number",
-                    "label": "Companion Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "companion_label",
-                    "type": "short_text",
-                    "label": "Companion Label",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "seats_required",
-                    "type": "number",
-                    "label": "Seats Required",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "wheelchair_bays_required",
-                    "type": "number",
-                    "label": "Wheelchair Bays Required",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "requires_return",
-                    "type": "number",
-                    "label": "Requires Return",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "return_window_start",
-                    "type": "short_text",
-                    "label": "Return Window Start",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "return_window_end",
-                    "type": "short_text",
-                    "label": "Return Window End",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "estimated_fare_cents",
-                    "type": "number",
-                    "label": "Estimated Fare (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancel_reason",
-                    "type": "long_text",
-                    "label": "Cancel Reason",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Requests",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:requests",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Requests by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:requests",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Requests",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:requests",
-                                "titleField": "request_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "trips",
-            "title": "Trips",
-            "icon": "Bus",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"trips\" in FL-144 · Community Transport Passenger Bookings.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Trips",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-144-community-transport-bookings-app",
-                    "table": "trips",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "trip_code": "trip_code",
-                        "trip_date": "trip_date",
-                        "shift_window": "shift_window",
-                        "route_title": "route_title",
-                        "vehicle_id": "vehicle_id",
-                        "driver_name": "driver_name",
-                        "status": "status",
-                        "cancel_reason": "cancel_reason",
-                        "internal_notes": "internal_notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-144 · Community Transport Passenger Bookings application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Trips",
-                    "description": "Read-only reporting view bound to SQLite table \"trips\" in FL-144 · Community Transport Passenger Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "trip_code",
-                    "type": "short_text",
-                    "label": "Trip Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "trip_date",
-                    "type": "date",
-                    "label": "Trip Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "shift_window",
-                    "type": "short_text",
-                    "label": "Shift Window",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "route_title",
-                    "type": "short_text",
-                    "label": "Route Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "vehicle_id",
-                    "type": "linked_record",
-                    "label": "Vehicle",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:vehicles",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "driver_name",
-                    "type": "short_text",
-                    "label": "Driver Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancel_reason",
-                    "type": "long_text",
-                    "label": "Cancel Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Trips",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:trips",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Trips by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:trips",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Trips",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:trips",
-                                "titleField": "trip_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "legs",
-            "title": "Legs",
-            "icon": "Bus",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"legs\" in FL-144 · Community Transport Passenger Bookings.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Legs",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-144-community-transport-bookings-app",
-                    "table": "legs",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "leg_code": "leg_code",
-                        "request_id": "request_id",
-                        "passenger_id": "passenger_id",
-                        "trip_id": "trip_id",
-                        "leg_direction": "leg_direction",
-                        "paired_leg_id": "paired_leg_id",
-                        "pickup_time": "pickup_time",
-                        "pickup_suburb": "pickup_suburb",
-                        "dropoff_suburb": "dropoff_suburb",
-                        "companion_count": "companion_count",
-                        "seats_required": "seats_required",
-                        "wheelchair_bays_required": "wheelchair_bays_required",
-                        "fare_cents": "fare_cents",
-                        "boarded_at": "boarded_at",
-                        "dropped_off_at": "dropped_off_at",
-                        "status": "status",
-                        "cancel_reason": "cancel_reason",
-                        "owner_user_id": "owner_user_id",
-                        "internal_notes": "internal_notes",
-                        "payment_status": "payment_status",
-                        "paid_cents": "paid_cents",
-                        "paid_date": "paid_date",
-                        "payment_reference": "payment_reference"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-144 · Community Transport Passenger Bookings application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Legs",
-                    "description": "Read-only reporting view bound to SQLite table \"legs\" in FL-144 · Community Transport Passenger Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "leg_code",
-                    "type": "short_text",
-                    "label": "Leg Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "request_id",
-                    "type": "linked_record",
-                    "label": "Request",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:requests",
-                        "displayFieldIds": [
-                            "request_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "passenger_id",
-                    "type": "linked_record",
-                    "label": "Passenger",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:passengers",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "trip_id",
-                    "type": "linked_record",
-                    "label": "Trip",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:trips",
-                        "displayFieldIds": [
-                            "trip_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "leg_direction",
-                    "type": "short_text",
-                    "label": "Leg Direction",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paired_leg_id",
-                    "type": "short_text",
-                    "label": "Paired Leg",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pickup_time",
-                    "type": "time",
-                    "label": "Pickup Time",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "pickup_suburb",
-                    "type": "short_text",
-                    "label": "Pickup Suburb",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "dropoff_suburb",
-                    "type": "short_text",
-                    "label": "Dropoff Suburb",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "companion_count",
-                    "type": "number",
-                    "label": "Companion Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "seats_required",
-                    "type": "number",
-                    "label": "Seats Required",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "wheelchair_bays_required",
-                    "type": "number",
-                    "label": "Wheelchair Bays Required",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "fare_cents",
-                    "type": "number",
-                    "label": "Fare (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "boarded_at",
-                    "type": "short_text",
-                    "label": "Boarded At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "dropped_off_at",
-                    "type": "short_text",
-                    "label": "Dropped Off At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancel_reason",
-                    "type": "long_text",
-                    "label": "Cancel Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_status",
-                    "type": "short_text",
-                    "label": "Payment Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_cents",
-                    "type": "number",
-                    "label": "Paid (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_date",
-                    "type": "date",
-                    "label": "Paid Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_reference",
-                    "type": "short_text",
-                    "label": "Payment Reference",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Legs",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:legs",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Legs by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:legs",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Legs",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:legs",
-                                "titleField": "leg_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "assignments",
-            "title": "Assignments",
-            "icon": "Bus",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"assignments\" in FL-144 · Community Transport Passenger Bookings.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Assignments",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-144-community-transport-bookings-app",
-                    "table": "assignments",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "assignment_code": "assignment_code",
-                        "trip_id": "trip_id",
-                        "vehicle_id": "vehicle_id",
-                        "driver_name": "driver_name",
-                        "driver_role": "driver_role",
-                        "manifest_acknowledged": "manifest_acknowledged",
-                        "acknowledged_at": "acknowledged_at",
-                        "status": "status",
-                        "void_reason": "void_reason",
-                        "voided_at": "voided_at"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-144 · Community Transport Passenger Bookings application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Assignments",
-                    "description": "Read-only reporting view bound to SQLite table \"assignments\" in FL-144 · Community Transport Passenger Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "assignment_code",
-                    "type": "short_text",
-                    "label": "Assignment Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "trip_id",
-                    "type": "linked_record",
-                    "label": "Trip",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:trips",
-                        "displayFieldIds": [
-                            "trip_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "vehicle_id",
-                    "type": "linked_record",
-                    "label": "Vehicle",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:vehicles",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "driver_name",
-                    "type": "short_text",
-                    "label": "Driver Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "driver_role",
-                    "type": "short_text",
-                    "label": "Driver Role",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "manifest_acknowledged",
-                    "type": "number",
-                    "label": "Manifest Acknowledged",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "acknowledged_at",
-                    "type": "short_text",
-                    "label": "Acknowledged At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided_at",
-                    "type": "short_text",
-                    "label": "Voided At",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Assignments",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:assignments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Assignments by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:assignments",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Assignments",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:assignments",
-                                "titleField": "assignment_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "trip-events",
-            "title": "Trip Events",
-            "icon": "Bus",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"trip_events\" in FL-144 · Community Transport Passenger Bookings.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Trip Events",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-144-community-transport-bookings-app",
-                    "table": "trip_events",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "trip_id": "trip_id",
-                        "event_type": "event_type",
-                        "actor_role": "actor_role",
-                        "summary": "summary",
-                        "details_json": "details_json"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-144 · Community Transport Passenger Bookings application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Trip Events",
-                    "description": "Read-only reporting view bound to SQLite table \"trip_events\" in FL-144 · Community Transport Passenger Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "trip_id",
-                    "type": "linked_record",
-                    "label": "Trip",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:trips",
-                        "displayFieldIds": [
-                            "trip_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "event_type",
-                    "type": "short_text",
-                    "label": "Event Type",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "actor_role",
-                    "type": "short_text",
-                    "label": "Actor Role",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "summary",
-                    "type": "long_text",
-                    "label": "Summary",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "details_json",
-                    "type": "long_text",
-                    "label": "Details Json",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Trip Events",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:trip-events",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Trip Events",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:trip-events",
-                                "titleField": "event_type",
-                                "limit": 10,
-                                "subtitleField": "actor_role"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-144-community-transport-bookings-app",
-            "name": "FL-144 · Community Transport Passenger Bookings",
-            "description": "Community transport coordinator and volunteer driver workspace managing accessible vehicles and seating layouts, passenger trip requests with mandatory companion seat accounting, outbound and return leg scheduling with stranded-return alerts, minimal daily driver manifests, and formula-safe CSV exports.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-144-community-transport-bookings-forms",
-            "name": "FL-144 · Community Transport Passenger Bookings Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-144 · Community Transport Passenger Bookings's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-144-community-transport-bookings-app",
-                "linkedSoftnAppId": "@packApp:fl-144-community-transport-bookings-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "vehicles",
-                    "displayName": "Vehicles",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "passengers",
-                    "displayName": "Passengers",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "requests",
-                    "displayName": "Requests",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "trips",
-                    "displayName": "Trips",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "legs",
-                    "displayName": "Legs",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "assignments",
-                    "displayName": "Assignments",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "trip-events",
-                    "displayName": "Trip Events",
-                    "sortOrder": 6,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_vehicles",
-                    "kind": "chart",
-                    "name": "Total Vehicles",
-                    "spec": {
-                        "formId": "@pack:vehicles",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_vehicles",
-                    "kind": "chart",
-                    "name": "Vehicles by Status",
-                    "spec": {
-                        "formId": "@pack:vehicles",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_passengers",
-                    "kind": "chart",
-                    "name": "Total Passengers",
-                    "spec": {
-                        "formId": "@pack:passengers",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_passengers",
-                    "kind": "chart",
-                    "name": "Passengers by Status",
-                    "spec": {
-                        "formId": "@pack:passengers",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_requests",
-                    "kind": "chart",
-                    "name": "Total Requests",
-                    "spec": {
-                        "formId": "@pack:requests",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_trips",
-                    "kind": "chart",
-                    "name": "Total Trips",
-                    "spec": {
-                        "formId": "@pack:trips",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Vehicles",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:vehicles",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Vehicles by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:vehicles",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Passengers",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:passengers",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Passengers by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:passengers",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Requests",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:requests",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Trips",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:trips",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "vehicles",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "vehicles",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "passengers",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "passengers",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "requests",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "requests",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "trips",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "trips",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "legs",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "legs",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "assignments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "assignments",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "trip-events",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "trip-events",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "vehicles",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "vehicles",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "passengers",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "passengers",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "requests",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "requests",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "trips",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "trips",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "legs",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "legs",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "assignments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "assignments",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "trip-events",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "trip-events",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-144-community-transport-bookings",
+    "name": "FL-144 · Community Transport Passenger Bookings (SoftN + Reports)",
+    "description": "Community transport coordinator and volunteer driver workspace managing accessible vehicles and seating layouts, passenger trip requests with mandatory companion seat accounting, outbound and return leg scheduling with stranded-return alerts, minimal daily driver manifests, and formula-safe CSV exports. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-144",
+      "FL-144",
+      "accessible transport",
+      "volunteer drivers",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "vehicles",
+      "title": "Vehicles",
+      "icon": "Bus",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"vehicles\" in FL-144 · Community Transport Passenger Bookings.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Vehicles",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-144-community-transport-bookings-app",
+          "table": "vehicles",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "vehicle_code": "vehicle_code",
+            "name": "name",
+            "registration_no": "registration_no",
+            "layout_type": "layout_type",
+            "standard_seats": "standard_seats",
+            "wheelchair_bays": "wheelchair_bays",
+            "folding_aid_spaces": "folding_aid_spaces",
+            "seating_layout_notes": "seating_layout_notes",
+            "cost_per_km_cents": "cost_per_km_cents",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-144 · Community Transport Passenger Bookings application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Vehicles",
+          "description": "Read-only reporting view bound to SQLite table \"vehicles\" in FL-144 · Community Transport Passenger Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "vehicle_code",
+          "type": "short_text",
+          "label": "Vehicle Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "registration_no",
+          "type": "short_text",
+          "label": "Registration No",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "layout_type",
+          "type": "short_text",
+          "label": "Layout Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "standard_seats",
+          "type": "number",
+          "label": "Standard Seats",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "wheelchair_bays",
+          "type": "number",
+          "label": "Wheelchair Bays",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "folding_aid_spaces",
+          "type": "number",
+          "label": "Folding Aid Spaces",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "seating_layout_notes",
+          "type": "long_text",
+          "label": "Seating Layout Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cost_per_km_cents",
+          "type": "number",
+          "label": "Cost Per Km (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Vehicles",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:vehicles",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Vehicles by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:vehicles",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Vehicles",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:vehicles",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "passengers",
+      "title": "Passengers",
+      "icon": "Bus",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"passengers\" in FL-144 · Community Transport Passenger Bookings.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Passengers",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-144-community-transport-bookings-app",
+          "table": "passengers",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "passenger_code": "passenger_code",
+            "full_name": "full_name",
+            "contact_phone": "contact_phone",
+            "suburb": "suburb",
+            "mobility_profile": "mobility_profile",
+            "default_companion_count": "default_companion_count",
+            "emergency_contact": "emergency_contact",
+            "owner_user_id": "owner_user_id",
+            "private_support_notes": "private_support_notes",
+            "internal_notes": "internal_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-144 · Community Transport Passenger Bookings application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Passengers",
+          "description": "Read-only reporting view bound to SQLite table \"passengers\" in FL-144 · Community Transport Passenger Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "passenger_code",
+          "type": "short_text",
+          "label": "Passenger Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "full_name",
+          "type": "short_text",
+          "label": "Full Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "contact_phone",
+          "type": "phone",
+          "label": "Contact Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "suburb",
+          "type": "short_text",
+          "label": "Suburb",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "mobility_profile",
+          "type": "short_text",
+          "label": "Mobility Profile",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "default_companion_count",
+          "type": "number",
+          "label": "Default Companion Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "emergency_contact",
+          "type": "short_text",
+          "label": "Emergency Contact",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "private_support_notes",
+          "type": "long_text",
+          "label": "Private Support Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Passengers",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:passengers",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Passengers by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:passengers",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Passengers",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:passengers",
+                "titleField": "full_name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "requests",
+      "title": "Requests",
+      "icon": "Bus",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"requests\" in FL-144 · Community Transport Passenger Bookings.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Requests",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-144-community-transport-bookings-app",
+          "table": "requests",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "request_code": "request_code",
+            "passenger_id": "passenger_id",
+            "service_date": "service_date",
+            "pickup_window_start": "pickup_window_start",
+            "pickup_window_end": "pickup_window_end",
+            "pickup_suburb": "pickup_suburb",
+            "dropoff_suburb": "dropoff_suburb",
+            "purpose": "purpose",
+            "companion_count": "companion_count",
+            "companion_label": "companion_label",
+            "seats_required": "seats_required",
+            "wheelchair_bays_required": "wheelchair_bays_required",
+            "requires_return": "requires_return",
+            "return_window_start": "return_window_start",
+            "return_window_end": "return_window_end",
+            "estimated_fare_cents": "estimated_fare_cents",
+            "notes": "notes",
+            "owner_user_id": "owner_user_id",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "cancel_reason": "cancel_reason"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-144 · Community Transport Passenger Bookings application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Requests",
+          "description": "Read-only reporting view bound to SQLite table \"requests\" in FL-144 · Community Transport Passenger Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "request_code",
+          "type": "short_text",
+          "label": "Request Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "passenger_id",
+          "type": "linked_record",
+          "label": "Passenger",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:passengers",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "service_date",
+          "type": "date",
+          "label": "Service Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "pickup_window_start",
+          "type": "short_text",
+          "label": "Pickup Window Start",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "pickup_window_end",
+          "type": "short_text",
+          "label": "Pickup Window End",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "pickup_suburb",
+          "type": "short_text",
+          "label": "Pickup Suburb",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "dropoff_suburb",
+          "type": "short_text",
+          "label": "Dropoff Suburb",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "purpose",
+          "type": "short_text",
+          "label": "Purpose",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "companion_count",
+          "type": "number",
+          "label": "Companion Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "companion_label",
+          "type": "short_text",
+          "label": "Companion Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "seats_required",
+          "type": "number",
+          "label": "Seats Required",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "wheelchair_bays_required",
+          "type": "number",
+          "label": "Wheelchair Bays Required",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "requires_return",
+          "type": "number",
+          "label": "Requires Return",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "return_window_start",
+          "type": "short_text",
+          "label": "Return Window Start",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "return_window_end",
+          "type": "short_text",
+          "label": "Return Window End",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "estimated_fare_cents",
+          "type": "number",
+          "label": "Estimated Fare (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancel_reason",
+          "type": "long_text",
+          "label": "Cancel Reason",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Requests",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:requests",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Requests by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:requests",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Requests",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:requests",
+                "titleField": "request_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "trips",
+      "title": "Trips",
+      "icon": "Bus",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"trips\" in FL-144 · Community Transport Passenger Bookings.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Trips",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-144-community-transport-bookings-app",
+          "table": "trips",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "trip_code": "trip_code",
+            "trip_date": "trip_date",
+            "shift_window": "shift_window",
+            "route_title": "route_title",
+            "vehicle_id": "vehicle_id",
+            "driver_name": "driver_name",
+            "status": "status",
+            "cancel_reason": "cancel_reason",
+            "internal_notes": "internal_notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-144 · Community Transport Passenger Bookings application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Trips",
+          "description": "Read-only reporting view bound to SQLite table \"trips\" in FL-144 · Community Transport Passenger Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "trip_code",
+          "type": "short_text",
+          "label": "Trip Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "trip_date",
+          "type": "date",
+          "label": "Trip Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "shift_window",
+          "type": "short_text",
+          "label": "Shift Window",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "route_title",
+          "type": "short_text",
+          "label": "Route Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "vehicle_id",
+          "type": "linked_record",
+          "label": "Vehicle",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:vehicles",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "driver_name",
+          "type": "short_text",
+          "label": "Driver Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancel_reason",
+          "type": "long_text",
+          "label": "Cancel Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Trips",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:trips",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Trips by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:trips",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Trips",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:trips",
+                "titleField": "trip_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "legs",
+      "title": "Legs",
+      "icon": "Bus",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"legs\" in FL-144 · Community Transport Passenger Bookings.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Legs",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-144-community-transport-bookings-app",
+          "table": "legs",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "leg_code": "leg_code",
+            "request_id": "request_id",
+            "passenger_id": "passenger_id",
+            "trip_id": "trip_id",
+            "leg_direction": "leg_direction",
+            "paired_leg_id": "paired_leg_id",
+            "pickup_time": "pickup_time",
+            "pickup_suburb": "pickup_suburb",
+            "dropoff_suburb": "dropoff_suburb",
+            "companion_count": "companion_count",
+            "seats_required": "seats_required",
+            "wheelchair_bays_required": "wheelchair_bays_required",
+            "fare_cents": "fare_cents",
+            "boarded_at": "boarded_at",
+            "dropped_off_at": "dropped_off_at",
+            "status": "status",
+            "cancel_reason": "cancel_reason",
+            "owner_user_id": "owner_user_id",
+            "internal_notes": "internal_notes",
+            "payment_status": "payment_status",
+            "paid_cents": "paid_cents",
+            "paid_date": "paid_date",
+            "payment_reference": "payment_reference"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-144 · Community Transport Passenger Bookings application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Legs",
+          "description": "Read-only reporting view bound to SQLite table \"legs\" in FL-144 · Community Transport Passenger Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "leg_code",
+          "type": "short_text",
+          "label": "Leg Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "request_id",
+          "type": "linked_record",
+          "label": "Request",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:requests",
+            "displayFieldIds": [
+              "request_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "passenger_id",
+          "type": "linked_record",
+          "label": "Passenger",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:passengers",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "trip_id",
+          "type": "linked_record",
+          "label": "Trip",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:trips",
+            "displayFieldIds": [
+              "trip_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "leg_direction",
+          "type": "short_text",
+          "label": "Leg Direction",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paired_leg_id",
+          "type": "short_text",
+          "label": "Paired Leg",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pickup_time",
+          "type": "time",
+          "label": "Pickup Time",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "pickup_suburb",
+          "type": "short_text",
+          "label": "Pickup Suburb",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "dropoff_suburb",
+          "type": "short_text",
+          "label": "Dropoff Suburb",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "companion_count",
+          "type": "number",
+          "label": "Companion Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "seats_required",
+          "type": "number",
+          "label": "Seats Required",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "wheelchair_bays_required",
+          "type": "number",
+          "label": "Wheelchair Bays Required",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fare_cents",
+          "type": "number",
+          "label": "Fare (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "boarded_at",
+          "type": "short_text",
+          "label": "Boarded At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "dropped_off_at",
+          "type": "short_text",
+          "label": "Dropped Off At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancel_reason",
+          "type": "long_text",
+          "label": "Cancel Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_status",
+          "type": "short_text",
+          "label": "Payment Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_cents",
+          "type": "number",
+          "label": "Paid (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_date",
+          "type": "date",
+          "label": "Paid Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_reference",
+          "type": "short_text",
+          "label": "Payment Reference",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Legs",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:legs",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Legs by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:legs",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Legs",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:legs",
+                "titleField": "leg_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "assignments",
+      "title": "Assignments",
+      "icon": "Bus",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"assignments\" in FL-144 · Community Transport Passenger Bookings.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Assignments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-144-community-transport-bookings-app",
+          "table": "assignments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "assignment_code": "assignment_code",
+            "trip_id": "trip_id",
+            "vehicle_id": "vehicle_id",
+            "driver_name": "driver_name",
+            "driver_role": "driver_role",
+            "manifest_acknowledged": "manifest_acknowledged",
+            "acknowledged_at": "acknowledged_at",
+            "status": "status",
+            "void_reason": "void_reason",
+            "voided_at": "voided_at"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-144 · Community Transport Passenger Bookings application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Assignments",
+          "description": "Read-only reporting view bound to SQLite table \"assignments\" in FL-144 · Community Transport Passenger Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "assignment_code",
+          "type": "short_text",
+          "label": "Assignment Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "trip_id",
+          "type": "linked_record",
+          "label": "Trip",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:trips",
+            "displayFieldIds": [
+              "trip_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "vehicle_id",
+          "type": "linked_record",
+          "label": "Vehicle",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:vehicles",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "driver_name",
+          "type": "short_text",
+          "label": "Driver Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "driver_role",
+          "type": "short_text",
+          "label": "Driver Role",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "manifest_acknowledged",
+          "type": "number",
+          "label": "Manifest Acknowledged",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "acknowledged_at",
+          "type": "short_text",
+          "label": "Acknowledged At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_at",
+          "type": "short_text",
+          "label": "Voided At",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Assignments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:assignments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Assignments by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:assignments",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Assignments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:assignments",
+                "titleField": "assignment_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "trip-events",
+      "title": "Trip Events",
+      "icon": "Bus",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"trip_events\" in FL-144 · Community Transport Passenger Bookings.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Trip Events",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-144-community-transport-bookings-app",
+          "table": "trip_events",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "trip_id": "trip_id",
+            "event_type": "event_type",
+            "actor_role": "actor_role",
+            "summary": "summary",
+            "details_json": "details_json"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-144 · Community Transport Passenger Bookings application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Trip Events",
+          "description": "Read-only reporting view bound to SQLite table \"trip_events\" in FL-144 · Community Transport Passenger Bookings. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "trip_id",
+          "type": "linked_record",
+          "label": "Trip",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:trips",
+            "displayFieldIds": [
+              "trip_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "event_type",
+          "type": "short_text",
+          "label": "Event Type",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "actor_role",
+          "type": "short_text",
+          "label": "Actor Role",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "summary",
+          "type": "long_text",
+          "label": "Summary",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "details_json",
+          "type": "long_text",
+          "label": "Details Json",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Trip Events",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:trip-events",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Trip Events",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:trip-events",
+                "titleField": "event_type",
+                "limit": 10,
+                "subtitleField": "actor_role"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-144-community-transport-bookings-app",
+      "name": "FL-144 · Community Transport Passenger Bookings",
+      "description": "Community transport coordinator and volunteer driver workspace managing accessible vehicles and seating layouts, passenger trip requests with mandatory companion seat accounting, outbound and return leg scheduling with stranded-return alerts, minimal daily driver manifests, and formula-safe CSV exports.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-144-community-transport-bookings-forms",
+      "name": "FL-144 · Community Transport Passenger Bookings Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-144 · Community Transport Passenger Bookings's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-144-community-transport-bookings-app",
+        "linkedSoftnAppId": "@packApp:fl-144-community-transport-bookings-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "vehicles",
+          "displayName": "Vehicles",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "passengers",
+          "displayName": "Passengers",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "requests",
+          "displayName": "Requests",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "trips",
+          "displayName": "Trips",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "legs",
+          "displayName": "Legs",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "assignments",
+          "displayName": "Assignments",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "trip-events",
+          "displayName": "Trip Events",
+          "sortOrder": 6,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_vehicles",
+          "kind": "chart",
+          "name": "Total Vehicles",
+          "spec": {
+            "formId": "@pack:vehicles",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_vehicles",
+          "kind": "chart",
+          "name": "Vehicles by Status",
+          "spec": {
+            "formId": "@pack:vehicles",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_passengers",
+          "kind": "chart",
+          "name": "Total Passengers",
+          "spec": {
+            "formId": "@pack:passengers",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_passengers",
+          "kind": "chart",
+          "name": "Passengers by Status",
+          "spec": {
+            "formId": "@pack:passengers",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_requests",
+          "kind": "chart",
+          "name": "Total Requests",
+          "spec": {
+            "formId": "@pack:requests",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_trips",
+          "kind": "chart",
+          "name": "Total Trips",
+          "spec": {
+            "formId": "@pack:trips",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Vehicles",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:vehicles",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Vehicles by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:vehicles",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Passengers",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:passengers",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Passengers by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:passengers",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Requests",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:requests",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Trips",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:trips",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "vehicles",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "vehicles",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "passengers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "passengers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "requests",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "requests",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "trips",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "trips",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "legs",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "legs",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "assignments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "assignments",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "trip-events",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "trip-events",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "vehicles",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "vehicles",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "passengers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "passengers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "requests",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "requests",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "trips",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "trips",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "legs",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "legs",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "assignments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "assignments",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "trip-events",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "trip-events",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

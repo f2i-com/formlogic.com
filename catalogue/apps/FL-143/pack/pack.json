@@ -13,11 +13,11 @@
     "case tracking",
     "courier manifest"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-143-dental-lab-case-tracking.softn",
-  "softnArchiveSha256": "2fdc821f07718481339c4a3df5e94136ab6ed65f69da5d7d560ee29fe71c9ebd",
+  "softnArchiveSha256": "4641f0e9b990abac2f92bc76ceb670d95b6f7a0f4a4bd399c7262d34fab4d0ac",
   "softnPackAppId": "fl-143-dental-lab-case-tracking-app",
   "formsPackAppId": "fl-143-dental-lab-case-tracking-forms",
   "priceCents": 0,

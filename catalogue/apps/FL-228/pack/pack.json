@@ -14,11 +14,11 @@
     "room schedule",
     "partial delivery"
   ],
-  "version": "1.0.2",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-228-interior-furniture-procurement.softn",
-  "softnArchiveSha256": "92272553898695de5aaa49e3e278d00605f59a3bfd3d276f97494a5ecb6d8b89",
+  "softnArchiveSha256": "fa417e4ad38ab9657047581cd2be9dfcf90ace77271bacd999d25546a5eccfea",
   "softnPackAppId": "fl-228-interior-furniture-procurement-app",
   "formsPackAppId": "fl-228-interior-furniture-procurement-forms",
   "priceCents": 0,

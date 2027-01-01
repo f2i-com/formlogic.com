@@ -4,7 +4,7 @@
     "id": "fl-229-tender-response-coordination",
     "name": "FL-229 · Tender Response & Submission Coordination (SoftN + Reports)",
     "description": "Structured tender requirement matrices, SME response ownership, versioned supporting attachments with automatic re-review on replacement of approved files, reviewer flags for unanswered criteria and stale certificates, and ordered manual submission manifests. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-    "version": "1.0.1",
+    "version": "1.1.0",
     "author": "FormLogic",
     "tags": [
       "fl-229",

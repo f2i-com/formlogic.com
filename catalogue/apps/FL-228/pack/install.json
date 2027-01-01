@@ -4,7 +4,7 @@
     "id": "fl-228-interior-furniture-procurement",
     "name": "FL-228 · Interior Design Furniture & Finish Procurement (SoftN + Reports)",
     "description": "Interior design FF&E specification, room budget control, finish swatch option proposals, client budget approvals, supplier purchase orders, partial delivery receipt tracking with an automatic supplier follow-up list for remaining undelivered units, manual client FF&E invoicing, and formula-safe pure-PHP CSV exports. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-    "version": "1.0.2",
+    "version": "1.1.0",
     "author": "FormLogic",
     "tags": [
       "fl-228",
