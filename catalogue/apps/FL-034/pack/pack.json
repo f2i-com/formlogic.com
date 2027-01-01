@@ -11,11 +11,11 @@
     "white glove",
     "home delivery"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-034-furniture-delivery-assembly.softn",
-  "softnArchiveSha256": "75c6e8ec8597c43cd48eecf80fcfb95716f34f05ddd3deabedb88f4c13b0b5f8",
+  "softnArchiveSha256": "108065a66ea0528bb73ce2d8160c9af222b6e3a5b00cf9ffe6917ff9428f9164",
   "softnPackAppId": "fl-034-furniture-delivery-assembly-app",
   "formsPackAppId": "fl-034-furniture-delivery-assembly-forms",
   "priceCents": 0,

@@ -15,11 +15,11 @@
     "cut approvals",
     "delivery sign-off"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-203-video-editing-review.softn",
-  "softnArchiveSha256": "ce335c61da3774a45cc8464fec2293d7c75e021a9ab46697385ea4a80732552a",
+  "softnArchiveSha256": "da65abd4bc33b39edbe96ac3c11d60926b83b01498167ca79642d157d2ffebe2",
   "softnPackAppId": "fl-203-video-editing-review-app",
   "formsPackAppId": "fl-203-video-editing-review-forms",
   "priceCents": 0,

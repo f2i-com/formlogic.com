@@ -11,11 +11,11 @@
     "earthmoving claims",
     "production measurement"
   ],
-  "version": "1.0.2",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-119-contract-mining-claims.softn",
-  "softnArchiveSha256": "92df6e7fe5dee3827ed04e0a7c7e614d7ab441a13ba774dd7f0aab6a8aec90b6",
+  "softnArchiveSha256": "ca30bfb3bbd9a8ba345b657afc17bdcc0a2ac59fdb08447cbfcefc7c486aaa69",
   "softnPackAppId": "fl-119-contract-mining-claims-app",
   "formsPackAppId": "fl-119-contract-mining-claims-forms",
   "priceCents": 0,

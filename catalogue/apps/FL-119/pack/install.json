@@ -4,7 +4,7 @@
     "id": "fl-119-contract-mining-claims",
     "name": "FL-119 · Contract Mining Quantity Claims (SoftN + Reports)",
     "description": "Australian contract mining and earthmoving progress claim workspace reconciling end-of-period survey figures against submitted production dockets by pit, material class, and Schedule of Rates item, keeping disputed and excluded quantities strictly out of approved subtotals until resolved, tracing every disputed line to its original period and supporting entries, with printable claim schedules, manual payment ledgers, and CSV exports. Includes the standalone SoftN v2 application plus 9 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-    "version": "1.0.2",
+    "version": "1.1.0",
     "author": "FormLogic",
     "tags": [
       "fl-119",
