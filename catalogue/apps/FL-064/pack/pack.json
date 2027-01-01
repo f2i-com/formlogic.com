@@ -11,11 +11,11 @@
     "trip planner",
     "travel agency"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-064-travel-agent-itinerary.softn",
-  "softnArchiveSha256": "5884357be0466ae4e289a5a6c28500673b40f6dab350c339cb1501d2eb712b01",
+  "softnArchiveSha256": "70f692d6e60cd6e3186b1c80037721ba60f4f39f435b771b54e8bfbd05f675f2",
   "softnPackAppId": "fl-064-travel-agent-itinerary-app",
   "formsPackAppId": "fl-064-travel-agent-itinerary-forms",
   "priceCents": 0,

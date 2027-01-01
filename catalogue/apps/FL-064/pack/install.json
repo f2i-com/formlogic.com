@@ -1,1973 +1,1973 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-064-travel-agent-itinerary",
-        "name": "FL-064 · Travel Agent Itinerary & Quote Builder (SoftN + Reports)",
-        "description": "Day-by-day travel itinerary builder, two-option quote comparison with strict agency cost/margin redaction on traveller exports, option freezing, supplier confirmation checklist, and manual payment tracking. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-064",
-            "FL-064",
-            "trip planner",
-            "travel agency",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "suppliers",
-            "title": "Suppliers",
-            "icon": "Compass",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"suppliers\" in FL-064 · Travel Agent Itinerary & Quote Builder.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Suppliers",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-064-travel-agent-itinerary-app",
-                    "table": "suppliers",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "supplier_code": "supplier_code",
-                        "name": "name",
-                        "service_type": "service_type",
-                        "country_region": "country_region",
-                        "contact_email": "contact_email",
-                        "booking_portal_url": "booking_portal_url",
-                        "default_commission_bps": "default_commission_bps",
-                        "default_net_rate_cents": "default_net_rate_cents",
-                        "internal_supplier_notes": "internal_supplier_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-064 · Travel Agent Itinerary & Quote Builder application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Suppliers",
-                    "description": "Read-only reporting view bound to SQLite table \"suppliers\" in FL-064 · Travel Agent Itinerary & Quote Builder. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "supplier_code",
-                    "type": "short_text",
-                    "label": "Supplier Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "service_type",
-                    "type": "short_text",
-                    "label": "Service Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "country_region",
-                    "type": "short_text",
-                    "label": "Country Region",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_email",
-                    "type": "email",
-                    "label": "Contact Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "booking_portal_url",
-                    "type": "url",
-                    "label": "Booking Portal URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "default_commission_bps",
-                    "type": "number",
-                    "label": "Default Commission Bps",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "default_net_rate_cents",
-                    "type": "number",
-                    "label": "Default Net Rate (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_supplier_notes",
-                    "type": "long_text",
-                    "label": "Internal Supplier Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Suppliers",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:suppliers",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Suppliers by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:suppliers",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Suppliers",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:suppliers",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "trips",
-            "title": "Trips",
-            "icon": "Compass",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"trips\" in FL-064 · Travel Agent Itinerary & Quote Builder.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Trips",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-064-travel-agent-itinerary-app",
-                    "table": "trips",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "trip_code": "trip_code",
-                        "external_gds_ref": "external_gds_ref",
-                        "owner_user_id": "owner_user_id",
-                        "trip_title": "trip_title",
-                        "destination_region": "destination_region",
-                        "traveller_name": "traveller_name",
-                        "traveller_email": "traveller_email",
-                        "traveller_phone": "traveller_phone",
-                        "party_size": "party_size",
-                        "start_date": "start_date",
-                        "end_date": "end_date",
-                        "selected_version_id": "selected_version_id",
-                        "quote_currency": "quote_currency",
-                        "markup_bps_snapshot": "markup_bps_snapshot",
-                        "internal_agent_notes": "internal_agent_notes",
-                        "passport_notes": "passport_notes",
-                        "cover_photo_url": "cover_photo_url",
-                        "status": "status",
-                        "documents_released_at": "documents_released_at",
-                        "documents_released_by": "documents_released_by",
-                        "deposit_due_cents": "deposit_due_cents"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-064 · Travel Agent Itinerary & Quote Builder application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Trips",
-                    "description": "Read-only reporting view bound to SQLite table \"trips\" in FL-064 · Travel Agent Itinerary & Quote Builder. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "trip_code",
-                    "type": "short_text",
-                    "label": "Trip Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "external_gds_ref",
-                    "type": "short_text",
-                    "label": "External Gds Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "trip_title",
-                    "type": "short_text",
-                    "label": "Trip Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "destination_region",
-                    "type": "short_text",
-                    "label": "Destination Region",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "traveller_name",
-                    "type": "short_text",
-                    "label": "Traveller Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "traveller_email",
-                    "type": "email",
-                    "label": "Traveller Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "traveller_phone",
-                    "type": "phone",
-                    "label": "Traveller Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "party_size",
-                    "type": "number",
-                    "label": "Party Size",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "start_date",
-                    "type": "date",
-                    "label": "Start Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "end_date",
-                    "type": "date",
-                    "label": "End Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "selected_version_id",
-                    "type": "short_text",
-                    "label": "Selected Version",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "quote_currency",
-                    "type": "short_text",
-                    "label": "Quote Currency",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "markup_bps_snapshot",
-                    "type": "number",
-                    "label": "Markup Bps Snapshot",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_agent_notes",
-                    "type": "long_text",
-                    "label": "Internal Agent Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "passport_notes",
-                    "type": "long_text",
-                    "label": "Passport Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cover_photo_url",
-                    "type": "url",
-                    "label": "Cover Photo URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "documents_released_at",
-                    "type": "short_text",
-                    "label": "Documents Released At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "documents_released_by",
-                    "type": "short_text",
-                    "label": "Documents Released By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "deposit_due_cents",
-                    "type": "number",
-                    "label": "Deposit Due (Cents)",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Trips",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:trips",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Trips by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:trips",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Trips",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:trips",
-                                "titleField": "trip_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "versions",
-            "title": "Versions",
-            "icon": "Compass",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"versions\" in FL-064 · Travel Agent Itinerary & Quote Builder.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Versions",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-064-travel-agent-itinerary-app",
-                    "table": "versions",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "version_code": "version_code",
-                        "trip_id": "trip_id",
-                        "owner_user_id": "owner_user_id",
-                        "option_label": "option_label",
-                        "option_tier": "option_tier",
-                        "summary_notes": "summary_notes",
-                        "is_shared_with_traveller": "is_shared_with_traveller",
-                        "is_frozen": "is_frozen",
-                        "frozen_at": "frozen_at",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-064 · Travel Agent Itinerary & Quote Builder application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Versions",
-                    "description": "Read-only reporting view bound to SQLite table \"versions\" in FL-064 · Travel Agent Itinerary & Quote Builder. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "version_code",
-                    "type": "short_text",
-                    "label": "Version Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "trip_id",
-                    "type": "linked_record",
-                    "label": "Trip",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:trips",
-                        "displayFieldIds": [
-                            "trip_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "option_label",
-                    "type": "short_text",
-                    "label": "Option Label",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "option_tier",
-                    "type": "short_text",
-                    "label": "Option Tier",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "summary_notes",
-                    "type": "long_text",
-                    "label": "Summary Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_shared_with_traveller",
-                    "type": "number",
-                    "label": "Is Shared With Traveller",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_frozen",
-                    "type": "number",
-                    "label": "Is Frozen",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "frozen_at",
-                    "type": "short_text",
-                    "label": "Frozen At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Versions",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:versions",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Versions by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:versions",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Versions",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:versions",
-                                "titleField": "version_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "days",
-            "title": "Days",
-            "icon": "Compass",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"days\" in FL-064 · Travel Agent Itinerary & Quote Builder.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Days",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-064-travel-agent-itinerary-app",
-                    "table": "days",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "trip_id": "trip_id",
-                        "version_id": "version_id",
-                        "owner_user_id": "owner_user_id",
-                        "day_number": "day_number",
-                        "day_date": "day_date",
-                        "city_or_location": "city_or_location",
-                        "day_title": "day_title",
-                        "overview_notes": "overview_notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-064 · Travel Agent Itinerary & Quote Builder application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Days",
-                    "description": "Read-only reporting view bound to SQLite table \"days\" in FL-064 · Travel Agent Itinerary & Quote Builder. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "trip_id",
-                    "type": "linked_record",
-                    "label": "Trip",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:trips",
-                        "displayFieldIds": [
-                            "trip_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "version_id",
-                    "type": "linked_record",
-                    "label": "Version",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:versions",
-                        "displayFieldIds": [
-                            "version_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "day_number",
-                    "type": "number",
-                    "label": "Day Number",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "day_date",
-                    "type": "date",
-                    "label": "Day Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "city_or_location",
-                    "type": "short_text",
-                    "label": "City Or Location",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "day_title",
-                    "type": "short_text",
-                    "label": "Day Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "overview_notes",
-                    "type": "long_text",
-                    "label": "Overview Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Days",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:days",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Days",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:days",
-                                "titleField": "day_number",
-                                "limit": 10,
-                                "subtitleField": "day_date"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "services",
-            "title": "Services",
-            "icon": "Compass",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"services\" in FL-064 · Travel Agent Itinerary & Quote Builder.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Services",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-064-travel-agent-itinerary-app",
-                    "table": "services",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "service_code": "service_code",
-                        "trip_id": "trip_id",
-                        "version_id": "version_id",
-                        "day_id": "day_id",
-                        "supplier_id": "supplier_id",
-                        "owner_user_id": "owner_user_id",
-                        "service_type": "service_type",
-                        "title": "title",
-                        "start_time": "start_time",
-                        "duration_or_nights": "duration_or_nights",
-                        "quantity": "quantity",
-                        "supplier_ref": "supplier_ref",
-                        "traveller_notes": "traveller_notes",
-                        "sell_price_cents": "sell_price_cents",
-                        "net_cost_cents": "net_cost_cents",
-                        "commission_cents": "commission_cents",
-                        "internal_agent_notes": "internal_agent_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-064 · Travel Agent Itinerary & Quote Builder application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Services",
-                    "description": "Read-only reporting view bound to SQLite table \"services\" in FL-064 · Travel Agent Itinerary & Quote Builder. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "service_code",
-                    "type": "short_text",
-                    "label": "Service Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "trip_id",
-                    "type": "linked_record",
-                    "label": "Trip",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:trips",
-                        "displayFieldIds": [
-                            "trip_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "version_id",
-                    "type": "linked_record",
-                    "label": "Version",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:versions",
-                        "displayFieldIds": [
-                            "version_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "day_id",
-                    "type": "linked_record",
-                    "label": "Day",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:days",
-                        "displayFieldIds": [
-                            "day_number",
-                            "day_date"
-                        ]
-                    }
-                },
-                {
-                    "id": "supplier_id",
-                    "type": "linked_record",
-                    "label": "Supplier",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:suppliers",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "service_type",
-                    "type": "short_text",
-                    "label": "Service Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "start_time",
-                    "type": "time",
-                    "label": "Start Time",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "duration_or_nights",
-                    "type": "short_text",
-                    "label": "Duration Or Nights",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "quantity",
-                    "type": "number",
-                    "label": "Quantity",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "supplier_ref",
-                    "type": "short_text",
-                    "label": "Supplier Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "traveller_notes",
-                    "type": "long_text",
-                    "label": "Traveller Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "sell_price_cents",
-                    "type": "number",
-                    "label": "Sell Price (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "net_cost_cents",
-                    "type": "number",
-                    "label": "Net Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "commission_cents",
-                    "type": "number",
-                    "label": "Commission (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_agent_notes",
-                    "type": "long_text",
-                    "label": "Internal Agent Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Services",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:services",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Services by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:services",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Services",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:services",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "confirmations",
-            "title": "Confirmations",
-            "icon": "Compass",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"confirmations\" in FL-064 · Travel Agent Itinerary & Quote Builder.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Confirmations",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-064-travel-agent-itinerary-app",
-                    "table": "confirmations",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "trip_id": "trip_id",
-                        "version_id": "version_id",
-                        "service_id": "service_id",
-                        "owner_user_id": "owner_user_id",
-                        "supplier_booking_ref": "supplier_booking_ref",
-                        "confirmation_status": "confirmation_status",
-                        "confirmed_at": "confirmed_at",
-                        "voucher_url": "voucher_url",
-                        "internal_confirmation_notes": "internal_confirmation_notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-064 · Travel Agent Itinerary & Quote Builder application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Confirmations",
-                    "description": "Read-only reporting view bound to SQLite table \"confirmations\" in FL-064 · Travel Agent Itinerary & Quote Builder. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "trip_id",
-                    "type": "linked_record",
-                    "label": "Trip",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:trips",
-                        "displayFieldIds": [
-                            "trip_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "version_id",
-                    "type": "linked_record",
-                    "label": "Version",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:versions",
-                        "displayFieldIds": [
-                            "version_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "service_id",
-                    "type": "linked_record",
-                    "label": "Service",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:services",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "supplier_booking_ref",
-                    "type": "short_text",
-                    "label": "Supplier Booking Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "confirmation_status",
-                    "type": "short_text",
-                    "label": "Confirmation Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "confirmed_at",
-                    "type": "short_text",
-                    "label": "Confirmed At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voucher_url",
-                    "type": "url",
-                    "label": "Voucher URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_confirmation_notes",
-                    "type": "long_text",
-                    "label": "Internal Confirmation Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Confirmations",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:confirmations",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Confirmations",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:confirmations",
-                                "titleField": "supplier_booking_ref",
-                                "limit": 10,
-                                "subtitleField": "confirmation_status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "payments",
-            "title": "Payments",
-            "icon": "Compass",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-064 · Travel Agent Itinerary & Quote Builder.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Payments",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-064-travel-agent-itinerary-app",
-                    "table": "payments",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "payment_code": "payment_code",
-                        "trip_id": "trip_id",
-                        "owner_user_id": "owner_user_id",
-                        "payment_date": "payment_date",
-                        "amount_cents": "amount_cents",
-                        "method": "method",
-                        "reference": "reference",
-                        "notes": "notes",
-                        "status": "status",
-                        "void_reason": "void_reason",
-                        "voided_at": "voided_at"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-064 · Travel Agent Itinerary & Quote Builder application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Payments",
-                    "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-064 · Travel Agent Itinerary & Quote Builder. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_code",
-                    "type": "short_text",
-                    "label": "Payment Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "trip_id",
-                    "type": "linked_record",
-                    "label": "Trip",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:trips",
-                        "displayFieldIds": [
-                            "trip_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_date",
-                    "type": "date",
-                    "label": "Payment Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "method",
-                    "type": "short_text",
-                    "label": "Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reference",
-                    "type": "short_text",
-                    "label": "Reference",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided_at",
-                    "type": "short_text",
-                    "label": "Voided At",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Payments by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payments",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:payments",
-                                "titleField": "reference",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-064-travel-agent-itinerary-app",
-            "name": "FL-064 · Travel Agent Itinerary & Quote Builder",
-            "description": "Day-by-day travel itinerary builder, two-option quote comparison with strict agency cost/margin redaction on traveller exports, option freezing, supplier confirmation checklist, and manual payment tracking.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-064-travel-agent-itinerary-forms",
-            "name": "FL-064 · Travel Agent Itinerary & Quote Builder Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-064 · Travel Agent Itinerary & Quote Builder's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-064-travel-agent-itinerary-app",
-                "linkedSoftnAppId": "@packApp:fl-064-travel-agent-itinerary-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "suppliers",
-                    "displayName": "Suppliers",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "trips",
-                    "displayName": "Trips",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "versions",
-                    "displayName": "Versions",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "days",
-                    "displayName": "Days",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "services",
-                    "displayName": "Services",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "confirmations",
-                    "displayName": "Confirmations",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "payments",
-                    "displayName": "Payments",
-                    "sortOrder": 6,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_suppliers",
-                    "kind": "chart",
-                    "name": "Total Suppliers",
-                    "spec": {
-                        "formId": "@pack:suppliers",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_suppliers",
-                    "kind": "chart",
-                    "name": "Suppliers by Status",
-                    "spec": {
-                        "formId": "@pack:suppliers",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_trips",
-                    "kind": "chart",
-                    "name": "Total Trips",
-                    "spec": {
-                        "formId": "@pack:trips",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_trips",
-                    "kind": "chart",
-                    "name": "Trips by Status",
-                    "spec": {
-                        "formId": "@pack:trips",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_versions",
-                    "kind": "chart",
-                    "name": "Total Versions",
-                    "spec": {
-                        "formId": "@pack:versions",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_days",
-                    "kind": "chart",
-                    "name": "Total Days",
-                    "spec": {
-                        "formId": "@pack:days",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Suppliers",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:suppliers",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Suppliers by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:suppliers",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Trips",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:trips",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Trips by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:trips",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Versions",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:versions",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Days",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:days",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "suppliers",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "suppliers",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "trips",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "trips",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "versions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "versions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "days",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "days",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "services",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "services",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "confirmations",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "confirmations",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "suppliers",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "suppliers",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "trips",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "trips",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "versions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "versions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "days",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "days",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "services",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "services",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "confirmations",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "confirmations",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-064-travel-agent-itinerary",
+    "name": "FL-064 · Travel Agent Itinerary & Quote Builder (SoftN + Reports)",
+    "description": "Day-by-day travel itinerary builder, two-option quote comparison with strict agency cost/margin redaction on traveller exports, option freezing, supplier confirmation checklist, and manual payment tracking. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-064",
+      "FL-064",
+      "trip planner",
+      "travel agency",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "suppliers",
+      "title": "Suppliers",
+      "icon": "Compass",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"suppliers\" in FL-064 · Travel Agent Itinerary & Quote Builder.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Suppliers",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-064-travel-agent-itinerary-app",
+          "table": "suppliers",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "supplier_code": "supplier_code",
+            "name": "name",
+            "service_type": "service_type",
+            "country_region": "country_region",
+            "contact_email": "contact_email",
+            "booking_portal_url": "booking_portal_url",
+            "default_commission_bps": "default_commission_bps",
+            "default_net_rate_cents": "default_net_rate_cents",
+            "internal_supplier_notes": "internal_supplier_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-064 · Travel Agent Itinerary & Quote Builder application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Suppliers",
+          "description": "Read-only reporting view bound to SQLite table \"suppliers\" in FL-064 · Travel Agent Itinerary & Quote Builder. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "supplier_code",
+          "type": "short_text",
+          "label": "Supplier Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "service_type",
+          "type": "short_text",
+          "label": "Service Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "country_region",
+          "type": "short_text",
+          "label": "Country Region",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_email",
+          "type": "email",
+          "label": "Contact Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "booking_portal_url",
+          "type": "url",
+          "label": "Booking Portal URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "default_commission_bps",
+          "type": "number",
+          "label": "Default Commission Bps",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "default_net_rate_cents",
+          "type": "number",
+          "label": "Default Net Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_supplier_notes",
+          "type": "long_text",
+          "label": "Internal Supplier Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Suppliers",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:suppliers",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Suppliers by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:suppliers",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Suppliers",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:suppliers",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "trips",
+      "title": "Trips",
+      "icon": "Compass",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"trips\" in FL-064 · Travel Agent Itinerary & Quote Builder.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Trips",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-064-travel-agent-itinerary-app",
+          "table": "trips",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "trip_code": "trip_code",
+            "external_gds_ref": "external_gds_ref",
+            "owner_user_id": "owner_user_id",
+            "trip_title": "trip_title",
+            "destination_region": "destination_region",
+            "traveller_name": "traveller_name",
+            "traveller_email": "traveller_email",
+            "traveller_phone": "traveller_phone",
+            "party_size": "party_size",
+            "start_date": "start_date",
+            "end_date": "end_date",
+            "selected_version_id": "selected_version_id",
+            "quote_currency": "quote_currency",
+            "markup_bps_snapshot": "markup_bps_snapshot",
+            "internal_agent_notes": "internal_agent_notes",
+            "passport_notes": "passport_notes",
+            "cover_photo_url": "cover_photo_url",
+            "status": "status",
+            "documents_released_at": "documents_released_at",
+            "documents_released_by": "documents_released_by",
+            "deposit_due_cents": "deposit_due_cents"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-064 · Travel Agent Itinerary & Quote Builder application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Trips",
+          "description": "Read-only reporting view bound to SQLite table \"trips\" in FL-064 · Travel Agent Itinerary & Quote Builder. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "trip_code",
+          "type": "short_text",
+          "label": "Trip Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "external_gds_ref",
+          "type": "short_text",
+          "label": "External Gds Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "trip_title",
+          "type": "short_text",
+          "label": "Trip Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "destination_region",
+          "type": "short_text",
+          "label": "Destination Region",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "traveller_name",
+          "type": "short_text",
+          "label": "Traveller Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "traveller_email",
+          "type": "email",
+          "label": "Traveller Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "traveller_phone",
+          "type": "phone",
+          "label": "Traveller Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "party_size",
+          "type": "number",
+          "label": "Party Size",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "start_date",
+          "type": "date",
+          "label": "Start Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_date",
+          "type": "date",
+          "label": "End Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "selected_version_id",
+          "type": "short_text",
+          "label": "Selected Version",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "quote_currency",
+          "type": "short_text",
+          "label": "Quote Currency",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "markup_bps_snapshot",
+          "type": "number",
+          "label": "Markup Bps Snapshot",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_agent_notes",
+          "type": "long_text",
+          "label": "Internal Agent Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "passport_notes",
+          "type": "long_text",
+          "label": "Passport Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cover_photo_url",
+          "type": "url",
+          "label": "Cover Photo URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "documents_released_at",
+          "type": "short_text",
+          "label": "Documents Released At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "documents_released_by",
+          "type": "short_text",
+          "label": "Documents Released By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "deposit_due_cents",
+          "type": "number",
+          "label": "Deposit Due (Cents)",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Trips",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:trips",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Trips by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:trips",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Trips",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:trips",
+                "titleField": "trip_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "versions",
+      "title": "Versions",
+      "icon": "Compass",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"versions\" in FL-064 · Travel Agent Itinerary & Quote Builder.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Versions",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-064-travel-agent-itinerary-app",
+          "table": "versions",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "version_code": "version_code",
+            "trip_id": "trip_id",
+            "owner_user_id": "owner_user_id",
+            "option_label": "option_label",
+            "option_tier": "option_tier",
+            "summary_notes": "summary_notes",
+            "is_shared_with_traveller": "is_shared_with_traveller",
+            "is_frozen": "is_frozen",
+            "frozen_at": "frozen_at",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-064 · Travel Agent Itinerary & Quote Builder application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Versions",
+          "description": "Read-only reporting view bound to SQLite table \"versions\" in FL-064 · Travel Agent Itinerary & Quote Builder. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "version_code",
+          "type": "short_text",
+          "label": "Version Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "trip_id",
+          "type": "linked_record",
+          "label": "Trip",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:trips",
+            "displayFieldIds": [
+              "trip_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "option_label",
+          "type": "short_text",
+          "label": "Option Label",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "option_tier",
+          "type": "short_text",
+          "label": "Option Tier",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "summary_notes",
+          "type": "long_text",
+          "label": "Summary Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_shared_with_traveller",
+          "type": "number",
+          "label": "Is Shared With Traveller",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_frozen",
+          "type": "number",
+          "label": "Is Frozen",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "frozen_at",
+          "type": "short_text",
+          "label": "Frozen At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Versions",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:versions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Versions by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:versions",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Versions",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:versions",
+                "titleField": "version_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "days",
+      "title": "Days",
+      "icon": "Compass",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"days\" in FL-064 · Travel Agent Itinerary & Quote Builder.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Days",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-064-travel-agent-itinerary-app",
+          "table": "days",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "trip_id": "trip_id",
+            "version_id": "version_id",
+            "owner_user_id": "owner_user_id",
+            "day_number": "day_number",
+            "day_date": "day_date",
+            "city_or_location": "city_or_location",
+            "day_title": "day_title",
+            "overview_notes": "overview_notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-064 · Travel Agent Itinerary & Quote Builder application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Days",
+          "description": "Read-only reporting view bound to SQLite table \"days\" in FL-064 · Travel Agent Itinerary & Quote Builder. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "trip_id",
+          "type": "linked_record",
+          "label": "Trip",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:trips",
+            "displayFieldIds": [
+              "trip_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "version_id",
+          "type": "linked_record",
+          "label": "Version",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:versions",
+            "displayFieldIds": [
+              "version_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "day_number",
+          "type": "number",
+          "label": "Day Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "day_date",
+          "type": "date",
+          "label": "Day Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "city_or_location",
+          "type": "short_text",
+          "label": "City Or Location",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "day_title",
+          "type": "short_text",
+          "label": "Day Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "overview_notes",
+          "type": "long_text",
+          "label": "Overview Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Days",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:days",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Days",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:days",
+                "titleField": "day_number",
+                "limit": 10,
+                "subtitleField": "day_date"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "services",
+      "title": "Services",
+      "icon": "Compass",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"services\" in FL-064 · Travel Agent Itinerary & Quote Builder.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Services",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-064-travel-agent-itinerary-app",
+          "table": "services",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "service_code": "service_code",
+            "trip_id": "trip_id",
+            "version_id": "version_id",
+            "day_id": "day_id",
+            "supplier_id": "supplier_id",
+            "owner_user_id": "owner_user_id",
+            "service_type": "service_type",
+            "title": "title",
+            "start_time": "start_time",
+            "duration_or_nights": "duration_or_nights",
+            "quantity": "quantity",
+            "supplier_ref": "supplier_ref",
+            "traveller_notes": "traveller_notes",
+            "sell_price_cents": "sell_price_cents",
+            "net_cost_cents": "net_cost_cents",
+            "commission_cents": "commission_cents",
+            "internal_agent_notes": "internal_agent_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-064 · Travel Agent Itinerary & Quote Builder application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Services",
+          "description": "Read-only reporting view bound to SQLite table \"services\" in FL-064 · Travel Agent Itinerary & Quote Builder. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "service_code",
+          "type": "short_text",
+          "label": "Service Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "trip_id",
+          "type": "linked_record",
+          "label": "Trip",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:trips",
+            "displayFieldIds": [
+              "trip_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "version_id",
+          "type": "linked_record",
+          "label": "Version",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:versions",
+            "displayFieldIds": [
+              "version_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "day_id",
+          "type": "linked_record",
+          "label": "Day",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:days",
+            "displayFieldIds": [
+              "day_number",
+              "day_date"
+            ]
+          }
+        },
+        {
+          "id": "supplier_id",
+          "type": "linked_record",
+          "label": "Supplier",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:suppliers",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "service_type",
+          "type": "short_text",
+          "label": "Service Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "start_time",
+          "type": "time",
+          "label": "Start Time",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "duration_or_nights",
+          "type": "short_text",
+          "label": "Duration Or Nights",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "quantity",
+          "type": "number",
+          "label": "Quantity",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "supplier_ref",
+          "type": "short_text",
+          "label": "Supplier Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "traveller_notes",
+          "type": "long_text",
+          "label": "Traveller Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "sell_price_cents",
+          "type": "number",
+          "label": "Sell Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "net_cost_cents",
+          "type": "number",
+          "label": "Net Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "commission_cents",
+          "type": "number",
+          "label": "Commission (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_agent_notes",
+          "type": "long_text",
+          "label": "Internal Agent Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Services",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:services",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Services by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:services",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Services",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:services",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "confirmations",
+      "title": "Confirmations",
+      "icon": "Compass",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"confirmations\" in FL-064 · Travel Agent Itinerary & Quote Builder.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Confirmations",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-064-travel-agent-itinerary-app",
+          "table": "confirmations",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "trip_id": "trip_id",
+            "version_id": "version_id",
+            "service_id": "service_id",
+            "owner_user_id": "owner_user_id",
+            "supplier_booking_ref": "supplier_booking_ref",
+            "confirmation_status": "confirmation_status",
+            "confirmed_at": "confirmed_at",
+            "voucher_url": "voucher_url",
+            "internal_confirmation_notes": "internal_confirmation_notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-064 · Travel Agent Itinerary & Quote Builder application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Confirmations",
+          "description": "Read-only reporting view bound to SQLite table \"confirmations\" in FL-064 · Travel Agent Itinerary & Quote Builder. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "trip_id",
+          "type": "linked_record",
+          "label": "Trip",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:trips",
+            "displayFieldIds": [
+              "trip_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "version_id",
+          "type": "linked_record",
+          "label": "Version",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:versions",
+            "displayFieldIds": [
+              "version_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "service_id",
+          "type": "linked_record",
+          "label": "Service",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:services",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "supplier_booking_ref",
+          "type": "short_text",
+          "label": "Supplier Booking Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "confirmation_status",
+          "type": "short_text",
+          "label": "Confirmation Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "confirmed_at",
+          "type": "short_text",
+          "label": "Confirmed At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voucher_url",
+          "type": "url",
+          "label": "Voucher URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_confirmation_notes",
+          "type": "long_text",
+          "label": "Internal Confirmation Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Confirmations",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:confirmations",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Confirmations",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:confirmations",
+                "titleField": "supplier_booking_ref",
+                "limit": 10,
+                "subtitleField": "confirmation_status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "payments",
+      "title": "Payments",
+      "icon": "Compass",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-064 · Travel Agent Itinerary & Quote Builder.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Payments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-064-travel-agent-itinerary-app",
+          "table": "payments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "payment_code": "payment_code",
+            "trip_id": "trip_id",
+            "owner_user_id": "owner_user_id",
+            "payment_date": "payment_date",
+            "amount_cents": "amount_cents",
+            "method": "method",
+            "reference": "reference",
+            "notes": "notes",
+            "status": "status",
+            "void_reason": "void_reason",
+            "voided_at": "voided_at"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-064 · Travel Agent Itinerary & Quote Builder application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Payments",
+          "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-064 · Travel Agent Itinerary & Quote Builder. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_code",
+          "type": "short_text",
+          "label": "Payment Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "trip_id",
+          "type": "linked_record",
+          "label": "Trip",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:trips",
+            "displayFieldIds": [
+              "trip_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_date",
+          "type": "date",
+          "label": "Payment Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "method",
+          "type": "short_text",
+          "label": "Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reference",
+          "type": "short_text",
+          "label": "Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_at",
+          "type": "short_text",
+          "label": "Voided At",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Payments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Payments by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Payments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:payments",
+                "titleField": "reference",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-064-travel-agent-itinerary-app",
+      "name": "FL-064 · Travel Agent Itinerary & Quote Builder",
+      "description": "Day-by-day travel itinerary builder, two-option quote comparison with strict agency cost/margin redaction on traveller exports, option freezing, supplier confirmation checklist, and manual payment tracking.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-064-travel-agent-itinerary-forms",
+      "name": "FL-064 · Travel Agent Itinerary & Quote Builder Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-064 · Travel Agent Itinerary & Quote Builder's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-064-travel-agent-itinerary-app",
+        "linkedSoftnAppId": "@packApp:fl-064-travel-agent-itinerary-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "suppliers",
+          "displayName": "Suppliers",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "trips",
+          "displayName": "Trips",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "versions",
+          "displayName": "Versions",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "days",
+          "displayName": "Days",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "services",
+          "displayName": "Services",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "confirmations",
+          "displayName": "Confirmations",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "payments",
+          "displayName": "Payments",
+          "sortOrder": 6,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_suppliers",
+          "kind": "chart",
+          "name": "Total Suppliers",
+          "spec": {
+            "formId": "@pack:suppliers",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_suppliers",
+          "kind": "chart",
+          "name": "Suppliers by Status",
+          "spec": {
+            "formId": "@pack:suppliers",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_trips",
+          "kind": "chart",
+          "name": "Total Trips",
+          "spec": {
+            "formId": "@pack:trips",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_trips",
+          "kind": "chart",
+          "name": "Trips by Status",
+          "spec": {
+            "formId": "@pack:trips",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_versions",
+          "kind": "chart",
+          "name": "Total Versions",
+          "spec": {
+            "formId": "@pack:versions",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_days",
+          "kind": "chart",
+          "name": "Total Days",
+          "spec": {
+            "formId": "@pack:days",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Suppliers",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:suppliers",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Suppliers by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:suppliers",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Trips",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:trips",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Trips by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:trips",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Versions",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:versions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Days",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:days",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "suppliers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "suppliers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "trips",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "trips",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "versions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "versions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "days",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "days",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "services",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "services",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "confirmations",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "confirmations",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "suppliers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "suppliers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "trips",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "trips",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "versions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "versions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "days",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "days",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "services",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "services",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "confirmations",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "confirmations",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

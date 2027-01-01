@@ -13,11 +13,11 @@
     "community equipment",
     "installations"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-148-community-equipment-delivery.softn",
-  "softnArchiveSha256": "1b35016fc588272ea3ae905b4c80632b48ac1c61bc8b7f704a173b84c2b9a220",
+  "softnArchiveSha256": "eebdee81f19b91bdfe9ac0a97b5e9c7fd8a21e235b532f9aa50558f6652bdc92",
   "softnPackAppId": "fl-148-community-equipment-delivery-app",
   "formsPackAppId": "fl-148-community-equipment-delivery-forms",
   "priceCents": 0,

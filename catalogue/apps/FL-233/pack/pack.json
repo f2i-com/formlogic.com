@@ -12,11 +12,11 @@
     "employee kit allowance",
     "uniform entitlements"
   ],
-  "version": "1.0.2",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-233-employee-uniform-entitlements.softn",
-  "softnArchiveSha256": "4184351d69b095b7ed3ac9b0941095290b6927f8051d553c9ec7165f14c3822b",
+  "softnArchiveSha256": "96b1d7cdc843e01e892ef69fdb22d40b3be3d61717876c6ac3de6149171021fa",
   "softnPackAppId": "fl-233-employee-uniform-entitlements-app",
   "formsPackAppId": "fl-233-employee-uniform-entitlements-forms",
   "priceCents": 0,
