@@ -11,11 +11,11 @@
     "returnable packaging",
     "pallet control"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-037-pallet-crate-exchange.softn",
-  "softnArchiveSha256": "d927ef9c588999d1668717666e6e7a8a110aecc53e1658f1c9dc2127150ea88d",
+  "softnArchiveSha256": "8571e050468dd3ee5575a4ed40bb2ab060c13abf4ad08484cfee8f77906b59da",
   "softnPackAppId": "fl-037-pallet-crate-exchange-app",
   "formsPackAppId": "fl-037-pallet-crate-exchange-forms",
   "priceCents": 0,

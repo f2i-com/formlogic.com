@@ -13,11 +13,11 @@
     "scrap metal",
     "yard inventory"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-122-scrap-metal-purchasing.softn",
-  "softnArchiveSha256": "883b8e21f05c0d664f10bf696a6d557a782cf64b9ac55f0b545702972dfa926d",
+  "softnArchiveSha256": "804dec32f4292922ac7e23b901482e69de17e89d1d23bb0f9d1b0232e2e5f301",
   "softnPackAppId": "fl-122-scrap-metal-purchasing-app",
   "formsPackAppId": "fl-122-scrap-metal-purchasing-forms",
   "priceCents": 0,

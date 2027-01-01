@@ -1,2082 +1,2082 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-037-pallet-crate-exchange",
-        "name": "FL-037 · Reusable Pallet & Crate Exchange (SoftN + Reports)",
-        "description": "Track reusable CHEP/LOSCAM pallets, collapsible produce crates, bread trays and IBCs issued and returned at each customer stop with live balance ledgers, driver exchange dockets, count discrepancy disputes, damaged/write-off fee billing, and printable reconciliation statements. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-037",
-            "FL-037",
-            "returnable packaging",
-            "pallet control",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "containers",
-            "title": "Containers",
-            "icon": "Package",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"containers\" in FL-037 · Reusable Pallet & Crate Exchange.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Containers",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-037-pallet-crate-exchange-app",
-                    "table": "containers",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "container_code": "container_code",
-                        "container_name": "container_name",
-                        "pool_provider": "pool_provider",
-                        "unit_label": "unit_label",
-                        "depot_good_stock": "depot_good_stock",
-                        "depot_unusable_stock": "depot_unusable_stock",
-                        "daily_hire_rate_cents": "daily_hire_rate_cents",
-                        "damage_fee_cents": "damage_fee_cents",
-                        "replacement_fee_cents": "replacement_fee_cents",
-                        "internal_pool_cost_cents": "internal_pool_cost_cents",
-                        "status": "status",
-                        "sort_order": "sort_order"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-037 · Reusable Pallet & Crate Exchange application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Containers",
-                    "description": "Read-only reporting view bound to SQLite table \"containers\" in FL-037 · Reusable Pallet & Crate Exchange. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "container_code",
-                    "type": "short_text",
-                    "label": "Container Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "container_name",
-                    "type": "short_text",
-                    "label": "Container Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "pool_provider",
-                    "type": "short_text",
-                    "label": "Pool Provider",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_label",
-                    "type": "short_text",
-                    "label": "Unit Label",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "depot_good_stock",
-                    "type": "number",
-                    "label": "Depot Good Stock",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "depot_unusable_stock",
-                    "type": "number",
-                    "label": "Depot Unusable Stock",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "daily_hire_rate_cents",
-                    "type": "number",
-                    "label": "Daily Hire Rate (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "damage_fee_cents",
-                    "type": "number",
-                    "label": "Damage Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "replacement_fee_cents",
-                    "type": "number",
-                    "label": "Replacement Fee (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_pool_cost_cents",
-                    "type": "number",
-                    "label": "Internal Pool Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "sort_order",
-                    "type": "number",
-                    "label": "Sort Order",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Containers",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:containers",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Containers by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:containers",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Containers",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:containers",
-                                "titleField": "container_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "accounts",
-            "title": "Accounts",
-            "icon": "Package",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"accounts\" in FL-037 · Reusable Pallet & Crate Exchange.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Accounts",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-037-pallet-crate-exchange-app",
-                    "table": "accounts",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "account_code": "account_code",
-                        "account_name": "account_name",
-                        "external_ref_id": "external_ref_id",
-                        "trading_partner_code": "trading_partner_code",
-                        "contact_name": "contact_name",
-                        "contact_phone": "contact_phone",
-                        "delivery_address": "delivery_address",
-                        "owner_user_id": "owner_user_id",
-                        "credit_limit_units": "credit_limit_units",
-                        "notes": "notes",
-                        "status": "status",
-                        "billing_email": "billing_email",
-                        "statement_reference": "statement_reference"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-037 · Reusable Pallet & Crate Exchange application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Accounts",
-                    "description": "Read-only reporting view bound to SQLite table \"accounts\" in FL-037 · Reusable Pallet & Crate Exchange. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "account_code",
-                    "type": "short_text",
-                    "label": "Account Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "account_name",
-                    "type": "short_text",
-                    "label": "Account Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "external_ref_id",
-                    "type": "short_text",
-                    "label": "External Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "trading_partner_code",
-                    "type": "short_text",
-                    "label": "Trading Partner Code",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_name",
-                    "type": "short_text",
-                    "label": "Contact Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contact_phone",
-                    "type": "phone",
-                    "label": "Contact Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "delivery_address",
-                    "type": "long_text",
-                    "label": "Delivery Address",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "credit_limit_units",
-                    "type": "number",
-                    "label": "Credit Limit Units",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "billing_email",
-                    "type": "email",
-                    "label": "Billing Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "statement_reference",
-                    "type": "short_text",
-                    "label": "Statement Reference",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Accounts",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:accounts",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Accounts by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:accounts",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Accounts",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:accounts",
-                                "titleField": "account_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "dockets",
-            "title": "Dockets",
-            "icon": "Package",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"dockets\" in FL-037 · Reusable Pallet & Crate Exchange.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Dockets",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-037-pallet-crate-exchange-app",
-                    "table": "dockets",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "docket_number": "docket_number",
-                        "account_id": "account_id",
-                        "owner_user_id": "owner_user_id",
-                        "docket_type": "docket_type",
-                        "docket_date": "docket_date",
-                        "driver_name": "driver_name",
-                        "vehicle_rego": "vehicle_rego",
-                        "run_sheet_ref": "run_sheet_ref",
-                        "signed_by_name": "signed_by_name",
-                        "pod_reference": "pod_reference",
-                        "status": "status",
-                        "reconciled_at": "reconciled_at",
-                        "reconciled_by": "reconciled_by",
-                        "reversed_docket_id": "reversed_docket_id",
-                        "void_reason": "void_reason",
-                        "notes": "notes",
-                        "pod_photo_url": "pod_photo_url"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-037 · Reusable Pallet & Crate Exchange application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Dockets",
-                    "description": "Read-only reporting view bound to SQLite table \"dockets\" in FL-037 · Reusable Pallet & Crate Exchange. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "docket_number",
-                    "type": "short_text",
-                    "label": "Docket Number",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "account_id",
-                    "type": "linked_record",
-                    "label": "Account",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:accounts",
-                        "displayFieldIds": [
-                            "account_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "docket_type",
-                    "type": "short_text",
-                    "label": "Docket Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "docket_date",
-                    "type": "date",
-                    "label": "Docket Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "driver_name",
-                    "type": "short_text",
-                    "label": "Driver Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "vehicle_rego",
-                    "type": "short_text",
-                    "label": "Vehicle Rego",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "run_sheet_ref",
-                    "type": "short_text",
-                    "label": "Run Sheet Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "signed_by_name",
-                    "type": "short_text",
-                    "label": "Signed By Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pod_reference",
-                    "type": "short_text",
-                    "label": "Pod Reference",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reconciled_at",
-                    "type": "short_text",
-                    "label": "Reconciled At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reconciled_by",
-                    "type": "short_text",
-                    "label": "Reconciled By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reversed_docket_id",
-                    "type": "short_text",
-                    "label": "Reversed Docket",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pod_photo_url",
-                    "type": "url",
-                    "label": "Pod Photo URL",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Dockets",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:dockets",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Dockets by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:dockets",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Dockets",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:dockets",
-                                "titleField": "docket_number",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "movements",
-            "title": "Movements",
-            "icon": "Package",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"movements\" in FL-037 · Reusable Pallet & Crate Exchange.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Movements",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-037-pallet-crate-exchange-app",
-                    "table": "movements",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "docket_id": "docket_id",
-                        "account_id": "account_id",
-                        "owner_user_id": "owner_user_id",
-                        "container_id": "container_id",
-                        "movement_date": "movement_date",
-                        "issued_qty": "issued_qty",
-                        "returned_good_qty": "returned_good_qty",
-                        "returned_unusable_qty": "returned_unusable_qty",
-                        "written_off_qty": "written_off_qty",
-                        "net_delta": "net_delta",
-                        "running_balance_after": "running_balance_after",
-                        "depot_good_delta": "depot_good_delta",
-                        "depot_unusable_delta": "depot_unusable_delta",
-                        "unit_label": "unit_label",
-                        "condition_notes": "condition_notes",
-                        "is_reversal": "is_reversal"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-037 · Reusable Pallet & Crate Exchange application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Movements",
-                    "description": "Read-only reporting view bound to SQLite table \"movements\" in FL-037 · Reusable Pallet & Crate Exchange. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "docket_id",
-                    "type": "linked_record",
-                    "label": "Docket",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:dockets",
-                        "displayFieldIds": [
-                            "docket_number",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "account_id",
-                    "type": "linked_record",
-                    "label": "Account",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:accounts",
-                        "displayFieldIds": [
-                            "account_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "container_id",
-                    "type": "linked_record",
-                    "label": "Container",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:containers",
-                        "displayFieldIds": [
-                            "container_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "movement_date",
-                    "type": "date",
-                    "label": "Movement Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "issued_qty",
-                    "type": "number",
-                    "label": "Issued Qty",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "returned_good_qty",
-                    "type": "number",
-                    "label": "Returned Good Qty",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "returned_unusable_qty",
-                    "type": "number",
-                    "label": "Returned Unusable Qty",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "written_off_qty",
-                    "type": "number",
-                    "label": "Written Off Qty",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "net_delta",
-                    "type": "number",
-                    "label": "Net Delta",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "running_balance_after",
-                    "type": "number",
-                    "label": "Running Balance After",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "depot_good_delta",
-                    "type": "number",
-                    "label": "Depot Good Delta",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "depot_unusable_delta",
-                    "type": "number",
-                    "label": "Depot Unusable Delta",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_label",
-                    "type": "short_text",
-                    "label": "Unit Label",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "condition_notes",
-                    "type": "long_text",
-                    "label": "Condition Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_reversal",
-                    "type": "number",
-                    "label": "Is Reversal",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Movements",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:movements",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Movements",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:movements",
-                                "titleField": "movement_date",
-                                "limit": 10,
-                                "subtitleField": "issued_qty"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "disputes",
-            "title": "Disputes",
-            "icon": "Package",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"disputes\" in FL-037 · Reusable Pallet & Crate Exchange.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Disputes",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-037-pallet-crate-exchange-app",
-                    "table": "disputes",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "dispute_code": "dispute_code",
-                        "docket_id": "docket_id",
-                        "account_id": "account_id",
-                        "owner_user_id": "owner_user_id",
-                        "container_id": "container_id",
-                        "dispute_type": "dispute_type",
-                        "claimed_qty_delta": "claimed_qty_delta",
-                        "raised_by_name": "raised_by_name",
-                        "pod_reference": "pod_reference",
-                        "reason": "reason",
-                        "status": "status",
-                        "adjustment_docket_id": "adjustment_docket_id",
-                        "resolved_by_name": "resolved_by_name",
-                        "resolution_date": "resolution_date",
-                        "resolution_notes": "resolution_notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-037 · Reusable Pallet & Crate Exchange application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Disputes",
-                    "description": "Read-only reporting view bound to SQLite table \"disputes\" in FL-037 · Reusable Pallet & Crate Exchange. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "dispute_code",
-                    "type": "short_text",
-                    "label": "Dispute Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "docket_id",
-                    "type": "linked_record",
-                    "label": "Docket",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:dockets",
-                        "displayFieldIds": [
-                            "docket_number",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "account_id",
-                    "type": "linked_record",
-                    "label": "Account",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:accounts",
-                        "displayFieldIds": [
-                            "account_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "container_id",
-                    "type": "linked_record",
-                    "label": "Container",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:containers",
-                        "displayFieldIds": [
-                            "container_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "dispute_type",
-                    "type": "short_text",
-                    "label": "Dispute Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "claimed_qty_delta",
-                    "type": "number",
-                    "label": "Claimed Qty Delta",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "raised_by_name",
-                    "type": "short_text",
-                    "label": "Raised By Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "pod_reference",
-                    "type": "short_text",
-                    "label": "Pod Reference",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reason",
-                    "type": "long_text",
-                    "label": "Reason",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "adjustment_docket_id",
-                    "type": "short_text",
-                    "label": "Adjustment Docket",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "resolved_by_name",
-                    "type": "short_text",
-                    "label": "Resolved By Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "resolution_date",
-                    "type": "date",
-                    "label": "Resolution Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "resolution_notes",
-                    "type": "long_text",
-                    "label": "Resolution Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Disputes",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:disputes",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Disputes by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:disputes",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Disputes",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:disputes",
-                                "titleField": "dispute_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "charges",
-            "title": "Charges",
-            "icon": "Package",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"charges\" in FL-037 · Reusable Pallet & Crate Exchange.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Charges",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-037-pallet-crate-exchange-app",
-                    "table": "charges",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "charge_code": "charge_code",
-                        "account_id": "account_id",
-                        "owner_user_id": "owner_user_id",
-                        "docket_id": "docket_id",
-                        "container_id": "container_id",
-                        "charge_type": "charge_type",
-                        "charge_date": "charge_date",
-                        "due_date": "due_date",
-                        "quantity": "quantity",
-                        "unit_rate_cents": "unit_rate_cents",
-                        "subtotal_cents": "subtotal_cents",
-                        "gst_cents": "gst_cents",
-                        "total_inc_gst_cents": "total_inc_gst_cents",
-                        "status": "status",
-                        "void_reason": "void_reason",
-                        "notes": "notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-037 · Reusable Pallet & Crate Exchange application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Charges",
-                    "description": "Read-only reporting view bound to SQLite table \"charges\" in FL-037 · Reusable Pallet & Crate Exchange. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "charge_code",
-                    "type": "short_text",
-                    "label": "Charge Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "account_id",
-                    "type": "linked_record",
-                    "label": "Account",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:accounts",
-                        "displayFieldIds": [
-                            "account_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "docket_id",
-                    "type": "linked_record",
-                    "label": "Docket",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:dockets",
-                        "displayFieldIds": [
-                            "docket_number",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "container_id",
-                    "type": "linked_record",
-                    "label": "Container",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:containers",
-                        "displayFieldIds": [
-                            "container_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "charge_type",
-                    "type": "short_text",
-                    "label": "Charge Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "charge_date",
-                    "type": "date",
-                    "label": "Charge Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "due_date",
-                    "type": "date",
-                    "label": "Due Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "quantity",
-                    "type": "number",
-                    "label": "Quantity",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_rate_cents",
-                    "type": "number",
-                    "label": "Unit Rate (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "subtotal_cents",
-                    "type": "number",
-                    "label": "Subtotal (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "gst_cents",
-                    "type": "number",
-                    "label": "GST (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "total_inc_gst_cents",
-                    "type": "number",
-                    "label": "Total Inc GST (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Charges",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:charges",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Charges by Charge Type",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:charges",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "charge_type",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Charges",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:charges",
-                                "titleField": "charge_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "payments",
-            "title": "Payments",
-            "icon": "Package",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-037 · Reusable Pallet & Crate Exchange.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Payments",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-037-pallet-crate-exchange-app",
-                    "table": "payments",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "charge_id": "charge_id",
-                        "account_id": "account_id",
-                        "owner_user_id": "owner_user_id",
-                        "payment_date": "payment_date",
-                        "amount_cents": "amount_cents",
-                        "method": "method",
-                        "reference": "reference",
-                        "notes": "notes",
-                        "voided": "voided",
-                        "void_reason": "void_reason",
-                        "recorded_by": "recorded_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-037 · Reusable Pallet & Crate Exchange application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Payments",
-                    "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-037 · Reusable Pallet & Crate Exchange. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "charge_id",
-                    "type": "linked_record",
-                    "label": "Charge",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:charges",
-                        "displayFieldIds": [
-                            "charge_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "account_id",
-                    "type": "linked_record",
-                    "label": "Account",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:accounts",
-                        "displayFieldIds": [
-                            "account_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_date",
-                    "type": "date",
-                    "label": "Payment Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "method",
-                    "type": "short_text",
-                    "label": "Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reference",
-                    "type": "short_text",
-                    "label": "Reference",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided",
-                    "type": "number",
-                    "label": "Voided",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:payments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:payments",
-                                "titleField": "reference",
-                                "limit": 10
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-037-pallet-crate-exchange-app",
-            "name": "FL-037 · Reusable Pallet & Crate Exchange",
-            "description": "Track reusable CHEP/LOSCAM pallets, collapsible produce crates, bread trays and IBCs issued and returned at each customer stop with live balance ledgers, driver exchange dockets, count discrepancy disputes, damaged/write-off fee billing, and printable reconciliation statements.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-037-pallet-crate-exchange-forms",
-            "name": "FL-037 · Reusable Pallet & Crate Exchange Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-037 · Reusable Pallet & Crate Exchange's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-037-pallet-crate-exchange-app",
-                "linkedSoftnAppId": "@packApp:fl-037-pallet-crate-exchange-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "containers",
-                    "displayName": "Containers",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "accounts",
-                    "displayName": "Accounts",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "dockets",
-                    "displayName": "Dockets",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "movements",
-                    "displayName": "Movements",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "disputes",
-                    "displayName": "Disputes",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "charges",
-                    "displayName": "Charges",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "payments",
-                    "displayName": "Payments",
-                    "sortOrder": 6,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_containers",
-                    "kind": "chart",
-                    "name": "Total Containers",
-                    "spec": {
-                        "formId": "@pack:containers",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_containers",
-                    "kind": "chart",
-                    "name": "Containers by Status",
-                    "spec": {
-                        "formId": "@pack:containers",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_accounts",
-                    "kind": "chart",
-                    "name": "Total Accounts",
-                    "spec": {
-                        "formId": "@pack:accounts",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_accounts",
-                    "kind": "chart",
-                    "name": "Accounts by Status",
-                    "spec": {
-                        "formId": "@pack:accounts",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_dockets",
-                    "kind": "chart",
-                    "name": "Total Dockets",
-                    "spec": {
-                        "formId": "@pack:dockets",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_movements",
-                    "kind": "chart",
-                    "name": "Total Movements",
-                    "spec": {
-                        "formId": "@pack:movements",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Containers",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:containers",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Containers by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:containers",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Accounts",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:accounts",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Accounts by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:accounts",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Dockets",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:dockets",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Movements",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:movements",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "containers",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "containers",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "accounts",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "accounts",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "dockets",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "dockets",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "movements",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "movements",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "disputes",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "disputes",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "charges",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "charges",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "containers",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "containers",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "accounts",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "accounts",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "dockets",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "dockets",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "movements",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "movements",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "disputes",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "disputes",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "charges",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "charges",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-037-pallet-crate-exchange",
+    "name": "FL-037 · Reusable Pallet & Crate Exchange (SoftN + Reports)",
+    "description": "Track reusable CHEP/LOSCAM pallets, collapsible produce crates, bread trays and IBCs issued and returned at each customer stop with live balance ledgers, driver exchange dockets, count discrepancy disputes, damaged/write-off fee billing, and printable reconciliation statements. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-037",
+      "FL-037",
+      "returnable packaging",
+      "pallet control",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "containers",
+      "title": "Containers",
+      "icon": "Package",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"containers\" in FL-037 · Reusable Pallet & Crate Exchange.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Containers",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-037-pallet-crate-exchange-app",
+          "table": "containers",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "container_code": "container_code",
+            "container_name": "container_name",
+            "pool_provider": "pool_provider",
+            "unit_label": "unit_label",
+            "depot_good_stock": "depot_good_stock",
+            "depot_unusable_stock": "depot_unusable_stock",
+            "daily_hire_rate_cents": "daily_hire_rate_cents",
+            "damage_fee_cents": "damage_fee_cents",
+            "replacement_fee_cents": "replacement_fee_cents",
+            "internal_pool_cost_cents": "internal_pool_cost_cents",
+            "status": "status",
+            "sort_order": "sort_order"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-037 · Reusable Pallet & Crate Exchange application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Containers",
+          "description": "Read-only reporting view bound to SQLite table \"containers\" in FL-037 · Reusable Pallet & Crate Exchange. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "container_code",
+          "type": "short_text",
+          "label": "Container Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "container_name",
+          "type": "short_text",
+          "label": "Container Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "pool_provider",
+          "type": "short_text",
+          "label": "Pool Provider",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_label",
+          "type": "short_text",
+          "label": "Unit Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "depot_good_stock",
+          "type": "number",
+          "label": "Depot Good Stock",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "depot_unusable_stock",
+          "type": "number",
+          "label": "Depot Unusable Stock",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "daily_hire_rate_cents",
+          "type": "number",
+          "label": "Daily Hire Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "damage_fee_cents",
+          "type": "number",
+          "label": "Damage Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "replacement_fee_cents",
+          "type": "number",
+          "label": "Replacement Fee (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_pool_cost_cents",
+          "type": "number",
+          "label": "Internal Pool Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "sort_order",
+          "type": "number",
+          "label": "Sort Order",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Containers",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:containers",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Containers by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:containers",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Containers",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:containers",
+                "titleField": "container_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "accounts",
+      "title": "Accounts",
+      "icon": "Package",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"accounts\" in FL-037 · Reusable Pallet & Crate Exchange.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Accounts",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-037-pallet-crate-exchange-app",
+          "table": "accounts",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "account_code": "account_code",
+            "account_name": "account_name",
+            "external_ref_id": "external_ref_id",
+            "trading_partner_code": "trading_partner_code",
+            "contact_name": "contact_name",
+            "contact_phone": "contact_phone",
+            "delivery_address": "delivery_address",
+            "owner_user_id": "owner_user_id",
+            "credit_limit_units": "credit_limit_units",
+            "notes": "notes",
+            "status": "status",
+            "billing_email": "billing_email",
+            "statement_reference": "statement_reference"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-037 · Reusable Pallet & Crate Exchange application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Accounts",
+          "description": "Read-only reporting view bound to SQLite table \"accounts\" in FL-037 · Reusable Pallet & Crate Exchange. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "account_code",
+          "type": "short_text",
+          "label": "Account Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "account_name",
+          "type": "short_text",
+          "label": "Account Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "external_ref_id",
+          "type": "short_text",
+          "label": "External Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "trading_partner_code",
+          "type": "short_text",
+          "label": "Trading Partner Code",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_name",
+          "type": "short_text",
+          "label": "Contact Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contact_phone",
+          "type": "phone",
+          "label": "Contact Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "delivery_address",
+          "type": "long_text",
+          "label": "Delivery Address",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "credit_limit_units",
+          "type": "number",
+          "label": "Credit Limit Units",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "billing_email",
+          "type": "email",
+          "label": "Billing Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "statement_reference",
+          "type": "short_text",
+          "label": "Statement Reference",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Accounts",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:accounts",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Accounts by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:accounts",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Accounts",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:accounts",
+                "titleField": "account_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "dockets",
+      "title": "Dockets",
+      "icon": "Package",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"dockets\" in FL-037 · Reusable Pallet & Crate Exchange.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Dockets",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-037-pallet-crate-exchange-app",
+          "table": "dockets",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "docket_number": "docket_number",
+            "account_id": "account_id",
+            "owner_user_id": "owner_user_id",
+            "docket_type": "docket_type",
+            "docket_date": "docket_date",
+            "driver_name": "driver_name",
+            "vehicle_rego": "vehicle_rego",
+            "run_sheet_ref": "run_sheet_ref",
+            "signed_by_name": "signed_by_name",
+            "pod_reference": "pod_reference",
+            "status": "status",
+            "reconciled_at": "reconciled_at",
+            "reconciled_by": "reconciled_by",
+            "reversed_docket_id": "reversed_docket_id",
+            "void_reason": "void_reason",
+            "notes": "notes",
+            "pod_photo_url": "pod_photo_url"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-037 · Reusable Pallet & Crate Exchange application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Dockets",
+          "description": "Read-only reporting view bound to SQLite table \"dockets\" in FL-037 · Reusable Pallet & Crate Exchange. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "docket_number",
+          "type": "short_text",
+          "label": "Docket Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "account_id",
+          "type": "linked_record",
+          "label": "Account",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:accounts",
+            "displayFieldIds": [
+              "account_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "docket_type",
+          "type": "short_text",
+          "label": "Docket Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "docket_date",
+          "type": "date",
+          "label": "Docket Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "driver_name",
+          "type": "short_text",
+          "label": "Driver Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "vehicle_rego",
+          "type": "short_text",
+          "label": "Vehicle Rego",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "run_sheet_ref",
+          "type": "short_text",
+          "label": "Run Sheet Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "signed_by_name",
+          "type": "short_text",
+          "label": "Signed By Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pod_reference",
+          "type": "short_text",
+          "label": "Pod Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reconciled_at",
+          "type": "short_text",
+          "label": "Reconciled At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reconciled_by",
+          "type": "short_text",
+          "label": "Reconciled By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reversed_docket_id",
+          "type": "short_text",
+          "label": "Reversed Docket",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pod_photo_url",
+          "type": "url",
+          "label": "Pod Photo URL",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Dockets",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:dockets",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Dockets by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:dockets",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Dockets",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:dockets",
+                "titleField": "docket_number",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "movements",
+      "title": "Movements",
+      "icon": "Package",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"movements\" in FL-037 · Reusable Pallet & Crate Exchange.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Movements",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-037-pallet-crate-exchange-app",
+          "table": "movements",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "docket_id": "docket_id",
+            "account_id": "account_id",
+            "owner_user_id": "owner_user_id",
+            "container_id": "container_id",
+            "movement_date": "movement_date",
+            "issued_qty": "issued_qty",
+            "returned_good_qty": "returned_good_qty",
+            "returned_unusable_qty": "returned_unusable_qty",
+            "written_off_qty": "written_off_qty",
+            "net_delta": "net_delta",
+            "running_balance_after": "running_balance_after",
+            "depot_good_delta": "depot_good_delta",
+            "depot_unusable_delta": "depot_unusable_delta",
+            "unit_label": "unit_label",
+            "condition_notes": "condition_notes",
+            "is_reversal": "is_reversal"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-037 · Reusable Pallet & Crate Exchange application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Movements",
+          "description": "Read-only reporting view bound to SQLite table \"movements\" in FL-037 · Reusable Pallet & Crate Exchange. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "docket_id",
+          "type": "linked_record",
+          "label": "Docket",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:dockets",
+            "displayFieldIds": [
+              "docket_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "account_id",
+          "type": "linked_record",
+          "label": "Account",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:accounts",
+            "displayFieldIds": [
+              "account_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "container_id",
+          "type": "linked_record",
+          "label": "Container",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:containers",
+            "displayFieldIds": [
+              "container_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "movement_date",
+          "type": "date",
+          "label": "Movement Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "issued_qty",
+          "type": "number",
+          "label": "Issued Qty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "returned_good_qty",
+          "type": "number",
+          "label": "Returned Good Qty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "returned_unusable_qty",
+          "type": "number",
+          "label": "Returned Unusable Qty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "written_off_qty",
+          "type": "number",
+          "label": "Written Off Qty",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "net_delta",
+          "type": "number",
+          "label": "Net Delta",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "running_balance_after",
+          "type": "number",
+          "label": "Running Balance After",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "depot_good_delta",
+          "type": "number",
+          "label": "Depot Good Delta",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "depot_unusable_delta",
+          "type": "number",
+          "label": "Depot Unusable Delta",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_label",
+          "type": "short_text",
+          "label": "Unit Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "condition_notes",
+          "type": "long_text",
+          "label": "Condition Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_reversal",
+          "type": "number",
+          "label": "Is Reversal",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Movements",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:movements",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Movements",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:movements",
+                "titleField": "movement_date",
+                "limit": 10,
+                "subtitleField": "issued_qty"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "disputes",
+      "title": "Disputes",
+      "icon": "Package",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"disputes\" in FL-037 · Reusable Pallet & Crate Exchange.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Disputes",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-037-pallet-crate-exchange-app",
+          "table": "disputes",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "dispute_code": "dispute_code",
+            "docket_id": "docket_id",
+            "account_id": "account_id",
+            "owner_user_id": "owner_user_id",
+            "container_id": "container_id",
+            "dispute_type": "dispute_type",
+            "claimed_qty_delta": "claimed_qty_delta",
+            "raised_by_name": "raised_by_name",
+            "pod_reference": "pod_reference",
+            "reason": "reason",
+            "status": "status",
+            "adjustment_docket_id": "adjustment_docket_id",
+            "resolved_by_name": "resolved_by_name",
+            "resolution_date": "resolution_date",
+            "resolution_notes": "resolution_notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-037 · Reusable Pallet & Crate Exchange application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Disputes",
+          "description": "Read-only reporting view bound to SQLite table \"disputes\" in FL-037 · Reusable Pallet & Crate Exchange. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "dispute_code",
+          "type": "short_text",
+          "label": "Dispute Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "docket_id",
+          "type": "linked_record",
+          "label": "Docket",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:dockets",
+            "displayFieldIds": [
+              "docket_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "account_id",
+          "type": "linked_record",
+          "label": "Account",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:accounts",
+            "displayFieldIds": [
+              "account_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "container_id",
+          "type": "linked_record",
+          "label": "Container",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:containers",
+            "displayFieldIds": [
+              "container_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "dispute_type",
+          "type": "short_text",
+          "label": "Dispute Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "claimed_qty_delta",
+          "type": "number",
+          "label": "Claimed Qty Delta",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "raised_by_name",
+          "type": "short_text",
+          "label": "Raised By Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "pod_reference",
+          "type": "short_text",
+          "label": "Pod Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reason",
+          "type": "long_text",
+          "label": "Reason",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "adjustment_docket_id",
+          "type": "short_text",
+          "label": "Adjustment Docket",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "resolved_by_name",
+          "type": "short_text",
+          "label": "Resolved By Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "resolution_date",
+          "type": "date",
+          "label": "Resolution Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "resolution_notes",
+          "type": "long_text",
+          "label": "Resolution Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Disputes",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:disputes",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Disputes by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:disputes",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Disputes",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:disputes",
+                "titleField": "dispute_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "charges",
+      "title": "Charges",
+      "icon": "Package",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"charges\" in FL-037 · Reusable Pallet & Crate Exchange.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Charges",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-037-pallet-crate-exchange-app",
+          "table": "charges",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "charge_code": "charge_code",
+            "account_id": "account_id",
+            "owner_user_id": "owner_user_id",
+            "docket_id": "docket_id",
+            "container_id": "container_id",
+            "charge_type": "charge_type",
+            "charge_date": "charge_date",
+            "due_date": "due_date",
+            "quantity": "quantity",
+            "unit_rate_cents": "unit_rate_cents",
+            "subtotal_cents": "subtotal_cents",
+            "gst_cents": "gst_cents",
+            "total_inc_gst_cents": "total_inc_gst_cents",
+            "status": "status",
+            "void_reason": "void_reason",
+            "notes": "notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-037 · Reusable Pallet & Crate Exchange application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Charges",
+          "description": "Read-only reporting view bound to SQLite table \"charges\" in FL-037 · Reusable Pallet & Crate Exchange. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "charge_code",
+          "type": "short_text",
+          "label": "Charge Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "account_id",
+          "type": "linked_record",
+          "label": "Account",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:accounts",
+            "displayFieldIds": [
+              "account_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "docket_id",
+          "type": "linked_record",
+          "label": "Docket",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:dockets",
+            "displayFieldIds": [
+              "docket_number",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "container_id",
+          "type": "linked_record",
+          "label": "Container",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:containers",
+            "displayFieldIds": [
+              "container_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "charge_type",
+          "type": "short_text",
+          "label": "Charge Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "charge_date",
+          "type": "date",
+          "label": "Charge Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "due_date",
+          "type": "date",
+          "label": "Due Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "quantity",
+          "type": "number",
+          "label": "Quantity",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_rate_cents",
+          "type": "number",
+          "label": "Unit Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "subtotal_cents",
+          "type": "number",
+          "label": "Subtotal (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gst_cents",
+          "type": "number",
+          "label": "GST (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_inc_gst_cents",
+          "type": "number",
+          "label": "Total Inc GST (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Charges",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:charges",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Charges by Charge Type",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:charges",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "charge_type",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Charges",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:charges",
+                "titleField": "charge_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "payments",
+      "title": "Payments",
+      "icon": "Package",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"payments\" in FL-037 · Reusable Pallet & Crate Exchange.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Payments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-037-pallet-crate-exchange-app",
+          "table": "payments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "charge_id": "charge_id",
+            "account_id": "account_id",
+            "owner_user_id": "owner_user_id",
+            "payment_date": "payment_date",
+            "amount_cents": "amount_cents",
+            "method": "method",
+            "reference": "reference",
+            "notes": "notes",
+            "voided": "voided",
+            "void_reason": "void_reason",
+            "recorded_by": "recorded_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-037 · Reusable Pallet & Crate Exchange application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Payments",
+          "description": "Read-only reporting view bound to SQLite table \"payments\" in FL-037 · Reusable Pallet & Crate Exchange. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "charge_id",
+          "type": "linked_record",
+          "label": "Charge",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:charges",
+            "displayFieldIds": [
+              "charge_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "account_id",
+          "type": "linked_record",
+          "label": "Account",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:accounts",
+            "displayFieldIds": [
+              "account_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_date",
+          "type": "date",
+          "label": "Payment Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "method",
+          "type": "short_text",
+          "label": "Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reference",
+          "type": "short_text",
+          "label": "Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided",
+          "type": "number",
+          "label": "Voided",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Payments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:payments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Payments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:payments",
+                "titleField": "reference",
+                "limit": 10
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-037-pallet-crate-exchange-app",
+      "name": "FL-037 · Reusable Pallet & Crate Exchange",
+      "description": "Track reusable CHEP/LOSCAM pallets, collapsible produce crates, bread trays and IBCs issued and returned at each customer stop with live balance ledgers, driver exchange dockets, count discrepancy disputes, damaged/write-off fee billing, and printable reconciliation statements.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-037-pallet-crate-exchange-forms",
+      "name": "FL-037 · Reusable Pallet & Crate Exchange Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-037 · Reusable Pallet & Crate Exchange's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-037-pallet-crate-exchange-app",
+        "linkedSoftnAppId": "@packApp:fl-037-pallet-crate-exchange-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "containers",
+          "displayName": "Containers",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "accounts",
+          "displayName": "Accounts",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "dockets",
+          "displayName": "Dockets",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "movements",
+          "displayName": "Movements",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "disputes",
+          "displayName": "Disputes",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "charges",
+          "displayName": "Charges",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "payments",
+          "displayName": "Payments",
+          "sortOrder": 6,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_containers",
+          "kind": "chart",
+          "name": "Total Containers",
+          "spec": {
+            "formId": "@pack:containers",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_containers",
+          "kind": "chart",
+          "name": "Containers by Status",
+          "spec": {
+            "formId": "@pack:containers",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_accounts",
+          "kind": "chart",
+          "name": "Total Accounts",
+          "spec": {
+            "formId": "@pack:accounts",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_accounts",
+          "kind": "chart",
+          "name": "Accounts by Status",
+          "spec": {
+            "formId": "@pack:accounts",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_dockets",
+          "kind": "chart",
+          "name": "Total Dockets",
+          "spec": {
+            "formId": "@pack:dockets",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_movements",
+          "kind": "chart",
+          "name": "Total Movements",
+          "spec": {
+            "formId": "@pack:movements",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Containers",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:containers",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Containers by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:containers",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Accounts",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:accounts",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Accounts by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:accounts",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Dockets",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:dockets",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Movements",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:movements",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "containers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "containers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "accounts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "accounts",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "dockets",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "dockets",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "movements",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "movements",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "disputes",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "disputes",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "charges",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "charges",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "containers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "containers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "accounts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "accounts",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "dockets",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "dockets",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "movements",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "movements",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "disputes",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "disputes",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "charges",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "charges",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "payments",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

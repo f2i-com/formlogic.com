@@ -14,11 +14,11 @@
     "exhibitions",
     "consignments"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-206-art-gallery-consignments.softn",
-  "softnArchiveSha256": "13ed182b2a4c4a5e3f6ab0bb22b02d36d6f853133f25039a4d23cffaec047df4",
+  "softnArchiveSha256": "5eefd4fd7c704c067ee130382ccc57259df36e596c65c7d05cc303bbd71e1f49",
   "softnPackAppId": "fl-206-art-gallery-consignments-app",
   "formsPackAppId": "fl-206-art-gallery-consignments-forms",
   "priceCents": 0,
