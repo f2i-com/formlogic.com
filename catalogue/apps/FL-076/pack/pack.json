@@ -11,11 +11,11 @@
     "farmers market",
     "market vendor"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-076-market-stall-sales.softn",
-  "softnArchiveSha256": "3119ff13bc00f857d6d7d8db5911532f6f7b6e355c1965d8814454a3b8675d77",
+  "softnArchiveSha256": "845559170c73cc01d3874749bfa1763ee8fffa09a9b74b67b56e90fece8c29ea",
   "softnPackAppId": "fl-076-market-stall-sales-app",
   "formsPackAppId": "fl-076-market-stall-sales-forms",
   "priceCents": 0,

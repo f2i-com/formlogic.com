@@ -1,2109 +1,2109 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-244-order-pickup-queue",
-        "name": "Customer Order Pickup & Collection Queue (SoftN + Reports)",
-        "description": "Online orders are packed into numbered bags, assigned to collection shelves and linked to pickup slots. Counter staff verify order references, record partial or full collections, free up shelf space and review the daily uncollected exception list. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-244",
-            "FL-244",
-            "click and collect",
-            "order pickup",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "slots",
-            "title": "Slots",
-            "icon": "Package",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"slots\" in Customer Order Pickup & Collection Queue.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Slots",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-244-order-pickup-queue-app",
-                    "table": "slots",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "slot_code": "slot_code",
-                        "slot_date": "slot_date",
-                        "start_time": "start_time",
-                        "end_time": "end_time",
-                        "label": "label",
-                        "max_orders": "max_orders",
-                        "notes": "notes",
-                        "is_internal": "is_internal",
-                        "status": "status",
-                        "counter_lane": "counter_lane"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the Customer Order Pickup & Collection Queue application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Slots",
-                    "description": "Read-only reporting view bound to SQLite table \"slots\" in Customer Order Pickup & Collection Queue. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "slot_code",
-                    "type": "short_text",
-                    "label": "Slot Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "slot_date",
-                    "type": "date",
-                    "label": "Slot Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "start_time",
-                    "type": "time",
-                    "label": "Start Time",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "end_time",
-                    "type": "time",
-                    "label": "End Time",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "label",
-                    "type": "short_text",
-                    "label": "Label",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "max_orders",
-                    "type": "number",
-                    "label": "Max Orders",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_internal",
-                    "type": "number",
-                    "label": "Is Internal",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "counter_lane",
-                    "type": "short_text",
-                    "label": "Counter Lane",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Slots",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:slots",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Slots by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:slots",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Slots",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:slots",
-                                "titleField": "slot_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "shelves",
-            "title": "Shelves",
-            "icon": "Package",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"shelves\" in Customer Order Pickup & Collection Queue.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Shelves",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-244-order-pickup-queue-app",
-                    "table": "shelves",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "shelf_code": "shelf_code",
-                        "zone": "zone",
-                        "capacity_bags": "capacity_bags",
-                        "occupied_bags": "occupied_bags",
-                        "notes": "notes",
-                        "is_internal": "is_internal",
-                        "status": "status",
-                        "temperature_zone": "temperature_zone"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the Customer Order Pickup & Collection Queue application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Shelves",
-                    "description": "Read-only reporting view bound to SQLite table \"shelves\" in Customer Order Pickup & Collection Queue. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "shelf_code",
-                    "type": "short_text",
-                    "label": "Shelf Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "zone",
-                    "type": "short_text",
-                    "label": "Zone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "capacity_bags",
-                    "type": "number",
-                    "label": "Capacity Bags",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "occupied_bags",
-                    "type": "number",
-                    "label": "Occupied Bags",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_internal",
-                    "type": "number",
-                    "label": "Is Internal",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "temperature_zone",
-                    "type": "short_text",
-                    "label": "Temperature Zone",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Shelves",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:shelves",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Shelves by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:shelves",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Shelves",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:shelves",
-                                "titleField": "shelf_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "orders",
-            "title": "Orders",
-            "icon": "Package",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"orders\" in Customer Order Pickup & Collection Queue.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Orders",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-244-order-pickup-queue-app",
-                    "table": "orders",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "order_code": "order_code",
-                        "slot_id": "slot_id",
-                        "owner_user_id": "owner_user_id",
-                        "customer_name": "customer_name",
-                        "customer_email": "customer_email",
-                        "customer_phone": "customer_phone",
-                        "collection_ref": "collection_ref",
-                        "authorised_collector_name": "authorised_collector_name",
-                        "receipt_url": "receipt_url",
-                        "hold_until_date": "hold_until_date",
-                        "order_total_cents": "order_total_cents",
-                        "order_cost_cents": "order_cost_cents",
-                        "balance_due_cents": "balance_due_cents",
-                        "payment_status": "payment_status",
-                        "payment_ref": "payment_ref",
-                        "is_overdue_exception": "is_overdue_exception",
-                        "exception_notes": "exception_notes",
-                        "customer_notes": "customer_notes",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "is_internal": "is_internal",
-                        "is_required": "is_required",
-                        "status": "status",
-                        "archived_from_status": "archived_from_status",
-                        "external_order_ref": "external_order_ref"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the Customer Order Pickup & Collection Queue application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Orders",
-                    "description": "Read-only reporting view bound to SQLite table \"orders\" in Customer Order Pickup & Collection Queue. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "order_code",
-                    "type": "short_text",
-                    "label": "Order Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "slot_id",
-                    "type": "linked_record",
-                    "label": "Slot",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:slots",
-                        "displayFieldIds": [
-                            "slot_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "customer_name",
-                    "type": "short_text",
-                    "label": "Customer Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "customer_email",
-                    "type": "email",
-                    "label": "Customer Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "customer_phone",
-                    "type": "phone",
-                    "label": "Customer Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "collection_ref",
-                    "type": "short_text",
-                    "label": "Collection Ref",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "authorised_collector_name",
-                    "type": "short_text",
-                    "label": "Authorised Collector Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "receipt_url",
-                    "type": "url",
-                    "label": "Receipt URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "hold_until_date",
-                    "type": "date",
-                    "label": "Hold Until Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "order_total_cents",
-                    "type": "number",
-                    "label": "Order Total (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "order_cost_cents",
-                    "type": "number",
-                    "label": "Order Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "balance_due_cents",
-                    "type": "number",
-                    "label": "Balance Due (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_status",
-                    "type": "short_text",
-                    "label": "Payment Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_ref",
-                    "type": "short_text",
-                    "label": "Payment Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_overdue_exception",
-                    "type": "number",
-                    "label": "Is Overdue Exception",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "exception_notes",
-                    "type": "long_text",
-                    "label": "Exception Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "customer_notes",
-                    "type": "long_text",
-                    "label": "Customer Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_internal",
-                    "type": "number",
-                    "label": "Is Internal",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_required",
-                    "type": "number",
-                    "label": "Is Required",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "archived_from_status",
-                    "type": "short_text",
-                    "label": "Archived From Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "external_order_ref",
-                    "type": "short_text",
-                    "label": "External Order Ref",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Orders",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:orders",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Orders by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:orders",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Orders",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:orders",
-                                "titleField": "customer_name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "bags",
-            "title": "Bags",
-            "icon": "Package",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"bags\" in Customer Order Pickup & Collection Queue.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Bags",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-244-order-pickup-queue-app",
-                    "table": "bags",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "bag_code": "bag_code",
-                        "order_id": "order_id",
-                        "shelf_id": "shelf_id",
-                        "bag_label": "bag_label",
-                        "item_count": "item_count",
-                        "weight_grams": "weight_grams",
-                        "seal_tag": "seal_tag",
-                        "packed_by": "packed_by",
-                        "packed_at": "packed_at",
-                        "collected_at": "collected_at",
-                        "collected_by_name": "collected_by_name",
-                        "collected_handover_id": "collected_handover_id",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "is_internal": "is_internal",
-                        "status": "status",
-                        "archived_from_status": "archived_from_status",
-                        "packing_station": "packing_station"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the Customer Order Pickup & Collection Queue application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Bags",
-                    "description": "Read-only reporting view bound to SQLite table \"bags\" in Customer Order Pickup & Collection Queue. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bag_code",
-                    "type": "short_text",
-                    "label": "Bag Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "order_id",
-                    "type": "linked_record",
-                    "label": "Order",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:orders",
-                        "displayFieldIds": [
-                            "customer_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "shelf_id",
-                    "type": "short_text",
-                    "label": "Shelf",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "bag_label",
-                    "type": "short_text",
-                    "label": "Bag Label",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "item_count",
-                    "type": "number",
-                    "label": "Item Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "weight_grams",
-                    "type": "number",
-                    "label": "Weight Grams",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "seal_tag",
-                    "type": "short_text",
-                    "label": "Seal Tag",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "packed_by",
-                    "type": "short_text",
-                    "label": "Packed By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "packed_at",
-                    "type": "short_text",
-                    "label": "Packed At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "collected_at",
-                    "type": "short_text",
-                    "label": "Collected At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "collected_by_name",
-                    "type": "short_text",
-                    "label": "Collected By Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "collected_handover_id",
-                    "type": "short_text",
-                    "label": "Collected Handover",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_internal",
-                    "type": "number",
-                    "label": "Is Internal",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "archived_from_status",
-                    "type": "short_text",
-                    "label": "Archived From Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "packing_station",
-                    "type": "short_text",
-                    "label": "Packing Station",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Bags",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:bags",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Bags by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:bags",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Bags",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:bags",
-                                "titleField": "bag_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "lines",
-            "title": "Lines",
-            "icon": "Package",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"lines\" in Customer Order Pickup & Collection Queue.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Lines",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-244-order-pickup-queue-app",
-                    "table": "lines",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "order_id": "order_id",
-                        "bag_id": "bag_id",
-                        "sku": "sku",
-                        "item_name": "item_name",
-                        "quantity": "quantity",
-                        "unit": "unit",
-                        "weight_grams": "weight_grams",
-                        "unit_price_cents": "unit_price_cents",
-                        "is_chilled": "is_chilled",
-                        "is_fragile": "is_fragile",
-                        "is_internal": "is_internal",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the Customer Order Pickup & Collection Queue application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Lines",
-                    "description": "Read-only reporting view bound to SQLite table \"lines\" in Customer Order Pickup & Collection Queue. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "order_id",
-                    "type": "linked_record",
-                    "label": "Order",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:orders",
-                        "displayFieldIds": [
-                            "customer_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "bag_id",
-                    "type": "linked_record",
-                    "label": "Bag",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:bags",
-                        "displayFieldIds": [
-                            "bag_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "sku",
-                    "type": "short_text",
-                    "label": "SKU",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "item_name",
-                    "type": "short_text",
-                    "label": "Item Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "quantity",
-                    "type": "number",
-                    "label": "Quantity",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit",
-                    "type": "short_text",
-                    "label": "Unit",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "weight_grams",
-                    "type": "number",
-                    "label": "Weight Grams",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_price_cents",
-                    "type": "number",
-                    "label": "Unit Price (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_chilled",
-                    "type": "number",
-                    "label": "Is Chilled",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_fragile",
-                    "type": "number",
-                    "label": "Is Fragile",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "is_internal",
-                    "type": "number",
-                    "label": "Is Internal",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Lines",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:lines",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Lines by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:lines",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Lines",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:lines",
-                                "titleField": "sku",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "handovers",
-            "title": "Handovers",
-            "icon": "Package",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"handovers\" in Customer Order Pickup & Collection Queue.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Handovers",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-244-order-pickup-queue-app",
-                    "table": "handovers",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "handover_code": "handover_code",
-                        "order_id": "order_id",
-                        "bag_id": "bag_id",
-                        "shelf_code_at_release": "shelf_code_at_release",
-                        "collector_name": "collector_name",
-                        "collector_relationship": "collector_relationship",
-                        "verification_method": "verification_method",
-                        "collection_ref_presented": "collection_ref_presented",
-                        "id_last4": "id_last4",
-                        "released_by": "released_by",
-                        "released_by_role": "released_by_role",
-                        "notes": "notes",
-                        "collected_at": "collected_at",
-                        "is_internal": "is_internal",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the Customer Order Pickup & Collection Queue application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Handovers",
-                    "description": "Read-only reporting view bound to SQLite table \"handovers\" in Customer Order Pickup & Collection Queue. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "handover_code",
-                    "type": "short_text",
-                    "label": "Handover Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "order_id",
-                    "type": "linked_record",
-                    "label": "Order",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:orders",
-                        "displayFieldIds": [
-                            "customer_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "bag_id",
-                    "type": "linked_record",
-                    "label": "Bag",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:bags",
-                        "displayFieldIds": [
-                            "bag_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "shelf_code_at_release",
-                    "type": "short_text",
-                    "label": "Shelf Code At Release",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "collector_name",
-                    "type": "short_text",
-                    "label": "Collector Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "collector_relationship",
-                    "type": "short_text",
-                    "label": "Collector Relationship",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "verification_method",
-                    "type": "short_text",
-                    "label": "Verification Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "collection_ref_presented",
-                    "type": "short_text",
-                    "label": "Collection Ref Presented",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "id_last4",
-                    "type": "short_text",
-                    "label": "Id Last4",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "released_by",
-                    "type": "short_text",
-                    "label": "Released By",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "released_by_role",
-                    "type": "short_text",
-                    "label": "Released By Role",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "collected_at",
-                    "type": "short_text",
-                    "label": "Collected At",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "is_internal",
-                    "type": "number",
-                    "label": "Is Internal",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Handovers",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:handovers",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Handovers by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:handovers",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Handovers",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:handovers",
-                                "titleField": "handover_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "storage-fees",
-            "title": "Storage Fees",
-            "icon": "Package",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"storage_fees\" in Customer Order Pickup & Collection Queue.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Storage Fees",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-244-order-pickup-queue-app",
-                    "table": "storage_fees",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "fee_code": "fee_code",
-                        "order_id": "order_id",
-                        "bag_id": "bag_id",
-                        "fee_type": "fee_type",
-                        "amount_cents": "amount_cents",
-                        "receipt_ref": "receipt_ref",
-                        "status": "status",
-                        "paid_date": "paid_date",
-                        "payment_method": "payment_method",
-                        "payment_ref": "payment_ref",
-                        "void_reason": "void_reason",
-                        "notes": "notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the Customer Order Pickup & Collection Queue application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Storage Fees",
-                    "description": "Read-only reporting view bound to SQLite table \"storage_fees\" in Customer Order Pickup & Collection Queue. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "fee_code",
-                    "type": "short_text",
-                    "label": "Fee Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "order_id",
-                    "type": "linked_record",
-                    "label": "Order",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:orders",
-                        "displayFieldIds": [
-                            "customer_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "bag_id",
-                    "type": "linked_record",
-                    "label": "Bag",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:bags",
-                        "displayFieldIds": [
-                            "bag_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "fee_type",
-                    "type": "short_text",
-                    "label": "Fee Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "receipt_ref",
-                    "type": "short_text",
-                    "label": "Receipt Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_date",
-                    "type": "date",
-                    "label": "Paid Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_method",
-                    "type": "short_text",
-                    "label": "Payment Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_ref",
-                    "type": "short_text",
-                    "label": "Payment Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Storage Fees",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:storage-fees",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Storage Fees by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:storage-fees",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Storage Fees",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:storage-fees",
-                                "titleField": "fee_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-244-order-pickup-queue-app",
-            "name": "Customer Order Pickup & Collection Queue",
-            "description": "Online orders are packed into numbered bags, assigned to collection shelves and linked to pickup slots. Counter staff verify order references, record partial or full collections, free up shelf space and review the daily uncollected exception list.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-244-order-pickup-queue-forms",
-            "name": "Customer Order Pickup & Collection Queue Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to Customer Order Pickup & Collection Queue's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-244-order-pickup-queue-app",
-                "linkedSoftnAppId": "@packApp:fl-244-order-pickup-queue-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "slots",
-                    "displayName": "Slots",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "shelves",
-                    "displayName": "Shelves",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "orders",
-                    "displayName": "Orders",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "bags",
-                    "displayName": "Bags",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "lines",
-                    "displayName": "Lines",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "handovers",
-                    "displayName": "Handovers",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "storage-fees",
-                    "displayName": "Storage Fees",
-                    "sortOrder": 6,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_slots",
-                    "kind": "chart",
-                    "name": "Total Slots",
-                    "spec": {
-                        "formId": "@pack:slots",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_slots",
-                    "kind": "chart",
-                    "name": "Slots by Status",
-                    "spec": {
-                        "formId": "@pack:slots",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_shelves",
-                    "kind": "chart",
-                    "name": "Total Shelves",
-                    "spec": {
-                        "formId": "@pack:shelves",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_shelves",
-                    "kind": "chart",
-                    "name": "Shelves by Status",
-                    "spec": {
-                        "formId": "@pack:shelves",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_orders",
-                    "kind": "chart",
-                    "name": "Total Orders",
-                    "spec": {
-                        "formId": "@pack:orders",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_bags",
-                    "kind": "chart",
-                    "name": "Total Bags",
-                    "spec": {
-                        "formId": "@pack:bags",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Slots",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:slots",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Slots by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:slots",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Shelves",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:shelves",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Shelves by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:shelves",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Orders",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:orders",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Bags",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:bags",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "slots",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "slots",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "shelves",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "shelves",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "orders",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "orders",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "bags",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "bags",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "lines",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "lines",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "handovers",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "handovers",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "storage-fees",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "storage-fees",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "slots",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "slots",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "shelves",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "shelves",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "orders",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "orders",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "bags",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "bags",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "lines",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "lines",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "handovers",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "handovers",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "storage-fees",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "storage-fees",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-244-order-pickup-queue",
+    "name": "Customer Order Pickup & Collection Queue (SoftN + Reports)",
+    "description": "Online orders are packed into numbered bags, assigned to collection shelves and linked to pickup slots. Counter staff verify order references, record partial or full collections, free up shelf space and review the daily uncollected exception list. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-244",
+      "FL-244",
+      "click and collect",
+      "order pickup",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "slots",
+      "title": "Slots",
+      "icon": "Package",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"slots\" in Customer Order Pickup & Collection Queue.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Slots",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-244-order-pickup-queue-app",
+          "table": "slots",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "slot_code": "slot_code",
+            "slot_date": "slot_date",
+            "start_time": "start_time",
+            "end_time": "end_time",
+            "label": "label",
+            "max_orders": "max_orders",
+            "notes": "notes",
+            "is_internal": "is_internal",
+            "status": "status",
+            "counter_lane": "counter_lane"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the Customer Order Pickup & Collection Queue application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Slots",
+          "description": "Read-only reporting view bound to SQLite table \"slots\" in Customer Order Pickup & Collection Queue. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "slot_code",
+          "type": "short_text",
+          "label": "Slot Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "slot_date",
+          "type": "date",
+          "label": "Slot Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "start_time",
+          "type": "time",
+          "label": "Start Time",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_time",
+          "type": "time",
+          "label": "End Time",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "label",
+          "type": "short_text",
+          "label": "Label",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "max_orders",
+          "type": "number",
+          "label": "Max Orders",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "counter_lane",
+          "type": "short_text",
+          "label": "Counter Lane",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Slots",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:slots",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Slots by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:slots",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Slots",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:slots",
+                "titleField": "slot_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "shelves",
+      "title": "Shelves",
+      "icon": "Package",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"shelves\" in Customer Order Pickup & Collection Queue.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Shelves",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-244-order-pickup-queue-app",
+          "table": "shelves",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "shelf_code": "shelf_code",
+            "zone": "zone",
+            "capacity_bags": "capacity_bags",
+            "occupied_bags": "occupied_bags",
+            "notes": "notes",
+            "is_internal": "is_internal",
+            "status": "status",
+            "temperature_zone": "temperature_zone"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the Customer Order Pickup & Collection Queue application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Shelves",
+          "description": "Read-only reporting view bound to SQLite table \"shelves\" in Customer Order Pickup & Collection Queue. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "shelf_code",
+          "type": "short_text",
+          "label": "Shelf Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "zone",
+          "type": "short_text",
+          "label": "Zone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "capacity_bags",
+          "type": "number",
+          "label": "Capacity Bags",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "occupied_bags",
+          "type": "number",
+          "label": "Occupied Bags",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "temperature_zone",
+          "type": "short_text",
+          "label": "Temperature Zone",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Shelves",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:shelves",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Shelves by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:shelves",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Shelves",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:shelves",
+                "titleField": "shelf_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "orders",
+      "title": "Orders",
+      "icon": "Package",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"orders\" in Customer Order Pickup & Collection Queue.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Orders",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-244-order-pickup-queue-app",
+          "table": "orders",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "order_code": "order_code",
+            "slot_id": "slot_id",
+            "owner_user_id": "owner_user_id",
+            "customer_name": "customer_name",
+            "customer_email": "customer_email",
+            "customer_phone": "customer_phone",
+            "collection_ref": "collection_ref",
+            "authorised_collector_name": "authorised_collector_name",
+            "receipt_url": "receipt_url",
+            "hold_until_date": "hold_until_date",
+            "order_total_cents": "order_total_cents",
+            "order_cost_cents": "order_cost_cents",
+            "balance_due_cents": "balance_due_cents",
+            "payment_status": "payment_status",
+            "payment_ref": "payment_ref",
+            "is_overdue_exception": "is_overdue_exception",
+            "exception_notes": "exception_notes",
+            "customer_notes": "customer_notes",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "is_internal": "is_internal",
+            "is_required": "is_required",
+            "status": "status",
+            "archived_from_status": "archived_from_status",
+            "external_order_ref": "external_order_ref"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the Customer Order Pickup & Collection Queue application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Orders",
+          "description": "Read-only reporting view bound to SQLite table \"orders\" in Customer Order Pickup & Collection Queue. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "order_code",
+          "type": "short_text",
+          "label": "Order Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "slot_id",
+          "type": "linked_record",
+          "label": "Slot",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:slots",
+            "displayFieldIds": [
+              "slot_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "customer_name",
+          "type": "short_text",
+          "label": "Customer Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "customer_email",
+          "type": "email",
+          "label": "Customer Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "customer_phone",
+          "type": "phone",
+          "label": "Customer Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "collection_ref",
+          "type": "short_text",
+          "label": "Collection Ref",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "authorised_collector_name",
+          "type": "short_text",
+          "label": "Authorised Collector Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "receipt_url",
+          "type": "url",
+          "label": "Receipt URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "hold_until_date",
+          "type": "date",
+          "label": "Hold Until Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "order_total_cents",
+          "type": "number",
+          "label": "Order Total (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "order_cost_cents",
+          "type": "number",
+          "label": "Order Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "balance_due_cents",
+          "type": "number",
+          "label": "Balance Due (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_status",
+          "type": "short_text",
+          "label": "Payment Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_ref",
+          "type": "short_text",
+          "label": "Payment Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_overdue_exception",
+          "type": "number",
+          "label": "Is Overdue Exception",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "exception_notes",
+          "type": "long_text",
+          "label": "Exception Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "customer_notes",
+          "type": "long_text",
+          "label": "Customer Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_required",
+          "type": "number",
+          "label": "Is Required",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "archived_from_status",
+          "type": "short_text",
+          "label": "Archived From Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "external_order_ref",
+          "type": "short_text",
+          "label": "External Order Ref",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Orders",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:orders",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Orders by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:orders",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Orders",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:orders",
+                "titleField": "customer_name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "bags",
+      "title": "Bags",
+      "icon": "Package",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"bags\" in Customer Order Pickup & Collection Queue.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Bags",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-244-order-pickup-queue-app",
+          "table": "bags",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "bag_code": "bag_code",
+            "order_id": "order_id",
+            "shelf_id": "shelf_id",
+            "bag_label": "bag_label",
+            "item_count": "item_count",
+            "weight_grams": "weight_grams",
+            "seal_tag": "seal_tag",
+            "packed_by": "packed_by",
+            "packed_at": "packed_at",
+            "collected_at": "collected_at",
+            "collected_by_name": "collected_by_name",
+            "collected_handover_id": "collected_handover_id",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "is_internal": "is_internal",
+            "status": "status",
+            "archived_from_status": "archived_from_status",
+            "packing_station": "packing_station"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the Customer Order Pickup & Collection Queue application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Bags",
+          "description": "Read-only reporting view bound to SQLite table \"bags\" in Customer Order Pickup & Collection Queue. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bag_code",
+          "type": "short_text",
+          "label": "Bag Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "order_id",
+          "type": "linked_record",
+          "label": "Order",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:orders",
+            "displayFieldIds": [
+              "customer_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "shelf_id",
+          "type": "short_text",
+          "label": "Shelf",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "bag_label",
+          "type": "short_text",
+          "label": "Bag Label",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "item_count",
+          "type": "number",
+          "label": "Item Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "weight_grams",
+          "type": "number",
+          "label": "Weight Grams",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "seal_tag",
+          "type": "short_text",
+          "label": "Seal Tag",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "packed_by",
+          "type": "short_text",
+          "label": "Packed By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "packed_at",
+          "type": "short_text",
+          "label": "Packed At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "collected_at",
+          "type": "short_text",
+          "label": "Collected At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "collected_by_name",
+          "type": "short_text",
+          "label": "Collected By Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "collected_handover_id",
+          "type": "short_text",
+          "label": "Collected Handover",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "archived_from_status",
+          "type": "short_text",
+          "label": "Archived From Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "packing_station",
+          "type": "short_text",
+          "label": "Packing Station",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Bags",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:bags",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Bags by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:bags",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Bags",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:bags",
+                "titleField": "bag_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "lines",
+      "title": "Lines",
+      "icon": "Package",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"lines\" in Customer Order Pickup & Collection Queue.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Lines",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-244-order-pickup-queue-app",
+          "table": "lines",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "order_id": "order_id",
+            "bag_id": "bag_id",
+            "sku": "sku",
+            "item_name": "item_name",
+            "quantity": "quantity",
+            "unit": "unit",
+            "weight_grams": "weight_grams",
+            "unit_price_cents": "unit_price_cents",
+            "is_chilled": "is_chilled",
+            "is_fragile": "is_fragile",
+            "is_internal": "is_internal",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the Customer Order Pickup & Collection Queue application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Lines",
+          "description": "Read-only reporting view bound to SQLite table \"lines\" in Customer Order Pickup & Collection Queue. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "order_id",
+          "type": "linked_record",
+          "label": "Order",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:orders",
+            "displayFieldIds": [
+              "customer_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "bag_id",
+          "type": "linked_record",
+          "label": "Bag",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:bags",
+            "displayFieldIds": [
+              "bag_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "sku",
+          "type": "short_text",
+          "label": "SKU",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "item_name",
+          "type": "short_text",
+          "label": "Item Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "quantity",
+          "type": "number",
+          "label": "Quantity",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit",
+          "type": "short_text",
+          "label": "Unit",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "weight_grams",
+          "type": "number",
+          "label": "Weight Grams",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_price_cents",
+          "type": "number",
+          "label": "Unit Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_chilled",
+          "type": "number",
+          "label": "Is Chilled",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_fragile",
+          "type": "number",
+          "label": "Is Fragile",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Lines",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:lines",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Lines by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:lines",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Lines",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:lines",
+                "titleField": "sku",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "handovers",
+      "title": "Handovers",
+      "icon": "Package",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"handovers\" in Customer Order Pickup & Collection Queue.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Handovers",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-244-order-pickup-queue-app",
+          "table": "handovers",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "handover_code": "handover_code",
+            "order_id": "order_id",
+            "bag_id": "bag_id",
+            "shelf_code_at_release": "shelf_code_at_release",
+            "collector_name": "collector_name",
+            "collector_relationship": "collector_relationship",
+            "verification_method": "verification_method",
+            "collection_ref_presented": "collection_ref_presented",
+            "id_last4": "id_last4",
+            "released_by": "released_by",
+            "released_by_role": "released_by_role",
+            "notes": "notes",
+            "collected_at": "collected_at",
+            "is_internal": "is_internal",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the Customer Order Pickup & Collection Queue application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Handovers",
+          "description": "Read-only reporting view bound to SQLite table \"handovers\" in Customer Order Pickup & Collection Queue. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "handover_code",
+          "type": "short_text",
+          "label": "Handover Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "order_id",
+          "type": "linked_record",
+          "label": "Order",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:orders",
+            "displayFieldIds": [
+              "customer_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "bag_id",
+          "type": "linked_record",
+          "label": "Bag",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:bags",
+            "displayFieldIds": [
+              "bag_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "shelf_code_at_release",
+          "type": "short_text",
+          "label": "Shelf Code At Release",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "collector_name",
+          "type": "short_text",
+          "label": "Collector Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "collector_relationship",
+          "type": "short_text",
+          "label": "Collector Relationship",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "verification_method",
+          "type": "short_text",
+          "label": "Verification Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "collection_ref_presented",
+          "type": "short_text",
+          "label": "Collection Ref Presented",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "id_last4",
+          "type": "short_text",
+          "label": "Id Last4",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "released_by",
+          "type": "short_text",
+          "label": "Released By",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "released_by_role",
+          "type": "short_text",
+          "label": "Released By Role",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "collected_at",
+          "type": "short_text",
+          "label": "Collected At",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "is_internal",
+          "type": "number",
+          "label": "Is Internal",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Handovers",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:handovers",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Handovers by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:handovers",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Handovers",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:handovers",
+                "titleField": "handover_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "storage-fees",
+      "title": "Storage Fees",
+      "icon": "Package",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"storage_fees\" in Customer Order Pickup & Collection Queue.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Storage Fees",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-244-order-pickup-queue-app",
+          "table": "storage_fees",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "fee_code": "fee_code",
+            "order_id": "order_id",
+            "bag_id": "bag_id",
+            "fee_type": "fee_type",
+            "amount_cents": "amount_cents",
+            "receipt_ref": "receipt_ref",
+            "status": "status",
+            "paid_date": "paid_date",
+            "payment_method": "payment_method",
+            "payment_ref": "payment_ref",
+            "void_reason": "void_reason",
+            "notes": "notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the Customer Order Pickup & Collection Queue application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Storage Fees",
+          "description": "Read-only reporting view bound to SQLite table \"storage_fees\" in Customer Order Pickup & Collection Queue. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "fee_code",
+          "type": "short_text",
+          "label": "Fee Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "order_id",
+          "type": "linked_record",
+          "label": "Order",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:orders",
+            "displayFieldIds": [
+              "customer_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "bag_id",
+          "type": "linked_record",
+          "label": "Bag",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:bags",
+            "displayFieldIds": [
+              "bag_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "fee_type",
+          "type": "short_text",
+          "label": "Fee Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "receipt_ref",
+          "type": "short_text",
+          "label": "Receipt Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_date",
+          "type": "date",
+          "label": "Paid Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_ref",
+          "type": "short_text",
+          "label": "Payment Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Storage Fees",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:storage-fees",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Storage Fees by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:storage-fees",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Storage Fees",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:storage-fees",
+                "titleField": "fee_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-244-order-pickup-queue-app",
+      "name": "Customer Order Pickup & Collection Queue",
+      "description": "Online orders are packed into numbered bags, assigned to collection shelves and linked to pickup slots. Counter staff verify order references, record partial or full collections, free up shelf space and review the daily uncollected exception list.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-244-order-pickup-queue-forms",
+      "name": "Customer Order Pickup & Collection Queue Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to Customer Order Pickup & Collection Queue's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-244-order-pickup-queue-app",
+        "linkedSoftnAppId": "@packApp:fl-244-order-pickup-queue-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "slots",
+          "displayName": "Slots",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "shelves",
+          "displayName": "Shelves",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "orders",
+          "displayName": "Orders",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "bags",
+          "displayName": "Bags",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "lines",
+          "displayName": "Lines",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "handovers",
+          "displayName": "Handovers",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "storage-fees",
+          "displayName": "Storage Fees",
+          "sortOrder": 6,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_slots",
+          "kind": "chart",
+          "name": "Total Slots",
+          "spec": {
+            "formId": "@pack:slots",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_slots",
+          "kind": "chart",
+          "name": "Slots by Status",
+          "spec": {
+            "formId": "@pack:slots",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_shelves",
+          "kind": "chart",
+          "name": "Total Shelves",
+          "spec": {
+            "formId": "@pack:shelves",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_shelves",
+          "kind": "chart",
+          "name": "Shelves by Status",
+          "spec": {
+            "formId": "@pack:shelves",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_orders",
+          "kind": "chart",
+          "name": "Total Orders",
+          "spec": {
+            "formId": "@pack:orders",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_bags",
+          "kind": "chart",
+          "name": "Total Bags",
+          "spec": {
+            "formId": "@pack:bags",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Slots",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:slots",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Slots by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:slots",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Shelves",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:shelves",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Shelves by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:shelves",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Orders",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:orders",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Bags",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:bags",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "slots",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "slots",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "shelves",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "shelves",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "orders",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "orders",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "bags",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "bags",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "lines",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "lines",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "handovers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "handovers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "storage-fees",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "storage-fees",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "slots",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "slots",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "shelves",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "shelves",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "orders",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "orders",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "bags",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "bags",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "lines",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "lines",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "handovers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "handovers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "storage-fees",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "storage-fees",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

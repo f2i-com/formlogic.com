@@ -11,11 +11,11 @@
     "click and collect",
     "order pickup"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-244-order-pickup-queue.softn",
-  "softnArchiveSha256": "d297e7f4697c096eba1b54714adf82218091f5cb16b03f02d4b5a9dc2490322a",
+  "softnArchiveSha256": "bd22e4cec66dae0fec8de62110bad6484ac19fbf4e793b36ee076170d57ff49b",
   "softnPackAppId": "fl-244-order-pickup-queue-app",
   "formsPackAppId": "fl-244-order-pickup-queue-forms",
   "priceCents": 0,

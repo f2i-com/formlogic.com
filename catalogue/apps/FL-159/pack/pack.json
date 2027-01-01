@@ -14,11 +14,11 @@
     "press returns",
     "lookbook"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-159-fashion-sample-loans.softn",
-  "softnArchiveSha256": "3ddd3ef22701c3de632fda2940489f72516da34f8f33bc9820f297f5d6ebd3b7",
+  "softnArchiveSha256": "738d3b0ead55aadfc683811ff8c33785776c2182a4388776fd09ff96083bae36",
   "softnPackAppId": "fl-159-fashion-sample-loans-app",
   "formsPackAppId": "fl-159-fashion-sample-loans-forms",
   "priceCents": 0,
