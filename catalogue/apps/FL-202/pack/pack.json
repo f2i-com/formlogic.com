@@ -13,11 +13,11 @@
     "photography proofing",
     "image selection"
   ],
-  "version": "1.0.1",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-202-photography-selections.softn",
-  "softnArchiveSha256": "ec31bffea9dd78f662636337188b11ceabac365c91214ea21c53963509c650e3",
+  "softnArchiveSha256": "d1792502f3809d8e181ae563be87298de4fc5de5379a7bec00ec6adc60fe1aa3",
   "softnPackAppId": "fl-202-photography-selections-app",
   "formsPackAppId": "fl-202-photography-selections-forms",
   "priceCents": 0,

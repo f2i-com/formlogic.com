@@ -11,11 +11,11 @@
     "fifo accommodation",
     "camp bookings"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-118-remote-work-camp-rooms.softn",
-  "softnArchiveSha256": "6f0a4774f20206d8adde26529dc3a0937622278959c924a68b9d110b3a33ce3f",
+  "softnArchiveSha256": "f79166e4526645f00ca4cb7abe3bc64d25aaad93bf1414770a2cc0808c9f332a",
   "softnPackAppId": "fl-118-remote-work-camp-rooms-app",
   "formsPackAppId": "fl-118-remote-work-camp-rooms-forms",
   "priceCents": 0,

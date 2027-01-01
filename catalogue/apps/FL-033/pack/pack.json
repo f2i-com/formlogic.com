@@ -11,11 +11,11 @@
     "messenger service",
     "parcel tracking"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-033-courier-dispatch-pod.softn",
-  "softnArchiveSha256": "763bcffd44fe9e49873e58f460f8798629acbb33880b088f60a4377af75559a8",
+  "softnArchiveSha256": "05bec3f5a40959dd9866fe8160188851c73a03002c833d9fbef0c52b8de5c22a",
   "softnPackAppId": "fl-033-courier-dispatch-pod-app",
   "formsPackAppId": "fl-033-courier-dispatch-pod-forms",
   "priceCents": 0,
