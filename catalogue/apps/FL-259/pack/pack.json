@@ -22,7 +22,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-259-customer-backorder-allocation.softn",
-    "softnArchiveSha256": "35246efab5e38c7e70d15264d5b7967b89407369a41a25d485e70a95e3eb5cb7",
+    "softnArchiveSha256": "b55fff041bca88d19d5806ef48f58de5b1a2d9fbc71d421b9d9c8a7ec6dbf564",
     "softnPackAppId": "fl-259-customer-backorder-allocation-app",
     "formsPackAppId": "fl-259-customer-backorder-allocation-forms",
     "priceCents": 0,

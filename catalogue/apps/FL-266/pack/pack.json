@@ -23,7 +23,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-266-freight-rate-surcharge-audit.softn",
-    "softnArchiveSha256": "79e1f2c7264db6289af5d4a719c1177c81fb9f6d38a2622a90d7073b7ff7790c",
+    "softnArchiveSha256": "52d9695539b0c232d66b37731779060669478ca835a57692fc965074303cc0c6",
     "softnPackAppId": "fl-266-freight-rate-surcharge-audit-app",
     "formsPackAppId": "fl-266-freight-rate-surcharge-audit-forms",
     "priceCents": 0,

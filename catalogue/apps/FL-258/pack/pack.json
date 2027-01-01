@@ -23,7 +23,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-258-supplier-rebate-volume-tracking.softn",
-    "softnArchiveSha256": "cbe91e76b0604b3ee6b162f7465d845104c4fd14b38bbcf7c243f7c1ca8e553f",
+    "softnArchiveSha256": "8f272245d6e7723960cf28e70b3d57078fc276fa528c3244030d0abb423cab88",
     "softnPackAppId": "fl-258-supplier-rebate-volume-tracking-app",
     "formsPackAppId": "fl-258-supplier-rebate-volume-tracking-forms",
     "priceCents": 0,

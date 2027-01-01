@@ -22,7 +22,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-270-import-shipment-landed-cost-allocation.softn",
-    "softnArchiveSha256": "c51b89dd1c09a6aa909929625b78785ca43373101cd04f5ab117800f81dc5c2d",
+    "softnArchiveSha256": "87e8b33c8ebfbabc06537f4b537c5801959182d7798f7176695eaeaa35c70c40",
     "softnPackAppId": "fl-270-import-shipment-landed-cost-allocation-app",
     "formsPackAppId": "fl-270-import-shipment-landed-cost-allocation-forms",
     "priceCents": 0,

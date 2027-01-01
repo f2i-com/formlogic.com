@@ -23,7 +23,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-282-self-service-laundry-faults-refund-requests.softn",
-    "softnArchiveSha256": "978f4ec8bc74004551327558c1254fb8604cfc310c5d967065d588c2be29ed48",
+    "softnArchiveSha256": "e0058d231755e13a8a980fa18bf39a08c48a9894c998c28b725c1f1cfc778e5c",
     "softnPackAppId": "fl-282-self-service-laundry-faults-refund-requests-app",
     "formsPackAppId": "fl-282-self-service-laundry-faults-refund-requests-forms",
     "priceCents": 0,

@@ -22,7 +22,7 @@
     "visibility": "public",
     "itemType": "softn_app",
     "softnArchive": "fl-253-exchange-parts-core-credit-recovery.softn",
-    "softnArchiveSha256": "34489d66ba087f843bc9679b288e99233e0ffc3bfa7d1e2047ed01879052bf0d",
+    "softnArchiveSha256": "e2665d146da1a0a274fafbb72224122ebcb4b7ef5fd0420b71df1421062c963b",
     "softnPackAppId": "fl-253-exchange-parts-core-credit-recovery-app",
     "formsPackAppId": "fl-253-exchange-parts-core-credit-recovery-forms",
     "priceCents": 0,
