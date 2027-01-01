@@ -4,7 +4,7 @@
     "id": "fl-145-home-support-visits",
     "name": "FL-145 · Home Support Visit & Service Hours (SoftN + Reports)",
     "description": "Support coordinators assign agreed non-clinical tasks and visit windows to workers. Staff record arrival, departure and omitted tasks on a phone. The office compares delivered hours with the agreed schedule and sends exceptions to a supervisor for review. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-    "version": "1.0.2",
+    "version": "1.1.0",
     "author": "FormLogic",
     "tags": [
       "fl-145",

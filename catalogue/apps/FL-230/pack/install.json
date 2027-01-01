@@ -4,7 +4,7 @@
     "id": "fl-230-induction-mentoring-programmes",
     "name": "FL-230 · Professional Induction & Mentoring Programmes (SoftN + Reports)",
     "description": "Induction cohorts, mentor capacity & interest matching, mentee goals, acceptance tracking, meeting timelines, shared action items, and author-only private reflections excluded from all coordinator activity exports. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-    "version": "1.0.2",
+    "version": "1.1.0",
     "author": "FormLogic",
     "tags": [
       "fl-230",

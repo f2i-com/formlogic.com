@@ -15,11 +15,11 @@
     "private reflections",
     "advisory"
   ],
-  "version": "1.0.2",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-230-induction-mentoring-programmes.softn",
-  "softnArchiveSha256": "41bcca9fbe1816b168c54a0ba365a1016ec859845ae84d8153d03c830146f394",
+  "softnArchiveSha256": "07b9d6785da0e4cd0bc924491401ae90f4988d0ca690df2cf1fdfda4231db242",
   "softnPackAppId": "fl-230-induction-mentoring-programmes-app",
   "formsPackAppId": "fl-230-induction-mentoring-programmes-forms",
   "priceCents": 0,

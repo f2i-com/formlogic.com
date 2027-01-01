@@ -11,11 +11,11 @@
     "home staging",
     "display furniture"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-060-property-styling-staging.softn",
-  "softnArchiveSha256": "53b0bdf9d5704624647f08dc9e3feab8a0347d62b9444f414d72320cd5f49c28",
+  "softnArchiveSha256": "3e68490137f1f28cd17147a2af308e86600ef3ff44f1bd24c2805de39f279cc2",
   "softnPackAppId": "fl-060-property-styling-staging-app",
   "formsPackAppId": "fl-060-property-styling-staging-forms",
   "priceCents": 0,

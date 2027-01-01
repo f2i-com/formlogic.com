@@ -11,11 +11,11 @@
     "community support",
     "home visits"
   ],
-  "version": "1.0.2",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-145-home-support-visits.softn",
-  "softnArchiveSha256": "0cf9cb6a243d6ba41ca9b422090df0ab3530f27393cac345d38a73219305cf8b",
+  "softnArchiveSha256": "46973fcf26c85e081832154ce986a7d6023c729a75d88feaa3a7629bd8ba6876",
   "softnPackAppId": "fl-145-home-support-visits-app",
   "formsPackAppId": "fl-145-home-support-visits-forms",
   "priceCents": 0,
