@@ -13,11 +13,11 @@
     "bushcare",
     "habitat restoration"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-129-habitat-restoration-monitoring.softn",
-  "softnArchiveSha256": "22f121d6cf45f850a7a7c5daf44cc78437431d5128a8840e65f2fbea4912415c",
+  "softnArchiveSha256": "98eae2d377b0438fa4bb7c5b1558c1bc49bd566a5c7959bef0a59c80d96cd68a",
   "softnPackAppId": "fl-129-habitat-restoration-monitoring-app",
   "formsPackAppId": "fl-129-habitat-restoration-monitoring-forms",
   "priceCents": 0,

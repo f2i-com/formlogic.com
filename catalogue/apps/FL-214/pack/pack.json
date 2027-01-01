@@ -14,11 +14,11 @@
     "it renewals",
     "seat allocation"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-214-software-licence-seats.softn",
-  "softnArchiveSha256": "a582d762e7e097c925e56ddb89342990f2d0522679e354c416c9987e1a118ed8",
+  "softnArchiveSha256": "c98e1782afc6d8a4f4903ffd928832b2e6e8a1e1496a0085d3629a48b41a4580",
   "softnPackAppId": "fl-214-software-licence-seats-app",
   "formsPackAppId": "fl-214-software-licence-seats-forms",
   "priceCents": 0,

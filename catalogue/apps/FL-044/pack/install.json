@@ -1,2338 +1,2338 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-044-panel-beating-estimates-parts",
-        "name": "FL-044 · Panel Beating Estimates & Parts Tracking (SoftN + Reports)",
-        "description": "Australian panel-beating and smash-repair workshop board with interactive SVG vehicle damage diagram, base & supplementary estimate line builder, supplier parts order & ETA tracker enforcing delayed-part stage blocks, insurer approvals, and separated insurer/excess/supplementary manual payment ledger. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-044",
-            "FL-044",
-            "collision repair",
-            "body shop",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "vehicles",
-            "title": "Vehicles",
-            "icon": "Wrench",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"vehicles\" in FL-044 · Panel Beating Estimates & Parts Tracking.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Vehicles",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-044-panel-beating-estimates-parts-app",
-                    "table": "vehicles",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "job_number": "job_number",
-                        "external_ref_id": "external_ref_id",
-                        "rego": "rego",
-                        "vin": "vin",
-                        "year": "year",
-                        "make": "make",
-                        "model": "model",
-                        "colour_code": "colour_code",
-                        "body_type": "body_type",
-                        "customer_name": "customer_name",
-                        "customer_phone": "customer_phone",
-                        "insurer_name": "insurer_name",
-                        "claim_ref": "claim_ref",
-                        "excess_cents": "excess_cents",
-                        "status": "status",
-                        "owner_user_id": "owner_user_id",
-                        "photo_url": "photo_url",
-                        "internal_notes": "internal_notes",
-                        "intake_date": "intake_date",
-                        "promised_date": "promised_date",
-                        "customer_contribution_cents": "customer_contribution_cents",
-                        "paint_booth_slot": "paint_booth_slot"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-044 · Panel Beating Estimates & Parts Tracking application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Vehicles",
-                    "description": "Read-only reporting view bound to SQLite table \"vehicles\" in FL-044 · Panel Beating Estimates & Parts Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "job_number",
-                    "type": "short_text",
-                    "label": "Job Number",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "external_ref_id",
-                    "type": "short_text",
-                    "label": "External Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "rego",
-                    "type": "short_text",
-                    "label": "Rego",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "vin",
-                    "type": "short_text",
-                    "label": "Vin",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "year",
-                    "type": "number",
-                    "label": "Year",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "make",
-                    "type": "short_text",
-                    "label": "Make",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "model",
-                    "type": "short_text",
-                    "label": "Model",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "colour_code",
-                    "type": "short_text",
-                    "label": "Colour Code",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "body_type",
-                    "type": "short_text",
-                    "label": "Body Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "customer_name",
-                    "type": "short_text",
-                    "label": "Customer Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "customer_phone",
-                    "type": "phone",
-                    "label": "Customer Phone",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "insurer_name",
-                    "type": "short_text",
-                    "label": "Insurer Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "claim_ref",
-                    "type": "short_text",
-                    "label": "Claim Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "excess_cents",
-                    "type": "number",
-                    "label": "Excess (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "photo_url",
-                    "type": "url",
-                    "label": "Photo URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "intake_date",
-                    "type": "date",
-                    "label": "Intake Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "promised_date",
-                    "type": "date",
-                    "label": "Promised Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "customer_contribution_cents",
-                    "type": "number",
-                    "label": "Customer Contribution (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paint_booth_slot",
-                    "type": "short_text",
-                    "label": "Paint Booth Slot",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Vehicles",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:vehicles",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Vehicles by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:vehicles",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Vehicles",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:vehicles",
-                                "titleField": "customer_name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "stages",
-            "title": "Stages",
-            "icon": "Wrench",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"stages\" in FL-044 · Panel Beating Estimates & Parts Tracking.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Stages",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-044-panel-beating-estimates-parts-app",
-                    "table": "stages",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "vehicle_id": "vehicle_id",
-                        "stage_code": "stage_code",
-                        "stage_name": "stage_name",
-                        "sequence_order": "sequence_order",
-                        "status": "status",
-                        "assigned_bay": "assigned_bay",
-                        "assigned_tech": "assigned_tech",
-                        "started_at": "started_at",
-                        "completed_at": "completed_at",
-                        "notes": "notes",
-                        "qc_checklist_json": "qc_checklist_json",
-                        "qc_signed_by": "qc_signed_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-044 · Panel Beating Estimates & Parts Tracking application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Stages",
-                    "description": "Read-only reporting view bound to SQLite table \"stages\" in FL-044 · Panel Beating Estimates & Parts Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "vehicle_id",
-                    "type": "linked_record",
-                    "label": "Vehicle",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:vehicles",
-                        "displayFieldIds": [
-                            "customer_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "stage_code",
-                    "type": "short_text",
-                    "label": "Stage Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "stage_name",
-                    "type": "short_text",
-                    "label": "Stage Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "sequence_order",
-                    "type": "number",
-                    "label": "Sequence Order",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "assigned_bay",
-                    "type": "short_text",
-                    "label": "Assigned Bay",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "assigned_tech",
-                    "type": "short_text",
-                    "label": "Assigned Tech",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "started_at",
-                    "type": "short_text",
-                    "label": "Started At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "completed_at",
-                    "type": "short_text",
-                    "label": "Completed At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "qc_checklist_json",
-                    "type": "long_text",
-                    "label": "Qc Checklist Json",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "qc_signed_by",
-                    "type": "short_text",
-                    "label": "Qc Signed By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Stages",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:stages",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Stages by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:stages",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Stages",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:stages",
-                                "titleField": "stage_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "panels",
-            "title": "Panels",
-            "icon": "Wrench",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"panels\" in FL-044 · Panel Beating Estimates & Parts Tracking.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Panels",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-044-panel-beating-estimates-parts-app",
-                    "table": "panels",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "vehicle_id": "vehicle_id",
-                        "panel_code": "panel_code",
-                        "panel_label": "panel_label",
-                        "damage_severity": "damage_severity",
-                        "action_type": "action_type",
-                        "notes": "notes",
-                        "photo_url": "photo_url"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-044 · Panel Beating Estimates & Parts Tracking application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Panels",
-                    "description": "Read-only reporting view bound to SQLite table \"panels\" in FL-044 · Panel Beating Estimates & Parts Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "vehicle_id",
-                    "type": "linked_record",
-                    "label": "Vehicle",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:vehicles",
-                        "displayFieldIds": [
-                            "customer_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "panel_code",
-                    "type": "short_text",
-                    "label": "Panel Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "panel_label",
-                    "type": "short_text",
-                    "label": "Panel Label",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "damage_severity",
-                    "type": "short_text",
-                    "label": "Damage Severity",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "action_type",
-                    "type": "short_text",
-                    "label": "Action Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "photo_url",
-                    "type": "url",
-                    "label": "Photo URL",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Panels",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:panels",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Panels",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:panels",
-                                "titleField": "panel_code",
-                                "limit": 10,
-                                "subtitleField": "panel_label"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "approvals",
-            "title": "Approvals",
-            "icon": "Wrench",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"approvals\" in FL-044 · Panel Beating Estimates & Parts Tracking.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Approvals",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-044-panel-beating-estimates-parts-app",
-                    "table": "approvals",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "vehicle_id": "vehicle_id",
-                        "approval_type": "approval_type",
-                        "authority_ref": "authority_ref",
-                        "approver_name": "approver_name",
-                        "approver_type": "approver_type",
-                        "status": "status",
-                        "requested_cents": "requested_cents",
-                        "approved_cents": "approved_cents",
-                        "excess_cents": "excess_cents",
-                        "submitted_date": "submitted_date",
-                        "decided_date": "decided_date",
-                        "notes": "notes",
-                        "internal_insurer_notes": "internal_insurer_notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-044 · Panel Beating Estimates & Parts Tracking application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Approvals",
-                    "description": "Read-only reporting view bound to SQLite table \"approvals\" in FL-044 · Panel Beating Estimates & Parts Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "vehicle_id",
-                    "type": "linked_record",
-                    "label": "Vehicle",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:vehicles",
-                        "displayFieldIds": [
-                            "customer_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "approval_type",
-                    "type": "short_text",
-                    "label": "Approval Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "authority_ref",
-                    "type": "short_text",
-                    "label": "Authority Ref",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "approver_name",
-                    "type": "short_text",
-                    "label": "Approver Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "approver_type",
-                    "type": "short_text",
-                    "label": "Approver Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "requested_cents",
-                    "type": "number",
-                    "label": "Requested (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "approved_cents",
-                    "type": "number",
-                    "label": "Approved (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "excess_cents",
-                    "type": "number",
-                    "label": "Excess (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "submitted_date",
-                    "type": "date",
-                    "label": "Submitted Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "decided_date",
-                    "type": "date",
-                    "label": "Decided Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_insurer_notes",
-                    "type": "long_text",
-                    "label": "Internal Insurer Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Approvals",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:approvals",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Approvals by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:approvals",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Approvals",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:approvals",
-                                "titleField": "authority_ref",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "estimates",
-            "title": "Estimates",
-            "icon": "Wrench",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"estimates\" in FL-044 · Panel Beating Estimates & Parts Tracking.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Estimates",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-044-panel-beating-estimates-parts-app",
-                    "table": "estimates",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "vehicle_id": "vehicle_id",
-                        "panel_id": "panel_id",
-                        "approval_id": "approval_id",
-                        "quote_scope": "quote_scope",
-                        "line_type": "line_type",
-                        "labour_category": "labour_category",
-                        "description": "description",
-                        "hours_x10": "hours_x10",
-                        "quantity": "quantity",
-                        "unit_label": "unit_label",
-                        "rate_cents": "rate_cents",
-                        "wholesale_cost_cents": "wholesale_cost_cents",
-                        "line_total_cents": "line_total_cents",
-                        "status": "status",
-                        "void_reason": "void_reason"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-044 · Panel Beating Estimates & Parts Tracking application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Estimates",
-                    "description": "Read-only reporting view bound to SQLite table \"estimates\" in FL-044 · Panel Beating Estimates & Parts Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "vehicle_id",
-                    "type": "linked_record",
-                    "label": "Vehicle",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:vehicles",
-                        "displayFieldIds": [
-                            "customer_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "panel_id",
-                    "type": "linked_record",
-                    "label": "Panel",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:panels",
-                        "displayFieldIds": [
-                            "panel_code",
-                            "panel_label"
-                        ]
-                    }
-                },
-                {
-                    "id": "approval_id",
-                    "type": "linked_record",
-                    "label": "Approval",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:approvals",
-                        "displayFieldIds": [
-                            "authority_ref",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "quote_scope",
-                    "type": "short_text",
-                    "label": "Quote Scope",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "line_type",
-                    "type": "short_text",
-                    "label": "Line Type",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "labour_category",
-                    "type": "short_text",
-                    "label": "Labour Category",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "description",
-                    "type": "long_text",
-                    "label": "Description",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "hours_x10",
-                    "type": "number",
-                    "label": "Hours X10",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "quantity",
-                    "type": "number",
-                    "label": "Quantity",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_label",
-                    "type": "short_text",
-                    "label": "Unit Label",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "rate_cents",
-                    "type": "number",
-                    "label": "Rate (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "wholesale_cost_cents",
-                    "type": "number",
-                    "label": "Wholesale Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "line_total_cents",
-                    "type": "number",
-                    "label": "Line Total (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Estimates",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:estimates",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Estimates by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:estimates",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Estimates",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:estimates",
-                                "titleField": "unit_label",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "parts",
-            "title": "Parts",
-            "icon": "Wrench",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"parts\" in FL-044 · Panel Beating Estimates & Parts Tracking.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Parts",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-044-panel-beating-estimates-parts-app",
-                    "table": "parts",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "vehicle_id": "vehicle_id",
-                        "panel_id": "panel_id",
-                        "estimate_id": "estimate_id",
-                        "stage_id": "stage_id",
-                        "part_number": "part_number",
-                        "part_name": "part_name",
-                        "part_type": "part_type",
-                        "supplier_name": "supplier_name",
-                        "supplier_order_ref": "supplier_order_ref",
-                        "quantity": "quantity",
-                        "unit_label": "unit_label",
-                        "wholesale_cost_cents": "wholesale_cost_cents",
-                        "sell_price_cents": "sell_price_cents",
-                        "status": "status",
-                        "ordered_date": "ordered_date",
-                        "eta_date": "eta_date",
-                        "received_date": "received_date",
-                        "qc_checked": "qc_checked",
-                        "qc_checked_at": "qc_checked_at",
-                        "qc_notes": "qc_notes",
-                        "delay_reason": "delay_reason",
-                        "internal_notes": "internal_notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-044 · Panel Beating Estimates & Parts Tracking application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Parts",
-                    "description": "Read-only reporting view bound to SQLite table \"parts\" in FL-044 · Panel Beating Estimates & Parts Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "vehicle_id",
-                    "type": "linked_record",
-                    "label": "Vehicle",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:vehicles",
-                        "displayFieldIds": [
-                            "customer_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "panel_id",
-                    "type": "linked_record",
-                    "label": "Panel",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:panels",
-                        "displayFieldIds": [
-                            "panel_code",
-                            "panel_label"
-                        ]
-                    }
-                },
-                {
-                    "id": "estimate_id",
-                    "type": "linked_record",
-                    "label": "Estimate",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:estimates",
-                        "displayFieldIds": [
-                            "unit_label",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "stage_id",
-                    "type": "linked_record",
-                    "label": "Stage",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:stages",
-                        "displayFieldIds": [
-                            "stage_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "part_number",
-                    "type": "short_text",
-                    "label": "Part Number",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "part_name",
-                    "type": "short_text",
-                    "label": "Part Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "part_type",
-                    "type": "short_text",
-                    "label": "Part Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "supplier_name",
-                    "type": "short_text",
-                    "label": "Supplier Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "supplier_order_ref",
-                    "type": "short_text",
-                    "label": "Supplier Order Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "quantity",
-                    "type": "number",
-                    "label": "Quantity",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "unit_label",
-                    "type": "short_text",
-                    "label": "Unit Label",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "wholesale_cost_cents",
-                    "type": "number",
-                    "label": "Wholesale Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "sell_price_cents",
-                    "type": "number",
-                    "label": "Sell Price (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "ordered_date",
-                    "type": "date",
-                    "label": "Ordered Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "eta_date",
-                    "type": "date",
-                    "label": "Eta Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "received_date",
-                    "type": "date",
-                    "label": "Received Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "qc_checked",
-                    "type": "number",
-                    "label": "Qc Checked",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "qc_checked_at",
-                    "type": "short_text",
-                    "label": "Qc Checked At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "qc_notes",
-                    "type": "long_text",
-                    "label": "Qc Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "delay_reason",
-                    "type": "long_text",
-                    "label": "Delay Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Parts",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:parts",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Parts by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:parts",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Parts",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:parts",
-                                "titleField": "part_number",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "repair-charges",
-            "title": "Repair Charges",
-            "icon": "Wrench",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"repair_charges\" in FL-044 · Panel Beating Estimates & Parts Tracking.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Repair Charges",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-044-panel-beating-estimates-parts-app",
-                    "table": "repair_charges",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "vehicle_id": "vehicle_id",
-                        "approval_id": "approval_id",
-                        "bucket": "bucket",
-                        "charge_type": "charge_type",
-                        "description": "description",
-                        "subtotal_cents": "subtotal_cents",
-                        "gst_cents": "gst_cents",
-                        "total_cents": "total_cents",
-                        "status": "status",
-                        "void_reason": "void_reason"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-044 · Panel Beating Estimates & Parts Tracking application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Repair Charges",
-                    "description": "Read-only reporting view bound to SQLite table \"repair_charges\" in FL-044 · Panel Beating Estimates & Parts Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "vehicle_id",
-                    "type": "linked_record",
-                    "label": "Vehicle",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:vehicles",
-                        "displayFieldIds": [
-                            "customer_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "approval_id",
-                    "type": "linked_record",
-                    "label": "Approval",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:approvals",
-                        "displayFieldIds": [
-                            "authority_ref",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "bucket",
-                    "type": "short_text",
-                    "label": "Bucket",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "charge_type",
-                    "type": "short_text",
-                    "label": "Charge Type",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "description",
-                    "type": "long_text",
-                    "label": "Description",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "subtotal_cents",
-                    "type": "number",
-                    "label": "Subtotal (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "gst_cents",
-                    "type": "number",
-                    "label": "GST (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "total_cents",
-                    "type": "number",
-                    "label": "Total (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Repair Charges",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:repair-charges",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Repair Charges by Charge Type",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:repair-charges",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "charge_type",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Repair Charges",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:repair-charges",
-                                "titleField": "bucket",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "repair-payments",
-            "title": "Repair Payments",
-            "icon": "Wrench",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"repair_payments\" in FL-044 · Panel Beating Estimates & Parts Tracking.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Repair Payments",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-044-panel-beating-estimates-parts-app",
-                    "table": "repair_payments",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "vehicle_id": "vehicle_id",
-                        "bucket": "bucket",
-                        "payment_date": "payment_date",
-                        "amount_cents": "amount_cents",
-                        "method": "method",
-                        "reference": "reference",
-                        "payer_name": "payer_name",
-                        "notes": "notes",
-                        "status": "status",
-                        "void_reason": "void_reason"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-044 · Panel Beating Estimates & Parts Tracking application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Repair Payments",
-                    "description": "Read-only reporting view bound to SQLite table \"repair_payments\" in FL-044 · Panel Beating Estimates & Parts Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "vehicle_id",
-                    "type": "linked_record",
-                    "label": "Vehicle",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:vehicles",
-                        "displayFieldIds": [
-                            "customer_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "bucket",
-                    "type": "short_text",
-                    "label": "Bucket",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_date",
-                    "type": "date",
-                    "label": "Payment Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "amount_cents",
-                    "type": "number",
-                    "label": "Amount (Cents)",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "method",
-                    "type": "short_text",
-                    "label": "Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reference",
-                    "type": "short_text",
-                    "label": "Reference",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payer_name",
-                    "type": "short_text",
-                    "label": "Payer Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Repair Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:repair-payments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Repair Payments by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:repair-payments",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Repair Payments",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:repair-payments",
-                                "titleField": "reference",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-044-panel-beating-estimates-parts-app",
-            "name": "FL-044 · Panel Beating Estimates & Parts Tracking",
-            "description": "Australian panel-beating and smash-repair workshop board with interactive SVG vehicle damage diagram, base & supplementary estimate line builder, supplier parts order & ETA tracker enforcing delayed-part stage blocks, insurer approvals, and separated insurer/excess/supplementary manual payment ledger.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-044-panel-beating-estimates-parts-forms",
-            "name": "FL-044 · Panel Beating Estimates & Parts Tracking Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-044 · Panel Beating Estimates & Parts Tracking's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-044-panel-beating-estimates-parts-app",
-                "linkedSoftnAppId": "@packApp:fl-044-panel-beating-estimates-parts-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "vehicles",
-                    "displayName": "Vehicles",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "stages",
-                    "displayName": "Stages",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "panels",
-                    "displayName": "Panels",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "approvals",
-                    "displayName": "Approvals",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "estimates",
-                    "displayName": "Estimates",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "parts",
-                    "displayName": "Parts",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "repair-charges",
-                    "displayName": "Repair Charges",
-                    "sortOrder": 6,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "repair-payments",
-                    "displayName": "Repair Payments",
-                    "sortOrder": 7,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_vehicles",
-                    "kind": "chart",
-                    "name": "Total Vehicles",
-                    "spec": {
-                        "formId": "@pack:vehicles",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_vehicles",
-                    "kind": "chart",
-                    "name": "Vehicles by Status",
-                    "spec": {
-                        "formId": "@pack:vehicles",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_stages",
-                    "kind": "chart",
-                    "name": "Total Stages",
-                    "spec": {
-                        "formId": "@pack:stages",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_stages",
-                    "kind": "chart",
-                    "name": "Stages by Status",
-                    "spec": {
-                        "formId": "@pack:stages",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_panels",
-                    "kind": "chart",
-                    "name": "Total Panels",
-                    "spec": {
-                        "formId": "@pack:panels",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_approvals",
-                    "kind": "chart",
-                    "name": "Total Approvals",
-                    "spec": {
-                        "formId": "@pack:approvals",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Vehicles",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:vehicles",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Vehicles by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:vehicles",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Stages",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:stages",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Stages by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:stages",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Panels",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:panels",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Approvals",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:approvals",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "vehicles",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "vehicles",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "stages",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "stages",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "panels",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "panels",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "approvals",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "approvals",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "estimates",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "estimates",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "parts",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "parts",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "repair-charges",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "repair-charges",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "repair-payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "repair-payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "vehicles",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "vehicles",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "stages",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "stages",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "panels",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "panels",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "approvals",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "approvals",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "estimates",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "estimates",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "parts",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "parts",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "repair-charges",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "repair-charges",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "repair-payments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "repair-payments",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-044-panel-beating-estimates-parts",
+    "name": "FL-044 · Panel Beating Estimates & Parts Tracking (SoftN + Reports)",
+    "description": "Australian panel-beating and smash-repair workshop board with interactive SVG vehicle damage diagram, base & supplementary estimate line builder, supplier parts order & ETA tracker enforcing delayed-part stage blocks, insurer approvals, and separated insurer/excess/supplementary manual payment ledger. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-044",
+      "FL-044",
+      "collision repair",
+      "body shop",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "vehicles",
+      "title": "Vehicles",
+      "icon": "Wrench",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"vehicles\" in FL-044 · Panel Beating Estimates & Parts Tracking.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Vehicles",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-044-panel-beating-estimates-parts-app",
+          "table": "vehicles",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "job_number": "job_number",
+            "external_ref_id": "external_ref_id",
+            "rego": "rego",
+            "vin": "vin",
+            "year": "year",
+            "make": "make",
+            "model": "model",
+            "colour_code": "colour_code",
+            "body_type": "body_type",
+            "customer_name": "customer_name",
+            "customer_phone": "customer_phone",
+            "insurer_name": "insurer_name",
+            "claim_ref": "claim_ref",
+            "excess_cents": "excess_cents",
+            "status": "status",
+            "owner_user_id": "owner_user_id",
+            "photo_url": "photo_url",
+            "internal_notes": "internal_notes",
+            "intake_date": "intake_date",
+            "promised_date": "promised_date",
+            "customer_contribution_cents": "customer_contribution_cents",
+            "paint_booth_slot": "paint_booth_slot"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-044 · Panel Beating Estimates & Parts Tracking application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Vehicles",
+          "description": "Read-only reporting view bound to SQLite table \"vehicles\" in FL-044 · Panel Beating Estimates & Parts Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "job_number",
+          "type": "short_text",
+          "label": "Job Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "external_ref_id",
+          "type": "short_text",
+          "label": "External Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rego",
+          "type": "short_text",
+          "label": "Rego",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "vin",
+          "type": "short_text",
+          "label": "Vin",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "year",
+          "type": "number",
+          "label": "Year",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "make",
+          "type": "short_text",
+          "label": "Make",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "model",
+          "type": "short_text",
+          "label": "Model",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "colour_code",
+          "type": "short_text",
+          "label": "Colour Code",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "body_type",
+          "type": "short_text",
+          "label": "Body Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "customer_name",
+          "type": "short_text",
+          "label": "Customer Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "customer_phone",
+          "type": "phone",
+          "label": "Customer Phone",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "insurer_name",
+          "type": "short_text",
+          "label": "Insurer Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "claim_ref",
+          "type": "short_text",
+          "label": "Claim Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "excess_cents",
+          "type": "number",
+          "label": "Excess (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "photo_url",
+          "type": "url",
+          "label": "Photo URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "intake_date",
+          "type": "date",
+          "label": "Intake Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "promised_date",
+          "type": "date",
+          "label": "Promised Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "customer_contribution_cents",
+          "type": "number",
+          "label": "Customer Contribution (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paint_booth_slot",
+          "type": "short_text",
+          "label": "Paint Booth Slot",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Vehicles",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:vehicles",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Vehicles by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:vehicles",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Vehicles",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:vehicles",
+                "titleField": "customer_name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "stages",
+      "title": "Stages",
+      "icon": "Wrench",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"stages\" in FL-044 · Panel Beating Estimates & Parts Tracking.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Stages",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-044-panel-beating-estimates-parts-app",
+          "table": "stages",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "vehicle_id": "vehicle_id",
+            "stage_code": "stage_code",
+            "stage_name": "stage_name",
+            "sequence_order": "sequence_order",
+            "status": "status",
+            "assigned_bay": "assigned_bay",
+            "assigned_tech": "assigned_tech",
+            "started_at": "started_at",
+            "completed_at": "completed_at",
+            "notes": "notes",
+            "qc_checklist_json": "qc_checklist_json",
+            "qc_signed_by": "qc_signed_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-044 · Panel Beating Estimates & Parts Tracking application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Stages",
+          "description": "Read-only reporting view bound to SQLite table \"stages\" in FL-044 · Panel Beating Estimates & Parts Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "vehicle_id",
+          "type": "linked_record",
+          "label": "Vehicle",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:vehicles",
+            "displayFieldIds": [
+              "customer_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "stage_code",
+          "type": "short_text",
+          "label": "Stage Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "stage_name",
+          "type": "short_text",
+          "label": "Stage Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "sequence_order",
+          "type": "number",
+          "label": "Sequence Order",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "assigned_bay",
+          "type": "short_text",
+          "label": "Assigned Bay",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "assigned_tech",
+          "type": "short_text",
+          "label": "Assigned Tech",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "started_at",
+          "type": "short_text",
+          "label": "Started At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "completed_at",
+          "type": "short_text",
+          "label": "Completed At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "qc_checklist_json",
+          "type": "long_text",
+          "label": "Qc Checklist Json",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "qc_signed_by",
+          "type": "short_text",
+          "label": "Qc Signed By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Stages",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:stages",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Stages by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:stages",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Stages",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:stages",
+                "titleField": "stage_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "panels",
+      "title": "Panels",
+      "icon": "Wrench",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"panels\" in FL-044 · Panel Beating Estimates & Parts Tracking.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Panels",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-044-panel-beating-estimates-parts-app",
+          "table": "panels",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "vehicle_id": "vehicle_id",
+            "panel_code": "panel_code",
+            "panel_label": "panel_label",
+            "damage_severity": "damage_severity",
+            "action_type": "action_type",
+            "notes": "notes",
+            "photo_url": "photo_url"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-044 · Panel Beating Estimates & Parts Tracking application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Panels",
+          "description": "Read-only reporting view bound to SQLite table \"panels\" in FL-044 · Panel Beating Estimates & Parts Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "vehicle_id",
+          "type": "linked_record",
+          "label": "Vehicle",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:vehicles",
+            "displayFieldIds": [
+              "customer_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "panel_code",
+          "type": "short_text",
+          "label": "Panel Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "panel_label",
+          "type": "short_text",
+          "label": "Panel Label",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "damage_severity",
+          "type": "short_text",
+          "label": "Damage Severity",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "action_type",
+          "type": "short_text",
+          "label": "Action Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "photo_url",
+          "type": "url",
+          "label": "Photo URL",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Panels",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:panels",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Panels",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:panels",
+                "titleField": "panel_code",
+                "limit": 10,
+                "subtitleField": "panel_label"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "approvals",
+      "title": "Approvals",
+      "icon": "Wrench",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"approvals\" in FL-044 · Panel Beating Estimates & Parts Tracking.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Approvals",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-044-panel-beating-estimates-parts-app",
+          "table": "approvals",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "vehicle_id": "vehicle_id",
+            "approval_type": "approval_type",
+            "authority_ref": "authority_ref",
+            "approver_name": "approver_name",
+            "approver_type": "approver_type",
+            "status": "status",
+            "requested_cents": "requested_cents",
+            "approved_cents": "approved_cents",
+            "excess_cents": "excess_cents",
+            "submitted_date": "submitted_date",
+            "decided_date": "decided_date",
+            "notes": "notes",
+            "internal_insurer_notes": "internal_insurer_notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-044 · Panel Beating Estimates & Parts Tracking application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Approvals",
+          "description": "Read-only reporting view bound to SQLite table \"approvals\" in FL-044 · Panel Beating Estimates & Parts Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "vehicle_id",
+          "type": "linked_record",
+          "label": "Vehicle",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:vehicles",
+            "displayFieldIds": [
+              "customer_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "approval_type",
+          "type": "short_text",
+          "label": "Approval Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "authority_ref",
+          "type": "short_text",
+          "label": "Authority Ref",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "approver_name",
+          "type": "short_text",
+          "label": "Approver Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "approver_type",
+          "type": "short_text",
+          "label": "Approver Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "requested_cents",
+          "type": "number",
+          "label": "Requested (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "approved_cents",
+          "type": "number",
+          "label": "Approved (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "excess_cents",
+          "type": "number",
+          "label": "Excess (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "submitted_date",
+          "type": "date",
+          "label": "Submitted Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "decided_date",
+          "type": "date",
+          "label": "Decided Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_insurer_notes",
+          "type": "long_text",
+          "label": "Internal Insurer Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Approvals",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:approvals",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Approvals by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:approvals",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Approvals",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:approvals",
+                "titleField": "authority_ref",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "estimates",
+      "title": "Estimates",
+      "icon": "Wrench",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"estimates\" in FL-044 · Panel Beating Estimates & Parts Tracking.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Estimates",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-044-panel-beating-estimates-parts-app",
+          "table": "estimates",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "vehicle_id": "vehicle_id",
+            "panel_id": "panel_id",
+            "approval_id": "approval_id",
+            "quote_scope": "quote_scope",
+            "line_type": "line_type",
+            "labour_category": "labour_category",
+            "description": "description",
+            "hours_x10": "hours_x10",
+            "quantity": "quantity",
+            "unit_label": "unit_label",
+            "rate_cents": "rate_cents",
+            "wholesale_cost_cents": "wholesale_cost_cents",
+            "line_total_cents": "line_total_cents",
+            "status": "status",
+            "void_reason": "void_reason"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-044 · Panel Beating Estimates & Parts Tracking application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Estimates",
+          "description": "Read-only reporting view bound to SQLite table \"estimates\" in FL-044 · Panel Beating Estimates & Parts Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "vehicle_id",
+          "type": "linked_record",
+          "label": "Vehicle",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:vehicles",
+            "displayFieldIds": [
+              "customer_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "panel_id",
+          "type": "linked_record",
+          "label": "Panel",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:panels",
+            "displayFieldIds": [
+              "panel_code",
+              "panel_label"
+            ]
+          }
+        },
+        {
+          "id": "approval_id",
+          "type": "linked_record",
+          "label": "Approval",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:approvals",
+            "displayFieldIds": [
+              "authority_ref",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "quote_scope",
+          "type": "short_text",
+          "label": "Quote Scope",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "line_type",
+          "type": "short_text",
+          "label": "Line Type",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "labour_category",
+          "type": "short_text",
+          "label": "Labour Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "description",
+          "type": "long_text",
+          "label": "Description",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "hours_x10",
+          "type": "number",
+          "label": "Hours X10",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "quantity",
+          "type": "number",
+          "label": "Quantity",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_label",
+          "type": "short_text",
+          "label": "Unit Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "rate_cents",
+          "type": "number",
+          "label": "Rate (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "wholesale_cost_cents",
+          "type": "number",
+          "label": "Wholesale Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "line_total_cents",
+          "type": "number",
+          "label": "Line Total (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Estimates",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:estimates",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Estimates by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:estimates",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Estimates",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:estimates",
+                "titleField": "unit_label",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "parts",
+      "title": "Parts",
+      "icon": "Wrench",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"parts\" in FL-044 · Panel Beating Estimates & Parts Tracking.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Parts",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-044-panel-beating-estimates-parts-app",
+          "table": "parts",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "vehicle_id": "vehicle_id",
+            "panel_id": "panel_id",
+            "estimate_id": "estimate_id",
+            "stage_id": "stage_id",
+            "part_number": "part_number",
+            "part_name": "part_name",
+            "part_type": "part_type",
+            "supplier_name": "supplier_name",
+            "supplier_order_ref": "supplier_order_ref",
+            "quantity": "quantity",
+            "unit_label": "unit_label",
+            "wholesale_cost_cents": "wholesale_cost_cents",
+            "sell_price_cents": "sell_price_cents",
+            "status": "status",
+            "ordered_date": "ordered_date",
+            "eta_date": "eta_date",
+            "received_date": "received_date",
+            "qc_checked": "qc_checked",
+            "qc_checked_at": "qc_checked_at",
+            "qc_notes": "qc_notes",
+            "delay_reason": "delay_reason",
+            "internal_notes": "internal_notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-044 · Panel Beating Estimates & Parts Tracking application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Parts",
+          "description": "Read-only reporting view bound to SQLite table \"parts\" in FL-044 · Panel Beating Estimates & Parts Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "vehicle_id",
+          "type": "linked_record",
+          "label": "Vehicle",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:vehicles",
+            "displayFieldIds": [
+              "customer_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "panel_id",
+          "type": "linked_record",
+          "label": "Panel",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:panels",
+            "displayFieldIds": [
+              "panel_code",
+              "panel_label"
+            ]
+          }
+        },
+        {
+          "id": "estimate_id",
+          "type": "linked_record",
+          "label": "Estimate",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:estimates",
+            "displayFieldIds": [
+              "unit_label",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "stage_id",
+          "type": "linked_record",
+          "label": "Stage",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:stages",
+            "displayFieldIds": [
+              "stage_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "part_number",
+          "type": "short_text",
+          "label": "Part Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "part_name",
+          "type": "short_text",
+          "label": "Part Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "part_type",
+          "type": "short_text",
+          "label": "Part Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "supplier_name",
+          "type": "short_text",
+          "label": "Supplier Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "supplier_order_ref",
+          "type": "short_text",
+          "label": "Supplier Order Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "quantity",
+          "type": "number",
+          "label": "Quantity",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "unit_label",
+          "type": "short_text",
+          "label": "Unit Label",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "wholesale_cost_cents",
+          "type": "number",
+          "label": "Wholesale Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "sell_price_cents",
+          "type": "number",
+          "label": "Sell Price (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "ordered_date",
+          "type": "date",
+          "label": "Ordered Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "eta_date",
+          "type": "date",
+          "label": "Eta Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "received_date",
+          "type": "date",
+          "label": "Received Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "qc_checked",
+          "type": "number",
+          "label": "Qc Checked",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "qc_checked_at",
+          "type": "short_text",
+          "label": "Qc Checked At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "qc_notes",
+          "type": "long_text",
+          "label": "Qc Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "delay_reason",
+          "type": "long_text",
+          "label": "Delay Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Parts",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:parts",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Parts by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:parts",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Parts",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:parts",
+                "titleField": "part_number",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "repair-charges",
+      "title": "Repair Charges",
+      "icon": "Wrench",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"repair_charges\" in FL-044 · Panel Beating Estimates & Parts Tracking.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Repair Charges",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-044-panel-beating-estimates-parts-app",
+          "table": "repair_charges",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "vehicle_id": "vehicle_id",
+            "approval_id": "approval_id",
+            "bucket": "bucket",
+            "charge_type": "charge_type",
+            "description": "description",
+            "subtotal_cents": "subtotal_cents",
+            "gst_cents": "gst_cents",
+            "total_cents": "total_cents",
+            "status": "status",
+            "void_reason": "void_reason"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-044 · Panel Beating Estimates & Parts Tracking application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Repair Charges",
+          "description": "Read-only reporting view bound to SQLite table \"repair_charges\" in FL-044 · Panel Beating Estimates & Parts Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "vehicle_id",
+          "type": "linked_record",
+          "label": "Vehicle",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:vehicles",
+            "displayFieldIds": [
+              "customer_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "approval_id",
+          "type": "linked_record",
+          "label": "Approval",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:approvals",
+            "displayFieldIds": [
+              "authority_ref",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "bucket",
+          "type": "short_text",
+          "label": "Bucket",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "charge_type",
+          "type": "short_text",
+          "label": "Charge Type",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "description",
+          "type": "long_text",
+          "label": "Description",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "subtotal_cents",
+          "type": "number",
+          "label": "Subtotal (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "gst_cents",
+          "type": "number",
+          "label": "GST (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_cents",
+          "type": "number",
+          "label": "Total (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Repair Charges",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:repair-charges",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Repair Charges by Charge Type",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:repair-charges",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "charge_type",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Repair Charges",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:repair-charges",
+                "titleField": "bucket",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "repair-payments",
+      "title": "Repair Payments",
+      "icon": "Wrench",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"repair_payments\" in FL-044 · Panel Beating Estimates & Parts Tracking.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Repair Payments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-044-panel-beating-estimates-parts-app",
+          "table": "repair_payments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "vehicle_id": "vehicle_id",
+            "bucket": "bucket",
+            "payment_date": "payment_date",
+            "amount_cents": "amount_cents",
+            "method": "method",
+            "reference": "reference",
+            "payer_name": "payer_name",
+            "notes": "notes",
+            "status": "status",
+            "void_reason": "void_reason"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-044 · Panel Beating Estimates & Parts Tracking application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Repair Payments",
+          "description": "Read-only reporting view bound to SQLite table \"repair_payments\" in FL-044 · Panel Beating Estimates & Parts Tracking. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "vehicle_id",
+          "type": "linked_record",
+          "label": "Vehicle",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:vehicles",
+            "displayFieldIds": [
+              "customer_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "bucket",
+          "type": "short_text",
+          "label": "Bucket",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "payment_date",
+          "type": "date",
+          "label": "Payment Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "amount_cents",
+          "type": "number",
+          "label": "Amount (Cents)",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "method",
+          "type": "short_text",
+          "label": "Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reference",
+          "type": "short_text",
+          "label": "Reference",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payer_name",
+          "type": "short_text",
+          "label": "Payer Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Repair Payments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:repair-payments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Repair Payments by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:repair-payments",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Repair Payments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:repair-payments",
+                "titleField": "reference",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-044-panel-beating-estimates-parts-app",
+      "name": "FL-044 · Panel Beating Estimates & Parts Tracking",
+      "description": "Australian panel-beating and smash-repair workshop board with interactive SVG vehicle damage diagram, base & supplementary estimate line builder, supplier parts order & ETA tracker enforcing delayed-part stage blocks, insurer approvals, and separated insurer/excess/supplementary manual payment ledger.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-044-panel-beating-estimates-parts-forms",
+      "name": "FL-044 · Panel Beating Estimates & Parts Tracking Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-044 · Panel Beating Estimates & Parts Tracking's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-044-panel-beating-estimates-parts-app",
+        "linkedSoftnAppId": "@packApp:fl-044-panel-beating-estimates-parts-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "vehicles",
+          "displayName": "Vehicles",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "stages",
+          "displayName": "Stages",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "panels",
+          "displayName": "Panels",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "approvals",
+          "displayName": "Approvals",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "estimates",
+          "displayName": "Estimates",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "parts",
+          "displayName": "Parts",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "repair-charges",
+          "displayName": "Repair Charges",
+          "sortOrder": 6,
+          "isVisible": true
+        },
+        {
+          "packFormId": "repair-payments",
+          "displayName": "Repair Payments",
+          "sortOrder": 7,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_vehicles",
+          "kind": "chart",
+          "name": "Total Vehicles",
+          "spec": {
+            "formId": "@pack:vehicles",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_vehicles",
+          "kind": "chart",
+          "name": "Vehicles by Status",
+          "spec": {
+            "formId": "@pack:vehicles",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_stages",
+          "kind": "chart",
+          "name": "Total Stages",
+          "spec": {
+            "formId": "@pack:stages",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_stages",
+          "kind": "chart",
+          "name": "Stages by Status",
+          "spec": {
+            "formId": "@pack:stages",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_panels",
+          "kind": "chart",
+          "name": "Total Panels",
+          "spec": {
+            "formId": "@pack:panels",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_approvals",
+          "kind": "chart",
+          "name": "Total Approvals",
+          "spec": {
+            "formId": "@pack:approvals",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Vehicles",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:vehicles",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Vehicles by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:vehicles",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Stages",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:stages",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Stages by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:stages",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Panels",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:panels",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Approvals",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:approvals",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "vehicles",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "vehicles",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "stages",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "stages",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "panels",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "panels",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "approvals",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "approvals",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "estimates",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "estimates",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "parts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "parts",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "repair-charges",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "repair-charges",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "repair-payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "repair-payments",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "vehicles",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "vehicles",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "stages",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "stages",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "panels",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "panels",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "approvals",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "approvals",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "estimates",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "estimates",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "parts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "parts",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "repair-charges",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "repair-charges",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "repair-payments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "repair-payments",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }
