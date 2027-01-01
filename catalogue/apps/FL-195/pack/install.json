@@ -4,7 +4,7 @@
     "id": "fl-195-conference-programme",
     "name": "FL-195 · Conference Programme & Speaker Submissions (SoftN + Reports)",
     "description": "Collect conference abstracts, assign independent private reviewers, shortlist and accept talks, place sessions into multi-track timetables while blocking simultaneous speaker double-bookings across tracks, publish speaker bios and room changes, and track Owner-only honoraria. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-    "version": "1.0.1",
+    "version": "1.1.0",
     "author": "FormLogic",
     "tags": [
       "fl-195",

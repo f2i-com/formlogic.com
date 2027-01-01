@@ -1,2127 +1,2127 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-111-mine-shift-handover",
-        "name": "FL-111 · Mine Shift Handover & Outstanding Actions (SoftN + Reports)",
-        "description": "Australian mine and quarry shift handover workspace tracking work-area equipment status notes, production exceptions, chronological shift comparisons, automatic carry-over of unresolved actions with immutable original owner and origin shift provenance, incoming supervisor acknowledgements and follow-up assignments, printable handover briefs, and CSV logs. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.1",
-        "author": "FormLogic",
-        "tags": [
-            "fl-111",
-            "FL-111",
-            "pit handover",
-            "production shift log",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "areas",
-            "title": "Areas",
-            "icon": "HardHat",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"areas\" in FL-111 · Mine Shift Handover & Outstanding Actions.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Areas",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-111-mine-shift-handover-app",
-                    "table": "areas",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "area_code": "area_code",
-                        "name": "name",
-                        "zone_type": "zone_type",
-                        "lead_role": "lead_role",
-                        "radio_channel": "radio_channel",
-                        "sop_url": "sop_url",
-                        "downtime_cost_per_hour_cents": "downtime_cost_per_hour_cents",
-                        "internal_area_notes": "internal_area_notes",
-                        "status": "status"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-111 · Mine Shift Handover & Outstanding Actions application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Areas",
-                    "description": "Read-only reporting view bound to SQLite table \"areas\" in FL-111 · Mine Shift Handover & Outstanding Actions. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "area_code",
-                    "type": "short_text",
-                    "label": "Area Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "zone_type",
-                    "type": "short_text",
-                    "label": "Zone Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "lead_role",
-                    "type": "short_text",
-                    "label": "Lead Role",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "radio_channel",
-                    "type": "short_text",
-                    "label": "Radio Channel",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "sop_url",
-                    "type": "url",
-                    "label": "Sop URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "downtime_cost_per_hour_cents",
-                    "type": "number",
-                    "label": "Downtime Cost Per Hour (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_area_notes",
-                    "type": "long_text",
-                    "label": "Internal Area Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Areas",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:areas",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Areas by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:areas",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Areas",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:areas",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "shifts",
-            "title": "Shifts",
-            "icon": "HardHat",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"shifts\" in FL-111 · Mine Shift Handover & Outstanding Actions.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Shifts",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-111-mine-shift-handover-app",
-                    "table": "shifts",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "shift_code": "shift_code",
-                        "shift_date": "shift_date",
-                        "shift_type": "shift_type",
-                        "crew_name": "crew_name",
-                        "supervisor_name": "supervisor_name",
-                        "start_time": "start_time",
-                        "end_time": "end_time",
-                        "previous_shift_id": "previous_shift_id",
-                        "target_tonnage_tenths": "target_tonnage_tenths",
-                        "actual_tonnage_tenths": "actual_tonnage_tenths",
-                        "total_downtime_minutes": "total_downtime_minutes",
-                        "safety_status": "safety_status",
-                        "handover_summary": "handover_summary",
-                        "contractor_cost_cents": "contractor_cost_cents",
-                        "downtime_cost_cents": "downtime_cost_cents",
-                        "internal_safety_notes": "internal_safety_notes",
-                        "owner_user_id": "owner_user_id",
-                        "status": "status",
-                        "handed_over_at": "handed_over_at",
-                        "handed_over_by": "handed_over_by",
-                        "cancel_reason": "cancel_reason"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-111 · Mine Shift Handover & Outstanding Actions application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Shifts",
-                    "description": "Read-only reporting view bound to SQLite table \"shifts\" in FL-111 · Mine Shift Handover & Outstanding Actions. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "shift_code",
-                    "type": "short_text",
-                    "label": "Shift Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "shift_date",
-                    "type": "date",
-                    "label": "Shift Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "shift_type",
-                    "type": "short_text",
-                    "label": "Shift Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "crew_name",
-                    "type": "short_text",
-                    "label": "Crew Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "supervisor_name",
-                    "type": "short_text",
-                    "label": "Supervisor Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "start_time",
-                    "type": "time",
-                    "label": "Start Time",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "end_time",
-                    "type": "time",
-                    "label": "End Time",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "previous_shift_id",
-                    "type": "short_text",
-                    "label": "Previous Shift",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "target_tonnage_tenths",
-                    "type": "number",
-                    "label": "Target Tonnage Tenths",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "actual_tonnage_tenths",
-                    "type": "number",
-                    "label": "Actual Tonnage Tenths",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "total_downtime_minutes",
-                    "type": "number",
-                    "label": "Total Downtime Minutes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "safety_status",
-                    "type": "short_text",
-                    "label": "Safety Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "handover_summary",
-                    "type": "long_text",
-                    "label": "Handover Summary",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "contractor_cost_cents",
-                    "type": "number",
-                    "label": "Contractor Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "downtime_cost_cents",
-                    "type": "number",
-                    "label": "Downtime Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_safety_notes",
-                    "type": "long_text",
-                    "label": "Internal Safety Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "handed_over_at",
-                    "type": "short_text",
-                    "label": "Handed Over At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "handed_over_by",
-                    "type": "short_text",
-                    "label": "Handed Over By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancel_reason",
-                    "type": "long_text",
-                    "label": "Cancel Reason",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Shifts",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:shifts",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Shifts by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:shifts",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Shifts",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:shifts",
-                                "titleField": "shift_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "entries",
-            "title": "Entries",
-            "icon": "HardHat",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"entries\" in FL-111 · Mine Shift Handover & Outstanding Actions.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Entries",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-111-mine-shift-handover-app",
-                    "table": "entries",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "entry_code": "entry_code",
-                        "shift_id": "shift_id",
-                        "area_id": "area_id",
-                        "owner_user_id": "owner_user_id",
-                        "entry_type": "entry_type",
-                        "severity": "severity",
-                        "equipment_tag": "equipment_tag",
-                        "equipment_status": "equipment_status",
-                        "title": "title",
-                        "details": "details",
-                        "downtime_minutes": "downtime_minutes",
-                        "production_impact_tenths": "production_impact_tenths",
-                        "reference_url": "reference_url",
-                        "internal_investigation_notes": "internal_investigation_notes",
-                        "estimated_cost_cents": "estimated_cost_cents",
-                        "logged_by": "logged_by",
-                        "logged_at": "logged_at",
-                        "is_voided": "is_voided",
-                        "void_reason": "void_reason",
-                        "voided_at": "voided_at"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-111 · Mine Shift Handover & Outstanding Actions application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Entries",
-                    "description": "Read-only reporting view bound to SQLite table \"entries\" in FL-111 · Mine Shift Handover & Outstanding Actions. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "entry_code",
-                    "type": "short_text",
-                    "label": "Entry Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "shift_id",
-                    "type": "linked_record",
-                    "label": "Shift",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:shifts",
-                        "displayFieldIds": [
-                            "shift_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "area_id",
-                    "type": "linked_record",
-                    "label": "Area",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:areas",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "entry_type",
-                    "type": "short_text",
-                    "label": "Entry Type",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "severity",
-                    "type": "short_text",
-                    "label": "Severity",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "equipment_tag",
-                    "type": "short_text",
-                    "label": "Equipment Tag",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "equipment_status",
-                    "type": "short_text",
-                    "label": "Equipment Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "details",
-                    "type": "long_text",
-                    "label": "Details",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "downtime_minutes",
-                    "type": "number",
-                    "label": "Downtime Minutes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "production_impact_tenths",
-                    "type": "number",
-                    "label": "Production Impact Tenths",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reference_url",
-                    "type": "url",
-                    "label": "Reference URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_investigation_notes",
-                    "type": "long_text",
-                    "label": "Internal Investigation Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "estimated_cost_cents",
-                    "type": "number",
-                    "label": "Estimated Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "logged_by",
-                    "type": "short_text",
-                    "label": "Logged By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "logged_at",
-                    "type": "short_text",
-                    "label": "Logged At",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "is_voided",
-                    "type": "number",
-                    "label": "Is Voided",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided_at",
-                    "type": "short_text",
-                    "label": "Voided At",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Entries",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:entries",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Entries",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:entries",
-                                "titleField": "title",
-                                "limit": 10
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "actions",
-            "title": "Actions",
-            "icon": "HardHat",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"actions\" in FL-111 · Mine Shift Handover & Outstanding Actions.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Actions",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-111-mine-shift-handover-app",
-                    "table": "actions",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "action_code": "action_code",
-                        "origin_shift_id": "origin_shift_id",
-                        "current_shift_id": "current_shift_id",
-                        "resolved_shift_id": "resolved_shift_id",
-                        "area_id": "area_id",
-                        "source_entry_id": "source_entry_id",
-                        "owner_user_id": "owner_user_id",
-                        "title": "title",
-                        "description": "description",
-                        "equipment_tag": "equipment_tag",
-                        "category": "category",
-                        "priority": "priority",
-                        "original_owner_name": "original_owner_name",
-                        "current_owner_name": "current_owner_name",
-                        "raised_by": "raised_by",
-                        "raised_at": "raised_at",
-                        "due_date": "due_date",
-                        "shifts_carried_count": "shifts_carried_count",
-                        "status": "status",
-                        "resolved_by": "resolved_by",
-                        "resolved_at": "resolved_at",
-                        "resolution_notes": "resolution_notes",
-                        "cancel_reason": "cancel_reason",
-                        "reference_url": "reference_url",
-                        "remediation_cost_cents": "remediation_cost_cents",
-                        "internal_action_notes": "internal_action_notes",
-                        "escalation_level": "escalation_level",
-                        "last_carried_at": "last_carried_at"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-111 · Mine Shift Handover & Outstanding Actions application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Actions",
-                    "description": "Read-only reporting view bound to SQLite table \"actions\" in FL-111 · Mine Shift Handover & Outstanding Actions. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "action_code",
-                    "type": "short_text",
-                    "label": "Action Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "origin_shift_id",
-                    "type": "short_text",
-                    "label": "Origin Shift",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "current_shift_id",
-                    "type": "short_text",
-                    "label": "Current Shift",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "resolved_shift_id",
-                    "type": "short_text",
-                    "label": "Resolved Shift",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "area_id",
-                    "type": "linked_record",
-                    "label": "Area",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:areas",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "source_entry_id",
-                    "type": "short_text",
-                    "label": "Source Entry",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "description",
-                    "type": "long_text",
-                    "label": "Description",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "equipment_tag",
-                    "type": "short_text",
-                    "label": "Equipment Tag",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "category",
-                    "type": "short_text",
-                    "label": "Category",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "priority",
-                    "type": "short_text",
-                    "label": "Priority",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "original_owner_name",
-                    "type": "short_text",
-                    "label": "Original Owner Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "current_owner_name",
-                    "type": "short_text",
-                    "label": "Current Owner Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "raised_by",
-                    "type": "short_text",
-                    "label": "Raised By",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "raised_at",
-                    "type": "short_text",
-                    "label": "Raised At",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "due_date",
-                    "type": "date",
-                    "label": "Due Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "shifts_carried_count",
-                    "type": "number",
-                    "label": "Shifts Carried Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "resolved_by",
-                    "type": "short_text",
-                    "label": "Resolved By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "resolved_at",
-                    "type": "short_text",
-                    "label": "Resolved At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "resolution_notes",
-                    "type": "long_text",
-                    "label": "Resolution Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "cancel_reason",
-                    "type": "long_text",
-                    "label": "Cancel Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reference_url",
-                    "type": "url",
-                    "label": "Reference URL",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "remediation_cost_cents",
-                    "type": "number",
-                    "label": "Remediation Cost (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_action_notes",
-                    "type": "long_text",
-                    "label": "Internal Action Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "escalation_level",
-                    "type": "short_text",
-                    "label": "Escalation Level",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "last_carried_at",
-                    "type": "short_text",
-                    "label": "Last Carried At",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Actions",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:actions",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Actions by Category",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:actions",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "category",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Actions",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:actions",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "acknowledgements",
-            "title": "Acknowledgements",
-            "icon": "HardHat",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"acknowledgements\" in FL-111 · Mine Shift Handover & Outstanding Actions.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Acknowledgements",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-111-mine-shift-handover-app",
-                    "table": "acknowledgements",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "ack_code": "ack_code",
-                        "from_shift_id": "from_shift_id",
-                        "to_shift_id": "to_shift_id",
-                        "owner_user_id": "owner_user_id",
-                        "outgoing_supervisor": "outgoing_supervisor",
-                        "incoming_supervisor": "incoming_supervisor",
-                        "carried_actions_count": "carried_actions_count",
-                        "safety_briefing_confirmed": "safety_briefing_confirmed",
-                        "critical_risks_reviewed": "critical_risks_reviewed",
-                        "notes": "notes",
-                        "acknowledged_at": "acknowledged_at",
-                        "status": "status",
-                        "void_reason": "void_reason",
-                        "voided_at": "voided_at",
-                        "reviewed_by": "reviewed_by",
-                        "follow_up_count": "follow_up_count"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-111 · Mine Shift Handover & Outstanding Actions application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Acknowledgements",
-                    "description": "Read-only reporting view bound to SQLite table \"acknowledgements\" in FL-111 · Mine Shift Handover & Outstanding Actions. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "ack_code",
-                    "type": "short_text",
-                    "label": "Ack Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "from_shift_id",
-                    "type": "short_text",
-                    "label": "From Shift",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "to_shift_id",
-                    "type": "short_text",
-                    "label": "To Shift",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "outgoing_supervisor",
-                    "type": "short_text",
-                    "label": "Outgoing Supervisor",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "incoming_supervisor",
-                    "type": "short_text",
-                    "label": "Incoming Supervisor",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "carried_actions_count",
-                    "type": "number",
-                    "label": "Carried Actions Count",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "safety_briefing_confirmed",
-                    "type": "number",
-                    "label": "Safety Briefing Confirmed",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "critical_risks_reviewed",
-                    "type": "number",
-                    "label": "Critical Risks Reviewed",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "acknowledged_at",
-                    "type": "short_text",
-                    "label": "Acknowledged At",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "void_reason",
-                    "type": "long_text",
-                    "label": "Void Reason",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "voided_at",
-                    "type": "short_text",
-                    "label": "Voided At",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "reviewed_by",
-                    "type": "short_text",
-                    "label": "Reviewed By",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "follow_up_count",
-                    "type": "number",
-                    "label": "Follow Up Count",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Acknowledgements",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:acknowledgements",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Acknowledgements by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:acknowledgements",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Acknowledgements",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:acknowledgements",
-                                "titleField": "ack_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "action-history",
-            "title": "Action History",
-            "icon": "HardHat",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"action_history\" in FL-111 · Mine Shift Handover & Outstanding Actions.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Action History",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-111-mine-shift-handover-app",
-                    "table": "action_history",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "action_id": "action_id",
-                        "sequence_no": "sequence_no",
-                        "event_type": "event_type",
-                        "from_shift_id": "from_shift_id",
-                        "to_shift_id": "to_shift_id",
-                        "previous_owner_name": "previous_owner_name",
-                        "new_owner_name": "new_owner_name",
-                        "previous_status": "previous_status",
-                        "new_status": "new_status",
-                        "note": "note",
-                        "recorded_by": "recorded_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-111 · Mine Shift Handover & Outstanding Actions application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Action History",
-                    "description": "Read-only reporting view bound to SQLite table \"action_history\" in FL-111 · Mine Shift Handover & Outstanding Actions. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "action_id",
-                    "type": "linked_record",
-                    "label": "Action",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:actions",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "sequence_no",
-                    "type": "number",
-                    "label": "Sequence No",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "event_type",
-                    "type": "short_text",
-                    "label": "Event Type",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "from_shift_id",
-                    "type": "short_text",
-                    "label": "From Shift",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "to_shift_id",
-                    "type": "short_text",
-                    "label": "To Shift",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "previous_owner_name",
-                    "type": "short_text",
-                    "label": "Previous Owner Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "new_owner_name",
-                    "type": "short_text",
-                    "label": "New Owner Name",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "previous_status",
-                    "type": "short_text",
-                    "label": "Previous Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "new_status",
-                    "type": "short_text",
-                    "label": "New Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "note",
-                    "type": "short_text",
-                    "label": "Note",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Action History",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:action-history",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Action History",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:action-history",
-                                "titleField": "sequence_no",
-                                "limit": 10,
-                                "subtitleField": "event_type"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "handover-carryovers",
-            "title": "Handover Carryovers",
-            "icon": "HardHat",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"handover_carryovers\" in FL-111 · Mine Shift Handover & Outstanding Actions.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Handover Carryovers",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-111-mine-shift-handover-app",
-                    "table": "handover_carryovers",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "from_shift_id": "from_shift_id",
-                        "to_shift_id": "to_shift_id",
-                        "action_id": "action_id",
-                        "origin_shift_id": "origin_shift_id",
-                        "original_owner_name": "original_owner_name",
-                        "owner_at_handover": "owner_at_handover",
-                        "status_at_handover": "status_at_handover",
-                        "carry_step": "carry_step",
-                        "carried_at": "carried_at"
-                    },
-                    "createdAtColumn": null,
-                    "statusColumn": null
-                },
-                "closedMessage": "Managed via the FL-111 · Mine Shift Handover & Outstanding Actions application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Handover Carryovers",
-                    "description": "Read-only reporting view bound to SQLite table \"handover_carryovers\" in FL-111 · Mine Shift Handover & Outstanding Actions. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "from_shift_id",
-                    "type": "short_text",
-                    "label": "From Shift",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "to_shift_id",
-                    "type": "short_text",
-                    "label": "To Shift",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "action_id",
-                    "type": "linked_record",
-                    "label": "Action",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:actions",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "origin_shift_id",
-                    "type": "short_text",
-                    "label": "Origin Shift",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "original_owner_name",
-                    "type": "short_text",
-                    "label": "Original Owner Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_at_handover",
-                    "type": "short_text",
-                    "label": "Owner At Handover",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "status_at_handover",
-                    "type": "short_text",
-                    "label": "Status At Handover",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "carry_step",
-                    "type": "number",
-                    "label": "Carry Step",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "carried_at",
-                    "type": "short_text",
-                    "label": "Carried At",
-                    "required": true,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Handover Carryovers",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:handover-carryovers",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Handover Carryovers",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:handover-carryovers",
-                                "titleField": "original_owner_name",
-                                "limit": 10,
-                                "subtitleField": "owner_at_handover"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-111-mine-shift-handover-app",
-            "name": "FL-111 · Mine Shift Handover & Outstanding Actions",
-            "description": "Australian mine and quarry shift handover workspace tracking work-area equipment status notes, production exceptions, chronological shift comparisons, automatic carry-over of unresolved actions with immutable original owner and origin shift provenance, incoming supervisor acknowledgements and follow-up assignments, printable handover briefs, and CSV logs.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-111-mine-shift-handover-forms",
-            "name": "FL-111 · Mine Shift Handover & Outstanding Actions Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-111 · Mine Shift Handover & Outstanding Actions's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-111-mine-shift-handover-app",
-                "linkedSoftnAppId": "@packApp:fl-111-mine-shift-handover-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "areas",
-                    "displayName": "Areas",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "shifts",
-                    "displayName": "Shifts",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "entries",
-                    "displayName": "Entries",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "actions",
-                    "displayName": "Actions",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "acknowledgements",
-                    "displayName": "Acknowledgements",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "action-history",
-                    "displayName": "Action History",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "handover-carryovers",
-                    "displayName": "Handover Carryovers",
-                    "sortOrder": 6,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_areas",
-                    "kind": "chart",
-                    "name": "Total Areas",
-                    "spec": {
-                        "formId": "@pack:areas",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_areas",
-                    "kind": "chart",
-                    "name": "Areas by Status",
-                    "spec": {
-                        "formId": "@pack:areas",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_shifts",
-                    "kind": "chart",
-                    "name": "Total Shifts",
-                    "spec": {
-                        "formId": "@pack:shifts",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_shifts",
-                    "kind": "chart",
-                    "name": "Shifts by Status",
-                    "spec": {
-                        "formId": "@pack:shifts",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_entries",
-                    "kind": "chart",
-                    "name": "Total Entries",
-                    "spec": {
-                        "formId": "@pack:entries",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_actions",
-                    "kind": "chart",
-                    "name": "Total Actions",
-                    "spec": {
-                        "formId": "@pack:actions",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Areas",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:areas",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Areas by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:areas",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Shifts",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:shifts",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Shifts by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:shifts",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Entries",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:entries",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Actions",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:actions",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "areas",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "areas",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "shifts",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "shifts",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "entries",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "entries",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "actions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "actions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "acknowledgements",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "acknowledgements",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "action-history",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "action-history",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "handover-carryovers",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "handover-carryovers",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "areas",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "areas",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "shifts",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "shifts",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "entries",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "entries",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "actions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "actions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "acknowledgements",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "acknowledgements",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "action-history",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "action-history",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "handover-carryovers",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "handover-carryovers",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-111-mine-shift-handover",
+    "name": "FL-111 · Mine Shift Handover & Outstanding Actions (SoftN + Reports)",
+    "description": "Australian mine and quarry shift handover workspace tracking work-area equipment status notes, production exceptions, chronological shift comparisons, automatic carry-over of unresolved actions with immutable original owner and origin shift provenance, incoming supervisor acknowledgements and follow-up assignments, printable handover briefs, and CSV logs. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-111",
+      "FL-111",
+      "pit handover",
+      "production shift log",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "areas",
+      "title": "Areas",
+      "icon": "HardHat",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"areas\" in FL-111 · Mine Shift Handover & Outstanding Actions.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Areas",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-111-mine-shift-handover-app",
+          "table": "areas",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "area_code": "area_code",
+            "name": "name",
+            "zone_type": "zone_type",
+            "lead_role": "lead_role",
+            "radio_channel": "radio_channel",
+            "sop_url": "sop_url",
+            "downtime_cost_per_hour_cents": "downtime_cost_per_hour_cents",
+            "internal_area_notes": "internal_area_notes",
+            "status": "status"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-111 · Mine Shift Handover & Outstanding Actions application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Areas",
+          "description": "Read-only reporting view bound to SQLite table \"areas\" in FL-111 · Mine Shift Handover & Outstanding Actions. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "area_code",
+          "type": "short_text",
+          "label": "Area Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "zone_type",
+          "type": "short_text",
+          "label": "Zone Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "lead_role",
+          "type": "short_text",
+          "label": "Lead Role",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "radio_channel",
+          "type": "short_text",
+          "label": "Radio Channel",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "sop_url",
+          "type": "url",
+          "label": "Sop URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "downtime_cost_per_hour_cents",
+          "type": "number",
+          "label": "Downtime Cost Per Hour (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_area_notes",
+          "type": "long_text",
+          "label": "Internal Area Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Areas",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:areas",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Areas by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:areas",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Areas",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:areas",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "shifts",
+      "title": "Shifts",
+      "icon": "HardHat",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"shifts\" in FL-111 · Mine Shift Handover & Outstanding Actions.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Shifts",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-111-mine-shift-handover-app",
+          "table": "shifts",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "shift_code": "shift_code",
+            "shift_date": "shift_date",
+            "shift_type": "shift_type",
+            "crew_name": "crew_name",
+            "supervisor_name": "supervisor_name",
+            "start_time": "start_time",
+            "end_time": "end_time",
+            "previous_shift_id": "previous_shift_id",
+            "target_tonnage_tenths": "target_tonnage_tenths",
+            "actual_tonnage_tenths": "actual_tonnage_tenths",
+            "total_downtime_minutes": "total_downtime_minutes",
+            "safety_status": "safety_status",
+            "handover_summary": "handover_summary",
+            "contractor_cost_cents": "contractor_cost_cents",
+            "downtime_cost_cents": "downtime_cost_cents",
+            "internal_safety_notes": "internal_safety_notes",
+            "owner_user_id": "owner_user_id",
+            "status": "status",
+            "handed_over_at": "handed_over_at",
+            "handed_over_by": "handed_over_by",
+            "cancel_reason": "cancel_reason"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-111 · Mine Shift Handover & Outstanding Actions application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Shifts",
+          "description": "Read-only reporting view bound to SQLite table \"shifts\" in FL-111 · Mine Shift Handover & Outstanding Actions. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "shift_code",
+          "type": "short_text",
+          "label": "Shift Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "shift_date",
+          "type": "date",
+          "label": "Shift Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "shift_type",
+          "type": "short_text",
+          "label": "Shift Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "crew_name",
+          "type": "short_text",
+          "label": "Crew Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "supervisor_name",
+          "type": "short_text",
+          "label": "Supervisor Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "start_time",
+          "type": "time",
+          "label": "Start Time",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "end_time",
+          "type": "time",
+          "label": "End Time",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "previous_shift_id",
+          "type": "short_text",
+          "label": "Previous Shift",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "target_tonnage_tenths",
+          "type": "number",
+          "label": "Target Tonnage Tenths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "actual_tonnage_tenths",
+          "type": "number",
+          "label": "Actual Tonnage Tenths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "total_downtime_minutes",
+          "type": "number",
+          "label": "Total Downtime Minutes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "safety_status",
+          "type": "short_text",
+          "label": "Safety Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "handover_summary",
+          "type": "long_text",
+          "label": "Handover Summary",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "contractor_cost_cents",
+          "type": "number",
+          "label": "Contractor Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "downtime_cost_cents",
+          "type": "number",
+          "label": "Downtime Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_safety_notes",
+          "type": "long_text",
+          "label": "Internal Safety Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "handed_over_at",
+          "type": "short_text",
+          "label": "Handed Over At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "handed_over_by",
+          "type": "short_text",
+          "label": "Handed Over By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancel_reason",
+          "type": "long_text",
+          "label": "Cancel Reason",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Shifts",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:shifts",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Shifts by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:shifts",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Shifts",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:shifts",
+                "titleField": "shift_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "entries",
+      "title": "Entries",
+      "icon": "HardHat",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"entries\" in FL-111 · Mine Shift Handover & Outstanding Actions.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Entries",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-111-mine-shift-handover-app",
+          "table": "entries",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "entry_code": "entry_code",
+            "shift_id": "shift_id",
+            "area_id": "area_id",
+            "owner_user_id": "owner_user_id",
+            "entry_type": "entry_type",
+            "severity": "severity",
+            "equipment_tag": "equipment_tag",
+            "equipment_status": "equipment_status",
+            "title": "title",
+            "details": "details",
+            "downtime_minutes": "downtime_minutes",
+            "production_impact_tenths": "production_impact_tenths",
+            "reference_url": "reference_url",
+            "internal_investigation_notes": "internal_investigation_notes",
+            "estimated_cost_cents": "estimated_cost_cents",
+            "logged_by": "logged_by",
+            "logged_at": "logged_at",
+            "is_voided": "is_voided",
+            "void_reason": "void_reason",
+            "voided_at": "voided_at"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-111 · Mine Shift Handover & Outstanding Actions application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Entries",
+          "description": "Read-only reporting view bound to SQLite table \"entries\" in FL-111 · Mine Shift Handover & Outstanding Actions. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "entry_code",
+          "type": "short_text",
+          "label": "Entry Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "shift_id",
+          "type": "linked_record",
+          "label": "Shift",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:shifts",
+            "displayFieldIds": [
+              "shift_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "area_id",
+          "type": "linked_record",
+          "label": "Area",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:areas",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "entry_type",
+          "type": "short_text",
+          "label": "Entry Type",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "severity",
+          "type": "short_text",
+          "label": "Severity",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "equipment_tag",
+          "type": "short_text",
+          "label": "Equipment Tag",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "equipment_status",
+          "type": "short_text",
+          "label": "Equipment Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "details",
+          "type": "long_text",
+          "label": "Details",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "downtime_minutes",
+          "type": "number",
+          "label": "Downtime Minutes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "production_impact_tenths",
+          "type": "number",
+          "label": "Production Impact Tenths",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reference_url",
+          "type": "url",
+          "label": "Reference URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_investigation_notes",
+          "type": "long_text",
+          "label": "Internal Investigation Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "estimated_cost_cents",
+          "type": "number",
+          "label": "Estimated Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "logged_by",
+          "type": "short_text",
+          "label": "Logged By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "logged_at",
+          "type": "short_text",
+          "label": "Logged At",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "is_voided",
+          "type": "number",
+          "label": "Is Voided",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_at",
+          "type": "short_text",
+          "label": "Voided At",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Entries",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:entries",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Entries",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:entries",
+                "titleField": "title",
+                "limit": 10
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "actions",
+      "title": "Actions",
+      "icon": "HardHat",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"actions\" in FL-111 · Mine Shift Handover & Outstanding Actions.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Actions",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-111-mine-shift-handover-app",
+          "table": "actions",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "action_code": "action_code",
+            "origin_shift_id": "origin_shift_id",
+            "current_shift_id": "current_shift_id",
+            "resolved_shift_id": "resolved_shift_id",
+            "area_id": "area_id",
+            "source_entry_id": "source_entry_id",
+            "owner_user_id": "owner_user_id",
+            "title": "title",
+            "description": "description",
+            "equipment_tag": "equipment_tag",
+            "category": "category",
+            "priority": "priority",
+            "original_owner_name": "original_owner_name",
+            "current_owner_name": "current_owner_name",
+            "raised_by": "raised_by",
+            "raised_at": "raised_at",
+            "due_date": "due_date",
+            "shifts_carried_count": "shifts_carried_count",
+            "status": "status",
+            "resolved_by": "resolved_by",
+            "resolved_at": "resolved_at",
+            "resolution_notes": "resolution_notes",
+            "cancel_reason": "cancel_reason",
+            "reference_url": "reference_url",
+            "remediation_cost_cents": "remediation_cost_cents",
+            "internal_action_notes": "internal_action_notes",
+            "escalation_level": "escalation_level",
+            "last_carried_at": "last_carried_at"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-111 · Mine Shift Handover & Outstanding Actions application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Actions",
+          "description": "Read-only reporting view bound to SQLite table \"actions\" in FL-111 · Mine Shift Handover & Outstanding Actions. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "action_code",
+          "type": "short_text",
+          "label": "Action Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "origin_shift_id",
+          "type": "short_text",
+          "label": "Origin Shift",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "current_shift_id",
+          "type": "short_text",
+          "label": "Current Shift",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "resolved_shift_id",
+          "type": "short_text",
+          "label": "Resolved Shift",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "area_id",
+          "type": "linked_record",
+          "label": "Area",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:areas",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "source_entry_id",
+          "type": "short_text",
+          "label": "Source Entry",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "description",
+          "type": "long_text",
+          "label": "Description",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "equipment_tag",
+          "type": "short_text",
+          "label": "Equipment Tag",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "category",
+          "type": "short_text",
+          "label": "Category",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "priority",
+          "type": "short_text",
+          "label": "Priority",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "original_owner_name",
+          "type": "short_text",
+          "label": "Original Owner Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "current_owner_name",
+          "type": "short_text",
+          "label": "Current Owner Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "raised_by",
+          "type": "short_text",
+          "label": "Raised By",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "raised_at",
+          "type": "short_text",
+          "label": "Raised At",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "due_date",
+          "type": "date",
+          "label": "Due Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "shifts_carried_count",
+          "type": "number",
+          "label": "Shifts Carried Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "resolved_by",
+          "type": "short_text",
+          "label": "Resolved By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "resolved_at",
+          "type": "short_text",
+          "label": "Resolved At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "resolution_notes",
+          "type": "long_text",
+          "label": "Resolution Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "cancel_reason",
+          "type": "long_text",
+          "label": "Cancel Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reference_url",
+          "type": "url",
+          "label": "Reference URL",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "remediation_cost_cents",
+          "type": "number",
+          "label": "Remediation Cost (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_action_notes",
+          "type": "long_text",
+          "label": "Internal Action Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "escalation_level",
+          "type": "short_text",
+          "label": "Escalation Level",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "last_carried_at",
+          "type": "short_text",
+          "label": "Last Carried At",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Actions",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:actions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Actions by Category",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:actions",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "category",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Actions",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:actions",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "acknowledgements",
+      "title": "Acknowledgements",
+      "icon": "HardHat",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"acknowledgements\" in FL-111 · Mine Shift Handover & Outstanding Actions.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Acknowledgements",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-111-mine-shift-handover-app",
+          "table": "acknowledgements",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "ack_code": "ack_code",
+            "from_shift_id": "from_shift_id",
+            "to_shift_id": "to_shift_id",
+            "owner_user_id": "owner_user_id",
+            "outgoing_supervisor": "outgoing_supervisor",
+            "incoming_supervisor": "incoming_supervisor",
+            "carried_actions_count": "carried_actions_count",
+            "safety_briefing_confirmed": "safety_briefing_confirmed",
+            "critical_risks_reviewed": "critical_risks_reviewed",
+            "notes": "notes",
+            "acknowledged_at": "acknowledged_at",
+            "status": "status",
+            "void_reason": "void_reason",
+            "voided_at": "voided_at",
+            "reviewed_by": "reviewed_by",
+            "follow_up_count": "follow_up_count"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-111 · Mine Shift Handover & Outstanding Actions application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Acknowledgements",
+          "description": "Read-only reporting view bound to SQLite table \"acknowledgements\" in FL-111 · Mine Shift Handover & Outstanding Actions. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "ack_code",
+          "type": "short_text",
+          "label": "Ack Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "from_shift_id",
+          "type": "short_text",
+          "label": "From Shift",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "to_shift_id",
+          "type": "short_text",
+          "label": "To Shift",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "outgoing_supervisor",
+          "type": "short_text",
+          "label": "Outgoing Supervisor",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "incoming_supervisor",
+          "type": "short_text",
+          "label": "Incoming Supervisor",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "carried_actions_count",
+          "type": "number",
+          "label": "Carried Actions Count",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "safety_briefing_confirmed",
+          "type": "number",
+          "label": "Safety Briefing Confirmed",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "critical_risks_reviewed",
+          "type": "number",
+          "label": "Critical Risks Reviewed",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "acknowledged_at",
+          "type": "short_text",
+          "label": "Acknowledged At",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "void_reason",
+          "type": "long_text",
+          "label": "Void Reason",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "voided_at",
+          "type": "short_text",
+          "label": "Voided At",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "reviewed_by",
+          "type": "short_text",
+          "label": "Reviewed By",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "follow_up_count",
+          "type": "number",
+          "label": "Follow Up Count",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Acknowledgements",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:acknowledgements",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Acknowledgements by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:acknowledgements",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Acknowledgements",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:acknowledgements",
+                "titleField": "ack_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "action-history",
+      "title": "Action History",
+      "icon": "HardHat",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"action_history\" in FL-111 · Mine Shift Handover & Outstanding Actions.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Action History",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-111-mine-shift-handover-app",
+          "table": "action_history",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "action_id": "action_id",
+            "sequence_no": "sequence_no",
+            "event_type": "event_type",
+            "from_shift_id": "from_shift_id",
+            "to_shift_id": "to_shift_id",
+            "previous_owner_name": "previous_owner_name",
+            "new_owner_name": "new_owner_name",
+            "previous_status": "previous_status",
+            "new_status": "new_status",
+            "note": "note",
+            "recorded_by": "recorded_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-111 · Mine Shift Handover & Outstanding Actions application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Action History",
+          "description": "Read-only reporting view bound to SQLite table \"action_history\" in FL-111 · Mine Shift Handover & Outstanding Actions. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "action_id",
+          "type": "linked_record",
+          "label": "Action",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:actions",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "sequence_no",
+          "type": "number",
+          "label": "Sequence No",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "event_type",
+          "type": "short_text",
+          "label": "Event Type",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "from_shift_id",
+          "type": "short_text",
+          "label": "From Shift",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "to_shift_id",
+          "type": "short_text",
+          "label": "To Shift",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "previous_owner_name",
+          "type": "short_text",
+          "label": "Previous Owner Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "new_owner_name",
+          "type": "short_text",
+          "label": "New Owner Name",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "previous_status",
+          "type": "short_text",
+          "label": "Previous Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "new_status",
+          "type": "short_text",
+          "label": "New Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "note",
+          "type": "short_text",
+          "label": "Note",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Action History",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:action-history",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Action History",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:action-history",
+                "titleField": "sequence_no",
+                "limit": 10,
+                "subtitleField": "event_type"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "handover-carryovers",
+      "title": "Handover Carryovers",
+      "icon": "HardHat",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"handover_carryovers\" in FL-111 · Mine Shift Handover & Outstanding Actions.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Handover Carryovers",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-111-mine-shift-handover-app",
+          "table": "handover_carryovers",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "from_shift_id": "from_shift_id",
+            "to_shift_id": "to_shift_id",
+            "action_id": "action_id",
+            "origin_shift_id": "origin_shift_id",
+            "original_owner_name": "original_owner_name",
+            "owner_at_handover": "owner_at_handover",
+            "status_at_handover": "status_at_handover",
+            "carry_step": "carry_step",
+            "carried_at": "carried_at"
+          },
+          "createdAtColumn": null,
+          "statusColumn": null
+        },
+        "closedMessage": "Managed via the FL-111 · Mine Shift Handover & Outstanding Actions application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Handover Carryovers",
+          "description": "Read-only reporting view bound to SQLite table \"handover_carryovers\" in FL-111 · Mine Shift Handover & Outstanding Actions. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "from_shift_id",
+          "type": "short_text",
+          "label": "From Shift",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "to_shift_id",
+          "type": "short_text",
+          "label": "To Shift",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "action_id",
+          "type": "linked_record",
+          "label": "Action",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:actions",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "origin_shift_id",
+          "type": "short_text",
+          "label": "Origin Shift",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "original_owner_name",
+          "type": "short_text",
+          "label": "Original Owner Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "owner_at_handover",
+          "type": "short_text",
+          "label": "Owner At Handover",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "status_at_handover",
+          "type": "short_text",
+          "label": "Status At Handover",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "carry_step",
+          "type": "number",
+          "label": "Carry Step",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "carried_at",
+          "type": "short_text",
+          "label": "Carried At",
+          "required": true,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Handover Carryovers",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:handover-carryovers",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Handover Carryovers",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:handover-carryovers",
+                "titleField": "original_owner_name",
+                "limit": 10,
+                "subtitleField": "owner_at_handover"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-111-mine-shift-handover-app",
+      "name": "FL-111 · Mine Shift Handover & Outstanding Actions",
+      "description": "Australian mine and quarry shift handover workspace tracking work-area equipment status notes, production exceptions, chronological shift comparisons, automatic carry-over of unresolved actions with immutable original owner and origin shift provenance, incoming supervisor acknowledgements and follow-up assignments, printable handover briefs, and CSV logs.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-111-mine-shift-handover-forms",
+      "name": "FL-111 · Mine Shift Handover & Outstanding Actions Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-111 · Mine Shift Handover & Outstanding Actions's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-111-mine-shift-handover-app",
+        "linkedSoftnAppId": "@packApp:fl-111-mine-shift-handover-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "areas",
+          "displayName": "Areas",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "shifts",
+          "displayName": "Shifts",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "entries",
+          "displayName": "Entries",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "actions",
+          "displayName": "Actions",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "acknowledgements",
+          "displayName": "Acknowledgements",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "action-history",
+          "displayName": "Action History",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "handover-carryovers",
+          "displayName": "Handover Carryovers",
+          "sortOrder": 6,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_areas",
+          "kind": "chart",
+          "name": "Total Areas",
+          "spec": {
+            "formId": "@pack:areas",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_areas",
+          "kind": "chart",
+          "name": "Areas by Status",
+          "spec": {
+            "formId": "@pack:areas",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_shifts",
+          "kind": "chart",
+          "name": "Total Shifts",
+          "spec": {
+            "formId": "@pack:shifts",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_shifts",
+          "kind": "chart",
+          "name": "Shifts by Status",
+          "spec": {
+            "formId": "@pack:shifts",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_entries",
+          "kind": "chart",
+          "name": "Total Entries",
+          "spec": {
+            "formId": "@pack:entries",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_actions",
+          "kind": "chart",
+          "name": "Total Actions",
+          "spec": {
+            "formId": "@pack:actions",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Areas",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:areas",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Areas by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:areas",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Shifts",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:shifts",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Shifts by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:shifts",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Entries",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:entries",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Actions",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:actions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "areas",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "areas",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "shifts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "shifts",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "entries",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "entries",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "actions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "actions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "acknowledgements",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "acknowledgements",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "action-history",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "action-history",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "handover-carryovers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "handover-carryovers",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "areas",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "areas",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "shifts",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "shifts",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "entries",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "entries",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "actions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "actions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "acknowledgements",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "acknowledgements",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "action-history",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "action-history",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "handover-carryovers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "handover-carryovers",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

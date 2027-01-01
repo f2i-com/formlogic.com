@@ -11,11 +11,11 @@
     "carpet fitting",
     "flooring estimator"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-026-flooring-roll-allocation.softn",
-  "softnArchiveSha256": "50b9ca62ee79cdcc8f126fffd9de0779d6837296ceca53f74c31ace29d38a90c",
+  "softnArchiveSha256": "2dd659ddf3f9836b381ce0c7187f600226f28c949cfaf8c931a88931da165097",
   "softnPackAppId": "fl-026-flooring-roll-allocation-app",
   "formsPackAppId": "fl-026-flooring-roll-allocation-forms",
   "priceCents": 0,

@@ -15,11 +15,11 @@
     "abstract review",
     "track timetable"
   ],
-  "version": "1.0.1",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-195-conference-programme.softn",
-  "softnArchiveSha256": "115114ef427c6881c796397d8f73c4c919be3ba623bb3805b2341b8811244594",
+  "softnArchiveSha256": "4230fd886ae36251a0f1148830f2842a4ae5767a8fd8ea30ec7e1a1438f0921b",
   "softnPackAppId": "fl-195-conference-programme-app",
   "formsPackAppId": "fl-195-conference-programme-forms",
   "priceCents": 0,
