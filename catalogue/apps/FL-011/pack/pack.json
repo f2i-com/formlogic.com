@@ -15,7 +15,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-011-pool-service-rounds.softn",
-  "softnArchiveSha256": "2b207314e765c0d14ff320005971b01fd6f2a1e5664e7f2ad4a24f256772f1e1",
+  "softnArchiveSha256": "ecd8258718a9f5a70ae7bf14e03466ca9ab2a93fa580d78cd0e56739453fcbda",
   "softnPackAppId": "fl-011-pool-service-rounds-app",
   "formsPackAppId": "fl-011-pool-service-rounds-forms",
   "priceCents": 0,

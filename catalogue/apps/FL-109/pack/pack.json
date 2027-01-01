@@ -17,7 +17,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-109-irrigation-water-usage.softn",
-  "softnArchiveSha256": "be87f4d07916e3f3e81b3dbfbb0e552b0eecd27fff642dea79f7c8372cac9ede",
+  "softnArchiveSha256": "8b657a2fe41ad37e274ababf5e86f0b98383c0e7369eaaffa4ecf72144a5fd0e",
   "softnPackAppId": "fl-109-irrigation-water-usage-app",
   "formsPackAppId": "fl-109-irrigation-water-usage-forms",
   "priceCents": 0,

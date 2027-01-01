@@ -15,7 +15,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-092-bill-of-materials-costing.softn",
-  "softnArchiveSha256": "77c67f72c0611c7f52ed41c9470c9ba1fb5098778078de353080990f0489134e",
+  "softnArchiveSha256": "ddedc421bf9cd52be8f951b72b11efcea3c36d4410b4ccc96a81a45294a6bde3",
   "softnPackAppId": "fl-092-bill-of-materials-costing-app",
   "formsPackAppId": "fl-092-bill-of-materials-costing-forms",
   "priceCents": 0,

@@ -18,7 +18,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-215-computer-deployment-handover.softn",
-  "softnArchiveSha256": "62de3e2e8a5991ceaaa8a5ccbae1081701440e88f3b2b5a0c952046d5c78fc2a",
+  "softnArchiveSha256": "126c0f10a25d922e8fd5122f75cb7cdb1bcc0ecf29307c81fbc4f02ed4b5675e",
   "softnPackAppId": "fl-215-computer-deployment-handover-app",
   "formsPackAppId": "fl-215-computer-deployment-handover-forms",
   "priceCents": 0,

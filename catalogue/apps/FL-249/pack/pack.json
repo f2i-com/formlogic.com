@@ -17,7 +17,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-249-supplier-reorder-comparison.softn",
-  "softnArchiveSha256": "e662cf3cdd6efa2c59470516ae42a87a7664550b8cf27d39154863b8413ec325",
+  "softnArchiveSha256": "de5e51eb5f7f48de896e9cfea81700e7fe246ae76e52b458d18020e7284bfcbf",
   "softnPackAppId": "fl-249-supplier-reorder-comparison-app",
   "formsPackAppId": "fl-249-supplier-reorder-comparison-forms",
   "priceCents": 0,

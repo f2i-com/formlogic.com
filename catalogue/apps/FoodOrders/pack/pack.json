@@ -18,7 +18,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "food-orders.softn",
-  "softnArchiveSha256": "b7c54f1597520ec3791d971868ae69f19fdd0e5dfa2691308ef81f5141b05125",
+  "softnArchiveSha256": "32def416da9e80bdce4e59da59b7cba5b240e7616ae163558a013eb234efd40a",
   "softnPackAppId": "food-orders-app",
   "formsPackAppId": "food-orders-forms",
   "priceCents": 0,

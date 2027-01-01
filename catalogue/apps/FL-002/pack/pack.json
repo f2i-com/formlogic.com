@@ -15,7 +15,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-002-party-hire-packages.softn",
-  "softnArchiveSha256": "84cdb099a2d6b5ce785496824850f54ac812c026a3a97e5f89e835a9ac987354",
+  "softnArchiveSha256": "4c37bff73d26fb55680df844c336dcf2dbd96eaa4b5d2765ae5e349ecd8d71b2",
   "softnPackAppId": "fl-002-party-hire-packages-app",
   "formsPackAppId": "fl-002-party-hire-packages-forms",
   "priceCents": 0,

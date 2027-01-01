@@ -14,11 +14,11 @@
     "waitlists",
     "attendance certificates"
   ],
-  "version": "1.0.2",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-169-short-course-waitlists.softn",
-  "softnArchiveSha256": "123f6a04d21ac281602a67811ebbf4c553ceea372cc75560da57630cdff5282f",
+  "softnArchiveSha256": "f6d147f97f87aeac8761053bbf20de2ef6d157cf4d4dc44a92a0f4ebcb9fd9ca",
   "softnPackAppId": "fl-169-short-course-waitlists-app",
   "formsPackAppId": "fl-169-short-course-waitlists-forms",
   "priceCents": 0,

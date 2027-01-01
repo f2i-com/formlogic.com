@@ -4,7 +4,7 @@
     "id": "fl-085-bicycle-custom-builds",
     "name": "FL-085 · Bicycle Shop Custom Build Orders (SoftN + Reports)",
     "description": "Custom bicycle build configurator turning bike fitting sessions into reserved component specifications, shortage orders, atomic single-release wheelset swaps, customer price-difference approvals, assembly serial number logs, torque QC, and manual deposit billing. Includes the standalone SoftN v2 application plus 8 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-    "version": "1.0.2",
+    "version": "1.1.0",
     "author": "FormLogic",
     "tags": [
       "fl-085",

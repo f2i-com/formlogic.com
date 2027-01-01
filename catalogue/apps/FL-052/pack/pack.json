@@ -15,7 +15,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-052-strata-requests-committee.softn",
-  "softnArchiveSha256": "e6138f0017da3fccbdbc3cdc60dda335b74d5101110b841eb9c64c828f372f69",
+  "softnArchiveSha256": "dfbce00bc1bd8476266236b5f9f90cf2069d6dceb1e99865cb7413aa9a8e47f9",
   "softnPackAppId": "fl-052-strata-requests-committee-app",
   "formsPackAppId": "fl-052-strata-requests-committee-forms",
   "priceCents": 0,

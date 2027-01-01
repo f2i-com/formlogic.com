@@ -15,7 +15,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-107-farm-gate-egg-sales.softn",
-  "softnArchiveSha256": "3eb4e428813009ec49da5bd78cae0d0f07a7f76474bc77ce543cfecd502345a2",
+  "softnArchiveSha256": "ef6855da871d69cda0fcafe8847821208636afdbf3c7dbfd19670e8af7436666",
   "softnPackAppId": "fl-107-farm-gate-egg-sales-app",
   "formsPackAppId": "fl-107-farm-gate-egg-sales-forms",
   "priceCents": 0,

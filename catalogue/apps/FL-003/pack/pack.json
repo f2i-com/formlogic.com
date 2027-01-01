@@ -15,7 +15,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-003-camera-lens-rental.softn",
-  "softnArchiveSha256": "7a1322f856a556a5125d2fccf258c2042d4ad8e432d6c2b46c0c9b07ba94c508",
+  "softnArchiveSha256": "71a88ba26addd4e871ce19da302093f84526472f2bf0258bf8b0487126417499",
   "softnPackAppId": "fl-003-camera-lens-rental-app",
   "formsPackAppId": "fl-003-camera-lens-rental-forms",
   "priceCents": 0,

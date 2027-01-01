@@ -15,7 +15,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-083-florist-orders-deliveries.softn",
-  "softnArchiveSha256": "f940d2a598dcc513439f0335113abd667b80a088f5a564a0e74134fea9ac1920",
+  "softnArchiveSha256": "bddf6e7edf38c7cdafe820587fef3fe042ea61f925a5a9925fccbbcf2b90da39",
   "softnPackAppId": "fl-083-florist-orders-deliveries-app",
   "formsPackAppId": "fl-083-florist-orders-deliveries-forms",
   "priceCents": 0,

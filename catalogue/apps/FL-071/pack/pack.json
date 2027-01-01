@@ -15,7 +15,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-071-bakery-wholesale-orders.softn",
-  "softnArchiveSha256": "c719b2c78af67c4b7f51f01720f9c85c65ef36810e730099cb5ef0f6dddf76e7",
+  "softnArchiveSha256": "8dfc4326aaf13bc2ab0c8e0900dd098076a2eceb31a7684f01fb595745b0bd02",
   "softnPackAppId": "fl-071-bakery-wholesale-orders-app",
   "formsPackAppId": "fl-071-bakery-wholesale-orders-forms",
   "priceCents": 0,

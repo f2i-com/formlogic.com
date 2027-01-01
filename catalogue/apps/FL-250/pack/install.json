@@ -4,7 +4,7 @@
     "id": "fl-250-job-profitability-review",
     "name": "FL-250 · Small Business Job Profitability Review (SoftN + Reports)",
     "description": "Compare accepted estimates against recorded labour, materials, subcontractors, and customer-accepted extras with variance reviews and actual-quantity estimate reuse. Includes the standalone SoftN v2 application plus 6 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-    "version": "1.0.2",
+    "version": "1.1.0",
     "author": "FormLogic",
     "tags": [
       "fl-250",

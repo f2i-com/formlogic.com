@@ -22,7 +22,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-115-ore-stockpile-reconciliation.softn",
-  "softnArchiveSha256": "f7b28c0fc4a1ca7eb1e4d5754a0e6f0bc3f0a11c0b377a7e234eae748b7eae8c",
+  "softnArchiveSha256": "e6c9c3b69409c492cc26bfa6a50264a574d42b10c003f04e7174caa2e910e704",
   "softnPackAppId": "fl-115-ore-stockpile-reconciliation-app",
   "formsPackAppId": "fl-115-ore-stockpile-reconciliation-forms",
   "priceCents": 0,

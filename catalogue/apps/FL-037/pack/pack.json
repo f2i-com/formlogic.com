@@ -15,7 +15,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-037-pallet-crate-exchange.softn",
-  "softnArchiveSha256": "8571e050468dd3ee5575a4ed40bb2ab060c13abf4ad08484cfee8f77906b59da",
+  "softnArchiveSha256": "0dcf85bbca761c9be915cff0476ff8de62cf54a5ac87039e25079d18af4abe7c",
   "softnPackAppId": "fl-037-pallet-crate-exchange-app",
   "formsPackAppId": "fl-037-pallet-crate-exchange-forms",
   "priceCents": 0,

@@ -15,7 +15,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-244-order-pickup-queue.softn",
-  "softnArchiveSha256": "bd22e4cec66dae0fec8de62110bad6484ac19fbf4e793b36ee076170d57ff49b",
+  "softnArchiveSha256": "b89f030cc018b0d26e0e6bf2e51b1fff685df80d0aac0bb5a328c2c6b5e6b799",
   "softnPackAppId": "fl-244-order-pickup-queue-app",
   "formsPackAppId": "fl-244-order-pickup-queue-forms",
   "priceCents": 0,

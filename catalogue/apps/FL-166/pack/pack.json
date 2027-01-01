@@ -11,11 +11,11 @@
     "exam proctor",
     "examination timetable"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-166-exam-invigilation-seating.softn",
-  "softnArchiveSha256": "0237f1aea61b68335d68232143b99903f9d47f93b492812ce4216da0c82f7535",
+  "softnArchiveSha256": "6f754ed46a555562a493f4b45153a67c3c26a76e372e058170b9665deaf6002f",
   "softnPackAppId": "fl-166-exam-invigilation-seating-app",
   "formsPackAppId": "fl-166-exam-invigilation-seating-forms",
   "priceCents": 0,

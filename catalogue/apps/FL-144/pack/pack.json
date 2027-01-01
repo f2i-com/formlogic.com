@@ -15,7 +15,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-144-community-transport-bookings.softn",
-  "softnArchiveSha256": "91b2523d55b421ebf275ad4ab33ce2cfe9d225e0e587f655b8a2c47915f26f94",
+  "softnArchiveSha256": "d11846cae1c58219064f92d9d72c8b0f617ec532584e57307608367a4d64a343",
   "softnPackAppId": "fl-144-community-transport-bookings-app",
   "formsPackAppId": "fl-144-community-transport-bookings-forms",
   "priceCents": 0,

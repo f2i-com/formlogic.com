@@ -17,7 +17,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-102-orchard-picking-bin-traceability.softn",
-  "softnArchiveSha256": "da9c02341e19b7e1d0668fbe5e7d1f1d2fd9dc40fadebdb7a8c01575298eb4ff",
+  "softnArchiveSha256": "411f1d27e54fe30ecea8daa9f620525d525cc5cc181c94b7b5f81b4441cb903a",
   "softnPackAppId": "fl-102-orchard-picking-bin-traceability-app",
   "formsPackAppId": "fl-102-orchard-picking-bin-traceability-forms",
   "priceCents": 0,

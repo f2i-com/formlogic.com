@@ -1,2035 +1,2035 @@
 {
-    "formatVersion": 1,
-    "packMeta": {
-        "id": "fl-166-exam-invigilation-seating",
-        "name": "FL-166 · Exam Invigilation & Room Seating (SoftN + Reports)",
-        "description": "Place examination candidates into rooms with configured seat layouts, allocate invigilators to non-overlapping shifts, surface concurrent paper clashes on an authoritative exception list, and regenerate room seating plans and attendance rolls after late changes. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-        "version": "1.0.0",
-        "author": "FormLogic",
-        "tags": [
-            "fl-166",
-            "FL-166",
-            "exam proctor",
-            "examination timetable",
-            "softn",
-            "sqlite",
-            "shared-database"
-        ]
-    },
-    "forms": [
-        {
-            "packFormId": "sessions",
-            "title": "Sessions",
-            "icon": "ClipboardCheck",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"sessions\" in FL-166 · Exam Invigilation & Room Seating.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Sessions",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-166-exam-invigilation-seating-app",
-                    "table": "sessions",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "session_code": "session_code",
-                        "name": "name",
-                        "exam_date": "exam_date",
-                        "start_time": "start_time",
-                        "end_time": "end_time",
-                        "start_min": "start_min",
-                        "end_min": "end_min",
-                        "status": "status",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "locked_at": "locked_at"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-166 · Exam Invigilation & Room Seating application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Sessions",
-                    "description": "Read-only reporting view bound to SQLite table \"sessions\" in FL-166 · Exam Invigilation & Room Seating. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "session_code",
-                    "type": "short_text",
-                    "label": "Session Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "exam_date",
-                    "type": "date",
-                    "label": "Exam Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "start_time",
-                    "type": "time",
-                    "label": "Start Time",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "end_time",
-                    "type": "time",
-                    "label": "End Time",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "start_min",
-                    "type": "number",
-                    "label": "Start Min",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "end_min",
-                    "type": "number",
-                    "label": "End Min",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "locked_at",
-                    "type": "short_text",
-                    "label": "Locked At",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Sessions",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:sessions",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Sessions by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:sessions",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Sessions",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:sessions",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "papers",
-            "title": "Papers",
-            "icon": "ClipboardCheck",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"papers\" in FL-166 · Exam Invigilation & Room Seating.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Papers",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-166-exam-invigilation-seating-app",
-                    "table": "papers",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "session_id": "session_id",
-                        "paper_code": "paper_code",
-                        "title": "title",
-                        "subject_area": "subject_area",
-                        "exam_date": "exam_date",
-                        "start_time": "start_time",
-                        "end_time": "end_time",
-                        "start_min": "start_min",
-                        "end_min": "end_min",
-                        "reading_minutes": "reading_minutes",
-                        "writing_minutes": "writing_minutes",
-                        "status": "status",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-166 · Exam Invigilation & Room Seating application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Papers",
-                    "description": "Read-only reporting view bound to SQLite table \"papers\" in FL-166 · Exam Invigilation & Room Seating. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "session_id",
-                    "type": "linked_record",
-                    "label": "Session",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:sessions",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "paper_code",
-                    "type": "short_text",
-                    "label": "Paper Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "title",
-                    "type": "short_text",
-                    "label": "Title",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "subject_area",
-                    "type": "short_text",
-                    "label": "Subject Area",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "exam_date",
-                    "type": "date",
-                    "label": "Exam Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "start_time",
-                    "type": "time",
-                    "label": "Start Time",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "end_time",
-                    "type": "time",
-                    "label": "End Time",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "start_min",
-                    "type": "number",
-                    "label": "Start Min",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "end_min",
-                    "type": "number",
-                    "label": "End Min",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "reading_minutes",
-                    "type": "number",
-                    "label": "Reading Minutes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "writing_minutes",
-                    "type": "number",
-                    "label": "Writing Minutes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Papers",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:papers",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Papers by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:papers",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Papers",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:papers",
-                                "titleField": "title",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "rooms",
-            "title": "Rooms",
-            "icon": "ClipboardCheck",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"rooms\" in FL-166 · Exam Invigilation & Room Seating.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Rooms",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-166-exam-invigilation-seating-app",
-                    "table": "rooms",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "room_code": "room_code",
-                        "name": "name",
-                        "building": "building",
-                        "layout_rows": "layout_rows",
-                        "layout_cols": "layout_cols",
-                        "capacity": "capacity",
-                        "accessible_seats": "accessible_seats",
-                        "status": "status",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "floorplan_url": "floorplan_url"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-166 · Exam Invigilation & Room Seating application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Rooms",
-                    "description": "Read-only reporting view bound to SQLite table \"rooms\" in FL-166 · Exam Invigilation & Room Seating. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "room_code",
-                    "type": "short_text",
-                    "label": "Room Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "name",
-                    "type": "short_text",
-                    "label": "Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "building",
-                    "type": "short_text",
-                    "label": "Building",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "layout_rows",
-                    "type": "number",
-                    "label": "Layout Rows",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "layout_cols",
-                    "type": "number",
-                    "label": "Layout Cols",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "capacity",
-                    "type": "number",
-                    "label": "Capacity",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "accessible_seats",
-                    "type": "number",
-                    "label": "Accessible Seats",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "floorplan_url",
-                    "type": "url",
-                    "label": "Floorplan URL",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Rooms",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:rooms",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Rooms by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:rooms",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Rooms",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:rooms",
-                                "titleField": "name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "seats",
-            "title": "Seats",
-            "icon": "ClipboardCheck",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"seats\" in FL-166 · Exam Invigilation & Room Seating.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Seats",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-166-exam-invigilation-seating-app",
-                    "table": "seats",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "room_id": "room_id",
-                        "seat_code": "seat_code",
-                        "row_num": "row_num",
-                        "col_num": "col_num",
-                        "is_accessible": "is_accessible",
-                        "status": "status",
-                        "notes": "notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-166 · Exam Invigilation & Room Seating application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Seats",
-                    "description": "Read-only reporting view bound to SQLite table \"seats\" in FL-166 · Exam Invigilation & Room Seating. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "room_id",
-                    "type": "linked_record",
-                    "label": "Room",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:rooms",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "seat_code",
-                    "type": "short_text",
-                    "label": "Seat Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "row_num",
-                    "type": "number",
-                    "label": "Row Num",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "col_num",
-                    "type": "number",
-                    "label": "Col Num",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "is_accessible",
-                    "type": "number",
-                    "label": "Is Accessible",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Seats",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:seats",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Seats by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:seats",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Seats",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:seats",
-                                "titleField": "seat_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "candidates",
-            "title": "Candidates",
-            "icon": "ClipboardCheck",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"candidates\" in FL-166 · Exam Invigilation & Room Seating.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Candidates",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-166-exam-invigilation-seating-app",
-                    "table": "candidates",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "candidate_number": "candidate_number",
-                        "full_name": "full_name",
-                        "cohort": "cohort",
-                        "email": "email",
-                        "needs_accessible_seat": "needs_accessible_seat",
-                        "extra_time_minutes": "extra_time_minutes",
-                        "owner_user_id": "owner_user_id",
-                        "internal_notes": "internal_notes",
-                        "status": "status",
-                        "special_provisions_notes": "special_provisions_notes"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-166 · Exam Invigilation & Room Seating application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Candidates",
-                    "description": "Read-only reporting view bound to SQLite table \"candidates\" in FL-166 · Exam Invigilation & Room Seating. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "candidate_number",
-                    "type": "short_text",
-                    "label": "Candidate Number",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "full_name",
-                    "type": "short_text",
-                    "label": "Full Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "cohort",
-                    "type": "short_text",
-                    "label": "Cohort",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "email",
-                    "type": "email",
-                    "label": "Email",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "needs_accessible_seat",
-                    "type": "number",
-                    "label": "Needs Accessible Seat",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "extra_time_minutes",
-                    "type": "number",
-                    "label": "Extra Time Minutes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "special_provisions_notes",
-                    "type": "long_text",
-                    "label": "Special Provisions Notes",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Candidates",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:candidates",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Candidates by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:candidates",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Candidates",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:candidates",
-                                "titleField": "full_name",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "assignments",
-            "title": "Assignments",
-            "icon": "ClipboardCheck",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"assignments\" in FL-166 · Exam Invigilation & Room Seating.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Assignments",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-166-exam-invigilation-seating-app",
-                    "table": "assignments",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "assignment_code": "assignment_code",
-                        "session_id": "session_id",
-                        "paper_id": "paper_id",
-                        "candidate_id": "candidate_id",
-                        "room_id": "room_id",
-                        "seat_id": "seat_id",
-                        "seat_code": "seat_code",
-                        "attendance_status": "attendance_status",
-                        "arrangement_type": "arrangement_type",
-                        "resolution_note": "resolution_note",
-                        "status": "status",
-                        "owner_user_id": "owner_user_id",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "recorded_by": "recorded_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-166 · Exam Invigilation & Room Seating application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Assignments",
-                    "description": "Read-only reporting view bound to SQLite table \"assignments\" in FL-166 · Exam Invigilation & Room Seating. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "assignment_code",
-                    "type": "short_text",
-                    "label": "Assignment Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "session_id",
-                    "type": "linked_record",
-                    "label": "Session",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:sessions",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "paper_id",
-                    "type": "linked_record",
-                    "label": "Paper",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:papers",
-                        "displayFieldIds": [
-                            "title",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "candidate_id",
-                    "type": "linked_record",
-                    "label": "Candidate",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:candidates",
-                        "displayFieldIds": [
-                            "full_name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "room_id",
-                    "type": "linked_record",
-                    "label": "Room",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:rooms",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "seat_id",
-                    "type": "linked_record",
-                    "label": "Seat",
-                    "required": false,
-                    "properties": {
-                        "targetFormId": "@pack:seats",
-                        "displayFieldIds": [
-                            "seat_code",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "seat_code",
-                    "type": "short_text",
-                    "label": "Seat Code",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "attendance_status",
-                    "type": "short_text",
-                    "label": "Attendance Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "arrangement_type",
-                    "type": "short_text",
-                    "label": "Arrangement Type",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "resolution_note",
-                    "type": "short_text",
-                    "label": "Resolution Note",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "owner_user_id",
-                    "type": "short_text",
-                    "label": "Owner User",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Assignments",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:assignments",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Assignments by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:assignments",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Assignments",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:assignments",
-                                "titleField": "assignment_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "packFormId": "duties",
-            "title": "Duties",
-            "icon": "ClipboardCheck",
-            "description": "Read-only FormLogic reporting view bound to SQLite table \"duties\" in FL-166 · Exam Invigilation & Room Seating.",
-            "settings": {
-                "presentationMode": "both",
-                "defaultPresentationMode": "classic",
-                "showProgressBar": true,
-                "allowBackNavigation": true,
-                "submitButtonText": "Save Duties",
-                "isClosed": true,
-                "nativeTableBinding": {
-                    "appId": "@packApp:fl-166-exam-invigilation-seating-app",
-                    "table": "duties",
-                    "primaryKey": [
-                        "id"
-                    ],
-                    "columns": {
-                        "duty_code": "duty_code",
-                        "session_id": "session_id",
-                        "room_id": "room_id",
-                        "invigilator_name": "invigilator_name",
-                        "invigilator_code": "invigilator_code",
-                        "invigilator_contact": "invigilator_contact",
-                        "duty_role": "duty_role",
-                        "duty_date": "duty_date",
-                        "start_time": "start_time",
-                        "end_time": "end_time",
-                        "start_min": "start_min",
-                        "end_min": "end_min",
-                        "stipend_cents": "stipend_cents",
-                        "paid_cents": "paid_cents",
-                        "payment_status": "payment_status",
-                        "payment_method": "payment_method",
-                        "payment_ref": "payment_ref",
-                        "paid_date": "paid_date",
-                        "status": "status",
-                        "notes": "notes",
-                        "internal_notes": "internal_notes",
-                        "recorded_by": "recorded_by"
-                    },
-                    "createdAtColumn": "created_at",
-                    "statusColumn": "status"
-                },
-                "closedMessage": "Managed via the FL-166 · Exam Invigilation & Room Seating application API so business rules, validation, and audit history are enforced."
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "fields": [
-                {
-                    "id": "welcome",
-                    "type": "welcome_screen",
-                    "label": "Duties",
-                    "description": "Read-only reporting view bound to SQLite table \"duties\" in FL-166 · Exam Invigilation & Room Seating. Create or edit records inside the SoftN app so PHP business rules are enforced.",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "duty_code",
-                    "type": "short_text",
-                    "label": "Duty Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "session_id",
-                    "type": "linked_record",
-                    "label": "Session",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:sessions",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "room_id",
-                    "type": "linked_record",
-                    "label": "Room",
-                    "required": true,
-                    "properties": {
-                        "targetFormId": "@pack:rooms",
-                        "displayFieldIds": [
-                            "name",
-                            "status"
-                        ]
-                    }
-                },
-                {
-                    "id": "invigilator_name",
-                    "type": "short_text",
-                    "label": "Invigilator Name",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "invigilator_code",
-                    "type": "short_text",
-                    "label": "Invigilator Code",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "invigilator_contact",
-                    "type": "short_text",
-                    "label": "Invigilator Contact",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "duty_role",
-                    "type": "short_text",
-                    "label": "Duty Role",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "duty_date",
-                    "type": "date",
-                    "label": "Duty Date",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "start_time",
-                    "type": "time",
-                    "label": "Start Time",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "end_time",
-                    "type": "time",
-                    "label": "End Time",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "start_min",
-                    "type": "number",
-                    "label": "Start Min",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "end_min",
-                    "type": "number",
-                    "label": "End Min",
-                    "required": true,
-                    "properties": {}
-                },
-                {
-                    "id": "stipend_cents",
-                    "type": "number",
-                    "label": "Stipend (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_cents",
-                    "type": "number",
-                    "label": "Paid (Cents)",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_status",
-                    "type": "short_text",
-                    "label": "Payment Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_method",
-                    "type": "short_text",
-                    "label": "Payment Method",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "payment_ref",
-                    "type": "short_text",
-                    "label": "Payment Ref",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "paid_date",
-                    "type": "date",
-                    "label": "Paid Date",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "status",
-                    "type": "short_text",
-                    "label": "Status",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "notes",
-                    "type": "long_text",
-                    "label": "Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "internal_notes",
-                    "type": "long_text",
-                    "label": "Internal Notes",
-                    "required": false,
-                    "properties": {}
-                },
-                {
-                    "id": "recorded_by",
-                    "type": "short_text",
-                    "label": "Recorded By",
-                    "required": false,
-                    "properties": {}
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "allowNewResponses": false,
-                "kind": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "k1",
-                            "title": "Total Duties",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 4,
-                                "h": 1
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:duties",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                }
-                            }
-                        },
-                        {
-                            "id": "c1",
-                            "title": "Duties by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 1,
-                                "w": 6,
-                                "h": 3
-                            },
-                            "kind": "report",
-                            "spec": {
-                                "formId": "@pack:duties",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "seriesSort": "value",
-                                "sort": "desc",
-                                "limit": 8
-                            }
-                        },
-                        {
-                            "id": "l1",
-                            "title": "Recent Duties",
-                            "layout": {
-                                "x": 0,
-                                "y": 4,
-                                "w": 12,
-                                "h": 3
-                            },
-                            "kind": "list",
-                            "list": {
-                                "formId": "@pack:duties",
-                                "titleField": "duty_code",
-                                "limit": 10,
-                                "subtitleField": "status"
-                            }
-                        }
-                    ]
-                }
-            }
-        }
-    ],
-    "apps": [
-        {
-            "packAppId": "fl-166-exam-invigilation-seating-app",
-            "name": "FL-166 · Exam Invigilation & Room Seating",
-            "description": "Place examination candidates into rooms with configured seat layouts, allocate invigilators to non-overlapping shifts, surface concurrent paper clashes on an authoritative exception list, and regenerate room seating plans and attendance rolls after late changes.",
-            "settings": {
-                "softnApp": true,
-                "appKind": "softn"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [],
-            "roles": []
-        },
-        {
-            "packAppId": "fl-166-exam-invigilation-seating-forms",
-            "name": "FL-166 · Exam Invigilation & Room Seating Reports & Views",
-            "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-166 · Exam Invigilation & Room Seating's managed SQLite database without bypassing PHP business rules.",
-            "settings": {
-                "appKind": "admin",
-                "unifiedSqlite": true,
-                "defaultRoleName": "Reporting Viewer",
-                "sharedDatabaseAppId": "@packApp:fl-166-exam-invigilation-seating-app",
-                "linkedSoftnAppId": "@packApp:fl-166-exam-invigilation-seating-app"
-            },
-            "theme": {
-                "primaryColor": "#1d4ed8",
-                "backgroundColor": "#ffffff",
-                "textColor": "#0f172a",
-                "fontFamily": "Inter",
-                "borderRadius": "medium"
-            },
-            "forms": [
-                {
-                    "packFormId": "sessions",
-                    "displayName": "Sessions",
-                    "sortOrder": 0,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "papers",
-                    "displayName": "Papers",
-                    "sortOrder": 1,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "rooms",
-                    "displayName": "Rooms",
-                    "sortOrder": 2,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "seats",
-                    "displayName": "Seats",
-                    "sortOrder": 3,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "candidates",
-                    "displayName": "Candidates",
-                    "sortOrder": 4,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "assignments",
-                    "displayName": "Assignments",
-                    "sortOrder": 5,
-                    "isVisible": true
-                },
-                {
-                    "packFormId": "duties",
-                    "displayName": "Duties",
-                    "sortOrder": 6,
-                    "isVisible": true
-                }
-            ],
-            "reports": [
-                {
-                    "reportId": "kpi_sessions",
-                    "kind": "chart",
-                    "name": "Total Sessions",
-                    "spec": {
-                        "formId": "@pack:sessions",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "blue"
-                    }
-                },
-                {
-                    "reportId": "bar_sessions",
-                    "kind": "chart",
-                    "name": "Sessions by Status",
-                    "spec": {
-                        "formId": "@pack:sessions",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "indigo",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_papers",
-                    "kind": "chart",
-                    "name": "Total Papers",
-                    "spec": {
-                        "formId": "@pack:papers",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "emerald"
-                    }
-                },
-                {
-                    "reportId": "bar_papers",
-                    "kind": "chart",
-                    "name": "Papers by Status",
-                    "spec": {
-                        "formId": "@pack:papers",
-                        "viz": "bar",
-                        "groupBy": {
-                            "field": "status",
-                            "bucket": "none"
-                        },
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "teal",
-                        "showDataLabels": true
-                    }
-                },
-                {
-                    "reportId": "kpi_rooms",
-                    "kind": "chart",
-                    "name": "Total Rooms",
-                    "spec": {
-                        "formId": "@pack:rooms",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "violet"
-                    }
-                },
-                {
-                    "reportId": "kpi_seats",
-                    "kind": "chart",
-                    "name": "Total Seats",
-                    "spec": {
-                        "formId": "@pack:seats",
-                        "viz": "kpi",
-                        "measure": {
-                            "fn": "count"
-                        },
-                        "color": "amber"
-                    }
-                }
-            ],
-            "customScreen": {
-                "enabled": true,
-                "mode": "dashboard",
-                "dashboard": {
-                    "version": 1,
-                    "cols": 12,
-                    "widgets": [
-                        {
-                            "id": "wk_0",
-                            "kind": "report",
-                            "title": "Total Sessions",
-                            "layout": {
-                                "x": 0,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:sessions",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "blue"
-                            }
-                        },
-                        {
-                            "id": "wc_0",
-                            "kind": "report",
-                            "title": "Sessions by Status",
-                            "layout": {
-                                "x": 0,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:sessions",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "indigo",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_1",
-                            "kind": "report",
-                            "title": "Total Papers",
-                            "layout": {
-                                "x": 3,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:papers",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "emerald"
-                            }
-                        },
-                        {
-                            "id": "wc_1",
-                            "kind": "report",
-                            "title": "Papers by Status",
-                            "layout": {
-                                "x": 6,
-                                "y": 2,
-                                "w": 6,
-                                "h": 4
-                            },
-                            "spec": {
-                                "formId": "@pack:papers",
-                                "viz": "bar",
-                                "groupBy": {
-                                    "field": "status",
-                                    "bucket": "none"
-                                },
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "teal",
-                                "showDataLabels": true
-                            }
-                        },
-                        {
-                            "id": "wk_2",
-                            "kind": "report",
-                            "title": "Total Rooms",
-                            "layout": {
-                                "x": 6,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:rooms",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "violet"
-                            }
-                        },
-                        {
-                            "id": "wk_3",
-                            "kind": "report",
-                            "title": "Total Seats",
-                            "layout": {
-                                "x": 9,
-                                "y": 0,
-                                "w": 3,
-                                "h": 2
-                            },
-                            "spec": {
-                                "formId": "@pack:seats",
-                                "viz": "kpi",
-                                "measure": {
-                                    "fn": "count"
-                                },
-                                "color": "amber"
-                            }
-                        }
-                    ]
-                }
-            },
-            "roles": [
-                {
-                    "name": "Member",
-                    "system": true,
-                    "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "sessions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "sessions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "papers",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "papers",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "rooms",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "rooms",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "seats",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "seats",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "candidates",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "candidates",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "assignments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "assignments",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "duties",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "duties",
-                            "permission": "export_responses"
-                        }
-                    ]
-                },
-                {
-                    "name": "Reporting Viewer",
-                    "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
-                    "permissions": [
-                        {
-                            "packFormId": null,
-                            "permission": "view_analytics"
-                        },
-                        {
-                            "packFormId": "sessions",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "sessions",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "papers",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "papers",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "rooms",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "rooms",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "seats",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "seats",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "candidates",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "candidates",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "assignments",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "assignments",
-                            "permission": "export_responses"
-                        },
-                        {
-                            "packFormId": "duties",
-                            "permission": "view_all_responses"
-                        },
-                        {
-                            "packFormId": "duties",
-                            "permission": "export_responses"
-                        }
-                    ]
-                }
-            ]
-        }
+  "formatVersion": 1,
+  "packMeta": {
+    "id": "fl-166-exam-invigilation-seating",
+    "name": "FL-166 · Exam Invigilation & Room Seating (SoftN + Reports)",
+    "description": "Place examination candidates into rooms with configured seat layouts, allocate invigilators to non-overlapping shifts, surface concurrent paper clashes on an authoritative exception list, and regenerate room seating plans and attendance rolls after late changes. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
+    "version": "1.1.0",
+    "author": "FormLogic",
+    "tags": [
+      "fl-166",
+      "FL-166",
+      "exam proctor",
+      "examination timetable",
+      "softn",
+      "sqlite",
+      "shared-database"
     ]
+  },
+  "forms": [
+    {
+      "packFormId": "sessions",
+      "title": "Sessions",
+      "icon": "ClipboardCheck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"sessions\" in FL-166 · Exam Invigilation & Room Seating.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Sessions",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-166-exam-invigilation-seating-app",
+          "table": "sessions",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "session_code": "session_code",
+            "name": "name",
+            "exam_date": "exam_date",
+            "start_time": "start_time",
+            "end_time": "end_time",
+            "start_min": "start_min",
+            "end_min": "end_min",
+            "status": "status",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "locked_at": "locked_at"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-166 · Exam Invigilation & Room Seating application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Sessions",
+          "description": "Read-only reporting view bound to SQLite table \"sessions\" in FL-166 · Exam Invigilation & Room Seating. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "session_code",
+          "type": "short_text",
+          "label": "Session Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "exam_date",
+          "type": "date",
+          "label": "Exam Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "start_time",
+          "type": "time",
+          "label": "Start Time",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_time",
+          "type": "time",
+          "label": "End Time",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "start_min",
+          "type": "number",
+          "label": "Start Min",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_min",
+          "type": "number",
+          "label": "End Min",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "locked_at",
+          "type": "short_text",
+          "label": "Locked At",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Sessions",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:sessions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Sessions by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:sessions",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Sessions",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:sessions",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "papers",
+      "title": "Papers",
+      "icon": "ClipboardCheck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"papers\" in FL-166 · Exam Invigilation & Room Seating.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Papers",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-166-exam-invigilation-seating-app",
+          "table": "papers",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "session_id": "session_id",
+            "paper_code": "paper_code",
+            "title": "title",
+            "subject_area": "subject_area",
+            "exam_date": "exam_date",
+            "start_time": "start_time",
+            "end_time": "end_time",
+            "start_min": "start_min",
+            "end_min": "end_min",
+            "reading_minutes": "reading_minutes",
+            "writing_minutes": "writing_minutes",
+            "status": "status",
+            "notes": "notes",
+            "internal_notes": "internal_notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-166 · Exam Invigilation & Room Seating application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Papers",
+          "description": "Read-only reporting view bound to SQLite table \"papers\" in FL-166 · Exam Invigilation & Room Seating. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "session_id",
+          "type": "linked_record",
+          "label": "Session",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sessions",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "paper_code",
+          "type": "short_text",
+          "label": "Paper Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "title",
+          "type": "short_text",
+          "label": "Title",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "subject_area",
+          "type": "short_text",
+          "label": "Subject Area",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "exam_date",
+          "type": "date",
+          "label": "Exam Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "start_time",
+          "type": "time",
+          "label": "Start Time",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_time",
+          "type": "time",
+          "label": "End Time",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "start_min",
+          "type": "number",
+          "label": "Start Min",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_min",
+          "type": "number",
+          "label": "End Min",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "reading_minutes",
+          "type": "number",
+          "label": "Reading Minutes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "writing_minutes",
+          "type": "number",
+          "label": "Writing Minutes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Papers",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:papers",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Papers by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:papers",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Papers",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:papers",
+                "titleField": "title",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "rooms",
+      "title": "Rooms",
+      "icon": "ClipboardCheck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"rooms\" in FL-166 · Exam Invigilation & Room Seating.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Rooms",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-166-exam-invigilation-seating-app",
+          "table": "rooms",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "room_code": "room_code",
+            "name": "name",
+            "building": "building",
+            "layout_rows": "layout_rows",
+            "layout_cols": "layout_cols",
+            "capacity": "capacity",
+            "accessible_seats": "accessible_seats",
+            "status": "status",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "floorplan_url": "floorplan_url"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-166 · Exam Invigilation & Room Seating application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Rooms",
+          "description": "Read-only reporting view bound to SQLite table \"rooms\" in FL-166 · Exam Invigilation & Room Seating. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "room_code",
+          "type": "short_text",
+          "label": "Room Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "name",
+          "type": "short_text",
+          "label": "Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "building",
+          "type": "short_text",
+          "label": "Building",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "layout_rows",
+          "type": "number",
+          "label": "Layout Rows",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "layout_cols",
+          "type": "number",
+          "label": "Layout Cols",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "capacity",
+          "type": "number",
+          "label": "Capacity",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "accessible_seats",
+          "type": "number",
+          "label": "Accessible Seats",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "floorplan_url",
+          "type": "url",
+          "label": "Floorplan URL",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Rooms",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:rooms",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Rooms by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:rooms",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Rooms",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:rooms",
+                "titleField": "name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "seats",
+      "title": "Seats",
+      "icon": "ClipboardCheck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"seats\" in FL-166 · Exam Invigilation & Room Seating.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Seats",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-166-exam-invigilation-seating-app",
+          "table": "seats",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "room_id": "room_id",
+            "seat_code": "seat_code",
+            "row_num": "row_num",
+            "col_num": "col_num",
+            "is_accessible": "is_accessible",
+            "status": "status",
+            "notes": "notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-166 · Exam Invigilation & Room Seating application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Seats",
+          "description": "Read-only reporting view bound to SQLite table \"seats\" in FL-166 · Exam Invigilation & Room Seating. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "room_id",
+          "type": "linked_record",
+          "label": "Room",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:rooms",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "seat_code",
+          "type": "short_text",
+          "label": "Seat Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "row_num",
+          "type": "number",
+          "label": "Row Num",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "col_num",
+          "type": "number",
+          "label": "Col Num",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "is_accessible",
+          "type": "number",
+          "label": "Is Accessible",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Seats",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:seats",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Seats by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:seats",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Seats",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:seats",
+                "titleField": "seat_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "candidates",
+      "title": "Candidates",
+      "icon": "ClipboardCheck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"candidates\" in FL-166 · Exam Invigilation & Room Seating.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Candidates",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-166-exam-invigilation-seating-app",
+          "table": "candidates",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "candidate_number": "candidate_number",
+            "full_name": "full_name",
+            "cohort": "cohort",
+            "email": "email",
+            "needs_accessible_seat": "needs_accessible_seat",
+            "extra_time_minutes": "extra_time_minutes",
+            "owner_user_id": "owner_user_id",
+            "internal_notes": "internal_notes",
+            "status": "status",
+            "special_provisions_notes": "special_provisions_notes"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-166 · Exam Invigilation & Room Seating application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Candidates",
+          "description": "Read-only reporting view bound to SQLite table \"candidates\" in FL-166 · Exam Invigilation & Room Seating. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "candidate_number",
+          "type": "short_text",
+          "label": "Candidate Number",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "full_name",
+          "type": "short_text",
+          "label": "Full Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "cohort",
+          "type": "short_text",
+          "label": "Cohort",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "email",
+          "type": "email",
+          "label": "Email",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "needs_accessible_seat",
+          "type": "number",
+          "label": "Needs Accessible Seat",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "extra_time_minutes",
+          "type": "number",
+          "label": "Extra Time Minutes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "special_provisions_notes",
+          "type": "long_text",
+          "label": "Special Provisions Notes",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Candidates",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:candidates",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Candidates by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:candidates",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Candidates",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:candidates",
+                "titleField": "full_name",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "assignments",
+      "title": "Assignments",
+      "icon": "ClipboardCheck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"assignments\" in FL-166 · Exam Invigilation & Room Seating.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Assignments",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-166-exam-invigilation-seating-app",
+          "table": "assignments",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "assignment_code": "assignment_code",
+            "session_id": "session_id",
+            "paper_id": "paper_id",
+            "candidate_id": "candidate_id",
+            "room_id": "room_id",
+            "seat_id": "seat_id",
+            "seat_code": "seat_code",
+            "attendance_status": "attendance_status",
+            "arrangement_type": "arrangement_type",
+            "resolution_note": "resolution_note",
+            "status": "status",
+            "owner_user_id": "owner_user_id",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "recorded_by": "recorded_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-166 · Exam Invigilation & Room Seating application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Assignments",
+          "description": "Read-only reporting view bound to SQLite table \"assignments\" in FL-166 · Exam Invigilation & Room Seating. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "assignment_code",
+          "type": "short_text",
+          "label": "Assignment Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "session_id",
+          "type": "linked_record",
+          "label": "Session",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sessions",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "paper_id",
+          "type": "linked_record",
+          "label": "Paper",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:papers",
+            "displayFieldIds": [
+              "title",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "candidate_id",
+          "type": "linked_record",
+          "label": "Candidate",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:candidates",
+            "displayFieldIds": [
+              "full_name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "room_id",
+          "type": "linked_record",
+          "label": "Room",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:rooms",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "seat_id",
+          "type": "linked_record",
+          "label": "Seat",
+          "required": false,
+          "properties": {
+            "targetFormId": "@pack:seats",
+            "displayFieldIds": [
+              "seat_code",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "seat_code",
+          "type": "short_text",
+          "label": "Seat Code",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "attendance_status",
+          "type": "short_text",
+          "label": "Attendance Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "arrangement_type",
+          "type": "short_text",
+          "label": "Arrangement Type",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "resolution_note",
+          "type": "short_text",
+          "label": "Resolution Note",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "owner_user_id",
+          "type": "short_text",
+          "label": "Owner User",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Assignments",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:assignments",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Assignments by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:assignments",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Assignments",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:assignments",
+                "titleField": "assignment_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "packFormId": "duties",
+      "title": "Duties",
+      "icon": "ClipboardCheck",
+      "description": "Read-only FormLogic reporting view bound to SQLite table \"duties\" in FL-166 · Exam Invigilation & Room Seating.",
+      "settings": {
+        "presentationMode": "both",
+        "defaultPresentationMode": "classic",
+        "showProgressBar": true,
+        "allowBackNavigation": true,
+        "submitButtonText": "Save Duties",
+        "isClosed": true,
+        "nativeTableBinding": {
+          "appId": "@packApp:fl-166-exam-invigilation-seating-app",
+          "table": "duties",
+          "primaryKey": [
+            "id"
+          ],
+          "columns": {
+            "duty_code": "duty_code",
+            "session_id": "session_id",
+            "room_id": "room_id",
+            "invigilator_name": "invigilator_name",
+            "invigilator_code": "invigilator_code",
+            "invigilator_contact": "invigilator_contact",
+            "duty_role": "duty_role",
+            "duty_date": "duty_date",
+            "start_time": "start_time",
+            "end_time": "end_time",
+            "start_min": "start_min",
+            "end_min": "end_min",
+            "stipend_cents": "stipend_cents",
+            "paid_cents": "paid_cents",
+            "payment_status": "payment_status",
+            "payment_method": "payment_method",
+            "payment_ref": "payment_ref",
+            "paid_date": "paid_date",
+            "status": "status",
+            "notes": "notes",
+            "internal_notes": "internal_notes",
+            "recorded_by": "recorded_by"
+          },
+          "createdAtColumn": "created_at",
+          "statusColumn": "status"
+        },
+        "closedMessage": "Managed via the FL-166 · Exam Invigilation & Room Seating application API so business rules, validation, and audit history are enforced."
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "fields": [
+        {
+          "id": "welcome",
+          "type": "welcome_screen",
+          "label": "Duties",
+          "description": "Read-only reporting view bound to SQLite table \"duties\" in FL-166 · Exam Invigilation & Room Seating. Create or edit records inside the SoftN app so PHP business rules are enforced.",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "duty_code",
+          "type": "short_text",
+          "label": "Duty Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "session_id",
+          "type": "linked_record",
+          "label": "Session",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:sessions",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "room_id",
+          "type": "linked_record",
+          "label": "Room",
+          "required": true,
+          "properties": {
+            "targetFormId": "@pack:rooms",
+            "displayFieldIds": [
+              "name",
+              "status"
+            ]
+          }
+        },
+        {
+          "id": "invigilator_name",
+          "type": "short_text",
+          "label": "Invigilator Name",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "invigilator_code",
+          "type": "short_text",
+          "label": "Invigilator Code",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "invigilator_contact",
+          "type": "short_text",
+          "label": "Invigilator Contact",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "duty_role",
+          "type": "short_text",
+          "label": "Duty Role",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "duty_date",
+          "type": "date",
+          "label": "Duty Date",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "start_time",
+          "type": "time",
+          "label": "Start Time",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_time",
+          "type": "time",
+          "label": "End Time",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "start_min",
+          "type": "number",
+          "label": "Start Min",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "end_min",
+          "type": "number",
+          "label": "End Min",
+          "required": true,
+          "properties": {}
+        },
+        {
+          "id": "stipend_cents",
+          "type": "number",
+          "label": "Stipend (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_cents",
+          "type": "number",
+          "label": "Paid (Cents)",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_status",
+          "type": "short_text",
+          "label": "Payment Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_method",
+          "type": "short_text",
+          "label": "Payment Method",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "payment_ref",
+          "type": "short_text",
+          "label": "Payment Ref",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "paid_date",
+          "type": "date",
+          "label": "Paid Date",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "status",
+          "type": "short_text",
+          "label": "Status",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "notes",
+          "type": "long_text",
+          "label": "Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "internal_notes",
+          "type": "long_text",
+          "label": "Internal Notes",
+          "required": false,
+          "properties": {}
+        },
+        {
+          "id": "recorded_by",
+          "type": "short_text",
+          "label": "Recorded By",
+          "required": false,
+          "properties": {}
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "allowNewResponses": false,
+        "kind": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "k1",
+              "title": "Total Duties",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 1
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:duties",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "title": "Duties by Status",
+              "layout": {
+                "x": 0,
+                "y": 1,
+                "w": 6,
+                "h": 3
+              },
+              "kind": "report",
+              "spec": {
+                "formId": "@pack:duties",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "seriesSort": "value",
+                "sort": "desc",
+                "limit": 8
+              }
+            },
+            {
+              "id": "l1",
+              "title": "Recent Duties",
+              "layout": {
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 3
+              },
+              "kind": "list",
+              "list": {
+                "formId": "@pack:duties",
+                "titleField": "duty_code",
+                "limit": 10,
+                "subtitleField": "status"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "apps": [
+    {
+      "packAppId": "fl-166-exam-invigilation-seating-app",
+      "name": "FL-166 · Exam Invigilation & Room Seating",
+      "description": "Place examination candidates into rooms with configured seat layouts, allocate invigilators to non-overlapping shifts, surface concurrent paper clashes on an authoritative exception list, and regenerate room seating plans and attendance rolls after late changes.",
+      "settings": {
+        "softnApp": true,
+        "appKind": "softn"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [],
+      "roles": []
+    },
+    {
+      "packAppId": "fl-166-exam-invigilation-seating-forms",
+      "name": "FL-166 · Exam Invigilation & Room Seating Reports & Views",
+      "description": "Read-only FormLogic dashboards, tables, and exports bound to FL-166 · Exam Invigilation & Room Seating's managed SQLite database without bypassing PHP business rules.",
+      "settings": {
+        "appKind": "admin",
+        "unifiedSqlite": true,
+        "defaultRoleName": "Reporting Viewer",
+        "sharedDatabaseAppId": "@packApp:fl-166-exam-invigilation-seating-app",
+        "linkedSoftnAppId": "@packApp:fl-166-exam-invigilation-seating-app"
+      },
+      "theme": {
+        "primaryColor": "#1d4ed8",
+        "backgroundColor": "#ffffff",
+        "textColor": "#0f172a",
+        "fontFamily": "Inter",
+        "borderRadius": "medium"
+      },
+      "forms": [
+        {
+          "packFormId": "sessions",
+          "displayName": "Sessions",
+          "sortOrder": 0,
+          "isVisible": true
+        },
+        {
+          "packFormId": "papers",
+          "displayName": "Papers",
+          "sortOrder": 1,
+          "isVisible": true
+        },
+        {
+          "packFormId": "rooms",
+          "displayName": "Rooms",
+          "sortOrder": 2,
+          "isVisible": true
+        },
+        {
+          "packFormId": "seats",
+          "displayName": "Seats",
+          "sortOrder": 3,
+          "isVisible": true
+        },
+        {
+          "packFormId": "candidates",
+          "displayName": "Candidates",
+          "sortOrder": 4,
+          "isVisible": true
+        },
+        {
+          "packFormId": "assignments",
+          "displayName": "Assignments",
+          "sortOrder": 5,
+          "isVisible": true
+        },
+        {
+          "packFormId": "duties",
+          "displayName": "Duties",
+          "sortOrder": 6,
+          "isVisible": true
+        }
+      ],
+      "reports": [
+        {
+          "reportId": "kpi_sessions",
+          "kind": "chart",
+          "name": "Total Sessions",
+          "spec": {
+            "formId": "@pack:sessions",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "blue"
+          }
+        },
+        {
+          "reportId": "bar_sessions",
+          "kind": "chart",
+          "name": "Sessions by Status",
+          "spec": {
+            "formId": "@pack:sessions",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "indigo",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_papers",
+          "kind": "chart",
+          "name": "Total Papers",
+          "spec": {
+            "formId": "@pack:papers",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "emerald"
+          }
+        },
+        {
+          "reportId": "bar_papers",
+          "kind": "chart",
+          "name": "Papers by Status",
+          "spec": {
+            "formId": "@pack:papers",
+            "viz": "bar",
+            "groupBy": {
+              "field": "status",
+              "bucket": "none"
+            },
+            "measure": {
+              "fn": "count"
+            },
+            "color": "teal",
+            "showDataLabels": true
+          }
+        },
+        {
+          "reportId": "kpi_rooms",
+          "kind": "chart",
+          "name": "Total Rooms",
+          "spec": {
+            "formId": "@pack:rooms",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "violet"
+          }
+        },
+        {
+          "reportId": "kpi_seats",
+          "kind": "chart",
+          "name": "Total Seats",
+          "spec": {
+            "formId": "@pack:seats",
+            "viz": "kpi",
+            "measure": {
+              "fn": "count"
+            },
+            "color": "amber"
+          }
+        }
+      ],
+      "customScreen": {
+        "enabled": true,
+        "mode": "dashboard",
+        "dashboard": {
+          "version": 1,
+          "cols": 12,
+          "widgets": [
+            {
+              "id": "wk_0",
+              "kind": "report",
+              "title": "Total Sessions",
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:sessions",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "blue"
+              }
+            },
+            {
+              "id": "wc_0",
+              "kind": "report",
+              "title": "Sessions by Status",
+              "layout": {
+                "x": 0,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:sessions",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "indigo",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_1",
+              "kind": "report",
+              "title": "Total Papers",
+              "layout": {
+                "x": 3,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:papers",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "emerald"
+              }
+            },
+            {
+              "id": "wc_1",
+              "kind": "report",
+              "title": "Papers by Status",
+              "layout": {
+                "x": 6,
+                "y": 2,
+                "w": 6,
+                "h": 4
+              },
+              "spec": {
+                "formId": "@pack:papers",
+                "viz": "bar",
+                "groupBy": {
+                  "field": "status",
+                  "bucket": "none"
+                },
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "teal",
+                "showDataLabels": true
+              }
+            },
+            {
+              "id": "wk_2",
+              "kind": "report",
+              "title": "Total Rooms",
+              "layout": {
+                "x": 6,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:rooms",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "violet"
+              }
+            },
+            {
+              "id": "wk_3",
+              "kind": "report",
+              "title": "Total Seats",
+              "layout": {
+                "x": 9,
+                "y": 0,
+                "w": 3,
+                "h": 2
+              },
+              "spec": {
+                "formId": "@pack:seats",
+                "viz": "kpi",
+                "measure": {
+                  "fn": "count"
+                },
+                "color": "amber"
+              }
+            }
+          ]
+        }
+      },
+      "roles": [
+        {
+          "name": "Member",
+          "system": true,
+          "description": "Read-only access to companion SQLite reports and exports; operational writes stay inside the SoftN PHP API.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "sessions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "sessions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "papers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "papers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "rooms",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "rooms",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "seats",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "seats",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "candidates",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "candidates",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "assignments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "assignments",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "duties",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "duties",
+              "permission": "export_responses"
+            }
+          ]
+        },
+        {
+          "name": "Reporting Viewer",
+          "description": "Read-only companion reporting and CSV export access without direct SQLite writes.",
+          "permissions": [
+            {
+              "packFormId": null,
+              "permission": "view_analytics"
+            },
+            {
+              "packFormId": "sessions",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "sessions",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "papers",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "papers",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "rooms",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "rooms",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "seats",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "seats",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "candidates",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "candidates",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "assignments",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "assignments",
+              "permission": "export_responses"
+            },
+            {
+              "packFormId": "duties",
+              "permission": "view_all_responses"
+            },
+            {
+              "packFormId": "duties",
+              "permission": "export_responses"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

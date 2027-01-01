@@ -15,7 +15,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-063-guided-tour-departures.softn",
-  "softnArchiveSha256": "377a33c88601aaea50756922838f281c90763f08d3f5ed70974c2b1a127b486c",
+  "softnArchiveSha256": "de181e59cc4dd460dbccf35b82587ed091dd5cee51e63a1b09f394581c8c465c",
   "softnPackAppId": "fl-063-guided-tour-departures-app",
   "formsPackAppId": "fl-063-guided-tour-departures-forms",
   "priceCents": 0,

@@ -4,7 +4,7 @@
     "id": "fl-169-short-course-waitlists",
     "name": "FL-169 · Short Course Waitlists & Attendance Certificates (SoftN + Reports)",
     "description": "Short course & workshop cohort waitlists, timed seat offers, session attendance rolls with threshold tracking, human review queue for below-threshold participants, and numbered participation certificates. Includes the standalone SoftN v2 application plus 7 read-only schema-matched FormLogic reporting views sharing the same live SQLite database.",
-    "version": "1.0.2",
+    "version": "1.1.0",
     "author": "FormLogic",
     "tags": [
       "fl-169",

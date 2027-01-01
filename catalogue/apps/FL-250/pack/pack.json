@@ -12,11 +12,11 @@
     "cost overrun",
     "job profitability"
   ],
-  "version": "1.0.2",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-250-job-profitability-review.softn",
-  "softnArchiveSha256": "81471c001af7537e1cff705897ebdc94965b5901bbc7e1fe4f7edffa492a8a4b",
+  "softnArchiveSha256": "3e8bb3dc2d8ea3a9e1b806569bb64bd11ff80fbfd9b607a836d54b973353e5c0",
   "softnPackAppId": "fl-250-job-profitability-review-app",
   "formsPackAppId": "fl-250-job-profitability-review-forms",
   "priceCents": 0,

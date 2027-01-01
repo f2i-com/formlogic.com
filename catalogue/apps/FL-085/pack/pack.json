@@ -11,11 +11,11 @@
     "bike fitting",
     "cycle assembly"
   ],
-  "version": "1.0.2",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-085-bicycle-custom-builds.softn",
-  "softnArchiveSha256": "c446324f7f00dca861f900e407a6fc8358f958474137a35efeff4f83edf0f61b",
+  "softnArchiveSha256": "10595befce823bf751aa8ec0ca4f1823cc35056914dfcd38585bcc0e73259c0e",
   "softnPackAppId": "fl-085-bicycle-custom-builds-app",
   "formsPackAppId": "fl-085-bicycle-custom-builds-forms",
   "priceCents": 0,

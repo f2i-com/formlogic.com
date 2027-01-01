@@ -15,7 +15,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-026-flooring-roll-allocation.softn",
-  "softnArchiveSha256": "2dd659ddf3f9836b381ce0c7187f600226f28c949cfaf8c931a88931da165097",
+  "softnArchiveSha256": "c0ab2098cf88a9dc333ba3b5875507c6f4e381b8834f4c565d923015dc247659",
   "softnPackAppId": "fl-026-flooring-roll-allocation-app",
   "formsPackAppId": "fl-026-flooring-roll-allocation-forms",
   "priceCents": 0,

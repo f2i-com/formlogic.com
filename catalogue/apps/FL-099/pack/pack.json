@@ -17,7 +17,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-099-wholesale-price-lists-portal.softn",
-  "softnArchiveSha256": "b284d6b63e3176ac888fefc954bda5cd32a68cef36d87a712c26bdc8fe932521",
+  "softnArchiveSha256": "6fa7b7bcaa86ac9dd7dde7e437fa79f99aca287beeea23504140048a7e84b10d",
   "softnPackAppId": "fl-099-wholesale-price-lists-portal-app",
   "formsPackAppId": "fl-099-wholesale-price-lists-portal-forms",
   "priceCents": 0,

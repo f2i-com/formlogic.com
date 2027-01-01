@@ -15,7 +15,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-070-luggage-storage-tickets.softn",
-  "softnArchiveSha256": "925592c70dc6b1cafe08aef75cf62ec2de6733b796ff4f6b0754e97d1e2df5a8",
+  "softnArchiveSha256": "ab22f72db76e5655114e3b7a2fd387ae43be980e85a304198c21f44713625c2a",
   "softnPackAppId": "fl-070-luggage-storage-tickets-app",
   "formsPackAppId": "fl-070-luggage-storage-tickets-forms",
   "priceCents": 0,

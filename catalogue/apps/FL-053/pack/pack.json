@@ -15,7 +15,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-053-rental-property-inspections.softn",
-  "softnArchiveSha256": "f8bd00c60e59ff5ceff6844d08a0ca2eb428e810cc3baa1097a459f763d8bef3",
+  "softnArchiveSha256": "31b35008db7ab15cfa2d3b4149b8e8098a8e26ec59464709071ace09b2d27008",
   "softnPackAppId": "fl-053-rental-property-inspections-app",
   "formsPackAppId": "fl-053-rental-property-inspections-forms",
   "priceCents": 0,

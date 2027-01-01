@@ -15,7 +15,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-084-consignment-store-payouts.softn",
-  "softnArchiveSha256": "52ee8627c9d917da1432fb165a00546b9567fa7a93df5a9432b8f4f9a3b664f5",
+  "softnArchiveSha256": "1eb5e793b556f64e61d50ed6a2f161e40e4070d72ab7760e8c89038d7e432aef",
   "softnPackAppId": "fl-084-consignment-store-payouts-app",
   "formsPackAppId": "fl-084-consignment-store-payouts-forms",
   "priceCents": 0,

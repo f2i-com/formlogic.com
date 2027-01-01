@@ -17,7 +17,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-094-product-batch-traceability.softn",
-  "softnArchiveSha256": "42fffe5e2501b8132350949fdb5f6b8951bba32ba5ddf8ef39a07cb41c91430d",
+  "softnArchiveSha256": "686f05d6da50cbc34ca629dc97e4e4acdfdb06eeb21f6e4fe7fc99ed98b61d6e",
   "softnPackAppId": "fl-094-product-batch-traceability-app",
   "formsPackAppId": "fl-094-product-batch-traceability-forms",
   "priceCents": 0,

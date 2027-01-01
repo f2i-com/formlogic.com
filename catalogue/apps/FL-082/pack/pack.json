@@ -13,11 +13,11 @@
     "dry cleaning",
     "contractor bags"
   ],
-  "version": "1.0.0",
+  "version": "1.1.0",
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-082-laundry-dry-cleaning.softn",
-  "softnArchiveSha256": "da4b2d2a1e5c598fd6ed632fa893b4ad712f363d2aa695ffeb6839cf4e075411",
+  "softnArchiveSha256": "cb962c36d914c545fe4812e5ca2b1698313dcf10ce12d90f57e640cf0ce8b2cd",
   "softnPackAppId": "fl-082-laundry-dry-cleaning-app",
   "formsPackAppId": "fl-082-laundry-dry-cleaning-forms",
   "priceCents": 0,

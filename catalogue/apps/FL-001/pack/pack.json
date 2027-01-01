@@ -20,7 +20,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-001-equipment-hire.softn",
-  "softnArchiveSha256": "7ca7115ccac9ecdd2807c77530462aa470138082fcb6fa569da3c49662cbb75c",
+  "softnArchiveSha256": "6bd0f9707db583ca055bcfda22c30f73ea236bc9df2ddf5a3ae86a9b27e43271",
   "softnPackAppId": "fl-001-equipment-hire-app",
   "formsPackAppId": "fl-001-equipment-hire-forms",
   "priceCents": 0,

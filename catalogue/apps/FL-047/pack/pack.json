@@ -15,7 +15,7 @@
   "formatVersion": 1,
   "itemType": "softn_app",
   "softnArchive": "fl-047-marina-berth-allocation.softn",
-  "softnArchiveSha256": "b0ce8ca7e26115f16f4ad3aea35a4099eb76fc393cfa65ca3ed5a19b2ad608a0",
+  "softnArchiveSha256": "0236b43a7aa72fa56d47dab208a0bf3a29ad210af0698741fe052df08e743c79",
   "softnPackAppId": "fl-047-marina-berth-allocation-app",
   "formsPackAppId": "fl-047-marina-berth-allocation-forms",
   "priceCents": 0,
